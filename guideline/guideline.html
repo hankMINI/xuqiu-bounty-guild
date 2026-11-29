@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>需球 Guideline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;600;700&family=Inter:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<script src="tokens.js"></script>
+<style>
+/* 規範頁自己的版面；顏色、字級一樣用 token */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--color-surface-page); }
+.wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+.side { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 4px; }
+.side .logo { font: var(--type-title-3); margin-bottom: 4px; }
+.side .ver { font: var(--type-caption); color: var(--color-text-secondary); margin-bottom: 16px; }
+.side a { font: var(--type-callout); color: var(--color-text-primary); text-decoration: none; padding: 7px 12px; border-radius: var(--radius-md); }
+.side a:hover { background: var(--color-surface-card); }
+main { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
+section > h2 { font: var(--type-title-1); margin-bottom: 6px; }
+section > .lead { font: var(--type-body); color: var(--color-text-secondary); margin-bottom: 20px; max-width: 720px; }
+h3 { font: var(--type-headline); font-weight: 700; margin: 28px 0 12px; }
+.hero-band { background: var(--color-surface-dark); color: var(--color-text-inverse); border-radius: var(--radius-lg); padding: 32px; display: grid; gap: 14px; }
+.hero-band h1 { font: var(--type-display); font-size: 34px; line-height: 42px; }
+.hero-band p { font: var(--type-body); color: var(--color-text-inverse-secondary); max-width: 720px; }
+.hero-band .files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.hero-band .files span { background: var(--color-surface-on-dark); border-radius: var(--radius-full); padding: 6px 12px; font: var(--type-footnote); font-weight: 400; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sw { background: var(--color-surface-card); border-radius: var(--radius-card); overflow: hidden; }
+.sw .chip-c { height: 84px; border-bottom: 1px solid var(--color-border-default); }
+.sw .meta { padding: 12px 14px; }
+.sw b { display: block; font: var(--type-callout); font-weight: 700; }
+.sw code, td code, .mono { font: 500 12px/1.5 ui-monospace, Menlo, monospace; color: var(--color-text-secondary); }
+.sw p { font: var(--type-caption); color: var(--color-text-secondary); margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; background: var(--color-surface-card); border-radius: var(--radius-card); overflow: hidden; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--color-border-default); font: var(--type-footnote); font-weight: 400; vertical-align: top; }
+th { font-weight: 700; background: var(--color-surface-sunken); }
+tr:last-child td { border-bottom: 0; }
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1px solid rgba(0,0,0,.08); }
+.type-row { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--color-border-default); }
+.type-row:last-child { border-bottom: 0; }
+.type-row .info b { font: var(--type-callout); font-weight: 700; display: block; }
+.space-row { display: grid; grid-template-columns: 140px 70px 1fr; gap: 12px; align-items: center; padding: 8px 16px; }
+.space-row .bar { height: 12px; background: var(--color-base-lime); border-radius: 3px; max-width: 100%; }
+.space-row > div { min-width: 0; }
+.rad { background: var(--color-surface-card); border-radius: var(--radius-card); padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.rad .box-r { width: 88px; height: 64px; background: var(--color-surface-dark); }
+.demo { background: var(--color-surface-card); border-radius: var(--radius-card); padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.demo.dark { background: var(--color-surface-dark); color: var(--color-text-inverse); }
+.demo.page { background: var(--color-surface-page); border: 1px dashed var(--color-border-default); }
+.demo .cap { width: 100%; font: var(--type-caption); color: var(--color-text-secondary); }
+.demo.dark .cap { color: var(--color-text-inverse-secondary); }
+.state { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.state small { font: var(--type-caption); color: var(--color-text-secondary); }
+.btn.fake-press { transform: scale(var(--motion-press-scale)); filter: brightness(var(--motion-press-brightness)); }
+.phone-mini { position: relative; width: 300px; height: 420px; border-radius: 28px; overflow: hidden; background: var(--color-surface-page); border: 1px solid var(--color-border-default); }
+.phone-mini .overlay { position: absolute; }
+.rules li { font: var(--type-body); margin: 6px 0 6px 20px; }
+.toastbox { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 99; }
+.toastbox .toast { opacity: 0; transform: translateY(12px); transition: opacity var(--motion-duration-fast), transform var(--motion-duration-fast); }
+.toastbox .toast.on { opacity: 1; transform: none; }
+td, th, .sw .meta { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  table { display: block; overflow-x: auto; }
+  .wrap { grid-template-columns: 1fr; padding: 20px 16px 60px; }
+  .side { position: static; flex-direction: row; flex-wrap: wrap; }
+  .side .logo, .side .ver { width: 100%; }
+  .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="xq">
+<div class="wrap">
+  <nav class="side" aria-label="目錄">
+    <div class="logo">需球 Guideline</div><div class="ver">2026-11-29・design token 版</div>
+    <a href="#start">怎麼用</a><a href="#principles">原則</a><a href="#color">顏色</a><a href="#type">字級</a><a href="#space">間距</a><a href="#radius">圓角與尺寸</a>
+    <a href="#buttons">按鈕</a><a href="#tags">標籤與選項</a><a href="#cards">卡片與頁首</a><a href="#inputs">輸入與頭像</a><a href="#overlay">彈窗與提示</a><a href="#nav">導覽列與其他</a><a href="#motion">動態與回饋</a><a href="#merge">跟 Figma 的對照</a>
+  </nav>
+  <main>
+    <section id="start">
+      <div class="hero-band">
+        <h1>需球 App 設計規範</h1>
+        <p>所有字級、間距、圓角、顏色、彈窗、按鈕、標籤都統一在這裡，做成 design token。Hank 這側的原型已經照這份做；Cody 那側也照這份做，畫面就會一樣，不用再對樣式。</p>
+        <p>數字依據：Figma「需球｜完整版（最新）」③ 的 12 張畫面和新首頁，逐一抓實際數值後統一。</p>
+        <div class="files"><span>tokens.json：token 正本</span><span>tokens.css：CSS 變數</span><span>components.css：共用元件</span><span>設計規範.md：文字版</span><span>build_tokens.py：改完跑一次</span></div>
+      </div>
+    </section>
+
+    <section id="principles"><h2>原則</h2>
+      <ol class="rules">
+        <li><b>黑綠白</b>：墨黑做骨架，白卡放在淺灰底上。<b>黃綠只給「要你動手」的東西</b>（輪到你、首頁的接受、發需求的＋、本季點數、今天）。</li>
+        <li><b>卡片都一樣</b>：白底、圓角 15、內距 15、卡片之間 16，不加陰影。</li>
+        <li><b>膠囊形</b>：按鈕、標籤、選項、分頁、頭像、導覽列都是圓頭。</li>
+        <li><b>點了一定有回饋</b>：按下去縮小變暗；送出類先轉圈再打勾；不能按的說原因；能反悔的給復原。</li>
+        <li><b>能點的最小 44×44</b>。</li>
+        <li><b>字</b>：中文 Noto Sans TC、數字 Roboto，字級只用下面 17 種。</li>
+        <li><b>看得清楚</b>：次要文字 #6A6A6A（5.4:1，WCAG AA）；#A1A1A1 只用在提示文字和不能按。</li>
+        <li><b>不寫死數字</b>：畫面和程式一律用 token；要新增先改 tokens.json。</li>
+      </ol>
+    </section>
+
+    <section id="color"><h2>顏色</h2><p class="lead">基本色只有這幾個；畫面上用的是下面「用途」那一層（text、surface、border⋯），它們都指回基本色。</p>
+      <h3>基本色</h3><div class="grid g4" id="c-base"></div>
+      <h3>灰階與透明</h3><div class="grid g4" id="c-gray"></div>
+      <h3>用途（畫面上實際用這一層）</h3><table id="c-sem"><thead><tr><th>token</th><th>CSS 變數</th><th>指向</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section id="type"><h2>字級</h2><p class="lead">17 種，中文用 Noto Sans TC、數字用 Roboto。寫法：<span class="mono">font: var(--type-body)</span> 或 <span class="mono">class="t-body"</span>。</p>
+      <div style="background:var(--color-surface-card);border-radius:var(--radius-card)" id="t-list"></div>
+    </section>
+
+    <section id="space"><h2>間距</h2><p class="lead">以 4 為基礎，加上 Figma 實際用到的 2、6、10、14、15。卡片內距 15、卡片之間 16、頁面左右 16 是固定的。</p>
+      <div style="background:var(--color-surface-card);border-radius:var(--radius-card);padding:8px 0" id="s-list"></div>
+    </section>
+
+    <section id="radius"><h2>圓角與尺寸</h2>
+      <h3>圓角</h3><div class="grid g4" id="r-list"></div>
+      <h3>元件尺寸</h3><table id="z-list"><thead><tr><th>token</th><th>值</th><th>用在哪</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section id="buttons"><h2>按鈕</h2><p class="lead">一個畫面只放一顆主要按鈕。黃綠的強調按鈕只有首頁卡片的「接受」。點右邊「試試送出」看轉圈打勾。</p>
+      <div class="demo">
+        <div class="state"><button class="btn btn-primary">主要</button><small>.btn-primary</small></div>
+        <div class="state"><button class="btn btn-accent">強調</button><small>.btn-accent</small></div>
+        <div class="state"><button class="btn btn-soft">次要</button><small>.btn-soft</small></div>
+        <div class="state"><button class="btn btn-primary btn-md">中 48</button><small>.btn-md</small></div>
+        <div class="state"><button class="btn btn-primary btn-sm">小 30</button><small>.btn-sm</small></div>
+        <div class="state"><button class="btn btn-primary btn-icon" aria-label="送出"><svg class="i" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button><small>.btn-icon</small></div>
+      </div>
+      <h3>狀態</h3>
+      <div class="demo">
+        <div class="state"><button class="btn btn-primary">一般</button><small>一般</small></div>
+        <div class="state"><button class="btn btn-primary fake-press">按下去</button><small>縮 97%、暗 94%</small></div>
+        <div class="state"><button class="btn btn-primary is-disabled" data-why="範例：少於 6 個字不能送">不能按</button><small>.is-disabled（按了說原因）</small></div>
+        <div class="state"><button class="btn btn-primary is-loading"><span>送出中</span></button><small>.is-loading</small></div>
+        <div class="state"><button class="btn btn-primary is-done"><span>完成</span></button><small>.is-done</small></div>
+        <div class="state"><button class="btn btn-primary" id="try"><span>試試送出</span></button><small>點點看</small></div>
+      </div>
+      <h3>彈窗底部固定排法</h3>
+      <div class="demo" style="max-width:375px"><div class="sheet-foot" style="width:100%;padding:0"><button class="btn btn-soft">退回</button><button class="btn btn-primary">接受</button></div><span class="cap">左次要 110 寬＋右主要填滿，中間 10</span></div>
+    </section>
+
+    <section id="tags"><h2>標籤與選項</h2>
+      <div class="demo">
+        <div class="state"><span class="tag tag-neutral">進行中</span><small>.tag-neutral</small></div>
+        <div class="state"><span class="tag tag-ink">Figma</span><small>.tag-ink（技能）</small></div>
+        <div class="state"><span class="tag tag-accent">輪到你驗收</span><small>.tag-accent</small></div>
+        <div class="state"><span class="tag tag-danger">被退回：時間不夠</span><small>.tag-danger</small></div>
+        <div class="state"><span class="tag tag-lg tag-ink">手機和桌機尺寸</span><small>.tag-lg 26</small></div>
+        <div class="state"><span class="tag tag-deadline">請於 2026.11.30 18:00 前回覆</span><small>.tag-deadline</small></div>
+      </div>
+      <h3>選項（點了會切換）</h3>
+      <div class="demo">
+        <button class="chip is-selected"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>姓名</button>
+        <button class="chip"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>學校科系</button>
+        <button class="chip"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>想參加的場次</button>
+        <span class="chip-tool is-ink">匯入 .md</span><span class="chip-tool">貼 mail</span>
+        <span class="cap">.chip 高 34／選中 .is-selected；.chip-tool 高 28</span>
+      </div>
+    </section>
+
+    <section id="cards"><h2>卡片與頁首</h2>
+      <div class="grid g2">
+        <div class="demo page" style="display:block">
+          <div class="card"><div class="t-caption text-2">#1201・設計・Leo（客戶經理）發的</div><div class="t-body-l" style="margin-top:2px">大客戶 Demo 版型</div>
+            <div class="tags" style="margin-top:12px"><span class="tag tag-neutral">進行中</span><span class="tag tag-ink">版型設計</span><span class="tag tag-ink">簡報</span></div>
+            <div class="box" style="margin-top:12px;font:var(--type-footnote);font-weight:400">卡片裡的灰框 .box：#F6F6F6、圓角 12</div></div>
+          <p class="t-caption text-2" style="margin-top:10px">.card：白、圓角 15、內距 15，放在頁面底 #F2F2F2 上</p>
+        </div>
+        <div class="demo dark" style="display:block;border-radius:0 0 var(--radius-header) var(--radius-header)">
+          <div class="t-title-1">任務清單</div><div class="t-footnote" style="font-weight:400;color:var(--color-text-inverse-secondary)">我接的和我發出的需求都在這裡</div>
+          <div style="display:flex;gap:8px;margin-top:14px"><label class="search-dark" style="flex:1">搜尋任務、部門或人</label><span class="icon-btn-dark">≡</span></div>
+          <div class="tabs-dark" style="margin-top:12px"><button class="tab is-on">全部任務<span class="num">10</span></button><button class="tab">開放認領<span class="num">3</span></button><button class="tab">指派給我<span class="num">5</span></button></div>
+          <div style="margin-top:14px"><div class="seg"><button class="is-on">週</button><button>月</button></div></div>
+          <p class="cap" style="margin-top:12px">.header-dark 下緣 28；.search-dark 44；.tab 34；.seg</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="inputs"><h2>輸入與頭像</h2>
+      <div class="grid g2">
+        <div class="demo" style="display:block"><div class="search" style="width:220px">搜尋任務、編號或人</div>
+          <div class="field" style="margin-top:14px"><textarea rows="2">這週已經排滿，12/8 之後可以開始</textarea><span class="count">16 / 60</span></div><p class="cap" style="margin-top:10px">.search 40；.field 打字時外框變墨黑</p></div>
+        <div class="demo"><span class="av av-xs">H</span><span class="av">H</span><span class="av av-md">H</span><span class="av av-lg">H</span><span class="av av-lg av-ring">凱</span><span class="av av-lg av-empty"><svg class="i" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="avs"><span class="av">雯</span><span class="av">A</span><span class="av">H</span><span class="more">+1</span></span>
+          <span class="cap">22／26／30／32；.av-ring 只給「在等你回應」的人；.av-empty 還沒人負責；.avs 重疊 -8</span></div>
+      </div>
+    </section>
+
+    <section id="overlay"><h2>彈窗與提示</h2><p class="lead">彈窗從下面升起，暗幕墨黑 55%。提示只用來說「做完了」，不能拿來代替畫面。</p>
+      <div class="grid g2">
+        <div class="demo page" style="justify-content:center"><div class="phone-mini"><div class="overlay is-open"><div class="overlay-dim"></div><div class="sheet" style="top:80px">
+          <div class="sheet-grab"></div><div class="sheet-head"><span class="sheet-title">退回這個任務</span><span>×</span></div>
+          <div class="sheet-body"><button class="option is-selected"><span class="option-icon">時</span><span class="option-text"><b>時間不夠</b><small>先送給發起人</small></span><span class="radio"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></button>
+            <button class="option" style="margin-top:10px"><span class="option-icon">人</span><span class="option-text"><b>人力不夠</b><small>送給部門主管</small></span><span class="radio"></span></button></div>
+          <div class="sheet-foot" style="padding-bottom:20px"><button class="btn btn-soft">取消</button><button class="btn btn-primary">送出退回</button></div></div></div></div></div>
+        <div class="demo" style="flex-direction:column;align-items:flex-start">
+          <div class="toast" style="width:100%"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span style="flex:1">已刪掉研發處</span><span class="undo">復原</span></div>
+          <button class="btn btn-soft btn-md" id="try-toast">跳一個提示</button>
+          <div style="display:flex;gap:12px;align-items:center"><button class="switch is-on" id="sw" role="switch" aria-checked="true" aria-label="範例開關"></button><span class="t-footnote" style="font-weight:400">開關 .switch（點點看）</span></div>
+          <p class="cap">.toast：墨黑、13、圓角 12，2.6 秒；有復原停 4 秒。.option：單選；.sheet：上緣 24、拉把 36×5</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nav"><h2>導覽列與其他</h2>
+      <div class="demo page" style="display:block;max-width:375px;padding:40px 8px 12px">
+        <nav class="nav"><button class="nav-item is-on">⌂<br>首頁</button><button class="nav-item">▤<br>任務</button><button class="nav-add">＋</button><button class="nav-item">▦<br>行事曆</button><button class="nav-item">▥<br>成果</button></nav>
+        <p class="cap" style="margin-top:10px">.nav 64；.nav-add 56＋4 外圈；沒選的字 #A1A1A1（原型用 Feather 圖示）</p>
+      </div>
+      <div class="demo" style="margin-top:16px">
+        <div style="display:grid;grid-template-columns:repeat(5,58px);gap:7px"><button class="day is-today"><span class="wk">一</span><span class="dd">11/30</span><span class="dots"><i></i><i></i></span></button><button class="day"><span class="wk">二</span><span class="dd">12/1</span><span class="dots"><i></i></span></button><button class="day"><span class="wk">三</span><span class="dd">12/2</span><span class="dots"><i></i></span></button><button class="day"><span class="wk">四</span><span class="dd">12/3</span><span class="dots"><i></i></span></button><button class="day"><span class="wk">五</span><span class="dd">12/4</span><span class="dots"><i></i></span></button></div>
+        <span class="stars" id="stars"></span>
+        <span class="dot-attn t-footnote">今天 18:00</span><span class="dot-danger t-footnote">18:00 交件</span>
+        <div style="width:300px"><div class="row-bar"><span><b class="t-body" style="font-weight:500">大客戶 Demo 版型</b><br><span class="t-footnote text-2" style="font-weight:400">交件・Leo（業務部）</span></span></div></div>
+        <span class="cap">.day 63（今天墨黑）；.stars 12 / 21；.dot-attn 橘、.dot-danger 紅；.row-bar 左邊綠短條 4×36</span>
+      </div>
+    </section>
+
+    <section id="motion"><h2>動態與回饋</h2><p class="lead">所有能點的元件按下去都會縮小變暗。系統設定「減少動態」時，動畫縮成一瞬間。</p>
+      <table id="m-list"><thead><tr><th>token</th><th>值</th><th>用在哪</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section id="merge"><h2>跟 Figma 的對照</h2><p class="lead">Figma 上「很接近但不一樣」的值，這次合併成一個。原型已經照右邊做；Figma 建議照這張改。完整說明在 設計規範.md。</p>
+      <table><thead><tr><th>項目</th><th>Figma 原本</th><th>統一成</th></tr></thead><tbody>
+        <tr><td>綠色</td><td>#84BC00、#84BD00</td><td><span class="dot" style="background:#84BD00"></span>#84BD00</td></tr>
+        <tr><td>橘色（點、星星）</td><td>#FF9100、#FA8C1A、#FF7E05</td><td><span class="dot" style="background:#FF9100"></span>#FF9100</td></tr>
+        <tr><td>次要按鈕底</td><td>#EDEDE8、#EEECE7</td><td><span class="dot" style="background:#EDEDE8"></span>#EDEDE8</td></tr>
+        <tr><td>深色上的次要字</td><td>白 55%、60%、70%</td><td>白 60%</td></tr>
+        <tr><td>黃綠底上的字</td><td>#000000、#24211D</td><td>墨黑 #24211D</td></tr>
+        <tr><td>灰框圓角</td><td>12、14</td><td>12</td></tr>
+        <tr><td>週月切換圓角</td><td>10</td><td>12</td></tr>
+        <tr><td>首頁搜尋框外框</td><td>#EAF7FF</td><td>#E5E5E3</td></tr>
+        <tr><td>新任務視窗任務名</td><td>24 Black</td><td>22 Bold</td></tr>
+        <tr><td>送出成功標題</td><td>28 Black</td><td>28 Bold</td></tr>
+        <tr><td>在等你頭像外圈</td><td>漸層／#84BC00 實線</td><td>#84BD00 實線 2px</td></tr>
+        <tr><td>標籤形狀</td><td>膠囊（原型原本誤做方角）</td><td>膠囊</td></tr>
+        <tr><td>工作細節頁首下緣</td><td>28（原型原本誤做 22）</td><td>28</td></tr>
+      </tbody></table>
+    </section>
+  </main>
+</div>
+<div class="toastbox"><div class="toast" id="toast"></div></div>
+<script>
+const TK = window.TOKENS || [];
+const by = pre => TK.filter(t => t.name.startsWith(pre));
+const resolve = cssVar => { const el = document.createElement("span"); el.style.color = `var(${cssVar})`; document.body.appendChild(el); const c = getComputedStyle(el).color; el.remove(); return c; };
+const toHex = rgb => { const m = rgb.match(/[\d.]+/g); if (!m) return rgb; const [r, g, b, a] = m.map(Number); const h = "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase(); return a !== undefined && a < 1 ? `${h} ${Math.round(a * 100)}%` : h; };
+const sw = t => `<div class="sw"><div class="chip-c" style="background:var(${t.css})"></div><div class="meta"><b>${t.name.split(".").pop()}</b><code>${typeof t.value === "string" ? t.value : ""}</code><br><code>${t.css}</code><p>${t.desc || ""}</p></div></div>`;
+document.getElementById("c-base").innerHTML = by("color.base.").map(sw).join("");
+document.getElementById("c-gray").innerHTML = [...by("color.gray."), ...by("color.alpha.")].map(sw).join("");
+document.querySelector("#c-sem tbody").innerHTML = TK.filter(t => t.type === "color" && !/^color\.(base|gray|alpha)\./.test(t.name)).map(t => {
+  const hex = toHex(resolve(t.css)); return `<tr><td><span class="dot" style="background:var(${t.css})"></span><b>${t.name}</b></td><td><code>${t.css}</code></td><td>${t.value.replace(/[{}]/g, "")}（${hex}）${t.desc ? "<br><span class='text-2'>" + t.desc + "</span>" : ""}</td></tr>`; }).join("");
+document.getElementById("t-list").innerHTML = by("type.").map(t => { const k = t.name.split(".").pop(); const v = t.value;
+  return `<div class="type-row"><div style="font:var(--type-${k})">${k.startsWith("num") ? "27 / 12:00 / 11/30" : k === "display-xl" ? "需求來了" : "需求來了，讓我踢。"}</div><div class="info"><b>${k}</b><code>${v.fontSize} / 行高 ${v.lineHeight} / ${String(v.fontWeight).replace(/[{}]/g, "").replace("font.weight.", "")}</code><p class="t-caption text-2" style="margin-top:4px">${t.desc}</p></div></div>`; }).join("");
+document.getElementById("s-list").innerHTML = by("space.").map(t => `<div class="space-row"><b class="t-footnote">${t.name.replace("space.", "")}</b><code>${t.value.replace(/[{}]/g, "")}</code><div><div class="bar" style="width:calc(var(${t.css}) * 4)"></div><span class="t-caption text-2">${t.desc}</span></div></div>`).join("");
+document.getElementById("r-list").innerHTML = by("radius.").map(t => `<div class="rad"><div class="box-r" style="border-radius:var(${t.css})"></div><b class="t-callout" style="font-weight:700">${t.name.replace("radius.", "")}・${t.value}</b><span class="t-caption text-2">${t.desc}</span></div>`).join("");
+document.querySelector("#z-list tbody").innerHTML = [...by("size."), ...by("border-width."), ...by("opacity.")].map(t => `<tr><td><b>${t.name}</b><br><code>${t.css}</code></td><td>${t.value}</td><td>${t.desc || "—"}</td></tr>`).join("");
+document.querySelector("#m-list tbody").innerHTML = [...by("motion."), ...by("shadow.")].map(t => `<tr><td><b>${t.name}</b><br><code>${t.css}</code></td><td>${Array.isArray(t.value) ? "cubic-bezier(" + t.value.join(", ") + ")" : t.value}</td><td>${t.desc || "—"}</td></tr>`).join("");
+const STAR = '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>';
+document.getElementById("stars").innerHTML = [1,2,3,4,5].map(i => `<svg viewBox="0 0 24 24" class="${i > 3 ? "off" : ""}">${STAR}</svg>`).join("");
+let tt; const toast = (m, icon = true) => { const t = document.getElementById("toast"); t.innerHTML = `${icon ? '<svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ""}<span>${m}</span>`; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); };
+document.addEventListener("touchstart", () => {}, {passive: true});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.classList.contains("is-disabled")) { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); return toast(b.dataset.why || "現在不能按", false); }
+  if (b.id === "try") { b.classList.add("is-loading"); setTimeout(() => { b.classList.replace("is-loading", "is-done"); setTimeout(() => { b.classList.remove("is-done"); toast("送出了"); }, 380); }, 650); return; }
+  if (b.id === "try-toast") return toast("已收藏，在任務清單「收藏」分頁");
+  if (b.id === "sw") { b.classList.toggle("is-on"); b.setAttribute("aria-checked", b.classList.contains("is-on")); return; }
+  if (b.classList.contains("chip")) { b.classList.toggle("is-selected"); return; }
+  if (b.classList.contains("tab")) { b.parentElement.querySelectorAll(".tab").forEach(x => x.classList.toggle("is-on", x === b)); return; }
+  if (b.closest(".seg")) { b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("is-on", x === b)); return; }
+  if (b.classList.contains("option")) { b.parentElement.querySelectorAll(".option").forEach(x => x.classList.toggle("is-selected", x === b)); return; }
+  if (b.classList.contains("nav-item")) { b.parentElement.querySelectorAll(".nav-item").forEach(x => x.classList.toggle("is-on", x === b)); return; }
+});
+</script>
+</body>
+</html>

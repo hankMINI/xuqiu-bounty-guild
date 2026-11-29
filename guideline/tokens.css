@@ -1,0 +1,249 @@
+/* 由 build_tokens.py 從 tokens.json 產生，不要手改；要改請改 tokens.json 再跑一次。 */
+:root {
+
+  /* ---- color ---- */
+  --color-base-ink: #24211D; /* 墨黑：主要文字、深色頁首、主要按鈕、導覽列 */
+  --color-base-white: #FFFFFF; /* 白：卡片、深色底上的字 */
+  --color-base-lime: #C6F45A; /* 黃綠：輪到你、接受、發需求＋、本季點數、選取中的日期 */
+  --color-base-green: #84BD00; /* 綠：小工具圖示、清單左邊短條、在等你的外圈（Figma 原有 #84BC00、#84BD00 兩種，統一成 #84BD00） */
+  --color-base-green-50: #F1F5E9; /* 淡綠：小工具圖示圓底、這週期限的日期格 */
+  --color-base-danger: #E5484D; /* 紅：被退回、今天到期、錯誤 */
+  --color-base-danger-50: #FDECEC; /* 淡紅：被退回標籤的底 */
+  --color-base-warning: #FF9100; /* 橘：要注意的小圓點、鈴鐺紅點、難易度星星（Figma 原有 #FF9100、#FA8C1A、#FF7E05 三種，統一成 #FF9100） */
+  --color-base-purple: #9B8AF0; /* 紫：只用在登入頁的裝飾菱形 */
+  --color-gray-page: #F2F2F2; /* 頁面底 */
+  --color-gray-sunken: #F6F6F6; /* 卡片裡面的灰框：參與的人、人選列、狀態標籤、工具小標籤、AI 說明 */
+  --color-gray-soft: #EDEDE8; /* 次要按鈕底：退回、取消、回首頁、匯出 .md（Figma 原有 #EDEDE8、#EEECE7，統一成 #EDEDE8） */
+  --color-gray-line: #E5E5E3; /* 分隔線、視窗拉把、時間軸連線、選項外框 */
+  --color-gray-500: #A1A1A1; /* 最淡的字：提示文字、導覽列沒選的字、不能按（對白底只有 2.6:1，不能拿來寫重要內容） */
+  --color-gray-700: #6A6A6A; /* 次要文字（對白底 5.4:1，符合 WCAG AA） */
+  --color-gray-800: #565656; /* 首頁疊卡後面兩張（透明度 80%、60%） */
+  --color-gradient-home-top: linear-gradient(165deg, #ECFF3D 0%, #CAE4BD 86%); /* 首頁頂部的黃綠漸層（11-29 hank 改版，取代墨黑頂部） */
+  --color-alpha-white-14: rgba(255, 255, 255, 0.14); /* 深色頁首上的搜尋框、分頁、週月切換的底 */
+  --color-alpha-white-25: rgba(255, 255, 255, 0.25); /* 深色頁首上進度條還沒走到的格 */
+  --color-alpha-white-60: rgba(255, 255, 255, 0.60); /* 深色頁首上的次要文字（Figma 原有 55%、60%、70%，統一成 60%） */
+  --color-alpha-ink-55: rgba(36, 33, 29, 0.55); /* 彈窗後面的暗幕 */
+  --color-text-primary: var(--color-base-ink);
+  --color-text-secondary: var(--color-gray-700);
+  --color-text-tertiary: var(--color-gray-500);
+  --color-text-inverse: var(--color-base-white);
+  --color-text-inverse-secondary: var(--color-alpha-white-60);
+  --color-text-danger: var(--color-base-danger);
+  --color-text-on-accent: var(--color-base-ink); /* 黃綠底上的字一律墨黑（Figma 有一處 #000000，統一成墨黑） */
+  --color-surface-page: var(--color-gray-page);
+  --color-surface-card: var(--color-base-white);
+  --color-surface-sunken: var(--color-gray-sunken);
+  --color-surface-soft: var(--color-gray-soft);
+  --color-surface-dark: var(--color-base-ink);
+  --color-surface-on-dark: var(--color-alpha-white-14);
+  --color-surface-on-dark-strong: var(--color-alpha-white-25);
+  --color-surface-overlay: var(--color-alpha-ink-55);
+  --color-surface-accent: var(--color-base-lime);
+  --color-surface-accent-subtle: var(--color-base-green-50);
+  --color-surface-danger-subtle: var(--color-base-danger-50);
+  --color-border-default: var(--color-gray-line);
+  --color-border-strong: var(--color-base-ink);
+  --color-border-avatar: var(--color-base-white);
+  --color-icon-default: var(--color-base-ink);
+  --color-icon-accent: var(--color-base-green);
+  --color-icon-muted: var(--color-gray-500);
+  --color-status-attention: var(--color-base-warning);
+  --color-status-danger: var(--color-base-danger);
+  --color-status-rating: var(--color-base-warning);
+  --color-status-rating-off: var(--color-gray-line);
+
+  /* ---- font ---- */
+  --font-family-sans: "Noto Sans TC", -apple-system, "PingFang TC", sans-serif; /* 所有中文和一般文字 */
+  --font-family-num: Roboto, "Noto Sans TC", sans-serif; /* 大數字、日期、計數 */
+  --font-family-status: Inter, Roboto, sans-serif; /* 只用在狀態列的 9:41 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600; /* 只給數字（Roboto SemiBold） */
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* ---- type ---- */
+  --type-display-xl-family: var(--font-family-sans);
+  --type-display-xl-size: 44px;
+  --type-display-xl-weight: var(--font-weight-bold);
+  --type-display-xl-line: 56px;
+  --type-display-xl: var(--type-display-xl-weight) var(--type-display-xl-size)/var(--type-display-xl-line) var(--type-display-xl-family); /* 登入頁標語 */
+  --type-display-family: var(--font-family-sans);
+  --type-display-size: 26px;
+  --type-display-weight: var(--font-weight-black);
+  --type-display-line: 32px;
+  --type-display: var(--type-display-weight) var(--type-display-size)/var(--type-display-line) var(--type-display-family); /* 首頁待接受卡片的任務名 */
+  --type-title-1-family: var(--font-family-sans);
+  --type-title-1-size: 28px;
+  --type-title-1-weight: var(--font-weight-bold);
+  --type-title-1-line: 34px;
+  --type-title-1: var(--type-title-1-weight) var(--type-title-1-size)/var(--type-title-1-line) var(--type-title-1-family); /* 頁面大標：任務清單、行事曆、需求送出了（Figma 送出成功原本是 Black，統一成 Bold） */
+  --type-title-2-family: var(--font-family-sans);
+  --type-title-2-size: 22px;
+  --type-title-2-weight: var(--font-weight-bold);
+  --type-title-2-line: 30px;
+  --type-title-2: var(--type-title-2-weight) var(--type-title-2-size)/var(--type-title-2-line) var(--type-title-2-family); /* 發需求每一步的標題、新任務視窗的任務名（Figma 原本 24 Black，統一成 22 Bold） */
+  --type-title-3-family: var(--font-family-sans);
+  --type-title-3-size: 20px;
+  --type-title-3-weight: var(--font-weight-bold);
+  --type-title-3-line: 28px;
+  --type-title-3: var(--type-title-3-weight) var(--type-title-3-size)/var(--type-title-3-line) var(--type-title-3-family); /* 段落標題（個人化助手、這週 N 件）、視窗標題、工作細節的任務名 */
+  --type-greeting-family: var(--font-family-sans);
+  --type-greeting-size: 18px;
+  --type-greeting-weight: var(--font-weight-medium);
+  --type-greeting-line: 24px;
+  --type-greeting: var(--type-greeting-weight) var(--type-greeting-size)/var(--type-greeting-line) var(--type-greeting-family); /* 首頁的早安、今天有 N 新任務 */
+  --type-headline-family: var(--font-family-sans);
+  --type-headline-size: 17px;
+  --type-headline-weight: var(--font-weight-medium);
+  --type-headline-line: 24px;
+  --type-headline: var(--type-headline-weight) var(--type-headline-size)/var(--type-headline-line) var(--type-headline-family); /* 小工具標題、卡片標題 */
+  --type-body-l-family: var(--font-family-sans);
+  --type-body-l-size: 16px;
+  --type-body-l-weight: var(--font-weight-bold);
+  --type-body-l-line: 22px;
+  --type-body-l: var(--type-body-l-weight) var(--type-body-l-size)/var(--type-body-l-line) var(--type-body-l-family); /* 任務卡的任務名、按鈕字、輸入框（輸入框用 regular） */
+  --type-body-family: var(--font-family-sans);
+  --type-body-size: 15px;
+  --type-body-weight: var(--font-weight-regular);
+  --type-body-line: 22px;
+  --type-body: var(--type-body-weight) var(--type-body-size)/var(--type-body-line) var(--type-body-family); /* 內文、清單標題（清單標題用 medium） */
+  --type-callout-family: var(--font-family-sans);
+  --type-callout-size: 14px;
+  --type-callout-weight: var(--font-weight-regular);
+  --type-callout-line: 20px;
+  --type-callout: var(--type-callout-weight) var(--type-callout-size)/var(--type-callout-line) var(--type-callout-family); /* 第二行說明、搜尋框、選項 */
+  --type-footnote-family: var(--font-family-sans);
+  --type-footnote-size: 13px;
+  --type-footnote-weight: var(--font-weight-medium);
+  --type-footnote-line: 18px;
+  --type-footnote: var(--type-footnote-weight) var(--type-footnote-size)/var(--type-footnote-line) var(--type-footnote-family); /* 小字（#1207・設計）、標籤 */
+  --type-caption-family: var(--font-family-sans);
+  --type-caption-size: 12px;
+  --type-caption-weight: var(--font-weight-regular);
+  --type-caption-line: 16px;
+  --type-caption: var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-line) var(--type-caption-family); /* 時間、補充說明 */
+  --type-micro-family: var(--font-family-sans);
+  --type-micro-size: 10px;
+  --type-micro-weight: var(--font-weight-medium);
+  --type-micro-line: 14px;
+  --type-micro: var(--type-micro-weight) var(--type-micro-size)/var(--type-micro-line) var(--type-micro-family); /* 導覽列的字 */
+  --type-num-xl-family: var(--font-family-num);
+  --type-num-xl-size: 25px;
+  --type-num-xl-weight: var(--font-weight-semibold);
+  --type-num-xl-line: 30px;
+  --type-num-xl: var(--type-num-xl-weight) var(--type-num-xl-size)/var(--type-num-xl-line) var(--type-num-xl-family); /* 小工具標題旁的大數字（hank 11-29 定 25） */
+  --type-num-l-family: var(--font-family-num);
+  --type-num-l-size: 24px;
+  --type-num-l-weight: var(--font-weight-semibold);
+  --type-num-l-line: 28px;
+  --type-num-l: var(--type-num-l-weight) var(--type-num-l-size)/var(--type-num-l-line) var(--type-num-l-family); /* 一排數字格、今天有 3 的 3 */
+  --type-num-m-family: var(--font-family-num);
+  --type-num-m-size: 16px;
+  --type-num-m-weight: var(--font-weight-semibold);
+  --type-num-m-line: 20px;
+  --type-num-m: var(--type-num-m-weight) var(--type-num-m-size)/var(--type-num-m-line) var(--type-num-m-family); /* 日期 */
+  --type-num-s-family: var(--font-family-num);
+  --type-num-s-size: 13px;
+  --type-num-s-weight: var(--font-weight-semibold);
+  --type-num-s-line: 16px;
+  --type-num-s: var(--type-num-s-weight) var(--type-num-s-size)/var(--type-num-s-line) var(--type-num-s-family); /* 分頁上的件數、字數 */
+
+  /* ---- space ---- */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-gutter: var(--space-4); /* 頁面左右留白 16 */
+  --space-card-padding: 15px; /* 卡片內距（hank 11-29 定 15） */
+  --space-card-gap: var(--space-4); /* 卡片和卡片之間 16 */
+  --space-card-inner-gap: var(--space-2-5); /* 卡片上段和下段之間 10 */
+  --space-sheet-padding: var(--space-5); /* 彈窗左右內距 20 */
+  --space-section-gap: var(--space-4); /* 段落標題上下 16 */
+
+  /* ---- radius ---- */
+  --radius-xs: 3px; /* 視窗拉把、進度條 */
+  --radius-sm: 8px; /* 週月切換裡的選取塊 */
+  --radius-md: 12px; /* 卡片裡的灰框、日期格、輸入框、深色頁首上的搜尋框（Figma 原有 12、14，統一成 12） */
+  --radius-card: 15px; /* 卡片、退回原因選項、AI 說明框（hank 11-29 定 15） */
+  --radius-lg: 24px; /* 首頁待接受卡片、彈窗上緣 */
+  --radius-header: 28px; /* 深色頁首的下緣 */
+  --radius-full: 999px; /* 膠囊形：按鈕、標籤、選項、分頁、頭像、導覽列 */
+
+  /* ---- size ---- */
+  --size-button-lg: 52px; /* 頁面底部的主要按鈕、彈窗底部按鈕 */
+  --size-button-md: 48px; /* 首頁待接受卡片的退回、接受 */
+  --size-button-sm: 30px; /* 任務卡上的動作按鈕 */
+  --size-button-icon: 48px; /* 圓形圖示按鈕（AI 問答送出） */
+  --size-tag: 22px; /* 狀態標籤、技能標籤（任務卡） */
+  --size-tag-lg: 26px; /* 技能標籤（視窗、工作細節） */
+  --size-chip: 34px; /* 可以選的選項、建議句 */
+  --size-chip-tool: 28px; /* 匯入 .md、貼 mail、截圖 */
+  --size-tab: 34px; /* 深色頁首上的分頁 */
+  --size-input: 44px; /* 深色頁首上的搜尋框、篩選鈕 */
+  --size-search: 40px; /* 首頁白色搜尋框 */
+  --size-nav: 64px; /* 底部導覽列 */
+  --size-nav-add: 56px; /* 導覽列中間的發需求＋ */
+  --size-avatar-xs: 22px;
+  --size-avatar-sm: 26px;
+  --size-avatar-md: 30px;
+  --size-avatar-lg: 32px;
+  --size-icon-sm: 16px;
+  --size-icon: 20px;
+  --size-icon-lg: 24px;
+  --size-widget-icon: 34px; /* 小工具的實心圖示 */
+  --size-day-cell: 63px; /* 這週期限日期格的高 */
+  --size-list-bar: 4px; /* 清單左邊綠色短條的寬（任務卡是 3×17） */
+  --size-touch-min: 44px; /* 能點的東西最小 44×44（iOS 規範），畫面上小的元件要把可點範圍放大 */
+
+  /* ---- border-width ---- */
+  --border-width-default: 1px;
+  --border-width-strong: 1.5px; /* 選取中的選項、空心圈 */
+  --border-width-avatar: 2px; /* 頭像白邊、在等你外圈 */
+
+  /* ---- opacity ---- */
+  --opacity-disabled: 0.35; /* 不能按的按鈕 */
+  --opacity-stack-2: 0.8; /* 疊卡第二張 */
+  --opacity-stack-3: 0.6; /* 疊卡第三張 */
+
+  /* ---- shadow ---- */
+  --shadow-banner: 0 10px 30px rgba(0, 0, 0, 0.18); /* 只用在手機通知橫幅；其他元件都不加陰影 */
+
+  /* ---- motion ---- */
+  --motion-duration-press: 120ms; /* 按下去的回饋 */
+  --motion-duration-fast: 200ms; /* 勾選、切換、數字跳動 */
+  --motion-duration-page: 260ms; /* 換頁滑動 */
+  --motion-duration-sheet: 320ms; /* 彈窗升起 */
+  --motion-duration-loading: 650ms; /* 送出類按鈕轉圈的時間 */
+  --motion-duration-toast: 2600ms; /* 提示停留時間 */
+  --motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1); /* 換頁、彈窗 */
+  --motion-press-scale: 0.97; /* 按下去縮小到 97% */
+  --motion-press-brightness: 0.94; /* 按下去變暗到 94% */
+}
+
+/* 字級樣式：class="t-body" 這樣用 */
+.t-display-xl { font: var(--type-display-xl); }
+.t-display { font: var(--type-display); }
+.t-title-1 { font: var(--type-title-1); }
+.t-title-2 { font: var(--type-title-2); }
+.t-title-3 { font: var(--type-title-3); }
+.t-greeting { font: var(--type-greeting); }
+.t-headline { font: var(--type-headline); }
+.t-body-l { font: var(--type-body-l); }
+.t-body { font: var(--type-body); }
+.t-callout { font: var(--type-callout); }
+.t-footnote { font: var(--type-footnote); }
+.t-caption { font: var(--type-caption); }
+.t-micro { font: var(--type-micro); }
+.t-num-xl { font: var(--type-num-xl); }
+.t-num-l { font: var(--type-num-l); }
+.t-num-m { font: var(--type-num-m); }
+.t-num-s { font: var(--type-num-s); }
