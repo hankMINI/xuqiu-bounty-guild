@@ -1477,6 +1477,7 @@ $$(".scroll").forEach(sc => sc.addEventListener("scroll", () => sbUpdate(), {pas
 /* ---------- 左邊的流程目錄 ---------- */
 const FLOW = [
   ["開始", [["login","登入（帳號密碼）", () => go("login", {}, "fade"), "細節規格 › 登入"],
+            ["forgot","忘記密碼", () => { go("login", {}, "fade"); setTimeout(() => openSheet("forgot"), 300); }, "細節規格 › 登入"],
             ["me","我的帳號（登出）", () => { ensure("home"); openSheet("me"); }, "細節規格 › 登入"]]],
   ["首頁", [["home","首頁（疊卡＋個人化助手）", () => go("home", {}, "fade"), "細節規格 › 個人工作總覽"],
             ["notif","通知中心", () => go("notif"), "細節規格 › 通知中心"],

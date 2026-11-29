@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>需球 頁面架構</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../guideline/tokens.css">
+<link rel="stylesheet" href="../guideline/components.css">
+<style>
+/* 需球 頁面架構圖：資料由 _工具/更新架構圖.py 產生（架構圖資料.js），這頁只負責畫。樣式只用 guideline 的 token。 */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--color-surface-page); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--space-gutter); }
+a { color: inherit; }
+
+/* 頁首 */
+.top { background: var(--color-surface-dark); color: var(--color-text-inverse); border-radius: 0 0 var(--radius-header) var(--radius-header); padding: var(--space-10) 0 var(--space-8); }
+.eyebrow { margin: 0; font: var(--type-footnote); letter-spacing: .24em; color: var(--color-text-inverse-secondary); }
+.top h1 { margin: var(--space-2) 0 var(--space-3); font: var(--type-display); }
+.top h1 em { font-style: normal; color: var(--color-base-lime); }
+.sub { margin: 0; max-width: 760px; font: var(--type-callout); color: var(--color-text-inverse-secondary); }
+.sub b { color: var(--color-text-inverse); font-weight: var(--font-weight-bold); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-6); }
+.stat { background: var(--color-surface-on-dark); border-radius: var(--radius-card); padding: var(--space-3-5) var(--space-4); }
+.stat b { display: block; font: var(--type-num-l); color: var(--color-text-inverse); }
+.stat span { font: var(--type-footnote); color: var(--color-text-inverse-secondary); }
+.stat.is-hank b { color: var(--color-base-lime); }
+
+/* 圖例與篩選 */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--color-surface-page); padding: var(--space-3) 0; margin-top: var(--space-4); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.bar .sp { flex: 1; }
+.switch-row { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--type-footnote); color: var(--color-text-secondary); }
+.switch-row input { width: 18px; height: 18px; accent-color: var(--color-base-ink); }
+
+/* 狀態樣式（總覽小格、卡片標籤共用） */
+.k-done { background: var(--color-surface-accent); color: var(--color-text-on-accent); }
+.k-half { background: var(--color-surface-card); color: var(--color-text-primary); box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-base-green); }
+.k-cody { background: var(--color-surface-dark); color: var(--color-text-inverse); }
+.k-plan { background: transparent; color: var(--color-text-secondary); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-gray-500); border-style: dashed; }
+.k-plan { background-image: repeating-linear-gradient(135deg, transparent 0 6px, var(--color-surface-sunken) 6px 8px); }
+.dot { width: 8px; height: 8px; border-radius: var(--radius-full); display: inline-block; flex: none; }
+.dot.warn { background: var(--color-status-attention); }
+
+/* 總覽 */
+h2.sec { margin: var(--space-8) 0 var(--space-3); font: var(--type-title-2); display: flex; align-items: baseline; gap: var(--space-2-5); flex-wrap: wrap; }
+h2.sec small { font: var(--type-footnote); color: var(--color-text-secondary); }
+.overview { padding: var(--space-5); }
+.lane { display: grid; grid-template-columns: 132px 1fr; gap: var(--space-3); align-items: start; padding: var(--space-3) 0; border-top: var(--border-width-default) solid var(--color-border-default); }
+.lane:first-child { border-top: 0; padding-top: 0; }
+.lane h3 { margin: 0; font: var(--type-headline); }
+.lane h3 small { display: block; font: var(--type-caption); color: var(--color-text-tertiary); margin-top: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pill { display: inline-flex; align-items: center; gap: var(--space-1-5); min-height: 36px; padding: var(--space-1-5) var(--space-3); border-radius: var(--radius-full); font: var(--type-footnote); text-align: left; }
+.pill b { font-family: var(--font-family-num); font-weight: var(--font-weight-bold); }
+.handoff { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-1) 0; padding: var(--space-2-5) var(--space-3-5); border-radius: var(--radius-md); background: var(--color-surface-accent-subtle); font: var(--type-footnote); }
+.handoff b { font-weight: var(--font-weight-bold); }
+.handoff .line { flex: 1; height: 0; border-top: var(--border-width-strong) dashed var(--color-base-green); }
+
+/* 分組與卡片 */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: var(--space-4); }
+.node { display: grid; grid-template-columns: 150px 1fr; gap: var(--space-4); background: var(--color-surface-card); border-radius: var(--radius-card); padding: var(--space-4); transition: box-shadow var(--motion-duration-fast) ease; }
+.node.flash { box-shadow: 0 0 0 3px var(--color-base-lime), 0 0 0 6px var(--color-base-ink); }
+.node.is-hidden, .group.is-hidden { display: none; }
+.thumb { position: relative; width: 150px; height: 325px; border-radius: 18px; overflow: hidden; background: var(--color-surface-sunken); display: block; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
+.thumb iframe { width: 375px; height: 812px; border: 0; transform: scale(.4); transform-origin: 0 0; pointer-events: none; background: var(--color-surface-page); }
+.thumb.k-plan { display: grid; place-items: center; text-align: center; font: var(--type-footnote); padding: var(--space-3); }
+.thumb .off { position: absolute; inset: 0; display: grid; place-items: center; font: var(--type-caption); color: var(--color-text-tertiary); }
+.info { min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.row1 { display: flex; align-items: center; gap: var(--space-1-5); flex-wrap: wrap; }
+.code { font: var(--type-num-m); font-weight: var(--font-weight-bold); margin-right: var(--space-1); }
+.st { display: inline-flex; align-items: center; gap: var(--space-1); height: var(--size-tag); padding: 0 var(--space-2-5); border-radius: var(--radius-full); font: var(--type-footnote); white-space: nowrap; }
+.info h3 { margin: 0; font: var(--type-headline); }
+.desc { margin: 0; font: var(--type-callout); color: var(--color-text-secondary); }
+.feats { margin: 0; padding: var(--space-2-5) var(--space-3); list-style: none; background: var(--color-surface-sunken); border-radius: var(--radius-md); display: grid; gap: var(--space-1-5); font: var(--type-footnote); }
+.feats li { display: flex; gap: var(--space-1-5); align-items: baseline; }
+.feats .fid { font-family: var(--font-family-num); font-weight: var(--font-weight-bold); flex: none; }
+.feats .fst { color: var(--color-text-secondary); }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-1-5); align-items: center; }
+.links .lbl { font: var(--type-caption); color: var(--color-text-tertiary); width: 44px; flex: none; }
+.go { display: inline-flex; align-items: center; gap: var(--space-1); height: 28px; padding: 0 var(--space-2-5); border-radius: var(--radius-full); font: var(--type-caption); background: var(--color-surface-sunken); }
+.go b { font-family: var(--font-family-num); font-weight: var(--font-weight-bold); }
+.go.k-cody { background: var(--color-surface-dark); color: var(--color-text-inverse); }
+.more { margin: 0; font: var(--type-caption); color: var(--color-text-tertiary); }
+.acts { display: flex; gap: var(--space-2); margin-top: auto; padding-top: var(--space-1); flex-wrap: wrap; }
+.acts .btn { text-decoration: none; }
+.acts .is-disabled { pointer-events: none; }
+
+/* 三邊檢查、說明 */
+.check { padding: var(--space-5); }
+.check ul { margin: var(--space-2) 0 0; padding-left: 1.2em; font: var(--type-callout); }
+.ok { display: flex; align-items: center; gap: var(--space-2); font: var(--type-callout); }
+.ok .i { color: var(--color-base-green); }
+.how { font: var(--type-callout); color: var(--color-text-secondary); }
+.how ol { padding-left: 1.3em; margin: var(--space-2) 0; }
+.how code { font-family: var(--font-family-num); background: var(--color-surface-sunken); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+footer { padding: var(--space-8) 0 var(--space-10); }
+.empty { padding: var(--space-10) 0; font: var(--type-body-l); }
+
+/* 提示小條：藏起來時點不到 */
+.toastwrap { position: fixed; left: 16px; right: 16px; bottom: 28px; display: flex; justify-content: center; z-index: 50; pointer-events: none; }
+.toast { opacity: 0; transform: translateY(12px); transition: opacity var(--motion-duration-fast), transform var(--motion-duration-fast); pointer-events: none; }
+.toast.on { opacity: 1; transform: none; pointer-events: auto; }
+
+@media (max-width: 720px) {
+  .top { padding: var(--space-8) 0 var(--space-6); }
+  .top h1 { font: var(--type-title-1); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lane { grid-template-columns: 1fr; gap: var(--space-2); }
+  .grid { grid-template-columns: 1fr; }
+  .node { grid-template-columns: 112px 1fr; gap: var(--space-3); padding: var(--space-3); }
+  .thumb { width: 112px; height: 243px; border-radius: 14px; }
+  .thumb iframe { transform: scale(.2987); }
+  .links .lbl { width: 100%; }
+}
+</style>
+</head>
+<body class="xq">
+<header class="top"><div class="wrap">
+  <p class="eyebrow">需球 BOUNTY GUILD・頁面架構</p>
+  <h1>誰做到哪，<em>一頁看完</em></h1>
+  <p class="sub" id="sub">縮圖是網站的即時畫面；做到哪讀自說明書的功能清單。要改哪裡，跟 Claude 說<b>編號</b>就好，例如「N3 改成⋯⋯」。</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<div class="bar"><div class="wrap" id="bar">
+  <button class="chip is-selected" data-filter="all" aria-pressed="true">全部</button>
+  <button class="chip" data-filter="hank" aria-pressed="false">Hank 做的</button>
+  <button class="chip" data-filter="half" aria-pressed="false">功能還沒完成</button>
+  <button class="chip" data-filter="cody" aria-pressed="false">Cody 待補</button>
+  <button class="chip" data-filter="plan" aria-pressed="false">規劃中</button>
+  <span class="sp"></span>
+  <label class="switch-row"><input type="checkbox" id="thumbs" checked>顯示即時縮圖</label>
+</div></div>
+
+<main class="wrap" id="main">
+  <h2 class="sec">總覽<small>依使用順序；點一格跳到那張卡</small></h2>
+  <div class="card overview" id="overview"></div>
+  <div id="groups"></div>
+  <h2 class="sec">三邊檢查<small>網站、說明書、架構圖有沒有對得上</small></h2>
+  <div class="card check" id="check"></div>
+</main>
+
+<footer><div class="wrap how">
+  <b>這頁怎麼來的</b>
+  <ol>
+    <li>畫面、縮圖、每個按鈕去哪：讀網站原型（<code id="proto-name">需球-App流程.html</code>），程式實際把每一顆按鈕點一遍。</li>
+    <li>做到哪：讀 <code>專案說明書.md</code> 的功能清單「狀態」欄。</li>
+    <li>編號和一句話：寫在 <code>02-製作/_工具/更新架構圖.py</code>。</li>
+  </ol>
+  <b>要改東西的順序</b>：說明書 → 網站 → 重跑 <code>更新架構圖.py</code>（Claude 會一起做完）。這頁不手改，所以不會跟網站對不起來。
+</div></footer>
+
+<div class="toastwrap"><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+
+<script src="sitemap-data.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const M = window.MAP;
+  if (!M) { $("#main").innerHTML = '<p class="empty">還沒有資料。請 Claude 跑一次 <code>02-製作/_工具/更新架構圖.py</code>。</p>'; return; }
+  const PROTO = M.proto;
+  $("#proto-name").textContent = PROTO;
+  const NODE = Object.fromEntries(M.nodes.map(n => [n.key, n]));
+
+  // 每張卡的狀態
+  M.nodes.forEach(n => {
+    n.half = n.built && n.owner === "hank" && n.features.some(f => f.kind !== "做好了");
+    n.kind = !n.built ? "plan" : n.owner === "cody" ? "cody" : n.half ? "half" : "done";
+  });
+  const KIND_TEXT = {done: "畫面做好了", half: "畫面做好・功能還沒完成", cody: "Cody 待補", plan: "規劃中・還沒做畫面"};
+  const OWNER = {hank: ["Hank", "tag-accent"], cody: ["Cody", "tag-ink"], tbd: ["待分工", "tag-neutral"]};
+
+  // 按鈕去向：換頁、開視窗算連線
+  const out = {}, inc = {}, extra = {};
+  M.edges.forEach(e => {
+    if ((e.type === "go" || e.type === "sheet") && e.to && e.to !== e.from) {
+      ((out[e.from] ||= {})[e.to] ||= []).push(e.label);
+      ((inc[e.to] ||= {})[e.from] ||= []).push(e.label);
+    } else {
+      const x = (extra[e.from] ||= {}); x[e.type] = (x[e.type] || 0) + 1;
+    }
+  });
+
+  // 頁首數字
+  const built = M.nodes.filter(n => n.built);
+  const nHank = built.filter(n => n.owner === "hank").length, nHalf = built.filter(n => n.half).length;
+  const nCody = built.filter(n => n.owner === "cody").length + M.nodes.filter(n => !n.built && n.owner === "cody").length;
+  const nPlan = M.nodes.filter(n => !n.built).length;
+  $("#stats").innerHTML = [
+    ["is-hank", nHank, `Hank 的畫面做好了（其中 ${nHalf} 個功能還沒完成）`],
+    ["", nCody, "Cody 那側（待補頁＋規劃）"],
+    ["", nPlan, "規劃中、還沒做畫面"],
+    ["", M.edges.length, "顆按鈕都自動點過"]
+  ].map(([c, b, s]) => `<div class="stat ${c}"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#sub").insertAdjacentHTML("beforeend", `<br>最後更新：${esc(M.generated)}`);
+
+  // 總覽
+  const lanes = M.groups.map(g => {
+    const ns = M.nodes.filter(n => n.group === g.name);
+    const pills = ns.map(n => `<button class="pill k-${n.kind === "done" ? "done" : n.kind}" data-to="${n.key}" title="${esc(KIND_TEXT[n.kind])}"><b>${n.code}</b>${esc(n.name)}${n.half ? '<span class="dot warn" aria-hidden="true"></span>' : ""}</button>`).join("");
+    const lane = `<div class="lane"><h3>${esc(g.name)}<small>${esc(g.note)}</small></h3><div class="pills">${pills}</div></div>`;
+    return g.name === "Cody 待補" ? `<div class="handoff"><b>交接點</b>N5 確認送出<span class="line"></span>之後是 Cody 那側</div>` + lane : lane;
+  }).join("");
+  const legend = `<div class="pills" style="margin-top:var(--space-4)">
+    <span class="pill k-done">畫面做好了</span><span class="pill k-half">畫面做好・功能還沒完成<span class="dot warn"></span></span>
+    <span class="pill k-cody">Cody 待補</span><span class="pill k-plan">規劃中</span></div>`;
+  $("#overview").innerHTML = lanes + legend;
+
+  // 卡片
+  const chip = (k, labels) => { const n = NODE[k]; if (!n) return ""; return `<button class="go pressable ${n.owner === "cody" ? "k-cody" : ""}" data-to="${k}" title="${esc(labels.join("、"))}"><b>${n.code}</b>${esc(n.name)}${labels.length > 1 ? `・${labels.length} 顆` : ""}</button>`; };
+  const EX = {back: "返回", toast: "提示", update: "本頁更新", close: "關視窗", download: "下載", same: "點了沒變化（已經選中）"};
+  const card = n => {
+    const [ow, owc] = OWNER[n.owner];
+    const stc = n.kind === "done" ? "k-done" : "k-" + n.kind;
+    const thumb = n.built
+      ? `<a class="thumb" href="${PROTO}#${n.key}" target="_blank" rel="noopener" aria-label="打開 ${n.code} 這頁"><span class="off">縮圖載入中⋯</span><iframe data-src="${PROTO}?capture=${n.key}" title="${n.code} 畫面縮圖" tabindex="-1" scrolling="no" loading="lazy"></iframe></a>`
+      : `<div class="thumb k-plan">規劃中<br>還沒做畫面</div>`;
+    const feats = n.features.map(f => `<li><span class="fid">${f.id}</span><span>${esc(f.name)}｜<span class="fst">${esc(f.status)}</span></span></li>`).join("");
+    const o = Object.entries(out[n.key] || {}).map(([k, l]) => chip(k, l)).join("");
+    const i = Object.entries(inc[n.key] || {}).map(([k, l]) => chip(k, l)).join("");
+    const ex = Object.entries(extra[n.key] || {}).map(([t, c]) => `${EX[t] || t} ${c}`).join("・");
+    return `<article class="node" id="n-${n.key}" data-kind="${n.kind}" data-owner="${n.owner}">
+      ${thumb}
+      <div class="info">
+        <div class="row1"><span class="code">${n.code}</span><span class="tag ${owc}">${ow}</span><span class="st ${stc}">${n.half ? '<span class="dot warn"></span>' : ""}${KIND_TEXT[n.kind]}</span></div>
+        <h3>${esc(n.name)}</h3>
+        <p class="desc">${esc(n.desc)}${n.cody && n.cody !== "延伸" ? `<span class="text-3">（Cody 分工 ${esc(n.cody)}）</span>` : ""}</p>
+        ${feats ? `<ul class="feats">${feats}</ul>` : ""}
+        ${o ? `<div class="links"><span class="lbl">可以去</span>${o}</div>` : ""}
+        ${i ? `<div class="links"><span class="lbl">從哪來</span>${i}</div>` : ""}
+        ${ex ? `<p class="more">本頁其他按鈕：${ex}</p>` : ""}
+        <div class="acts">
+          <a class="btn btn-sm btn-primary ${n.built ? "" : "is-disabled"}" ${n.built ? `href="${PROTO}#${n.key}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>打開這頁</a>
+          <button class="btn btn-sm btn-soft" data-copy="${n.key}">複製編號</button>
+        </div>
+      </div></article>`;
+  };
+  $("#groups").innerHTML = M.groups.map(g => {
+    const ns = M.nodes.filter(n => n.group === g.name);
+    return `<section class="group" data-group="${esc(g.name)}"><h2 class="sec">${esc(g.name)}<small>${esc(g.note)}・${ns.length} 個</small></h2><div class="grid">${ns.map(card).join("")}</div></section>`;
+  }).join("");
+
+  // 三邊檢查
+  const probs = [...M.problems, ...M.errors.map(e => "網頁錯誤：" + e)];
+  $("#check").innerHTML = probs.length
+    ? `<b>有 ${probs.length} 個地方對不上</b><ul>${probs.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`
+    : `<p class="ok"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>網站、說明書、架構圖三邊對得上；${M.edges.length} 顆按鈕點過沒有錯誤（${esc(M.generated)}）。</p>`;
+
+  // 縮圖：用到才載入，可以關掉
+  let showThumbs = true;
+  try { showThumbs = localStorage.getItem("xq-sitemap-thumbs") !== "0"; } catch (_) {}
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }), {rootMargin: "400px"}) : null;
+  function load(f) { if (showThumbs && !f.src) { f.src = f.dataset.src; f.addEventListener("load", () => { const o = f.previousElementSibling; if (o) o.remove(); }, {once: true}); } }
+  function applyThumbs() {
+    $("#thumbs").checked = showThumbs;
+    $$(".thumb iframe").forEach(f => {
+      if (showThumbs) { io ? io.observe(f) : load(f); }
+      else { f.removeAttribute("src"); if (!f.previousElementSibling) f.insertAdjacentHTML("beforebegin", '<span class="off">縮圖已關閉</span>'); }
+    });
+  }
+  $("#thumbs").addEventListener("change", e => { showThumbs = e.target.checked; try { localStorage.setItem("xq-sitemap-thumbs", showThumbs ? "1" : "0"); } catch (_) {} applyThumbs(); });
+  applyThumbs();
+
+  // 篩選
+  $("#bar").addEventListener("click", e => {
+    const b = e.target.closest("[data-filter]"); if (!b) return;
+    $$("[data-filter]").forEach(x => { x.classList.toggle("is-selected", x === b); x.setAttribute("aria-pressed", x === b); });
+    const f = b.dataset.filter;
+    $$(".node").forEach(c => {
+      const k = c.dataset.kind, o = c.dataset.owner;
+      const show = f === "all" || (f === "hank" && o === "hank") || (f === "half" && k === "half") || (f === "cody" && o === "cody") || (f === "plan" && k === "plan");
+      c.classList.toggle("is-hidden", !show);
+    });
+    $$(".group").forEach(g => g.classList.toggle("is-hidden", !$(".node:not(.is-hidden)", g)));
+  });
+
+  // 跳到某張卡、複製編號
+  let tt;
+  function toast(msg) { const t = $("#toast"); t.className = "toast on"; t.textContent = msg; clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
+  function jump(k) {
+    const c = $("#n-" + k); if (!c) return;
+    if (c.classList.contains("is-hidden")) $("[data-filter=all]").click();
+    c.scrollIntoView({behavior: "smooth", block: "center"});
+    c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1600);
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); return ok;
+  }
+  document.addEventListener("click", async e => {
+    const to = e.target.closest("[data-to]"); if (to) return jump(to.dataset.to);
+    const cp = e.target.closest("[data-copy]");
+    if (cp) { const n = NODE[cp.dataset.copy]; const ok = await copy(`請改 ${n.code}（${n.name}）：`); toast(ok ? `已複製「請改 ${n.code}（${n.name}）：」，貼到對話接著寫要改什麼` : `複製不了，直接跟 Claude 說「${n.code}」就好`); }
+  });
+  if (location.hash.startsWith("#n-")) setTimeout(() => jump(location.hash.slice(3)), 300);
+})();
+</script>
+</body>
+</html>

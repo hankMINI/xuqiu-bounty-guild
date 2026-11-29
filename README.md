@@ -6,10 +6,13 @@
 
 **直接用網址打開（手機也可以）：https://hankmini.github.io/xuqiu-bounty-guild/**　｜　設計規範：https://hankmini.github.io/xuqiu-bounty-guild/guideline/guideline.html
 
+**頁面架構圖（誰做到哪、每頁編號）：https://hankmini.github.io/xuqiu-bounty-guild/hank/sitemap.html**　要討論哪一頁，說編號就好（例：N3 是發需求的 AI 收斂需求單）。這頁是程式從 App 產生的，縮圖是 App 的即時畫面，不手改。
+
 | 要看什麼 | 打開哪個檔 |
 |---|---|
 | Hank 那側的 App 流程（可以點） | `hank/index.html`：電腦打開有左邊流程目錄，手機打開是全螢幕 |
 | 設計規範（顏色、字級、間距、圓角、元件） | `guideline/guideline.html` |
+| 頁面架構圖（每頁編號、誰做、做到哪、按鈕去哪） | `hank/sitemap.html` |
 
 直接用瀏覽器打開就可以，不用安裝任何東西。
 
