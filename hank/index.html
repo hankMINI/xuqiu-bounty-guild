@@ -47,12 +47,11 @@ input, textarea { font: inherit; color: inherit; }
 .screen.on { display: block; }
 .scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
 .scroll::-webkit-scrollbar { display: none; }
-.screen.enter-fwd { animation: enterFwd var(--motion-duration-page) var(--motion-easing-standard); }
-.screen.enter-back { animation: enterBack var(--motion-duration-page) var(--motion-easing-standard); }
-.screen.enter-fade { animation: enterFade var(--motion-duration-fast) ease; }
-@keyframes enterFwd { from { transform: translateX(30%); opacity: .3; } to { transform: none; opacity: 1; } }
-@keyframes enterBack { from { transform: translateX(-22%); opacity: .3; } to { transform: none; opacity: 1; } }
-@keyframes enterFade { from { opacity: .2; } to { opacity: 1; } }
+/* 換頁統一（hank 11-29）：所有換頁都是同一種柔和的淡入淡出。舊畫面留在底下，新畫面慢慢淡進來蓋上去，不會先閃底色 */
+.screen.on { z-index: 1; }
+.screen.leaving { display: block; z-index: 0; }
+.screen.enter-soft { animation: enterSoft var(--motion-duration-page) var(--motion-easing-soft); }
+@keyframes enterSoft { from { opacity: 0; } to { opacity: 1; } }
 
 .sb { position: absolute; top: 0; left: 0; right: 0; height: 50px; padding: 16px 26px 0 34px; display: flex; justify-content: space-between; align-items: center;
   font: 600 16px var(--font-family-status); z-index: 70; pointer-events: none; color: var(--color-text-inverse); transition: background var(--motion-duration-fast), color var(--motion-duration-fast); }
@@ -79,25 +78,31 @@ input, textarea { font: inherit; color: inherit; }
 .dbar .fav.is-on .i { fill: currentColor; }
 .dbar .spacer { width: 36px; }
 
-/* ---- 登入 ---- */
-#login { background: var(--color-surface-accent); overflow: hidden; }
-#login .top { position: absolute; left: -70px; right: -70px; top: 0; height: calc(100% - 252px); min-height: 400px; background: var(--color-surface-dark); border-radius: 0 0 260px 260px; }
-#login .brand { position: absolute; top: calc(var(--top) + 42px); width: 100%; text-align: center; font: var(--type-footnote); letter-spacing: .3em; color: var(--color-text-inverse-secondary); }
-#login h1 { position: absolute; top: calc(var(--top) + 70px); width: 100%; text-align: center; font: var(--type-display-xl); color: var(--color-text-inverse); letter-spacing: .04em; }
-#login .tag-line { position: absolute; top: calc(var(--top) + 198px); width: 100%; text-align: center; font: var(--type-callout); line-height: 1.75; color: var(--color-text-inverse-secondary); }
-#login .pac { position: absolute; left: 117px; bottom: 43px; width: 124px; height: 124px; border-radius: 50%; background: conic-gradient(#fff 0 12deg, transparent 12deg 58deg, #fff 58deg); }
-#login .dia { position: absolute; right: 133px; bottom: 202px; width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--color-base-purple); transform: rotate(45deg); }
-#login .bowl { position: absolute; left: 50%; margin-left: -150px; bottom: -120px; width: 300px; height: 300px; border-radius: 50%; background: var(--color-surface-card); }
-#login .go { position: absolute; left: 50%; margin-left: -34px; bottom: calc(var(--bot) + 70px); width: 68px; height: 68px; border-radius: 20px; background: var(--color-surface-dark); color: var(--color-text-inverse); display: grid; place-items: center; }
-#login .go .i { width: 26px; height: 26px; }
-#login .cap { position: absolute; bottom: calc(var(--bot) + 30px); width: 100%; text-align: center; font: var(--type-footnote); font-weight: 400; color: var(--color-text-secondary); }
-@media (max-height: 720px) {
-  #login .top { height: calc(100% - 220px); }
-  #login h1 { font-size: 36px; line-height: 46px; }
-  #login .tag-line { top: calc(var(--top) + 176px); }
-  #login .pac { width: 96px; height: 96px; bottom: 24px; }
-  #login .dia { bottom: 120px; }
-}
+/* ---- 登入：「需求來了」那張直接放帳號密碼（hank 11-29），黑色箭頭就是登入鍵；矮的手機可以往下捲 ---- */
+#login { background: var(--color-surface-accent); }
+#login .scroll { display: flex; flex-direction: column; }
+.lg-top { position: relative; z-index: 1; flex: none; height: calc(var(--top) + 366px); color: var(--color-text-inverse); }
+.lg-top::before { content: ""; position: absolute; left: -70px; right: -70px; top: 0; bottom: 0; z-index: -1; background: var(--color-surface-dark); border-radius: 0 0 260px 260px; }
+.lg-top .brand { position: absolute; top: calc(var(--top) + 42px); width: 100%; text-align: center; font: var(--type-footnote); letter-spacing: .3em; color: var(--color-text-inverse-secondary); }
+.lg-top h1 { position: absolute; top: calc(var(--top) + 70px); width: 100%; text-align: center; font: var(--type-display-xl); letter-spacing: .04em; }
+.lg-top .tag-line { position: absolute; top: calc(var(--top) + 198px); width: 100%; text-align: center; font: var(--type-callout); line-height: 1.75; color: var(--color-text-inverse-secondary); }
+/* 白色圓形往下壓到黑色和黃綠的交界上（hank 11-29），一半在黑底、一半在黃綠 */
+.lg-top .pac { position: absolute; left: 47px; bottom: -34px; width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#fff 0 12deg, transparent 12deg 58deg, #fff 58deg); }
+.lg-top .dia { position: absolute; right: 64px; bottom: 70px; width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--color-base-purple); transform: rotate(45deg); }
+.lg-form { flex: none; padding: 42px var(--space-6) 0; }
+.lg-form .okline { margin-top: var(--space-3); }
+.lg-forgot { display: block; margin: var(--space-2-5) 0 0 auto; font: var(--type-footnote); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+.lg-bottom { position: relative; flex: none; margin-top: auto; height: calc(var(--bot) + 140px); min-height: 160px; overflow: hidden; }
+.lg-bottom .bowl { position: absolute; left: 50%; margin-left: -150px; top: 0; width: 300px; height: 300px; border-radius: 50%; background: var(--color-surface-card); }
+.lg-bottom .go { position: absolute; left: 50%; margin-left: -34px; top: 18px; width: 68px; height: 68px; padding: 0; border-radius: 20px; }
+.lg-bottom .go .i { width: 26px; height: 26px; }
+.lg-bottom .cap { position: absolute; top: 98px; width: 100%; text-align: center; font: var(--type-footnote); font-weight: 400; color: var(--color-text-secondary); line-height: 1.6; }
+.si-lbl { display: block; font: var(--type-footnote); font-weight: 700; margin: var(--space-3) 0 var(--space-1-5); }
+.si-lbl:first-child { margin-top: 0; }
+.si-field { display: flex; align-items: center; gap: var(--space-2-5); height: 50px; padding: 0 var(--space-3-5); }
+.si-field > .i { color: var(--color-text-tertiary); }
+.si-field input { flex: 1; min-width: 0; font: var(--type-body-l); font-weight: 400; }
+.si-eye { width: 40px; height: 40px; display: grid; place-items: center; color: var(--color-text-secondary); margin-right: -10px; }
 
 /* ---- 首頁 ---- */
 /* 11-29 改版：頂部換成黃綠漸層、字墨黑；搜尋列固定在上面（iOS 的導覽列做法），捲動時變成半透明毛玻璃 */
@@ -120,7 +125,8 @@ input, textarea { font: inherit; color: inherit; }
 .pts .i { width: 13px; height: 13px; stroke-width: 2.6; }
 .h-sum { position: absolute; left: 21px; top: calc(var(--top) + 78px); font: var(--type-greeting); font-weight: 400; display: flex; align-items: baseline; }
 .h-sum b { font: var(--type-num-l); margin: 0 var(--space-1); }
-.stack { position: relative; z-index: 1; height: 283px; margin: -271px var(--space-gutter) 0; }
+/* 疊卡：最前面那張跟著內容長高（字型不一樣也不會讓按鈕跑出卡片），後面兩張照舊 */
+.stack { position: relative; z-index: 1; min-height: 283px; padding-top: 28px; margin: -271px var(--space-gutter) 0; }
 .stack .bk { position: absolute; height: 255px; border-radius: var(--radius-lg); background: var(--color-gray-800); transition: opacity var(--motion-duration-fast); }
 .hero-tag { position: absolute; left: 29px; top: 5px; z-index: 2; height: 34px; padding: 0 var(--space-4); border-radius: var(--radius-full); background: var(--color-surface-accent); color: var(--color-text-on-accent);
   font: var(--type-callout); display: inline-flex; align-items: center; white-space: nowrap; }
@@ -128,8 +134,23 @@ input, textarea { font: inherit; color: inherit; }
 .stack .bk1 { top: 0; left: 22px; right: 22px; opacity: var(--opacity-stack-3); }
 .stack .bk2 { top: 12px; left: 10px; right: 10px; opacity: var(--opacity-stack-2); }
 .stack.n2 .bk1, .stack.n1 .bk1, .stack.n1 .bk2, .stack.n0 .bk { opacity: 0; }
-.hero { position: absolute; top: 28px; left: 0; right: 0; height: 255px; border-radius: var(--radius-lg); background: var(--color-surface-dark); color: var(--color-text-inverse); display: flex; flex-direction: column; align-items: center; padding: 24px 24px 0; text-align: center; }
+.hero { position: relative; min-height: 255px; border-radius: var(--radius-lg); background: #24211D; background: var(--color-surface-dark); color: #FFFFFF; color: var(--color-text-inverse); display: flex; flex-direction: column; align-items: center; padding: 24px 24px 24px; text-align: center; }
 .hero .who .av { border-color: var(--color-surface-dark); }
+/* 左右滑換下一張（hank 11-29）：卡片跟著手指，放開超過 70px 就飛出去、下一張補上來 */
+.hero { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.hero:active { cursor: grabbing; }
+.hero.enter, .hero-tag.enter { animation: heroIn var(--motion-duration-page) var(--motion-easing-standard); }
+@keyframes heroIn { from { transform: translateY(-14px) scale(.95); opacity: .5; } to { transform: none; opacity: 1; } }
+/* 看得見的切換方式：卡片下面的圓點可以點、點後面露出來的卡換下一張、第一次進來卡片輕晃一下 */
+.stack .bk { cursor: pointer; }
+.h-dots { position: relative; z-index: 2; display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
+.h-dots button { width: 22px; height: 18px; display: grid; place-items: center; }
+.h-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-tertiary); transition: width var(--motion-duration-fast), background var(--motion-duration-fast); }
+.h-dots .is-on i { width: 18px; border-radius: 3px; background: var(--color-surface-dark); }
+.hero.nudge { animation: heroNudge 900ms var(--motion-easing-soft) 500ms 1; } /* 不能叫 hint：發需求的「AI 說明框」已經用了 .hint，會被套上它的灰底 */
+@keyframes heroNudge { 0%, 100% { transform: none; } 35% { transform: translateX(-26px) rotate(-1.2deg); } 65% { transform: translateX(6px); } }
+.h-right { display: flex; align-items: center; gap: var(--space-1); }
+.h-me { width: 36px; height: 36px; display: grid; place-items: center; margin-top: 2px; }
 .hero .meta { font: var(--type-footnote); }
 .hero h2 { font: var(--type-display); margin-top: 10px; white-space: pre; }
 .hero .who { display: flex; align-items: center; gap: var(--space-1-5); font: var(--type-caption); height: 22px; margin-top: 10px; }
@@ -142,12 +163,16 @@ input, textarea { font: inherit; color: inherit; }
 .hero.empty { justify-content: center; padding-top: 0; }
 .hero.empty h2 { font: var(--type-title-3); }
 .sec-h { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--space-gutter); margin: var(--space-section-gap) 0; position: relative; }
+.h-dots + .sec-h { margin-top: var(--space-2); }
 .sec-h h3 { font: var(--type-title-3); }
 .sec-h button { font: var(--type-callout); font-weight: 700; }
 .widgets { display: flex; flex-direction: column; gap: var(--space-card-gap); padding: 0 var(--space-gutter); position: relative; z-index: 0; }
-.widgets::before { content: ""; position: absolute; left: 0; right: 0; bottom: -150px; height: 420px; z-index: -1; pointer-events: none; filter: blur(22px);
-  background: radial-gradient(ellipse 370px 175px at 75% 62%, rgba(60,152,30,.13), rgba(228,255,219,.21) 55%, rgba(242,246,240,0) 100%),
-              radial-gradient(ellipse 410px 190px at 0% 45%, rgba(255,249,114,.18), rgba(252,255,237,.19) 55%, rgba(242,246,240,0) 100%); }
+/* 底部光暈：固定在螢幕底部、導覽列後面（照 hank 的首頁），內容捲動時不會跟著跑掉 */
+#home .scroll { z-index: 1; }
+.b-glow { position: absolute; left: 0; right: 0; bottom: 0; height: 320px; z-index: 0; pointer-events: none; filter: blur(26px);
+  background: radial-gradient(ellipse 360px 170px at 72% 100%, rgba(60,152,30,.34), rgba(228,255,219,.42) 52%, rgba(242,246,240,0) 100%),
+              radial-gradient(ellipse 380px 190px at 0% 82%, rgba(132,188,0,.30), rgba(240,250,200,.38) 52%, rgba(242,246,240,0) 100%),
+              radial-gradient(ellipse 300px 140px at 100% 70%, rgba(255,249,114,.28), rgba(252,255,237,.3) 52%, rgba(242,246,240,0) 100%); }
 .w-top { display: flex; align-items: center; gap: var(--space-3); width: 100%; text-align: left; }
 .w-top .t { flex: 1; min-width: 0; }
 .w-top .t1 { display: flex; align-items: baseline; gap: var(--space-1-5); font: var(--type-headline); }
@@ -466,17 +491,8 @@ body.cap .sb > span { display: flex; }
   <div class="phone" id="phone">
     <div class="sb" id="sb"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.7 10.8.7 8 .7S2.7 1.7.8 3.6L2 4.9c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.4 6.1l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.7l1.9-2c-.5-.4-1.2-.7-1.9-.7s-1.4.3-1.9.7z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
 
-    <section class="screen" id="login" data-sb="light">
-      <div class="top"><div class="pac"></div><div class="dia"></div></div>
-      <div class="brand">需球・BOUNTY GUILD</div>
-      <h1>需求來了，<br>讓我踢。</h1>
-      <p class="tag-line">把每個需求變成一顆好球，<br>接住的人，付出被看見。</p>
-      <div class="bowl"></div>
-      <button class="go pressable" data-act="login" aria-label="用公司帳號登入"><svg class="i" data-i="chevron-right"></svg></button>
-      <p class="cap">用公司帳號登入，系統自動判斷職種</p>
-    </section>
-
-    <section class="screen" id="home" data-sb="dark" data-th="8"><div class="h-bar" id="hbar"></div><div class="scroll"></div><div class="navwrap"></div></section>
+    <section class="screen" id="login" data-sb="light" data-th="380"><div class="scroll"></div></section>
+    <section class="screen" id="home" data-sb="dark" data-th="8"><div class="h-bar" id="hbar"></div><div class="b-glow"></div><div class="scroll"></div><div class="navwrap"></div></section>
     <section class="screen" id="notif" data-sb="light" data-th="90"><div class="scroll"></div></section>
     <section class="screen" id="cards" data-sb="light" data-th="90"><div class="scroll"></div></section>
     <section class="screen" id="list" data-sb="light" data-th="236"><div class="scroll"></div><div class="navwrap"></div></section>
@@ -544,15 +560,19 @@ const FE = {
   "arrow-right-circle":'<circle cx="12" cy="12" r="10"/><polyline points="12 16 16 12 12 8"/><line x1="8" y1="12" x2="16" y2="12"/>',
   "message-square":'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   "mail":'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
-  "info":'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'
+  "info":'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+  "lock":'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  "eye":'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  "eye-off":'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
 };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
 const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${FE[n] || ""}</svg>`;
 const STAR = '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>';
 const stars = n => `<span class="stars" aria-label="難易度 ${n}">${[1,2,3,4,5].map(i => `<svg viewBox="0 0 24 24" class="${i > n ? "off" : ""}">${STAR}</svg>`).join("")}</span>`;
 const CHK_ON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--color-surface-dark)"/><polyline points="7 12.5 10.5 16 17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHK_OFF = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="var(--color-text-tertiary)" stroke-width="1.6"/></svg>';
 
-/* 首頁小工具的實心圖示：照 hank 的「圖示/卡片（實心）」風格。GitHub 版的「我接的需求」換成自己畫的夾板（原本那個是公司元件庫的，不放到外面） */
+/* 首頁小工具的實心圖示：照 hank 的「圖示/卡片（實心）」風格。「我接的需求」換成自己畫的夾板（原本那個是公司元件庫的，不放到外面） */
 const DISC = '<path d="M0 17C0 7.6 7.6 0 17 0s17 7.6 17 17-7.6 17-17 17S0 26.4 0 17z" fill="var(--color-base-green-50)"/>';
 const WSVG = {
   turn: DISC + '<path d="M23.25 9.5H10.75C10.42 9.5 10.1 9.63 9.87 9.87C9.63 10.1 9.5 10.42 9.5 10.75V23.25C9.5 23.58 9.63 23.9 9.87 24.13C10.1 24.37 10.42 24.5 10.75 24.5H23.25C23.58 24.5 23.9 24.37 24.13 24.13C24.37 23.9 24.5 23.58 24.5 23.25V10.75C24.5 10.42 24.37 10.1 24.13 9.87C23.9 9.63 23.58 9.5 23.25 9.5ZM20.57 15.57L16.19 19.94C16.13 20 16.07 20.05 15.99 20.08C15.91 20.11 15.83 20.13 15.75 20.13C15.67 20.13 15.59 20.11 15.51 20.08C15.43 20.05 15.37 20 15.31 19.94L13.43 18.07C13.32 17.95 13.25 17.79 13.25 17.63C13.25 17.46 13.32 17.3 13.43 17.18C13.55 17.07 13.71 17 13.88 17C14.04 17 14.2 17.07 14.32 17.18L15.75 18.62L19.68 14.68C19.74 14.62 19.81 14.58 19.89 14.55C19.96 14.52 20.04 14.5 20.13 14.5C20.21 14.5 20.29 14.52 20.36 14.55C20.44 14.58 20.51 14.62 20.57 14.68C20.63 14.74 20.67 14.81 20.7 14.89C20.73 14.96 20.75 15.04 20.75 15.13C20.75 15.21 20.73 15.29 20.7 15.36C20.67 15.44 20.63 15.51 20.57 15.57Z" fill="var(--color-base-green)"/><path d="M13.88 17.63L15.75 19.5L20.13 15.13" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="var(--color-base-ink)" fill="none"/>',
@@ -775,11 +795,13 @@ function go(key, opts = {}, how) {
   if (cur && dir !== "back" && !opts.replace) H.push(cur);
   cur = {key, opts};
   closeSheet(true);
+  const prevEl = $(".screen.on");
   render(key, opts);
-  $$(".screen").forEach(el => { el.classList.remove("on", "enter-fwd", "enter-back", "enter-fade"); });
+  $$(".screen").forEach(s => { s.classList.remove("on", "enter-soft", "leaving"); });
   const el = $("#" + key);
+  if (prevEl && prevEl !== el && dir !== "none") { prevEl.classList.add("leaving"); clearTimeout(go.t); go.t = setTimeout(() => prevEl.classList.remove("leaving"), 420); }
   el.classList.add("on");
-  if (dir !== "none") { void el.offsetWidth; el.classList.add("enter-" + dir); }
+  if (dir !== "none") { void el.offsetWidth; el.classList.add("enter-soft"); }
   const sc = $(".scroll", el); if (sc && !opts.keepScroll) sc.scrollTop = 0;
   sbUpdate();
   if (opts.after) setTimeout(opts.after, 30);
@@ -793,7 +815,7 @@ function back() {
 }
 function refresh() { if (cur) { const sc = $("#" + cur.key + " .scroll"); const y = sc ? sc.scrollTop : 0; render(cur.key, cur.opts); if (sc) sc.scrollTop = y; } }
 function render(key, o) {
-  ({home: rHome, notif: rNotif, cards: rCards, list: rList, detail: rDetail, cal: rCal, cody: rCody, s1: rS1, s2: rS2, s3: rS3, s4: rS4, s5: rS5, login: () => {}}[key])(o || {});
+  ({login: rLogin, home: rHome, notif: rNotif, cards: rCards, list: rList, detail: rDetail, cal: rCal, cody: rCody, s1: rS1, s2: rS2, s3: rS3, s4: rS4, s5: rS5}[key])(o || {});
   hydrate($("#" + key));
 }
 function sbUpdate() {
@@ -810,14 +832,60 @@ const nav = on => `<nav class="nav" aria-label="底部導覽列">
   <button class="nav-item" data-cody="mine">${ic("bar-chart-2")}成果</button></nav>`;
 const dbar = (title, right = '<span class="spacer"></span>') => `<div class="header-dark dbar"><button class="pressable" data-act="back" aria-label="返回">${ic("chevron-left")}</button><h1>${title}</h1>${right}</div>`;
 
+/* ---------- 登入：「需求來了」那張直接輸入帳號密碼（示範用，打的密碼不存、不送出） ---------- */
+const DEMO_ACC = "hank", DEMO_PW = "1234"; // 示範帳號密碼先預設填好（hank 11-29：之後會改）
+function rLogin() {
+  const A = U.auth || (U.auth = {acc: DEMO_ACC, pw: DEMO_PW, show: false, err: {}});
+  const ok = A.acc.trim() && A.pw;
+  $("#login .scroll").innerHTML = `
+    <div class="lg-top"><div class="pac"></div><div class="dia"></div>
+      <div class="brand">需球・BOUNTY GUILD</div>
+      <h1>需求來了，<br>讓我踢。</h1>
+      <p class="tag-line">把每個需求變成一顆好球，<br>接住的人，付出被看見。</p></div>
+    <div class="lg-form">
+      <label class="si-lbl" for="si-acc">公司帳號</label>
+      <div class="field si-field ${A.err.acc ? "is-error" : ""}">${ic("user")}<input id="si-acc" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="工號或公司 Email" value="${esc(A.acc)}" aria-invalid="${!!A.err.acc}"></div>
+      ${A.err.acc ? `<p class="field-error" role="alert">${A.err.acc}</p>` : ""}
+      <label class="si-lbl" for="si-pw">密碼</label>
+      <div class="field si-field ${A.err.pw ? "is-error" : ""}">${ic("lock")}<input id="si-pw" type="${A.show ? "text" : "password"}" autocomplete="off" placeholder="輸入密碼" value="${esc(A.pw)}" aria-invalid="${!!A.err.pw}">
+        <button class="si-eye pressable" data-act="pwshow" aria-label="${A.show ? "隱藏密碼" : "顯示密碼"}">${ic(A.show ? "eye-off" : "eye")}</button></div>
+      ${A.err.pw ? `<p class="field-error" role="alert">${A.err.pw}</p>` : ""}
+      ${A.err.all ? `<div class="okline bad" role="alert">${ic("info")}<span>${A.err.all}</span></div>` : ""}
+      <button class="lg-forgot pressable" data-sheet="forgot">忘記密碼？</button>
+    </div>
+    <div class="lg-bottom"><div class="bowl"></div>
+      <button class="go btn btn-primary ${ok ? "" : "is-disabled"}" data-act="signin" data-why="請先輸入公司帳號和密碼" aria-label="用公司帳號登入">${ic("chevron-right")}</button>
+      <p class="cap">用公司帳號登入，系統自動判斷職種<br><span class="text-3">示範帳號密碼已填好，直接按箭頭</span></p></div>`;
+  const acc = $("#si-acc"), pw = $("#si-pw");
+  acc.addEventListener("input", e => { A.acc = e.target.value; if (A.err.acc || A.err.all) { A.err = {}; clearErr(); } loginBtn(); });
+  pw.addEventListener("input", e => { A.pw = e.target.value; if (A.err.pw || A.err.all) { A.err = {}; clearErr(); } loginBtn(); });
+  acc.addEventListener("keydown", e => { if (e.key === "Enter") pw.focus(); });
+  pw.addEventListener("keydown", e => { if (e.key === "Enter") $("#login .go").click(); });
+}
+function clearErr() { $$("#login .field").forEach(f => f.classList.remove("is-error")); $$("#login .field-error, #login .okline").forEach(x => x.remove()); }
+function loginBtn() { const A = U.auth; $("#login .go").classList.toggle("is-disabled", !(A.acc.trim() && A.pw)); }
+function signIn(btn) {
+  const A = U.auth; A.err = {};
+  if (!A.acc.trim()) A.err.acc = "請輸入公司帳號";
+  if (A.pw.length < 4) A.err.pw = A.pw ? "密碼至少 4 碼" : "請輸入密碼";
+  if (A.err.acc || A.err.pw) { rLogin(); hydrate($("#login")); const first = $(A.err.acc ? "#si-acc" : "#si-pw"); first.focus(); first.closest(".field").classList.add("shake"); return; }
+  busy(btn, () => {
+    if (A.pw === "0000") { A.err.all = "帳號或密碼不對，再試一次。忘記密碼請找公司重設。"; A.pw = ""; rLogin(); hydrate($("#login")); $("#si-pw").focus(); return; }
+    A.pw = DEMO_PW; A.show = false; A.err = {}; // 不留使用者打的密碼；登出回來時重新填示範密碼
+    go("home", {}, "fade");
+  });
+}
+
 /* ---------- 首頁 ---------- */
 function rHome() {
   const el = $("#home .scroll"), p = pend(), n = p.length, c = counts(), tu = turns();
   const unread = S.notifs.some(x => x.unread);
-  const t = p[0];
-  const idx = S.pendingTotal - n + 1;
-  const hero = t ? `<div class="hero">
-      <div class="meta">#${t.id}・${t.cat}・待接受 ${idx}/${S.pendingTotal}</div>
+  if (!(U.heroIdx < n)) U.heroIdx = 0;
+  const t = p[U.heroIdx];
+  const enter = U.heroEnter ? " enter" : ""; U.heroEnter = false;
+  const nudge = !U.heroHinted && n > 1 && !enter ? " nudge" : ""; if (nudge) U.heroHinted = true;
+  const hero = t ? `<div class="hero${enter}${nudge}" data-id="${t.id}">
+      <div class="meta">#${t.id}・${t.cat}・待接受 ${U.heroIdx + 1}/${n}</div>
       <h2>${t.heroTitle || t.title}</h2>
       <div class="who">${avs(t.people, "av-xs")}${t.whoLine}</div>
       <div class="est">預估 +${t.est} 點（開工會議後由主管確認）</div>
@@ -839,19 +907,52 @@ function rHome() {
       <div class="w-days">${week.map((d, i) => `<button class="day ${d === TODAY ? "is-today" : ""}" data-go="cal" data-o='{"day":"${d}"}'><span class="wk">${"一二三四五"[i]}</span><span class="dd">${md(d)}</span><span class="dots">${"<i></i>".repeat(Math.min(evWeek[i], 3))}</span></button>`).join("")}</div></div>`
   };
   $("#hbar").innerHTML = `<button class="search pressable" data-go="list" data-o='{"tab":"all","focus":true}'>${ic("search")}搜尋任務、編號或人</button>
-      <button class="h-bell pressable" data-go="notif" aria-label="通知${unread ? "（有新通知）" : ""}">${ic("bell")}${unread ? '<span class="badge-dot"></span>' : ""}</button>`;
-  const tag = t ? `<span class="hero-tag">${mdw(t.reply.d)}${t.reply.t} 前回覆</span>` : "";
+      <span class="h-right"><button class="h-bell pressable" data-go="notif" aria-label="通知${unread ? "（有新通知）" : ""}">${ic("bell")}${unread ? '<span class="badge-dot"></span>' : ""}</button>
+      <button class="h-me pressable" data-sheet="me" aria-label="我的帳號">${av("hank", "av-md")}</button></span>`;
+  const tag = t ? `<span class="hero-tag${enter}">${mdw(t.reply.d)}${t.reply.t} 前回覆</span>` : "";
   el.innerHTML = `
     <div class="h-glow"></div>
     <div class="h-top">
       <div class="h-hi">早安，Hank</div>
       <div class="h-sum">${n ? `今天有<b>${n}</b>新任務等你回覆` : "新任務都回覆完了"}</div>
     </div>
-    <div class="stack n${Math.min(n, 3)}"><div class="bk bk1"></div><div class="bk bk2"></div>${hero}${tag}</div>
+    <div class="stack n${Math.min(n, 3)}"><div class="bk bk1" data-act="heronext" role="button" aria-label="下一張"></div><div class="bk bk2" data-act="heronext" role="button" aria-label="下一張"></div>${hero}${tag}</div>
+    ${n > 1 ? `<div class="h-dots" role="tablist" aria-label="待接受的任務">${p.map((x, i) => `<button class="${i === U.heroIdx ? "is-on" : ""}" data-herogo="${i}" role="tab" aria-selected="${i === U.heroIdx}" aria-label="第 ${i + 1} 件：${x.title}"><i></i></button>`).join("")}</div>` : ""}
     <div class="sec-h"><h3>個人化助手</h3><button class="pressable" data-go="cards">編輯</button></div>
     <div class="widgets">${S.widgets.filter(w => w.on).map(w => W[w.k]()).join("")}</div>
     <div class="pad-nav"></div>`;
   $("#home .navwrap").innerHTML = nav("home");
+  bindHeroSwipe();
+}
+function bindHeroSwipe() {
+  const h = $("#home .hero"); if (!h || h.classList.contains("empty")) return;
+  const tag = $("#home .hero-tag");
+  let x0 = null, dx = 0, moved = false, pid = null;
+  const follow = v => { h.style.transform = `translateX(${v}px) rotate(${v / 24}deg)`; if (tag) { tag.style.transform = `translateX(${v}px)`; tag.style.opacity = Math.max(0, 1 - Math.abs(v) / 120); } };
+  h.addEventListener("pointerdown", e => { if (e.button > 0) return; x0 = e.clientX; dx = 0; moved = false; pid = e.pointerId; h.style.transition = "none"; if (tag) tag.style.transition = "none"; });
+  h.addEventListener("pointermove", e => {
+    if (x0 === null || e.pointerId !== pid) return;
+    dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 6) { moved = true; try { h.setPointerCapture(pid); } catch (_) {} }
+    if (moved) follow(dx);
+  });
+  const end = () => {
+    if (x0 === null) return; x0 = null;
+    const n = pend().length;
+    if (moved && Math.abs(dx) > 70 && n > 1) { // 飛出去，換下一張（往左滑＝下一張，往右滑＝上一張）
+      const dir = dx < 0 ? 1 : -1, out = dx < 0 ? -460 : 460;
+      h.style.transition = "transform 220ms ease-in, opacity 220ms ease-in"; h.style.transform = `translateX(${out}px) rotate(${out / 32}deg)`; h.style.opacity = "0";
+      if (tag) { tag.style.transition = "opacity 150ms"; tag.style.opacity = "0"; }
+      if (navigator.vibrate) navigator.vibrate(10);
+      setTimeout(() => { U.heroIdx = (U.heroIdx + dir + n) % n; U.heroEnter = true; refresh(); }, 200);
+    } else { // 沒滑夠：彈回原位
+      h.style.transition = "transform 280ms cubic-bezier(.2,.9,.3,1.3)"; if (tag) tag.style.transition = "transform 280ms cubic-bezier(.2,.9,.3,1.3), opacity 200ms";
+      follow(0); h.style.transform = ""; if (tag) { tag.style.transform = ""; tag.style.opacity = ""; }
+      if (moved && Math.abs(dx) > 70 && n === 1) toast("只剩這一件待接受", {icon: "info"});
+    }
+    if (moved) { h.dataset.dragged = "1"; setTimeout(() => { delete h.dataset.dragged; }, 60); }
+  };
+  h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
 }
 
 /* ---------- 通知中心 ---------- */
@@ -1150,11 +1251,11 @@ function openSheet(kind, data = {}) {
   sheetCtx = {kind, ...data};
   const sh = $("#sheet");
   sh.className = "sheet" + (["new","reject"].includes(kind) ? " tall" : "");
-  sh.innerHTML = '<div class="sheet-grab"></div>' + ({new: shNew, reject: shReject, filter: shFilter, mail: shMail, swap: shSwap, adddept: shAdd}[kind])(data);
+  sh.innerHTML = '<div class="sheet-grab"></div>' + ({new: shNew, reject: shReject, filter: shFilter, mail: shMail, swap: shSwap, adddept: shAdd, me: shMe, forgot: shForgot}[kind])(data);
   hydrate(sh);
   $("#ov").classList.add("is-open");
   hideBanner(); sbUpdate();
-  const flowKey = {new: data.id && T(data.id).role === "open" ? "claim" : "newtask", reject: "reject", filter: "filter", mail: "mail", swap: "swap", adddept: "adddept"}[kind];
+  const flowKey = {new: data.id && T(data.id).role === "open" ? "claim" : "newtask", reject: "reject", filter: "filter", mail: "mail", swap: "swap", adddept: "adddept", me: "me", forgot: "login"}[kind];
   markFlow(flowKey);
   if (kind === "reject") { const ta = $("#rej-txt"); ta.addEventListener("input", () => $("#rej-cnt").textContent = `${ta.value.length} / 60`); }
   if (kind === "mail") setTimeout(() => $("#mail-txt").focus(), 350);
@@ -1223,6 +1324,19 @@ function shSwap({i}) {
       <div class="optlist">${list.map(c => `<button class="option ${c.p === d.p ? "is-selected" : ""}" data-pickp="${i}|${c.p}">${av(c.p, "av-lg")}<span class="option-text"><b>${short(c.p)}${c.ai ? ' <span class="tag tag-neutral" style="height:20px;margin-left:4px;vertical-align:2px">AI 建議</span>' : ""}</b><small>${c.why}</small></span><span class="radio">${ic("check")}</span></button>`).join("")}</div></div>
     <div class="sheet-foot one"><button class="btn btn-primary" data-act="close">好了</button></div>`;
 }
+function shForgot() {
+  return `<div class="sheet-head"><h2 class="sheet-title">忘記密碼</h2><button class="pressable" data-act="close" aria-label="關閉" style="width:36px;height:36px;display:grid;place-items:center">${ic("x")}</button></div>
+    <div class="sheet-body"><div class="cody-note" style="display:flex;gap:10px">${ic("lock")}<p class="t-callout" style="line-height:1.7">需球用公司帳號登入，密碼由公司統一管理。請到公司的帳號網站重設密碼，或找 IT 協助；重設好再回來登入。</p></div>
+      <p class="fine">示範畫面，不會真的寄信或重設。想看登入失敗的樣子：把密碼改成 0000 再按箭頭。</p></div>
+    <div class="sheet-foot one"><button class="btn btn-primary" data-act="close">知道了</button></div>`;
+}
+function shMe() {
+  return `<div class="sheet-head"><h2 class="sheet-title">我的帳號</h2><button class="pressable" data-act="close" aria-label="關閉" style="width:36px;height:36px;display:grid;place-items:center">${ic("x")}</button></div>
+    <div class="sheet-body"><div class="box" style="display:flex;gap:12px;align-items:center;padding:14px">${av("hank", "av-lg")}<span class="option-text"><b>Hank</b><small>設計處・產品設計師・職員</small></span></div>
+      <p class="fine">用公司帳號登入，系統自動判斷職種和職級，帶到對應的首頁。</p>
+      <div class="optlist"><button class="option is-disabled" data-why="示範身分切換（主管、老闆、董事長）之後再做"><span class="option-icon">${ic("users")}</span><span class="option-text"><b>切換示範身分</b><small>主管、老闆、董事長的首頁之後再做</small></span></button></div></div>
+    <div class="sheet-foot one"><button class="btn btn-soft" data-act="logout">登出</button></div>`;
+}
 function shAdd() {
   const left = Object.keys(CANDIDATES).filter(n => !S.depts.some(d => d.n === n));
   return `<div class="sheet-head"><h2 class="sheet-title">加部門</h2><button class="pressable" data-act="close" aria-label="關閉" style="width:36px;height:36px;display:grid;place-items:center">${ic("x")}</button></div>
@@ -1275,6 +1389,10 @@ document.addEventListener("touchstart", () => {}, {passive: true}); // 讓 iPhon
 document.addEventListener("pointerdown", e => { if (e.target.closest(".pressable, .btn, .chip, .tab, .nav-item, .option, .row-link, .day") && navigator.vibrate) navigator.vibrate(8); });
 
 document.addEventListener("click", e => {
+  const dragged = e.target.closest(".hero");
+  if (dragged && dragged.dataset.dragged) return; // 剛剛是在滑卡片，不算點按鈕
+  const bk = e.target.closest("[data-act=heronext]");
+  if (bk) { const n = pend().length; if (n > 1) { U.heroIdx = (U.heroIdx + 1) % n; U.heroEnter = true; refresh(); } return; }
   const el = e.target.closest("button, [data-detail], label, .overlay-dim");
   if (!el || el.tagName === "LABEL") return;
   const d = el.dataset;
@@ -1288,6 +1406,10 @@ document.addEventListener("click", e => {
   if (d.flow) return runFlow(d.flow);
   if (d.act === "reset") { try { localStorage.removeItem(KEY); } catch (x) {} S = seed(); U.prevNums = {}; U.newId = null; U.sheetFields = null; U.draft.att = []; H = []; cur = null; return go("login", {}, "fade"); }
   if (d.act === "login") return go("home", {}, "fade");
+  if (d.act === "signin") return signIn(el);
+  if (d.herogo !== undefined) { const i = +d.herogo; if (i !== U.heroIdx) { U.heroIdx = i; U.heroEnter = true; refresh(); } return; }
+  if (d.act === "pwshow") { const A = U.auth; A.show = !A.show; const p = $("#si-pw"), pos = p.selectionStart; p.type = A.show ? "text" : "password"; el.innerHTML = ic(A.show ? "eye-off" : "eye"); el.setAttribute("aria-label", A.show ? "隱藏密碼" : "顯示密碼"); p.focus(); try { p.setSelectionRange(pos, pos); } catch (_) {} return; }
+  if (d.act === "logout") { closeSheet(true); H = []; U.heroIdx = 0; return go("login", {}, "fade"); }
   if (d.act === "banner") { hideBanner(); return openSheet("new", {id: d.id}); }
   if (d.act === "close") return closeSheet();
   if (d.act === "back") return back();
@@ -1354,7 +1476,8 @@ $$(".scroll").forEach(sc => sc.addEventListener("scroll", () => sbUpdate(), {pas
 
 /* ---------- 左邊的流程目錄 ---------- */
 const FLOW = [
-  ["開始", [["login","登入", () => go("login", {}, "fade"), "細節規格 › 登入"]]],
+  ["開始", [["login","登入（帳號密碼）", () => go("login", {}, "fade"), "細節規格 › 登入"],
+            ["me","我的帳號（登出）", () => { ensure("home"); openSheet("me"); }, "細節規格 › 登入"]]],
   ["首頁", [["home","首頁（疊卡＋個人化助手）", () => go("home", {}, "fade"), "細節規格 › 個人工作總覽"],
             ["notif","通知中心", () => go("notif"), "細節規格 › 通知中心"],
             ["cards","首頁牌卡設定", () => go("cards"), "細節規格 › 個人工作總覽（F-25）"]]],
@@ -1399,7 +1522,7 @@ if (capKey) {
   setTimeout(() => { // 送進 Figma：手機高度照內容
     const el = $(".screen.on"), sc = $(".scroll", el);
     if (!$("#ov").classList.contains("is-open") && sc) { $("#phone").style.height = Math.max(812, sc.scrollHeight) + "px"; }
-    $$(".screen").forEach(s => s.classList.remove("enter-fwd", "enter-back", "enter-fade"));
+    $$(".screen").forEach(s => s.classList.remove("enter-soft", "leaving"));
   }, 900);
 } else if (FLOWMAP[start]) runFlow(start);
 else go("login", {}, "none");

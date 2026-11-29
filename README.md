@@ -4,6 +4,8 @@
 
 ## 怎麼打開
 
+**直接用網址打開（手機也可以）：https://hankmini.github.io/xuqiu-bounty-guild/**　｜　設計規範：https://hankmini.github.io/xuqiu-bounty-guild/guideline/guideline.html
+
 | 要看什麼 | 打開哪個檔 |
 |---|---|
 | Hank 那側的 App 流程（可以點） | `hank/index.html`：電腦打開有左邊流程目錄，手機打開是全螢幕 |

@@ -150,10 +150,9 @@ class 名稱都在 `components.css`。「狀態」欄位是每個元件要做出
 | 什麼時候 | 回饋 | token |
 |---|---|---|
 | 按下任何能點的東西 | 0.12 秒內縮到 97%、變暗到 94%，放開彈回 | `motion.duration-press`、`motion.press-scale`、`motion.press-brightness` |
-| 往下一層 | 新的一頁從右邊滑進來 | `motion.duration-page`、`motion.easing-standard` |
-| 返回 | 從左邊滑回來 | 同上 |
-| 切導覽列 | 淡入 | `motion.duration-fast` |
-| 打開彈窗 | 從下面升起、暗幕淡入 | `motion.duration-sheet` |
+| 所有換頁（點進去、返回、切導覽列、登入） | **統一同一種柔和淡入淡出** 0.38 秒：舊畫面留在底下，新畫面慢慢淡進來，不左右推、不分方向（hank 11-29） | `motion.duration-page`、`motion.easing-soft` |
+| 打開彈窗 | 從下面升起、暗幕淡入，節奏跟換頁一樣 0.38 秒 | `motion.duration-sheet`、`motion.easing-standard` |
+| 首頁待接受卡片 | 左右滑：卡片跟著手指，放開超過 70px 飛出去、下一張補上來；沒滑夠彈回 | `motion.easing-standard` |
 | 接受、送出退回、確認送出、我來接、加進需求 | 按鈕先轉圈 0.65 秒，再打勾，才換頁 | `motion.duration-loading` |
 | 收藏 | 書籤彈一下 | `motion.duration-fast` |
 | 數字變了（首頁小工具） | 數字跳一下 | `motion.duration-fast` |
@@ -359,11 +358,12 @@ class 名稱都在 `components.css`。「狀態」欄位是每個元件要做出
 |---|---|---|---|
 | `motion.duration-press` | `--motion-duration-press` | 120ms | 按下去的回饋 |
 | `motion.duration-fast` | `--motion-duration-fast` | 200ms | 勾選、切換、數字跳動 |
-| `motion.duration-page` | `--motion-duration-page` | 260ms | 換頁滑動 |
-| `motion.duration-sheet` | `--motion-duration-sheet` | 320ms | 彈窗升起 |
+| `motion.duration-page` | `--motion-duration-page` | 380ms | 所有換頁統一：柔和的淡入淡出（舊畫面留在底下，新畫面淡進來）；不左右推、不分方向（hank 11-29） |
+| `motion.duration-sheet` | `--motion-duration-sheet` | 380ms | 彈窗升起（跟換頁一樣的節奏） |
 | `motion.duration-loading` | `--motion-duration-loading` | 650ms | 送出類按鈕轉圈的時間 |
 | `motion.duration-toast` | `--motion-duration-toast` | 2600ms | 提示停留時間 |
-| `motion.easing-standard` | `--motion-easing-standard` | cubic-bezier(0.2, 0.8, 0.2, 1) | 換頁、彈窗 |
+| `motion.easing-standard` | `--motion-easing-standard` | cubic-bezier(0.2, 0.8, 0.2, 1) | 彈窗升起、卡片補位 |
+| `motion.easing-soft` | `--motion-easing-soft` | cubic-bezier(0.45, 0, 0.25, 1) | 換頁淡入淡出（慢進慢出，比較柔） |
 | `motion.press-scale` | `--motion-press-scale` | 0.97 | 按下去縮小到 97% |
 | `motion.press-brightness` | `--motion-press-brightness` | 0.94 | 按下去變暗到 94% |
 <!-- tokens:end -->

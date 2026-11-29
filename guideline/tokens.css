@@ -220,11 +220,12 @@
   /* ---- motion ---- */
   --motion-duration-press: 120ms; /* 按下去的回饋 */
   --motion-duration-fast: 200ms; /* 勾選、切換、數字跳動 */
-  --motion-duration-page: 260ms; /* 換頁滑動 */
-  --motion-duration-sheet: 320ms; /* 彈窗升起 */
+  --motion-duration-page: 380ms; /* 所有換頁統一：柔和的淡入淡出（舊畫面留在底下，新畫面淡進來）；不左右推、不分方向（hank 11-29） */
+  --motion-duration-sheet: 380ms; /* 彈窗升起（跟換頁一樣的節奏） */
   --motion-duration-loading: 650ms; /* 送出類按鈕轉圈的時間 */
   --motion-duration-toast: 2600ms; /* 提示停留時間 */
-  --motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1); /* 換頁、彈窗 */
+  --motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1); /* 彈窗升起、卡片補位 */
+  --motion-easing-soft: cubic-bezier(0.45, 0, 0.25, 1); /* 換頁淡入淡出（慢進慢出，比較柔） */
   --motion-press-scale: 0.97; /* 按下去縮小到 97% */
   --motion-press-brightness: 0.94; /* 按下去變暗到 94% */
 }

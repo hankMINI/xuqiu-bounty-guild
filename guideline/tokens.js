@@ -1013,15 +1013,15 @@ window.TOKENS = [
   "name": "motion.duration-page",
   "css": "--motion-duration-page",
   "type": "duration",
-  "value": "260ms",
-  "desc": "換頁滑動"
+  "value": "380ms",
+  "desc": "所有換頁統一：柔和的淡入淡出（舊畫面留在底下，新畫面淡進來）；不左右推、不分方向（hank 11-29）"
  },
  {
   "name": "motion.duration-sheet",
   "css": "--motion-duration-sheet",
   "type": "duration",
-  "value": "320ms",
-  "desc": "彈窗升起"
+  "value": "380ms",
+  "desc": "彈窗升起（跟換頁一樣的節奏）"
  },
  {
   "name": "motion.duration-loading",
@@ -1047,7 +1047,19 @@ window.TOKENS = [
    0.2,
    1
   ],
-  "desc": "換頁、彈窗"
+  "desc": "彈窗升起、卡片補位"
+ },
+ {
+  "name": "motion.easing-soft",
+  "css": "--motion-easing-soft",
+  "type": "cubicBezier",
+  "value": [
+   0.45,
+   0,
+   0.25,
+   1
+  ],
+  "desc": "換頁淡入淡出（慢進慢出，比較柔）"
  },
  {
   "name": "motion.press-scale",
