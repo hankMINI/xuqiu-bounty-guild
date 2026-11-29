@@ -65,7 +65,7 @@
 .tag-ink { background: var(--color-surface-dark); color: var(--color-text-inverse); }
 .tag-accent { background: var(--color-surface-accent); color: var(--color-text-on-accent); }
 .tag-danger { background: var(--color-surface-danger-subtle); color: var(--color-text-danger); }
-.tag-danger::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-status-danger); }
+.tag-danger::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-status-attention); } /* 提示的小圓點一律橘色，字維持紅（hank 11-29） */
 .tag-deadline { height: 30px; padding: 0 var(--space-4); background: var(--color-surface-accent); color: var(--color-text-on-accent); font: var(--type-callout); font-weight: var(--font-weight-medium); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
 
@@ -199,7 +199,7 @@
 .dot-attn { display: inline-flex; align-items: center; gap: var(--space-1-5); }
 .dot-attn::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-status-attention); }
 .dot-danger { display: inline-flex; align-items: center; gap: var(--space-1-5); }
-.dot-danger::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-status-danger); }
+.dot-danger::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-status-attention); } /* 今天到期、被退回：點用橘，字可以用紅 */
 .badge-dot { position: absolute; width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--color-status-attention); }
 
 /* ---------- 清單列（左邊綠色短條） ---------- */

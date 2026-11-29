@@ -1,6 +1,6 @@
 /* 由 _工具/更新架構圖.py 產生，不要手改。 */
 window.MAP = {
- "generated": "2026-11-29 18:36",
+ "generated": "2026-11-29 18:56",
  "proto": "index.html",
  "groups": [
   {
@@ -259,7 +259,7 @@ window.MAP = {
     {
      "id": "F-30",
      "name": "搜尋",
-     "status": "做好了（App 流程原型：首頁點搜尋到任務清單，可以打編號、名稱、技能）",
+     "status": "做好了（App 流程原型：首頁點搜尋到任務清單，可以打編號、名稱、技能、部門）",
      "kind": "做好了"
     },
     {
@@ -952,21 +952,21 @@ window.MAP = {
    "to": "detail",
    "from": "home",
    "i": 10,
-   "label": "大客戶 Demo 版型 交件・Leo（業務部） 今天 18:00"
+   "label": "課程頁面調整 回應退回・阿凱（研發）時間不夠 11/29 退回"
   },
   {
    "type": "go",
    "to": "detail",
    "from": "home",
    "i": 11,
-   "label": "招生頁表單精簡 去驗收・阿哲（設計處）交件了 明天"
+   "label": "大客戶 Demo 版型 交件・Leo（業務部） 今天 18:00"
   },
   {
    "type": "go",
    "to": "detail",
    "from": "home",
    "i": 12,
-   "label": "職涯博覽會活動頁 有人在等你・阿凱（研發） 已等 2 天"
+   "label": "招生頁表單精簡 去驗收・阿哲（設計處）交件了 明天"
   },
   {
    "type": "go",
@@ -1431,65 +1431,6 @@ window.MAP = {
    "to": "detail",
    "from": "list",
    "i": 7,
-   "label": "#1201・設計・Leo（客戶經理）發的 大客戶 Demo 版型 進行中 版型設"
-  },
-  {
-   "type": "toast",
-   "to": null,
-   "note": "已取消收藏 復原",
-   "from": "list",
-   "i": 8,
-   "label": "收藏"
-  },
-  {
-   "type": "go",
-   "to": "c-deliver",
-   "from": "list",
-   "i": 9,
-   "label": "去交件"
-  },
-  {
-   "type": "go",
-   "to": "detail",
-   "from": "list",
-   "i": 10,
-   "label": "#1196・設計・我發給阿哲（設計師） 招生頁表單精簡 輪到你驗收 表單 UX "
-  },
-  {
-   "type": "toast",
-   "to": null,
-   "note": "已收藏，在任務清單「收藏」分頁",
-   "from": "list",
-   "i": 11,
-   "label": "收藏"
-  },
-  {
-   "type": "go",
-   "to": "c-review",
-   "from": "list",
-   "i": 12,
-   "label": "去驗收"
-  },
-  {
-   "type": "go",
-   "to": "detail",
-   "from": "list",
-   "i": 13,
-   "label": "#1188・活動・小雯（PM）發的 職涯博覽會活動頁 進行中 活動頁 前端 文案"
-  },
-  {
-   "type": "toast",
-   "to": null,
-   "note": "已取消收藏 復原",
-   "from": "list",
-   "i": 14,
-   "label": "收藏"
-  },
-  {
-   "type": "go",
-   "to": "detail",
-   "from": "list",
-   "i": 15,
    "label": "#1179・開發・我發給阿凱（工程師） 課程頁面調整 被退回：時間不夠 頁面調整"
   },
   {
@@ -1497,15 +1438,74 @@ window.MAP = {
    "to": null,
    "note": "已收藏，在任務清單「收藏」分頁",
    "from": "list",
-   "i": 16,
+   "i": 8,
    "label": "收藏"
   },
   {
    "type": "go",
    "to": "c-backresp",
    "from": "list",
-   "i": 17,
+   "i": 9,
    "label": "回應退回"
+  },
+  {
+   "type": "go",
+   "to": "detail",
+   "from": "list",
+   "i": 10,
+   "label": "#1201・設計・Leo（客戶經理）發的 大客戶 Demo 版型 進行中 版型設"
+  },
+  {
+   "type": "toast",
+   "to": null,
+   "note": "已取消收藏 復原",
+   "from": "list",
+   "i": 11,
+   "label": "收藏"
+  },
+  {
+   "type": "go",
+   "to": "c-deliver",
+   "from": "list",
+   "i": 12,
+   "label": "去交件"
+  },
+  {
+   "type": "go",
+   "to": "detail",
+   "from": "list",
+   "i": 13,
+   "label": "#1196・設計・我發給阿哲（設計師） 招生頁表單精簡 輪到你驗收 表單 UX "
+  },
+  {
+   "type": "toast",
+   "to": null,
+   "note": "已收藏，在任務清單「收藏」分頁",
+   "from": "list",
+   "i": 14,
+   "label": "收藏"
+  },
+  {
+   "type": "go",
+   "to": "c-review",
+   "from": "list",
+   "i": 15,
+   "label": "去驗收"
+  },
+  {
+   "type": "go",
+   "to": "detail",
+   "from": "list",
+   "i": 16,
+   "label": "#1188・活動・小雯（PM）發的 職涯博覽會活動頁 進行中 活動頁 前端 文案"
+  },
+  {
+   "type": "toast",
+   "to": null,
+   "note": "已取消收藏 復原",
+   "from": "list",
+   "i": 17,
+   "label": "收藏"
   },
   {
    "type": "go",
@@ -2612,14 +2612,14 @@ window.MAP = {
    "to": null,
    "from": "swap",
    "i": 1,
-   "label": "H Hank（產品設計師） AI 建議 手上 2 個任務，做過招生頁"
+   "label": "阿哲（設計師） AI 建議 手上 1 個任務，做過招生頁表單"
   },
   {
    "type": "update",
    "to": null,
    "from": "swap",
    "i": 2,
-   "label": "阿哲（設計師） 手上 1 個任務，做過表單"
+   "label": "H Hank（產品設計師） 你自己：手上 2 個任務，做過招生頁"
   },
   {
    "type": "close",

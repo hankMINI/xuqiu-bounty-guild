@@ -40,7 +40,7 @@ window.TOKENS = [
   "css": "--color-base-danger",
   "type": "color",
   "value": "#E5484D",
-  "desc": "紅：被退回、今天到期、錯誤"
+  "desc": "紅：被退回、今天到期的字、錯誤（提示的小圓點不用紅，一律用橘，hank 11-29）"
  },
  {
   "name": "color.base.danger-50",
@@ -54,7 +54,7 @@ window.TOKENS = [
   "css": "--color-base-warning",
   "type": "color",
   "value": "#FF9100",
-  "desc": "橘：要注意的小圓點、鈴鐺紅點、難易度星星（Figma 原有 #FF9100、#FA8C1A、#FF7E05 三種，統一成 #FF9100）"
+  "desc": "橘：所有提示的小圓點（鈴鐺、未讀通知、要你處理的數字、今天到期、被退回、篩選中）、待修改、難易度星星（hank 11-29：提示的點都是橘色；Figma 原有 #FF9100、#FA8C1A、#FF7E05 三種，統一成 #FF9100）"
  },
  {
   "name": "color.base.purple",

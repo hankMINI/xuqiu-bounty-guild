@@ -35,6 +35,7 @@
 5. **能點的最小 44×44**（iOS 規範）。畫面上比較小的元件（書籤、上下箭頭）可點範圍要放大。
 6. **字**：中文 Noto Sans TC，數字 Roboto SemiBold，狀態列時間 Inter。字級只用下面「字級」那 17 種。
 7. **顏色要看得清楚**：次要文字用 #6A6A6A（對白底 5.4:1，符合 WCAG AA）；最淡的 #A1A1A1 只能用在提示文字、不能按的狀態，不能拿來寫重要內容。
+8. **提示的小圓點一律橘色 #FF9100**（`--color-status-attention`；hank 11-29：以設計圖為主）：鈴鐺、未讀通知、要你處理的數字、今天到期、被退回標籤、篩選中都用同一個橘點。紅 #E5484D 只用在字（被退回、錯誤訊息），不拿來做點。翻頁圓點、時間軸節點、日期下的件數點不算提示點。
 
 ---
 
@@ -87,7 +88,7 @@ class 名稱都在 `components.css`。「狀態」欄位是每個元件要做出
 | 一般 | `.tag-neutral`（#F6F6F6 底） | 狀態：進行中、待開工、等人接、已交件、開放認領 |
 | 墨黑 | `.tag-ink` | 需要的技能 |
 | 黃綠 | `.tag-accent` | 輪到你驗收、你是設計這一棒、Cody 待補 |
-| 紅 | `.tag-danger`（淡紅底＋紅點紅字） | 被退回：時間不夠 |
+| 紅 | `.tag-danger`（淡紅底＋橘點紅字；提示的點一律橘色） | 被退回：時間不夠 |
 | 期限 | `.tag-deadline`（高 30） | 新任務視窗上排的回覆期限 |
 - 高 22（任務卡）、`.tag-lg` 26（視窗、工作細節）；左右內距 10；膠囊；字 footnote 13。任務卡最多放 1 個狀態＋3 個技能。
 
@@ -114,7 +115,7 @@ class 名稱都在 `components.css`。「狀態」欄位是每個元件要做出
 - 尺寸：`.av-xs` 22（首頁卡片）、預設 26、`.av-md` 30（時間軸）、`.av-lg` 32（人選）。
 - 白邊 2px；沒有照片寫名字一個字（#EDEDE8 底）；還沒人負責 `.av-empty`（虛線）。
 - `.av-ring`：在等你回應的人，外面一圈綠 2px，**只有這個意思，不當裝飾**。
-- `.avs`：一組重疊 -8，最多 3 個，超過寫 +N。
+- `.avs`：一組重疊 -8，最多 3 個，超過寫 +N（`.avs .more`；原型的 `avs()` 會自動算，hank 11-29）。
 
 ### 底部導覽列（.nav）
 - 高 64、膠囊、墨黑；5 格：首頁、任務、＋發需求、行事曆、成果。
@@ -186,9 +187,9 @@ class 名稱都在 `components.css`。「狀態」欄位是每個元件要做出
 | `color.base.lime` | `--color-base-lime` | #C6F45A | 黃綠：輪到你、接受、發需求＋、本季點數、選取中的日期 |
 | `color.base.green` | `--color-base-green` | #84BD00 | 綠：小工具圖示、清單左邊短條、在等你的外圈（Figma 原有 #84BC00、#84BD00 兩種，統一成 #84BD00） |
 | `color.base.green-50` | `--color-base-green-50` | #F1F5E9 | 淡綠：小工具圖示圓底、這週期限的日期格 |
-| `color.base.danger` | `--color-base-danger` | #E5484D | 紅：被退回、今天到期、錯誤 |
+| `color.base.danger` | `--color-base-danger` | #E5484D | 紅：被退回、今天到期的字、錯誤（提示的小圓點不用紅，一律用橘，hank 11-29） |
 | `color.base.danger-50` | `--color-base-danger-50` | #FDECEC | 淡紅：被退回標籤的底 |
-| `color.base.warning` | `--color-base-warning` | #FF9100 | 橘：要注意的小圓點、鈴鐺紅點、難易度星星（Figma 原有 #FF9100、#FA8C1A、#FF7E05 三種，統一成 #FF9100） |
+| `color.base.warning` | `--color-base-warning` | #FF9100 | 橘：所有提示的小圓點（鈴鐺、未讀通知、要你處理的數字、今天到期、被退回、篩選中）、待修改、難易度星星（hank 11-29：提示的點都是橘色；Figma 原有 #FF9100、#FA8C1A、#FF7E05 三種，統一成 #FF9100） |
 | `color.base.purple` | `--color-base-purple` | #9B8AF0 | 紫：只用在登入頁的裝飾菱形 |
 | `color.gray.page` | `--color-gray-page` | #F2F2F2 | 頁面底 |
 | `color.gray.sunken` | `--color-gray-sunken` | #F6F6F6 | 卡片裡面的灰框：參與的人、人選列、狀態標籤、工具小標籤、AI 說明 |

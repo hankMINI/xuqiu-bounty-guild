@@ -7,9 +7,9 @@
   --color-base-lime: #C6F45A; /* 黃綠：輪到你、接受、發需求＋、本季點數、選取中的日期 */
   --color-base-green: #84BD00; /* 綠：小工具圖示、清單左邊短條、在等你的外圈（Figma 原有 #84BC00、#84BD00 兩種，統一成 #84BD00） */
   --color-base-green-50: #F1F5E9; /* 淡綠：小工具圖示圓底、這週期限的日期格 */
-  --color-base-danger: #E5484D; /* 紅：被退回、今天到期、錯誤 */
+  --color-base-danger: #E5484D; /* 紅：被退回、今天到期的字、錯誤（提示的小圓點不用紅，一律用橘，hank 11-29） */
   --color-base-danger-50: #FDECEC; /* 淡紅：被退回標籤的底 */
-  --color-base-warning: #FF9100; /* 橘：要注意的小圓點、鈴鐺紅點、難易度星星（Figma 原有 #FF9100、#FA8C1A、#FF7E05 三種，統一成 #FF9100） */
+  --color-base-warning: #FF9100; /* 橘：所有提示的小圓點（鈴鐺、未讀通知、要你處理的數字、今天到期、被退回、篩選中）、待修改、難易度星星（hank 11-29：提示的點都是橘色；Figma 原有 #FF9100、#FA8C1A、#FF7E05 三種，統一成 #FF9100） */
   --color-base-purple: #9B8AF0; /* 紫：只用在登入頁的裝飾菱形 */
   --color-gray-page: #F2F2F2; /* 頁面底 */
   --color-gray-sunken: #F6F6F6; /* 卡片裡面的灰框：參與的人、人選列、狀態標籤、工具小標籤、AI 說明 */

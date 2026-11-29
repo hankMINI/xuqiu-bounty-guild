@@ -209,7 +209,7 @@ input, textarea { font: inherit; color: inherit; }
 /* ---- 任務清單 ---- */
 .l-search { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
 .l-search .search-dark { flex: 1; }
-.l-search .icon-btn-dark .badge-dot { right: 9px; top: 9px; background: var(--color-base-lime); }
+.l-search .icon-btn-dark .badge-dot { right: 9px; top: 9px; }
 .dhead .tabs-dark { margin: var(--space-3-5) calc(-1 * var(--space-gutter)) 0; padding: 0 var(--space-gutter); }
 .f-chips { display: flex; gap: var(--space-1-5); flex-wrap: wrap; padding: var(--space-3) var(--space-gutter) 0; }
 .f-chips .chip { height: 28px; font: var(--type-footnote); background: var(--color-surface-card); }
@@ -303,7 +303,7 @@ input, textarea { font: inherit; color: inherit; }
 .nrow .k { font: var(--type-caption); color: var(--color-text-secondary); }
 .nrow .tx { font: var(--type-callout); margin-top: 2px; }
 .nrow.unread .tx { font-weight: 700; }
-.nrow.unread::before { content: ""; position: absolute; left: -10px; top: 30px; width: 6px; height: 6px; border-radius: 50%; background: var(--color-base-green); }
+.nrow.unread::before { content: ""; position: absolute; left: -10px; top: 30px; width: 6px; height: 6px; border-radius: 50%; background: var(--color-status-attention); } /* 提示的小圓點一律橘色（hank 11-29） */
 .nrow .time { font: var(--type-caption); color: var(--color-text-tertiary); white-space: nowrap; }
 .wrow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border-default); }
 .wrow:last-child { border-bottom: 0; }
@@ -607,7 +607,8 @@ const av = (k, cls = "") => {
   if (p.empty) return `<span class="av av-empty ${cls}" title="${p.n}">${ic("user")}</span>`;
   return `<span class="av ${cls} ${ring ? "av-ring" : ""}" title="${p.n}">${p.img ? `<img src="${p.img}" alt="${p.n}">` : p.letter}</span>`;
 };
-const avs = (list, cls = "") => `<span class="avs">${list.map(k => av(k, cls)).join("")}</span>`;
+const avs = (list, cls = "") => { const more = list.length - 3; // 最多疊 3 個，超過寫 +N（hank 11-29）
+  return `<span class="avs">${list.slice(0, 3).map(k => av(k, cls)).join("")}${more > 0 ? `<span class="more" title="還有 ${more} 人">+${more}</span>` : ""}</span>`; };
 
 /* ---------- 日期 ---------- */
 const TODAY = "2026-11-30";
@@ -637,13 +638,13 @@ const SEED_TASKS = [
   // 我接的
   {id:"1201", cat:"設計", title:"大客戶 Demo 版型", role:"recv", st:"進行中", from:"leo", people:["leo"], diff:3, skills:["版型設計","簡報"],
    due:{d:"2026-11-30", t:"18:00", label:"今天 18:00 交件"}, sent:"11/28", fav:true, action:"deliver",
-   turn:{order:1, k:"交件", note:"交件・Leo（業務部）", when:"今天 18:00", hot:true, people:["leo"]},
+   turn:{d:"2026-11-30", k:"交件", note:"交件・Leo（業務部）", when:"今天 18:00", hot:true, people:["leo"]},
    what:"給大客戶簡報用的 Demo 畫面 3 頁", crit:[[1,"首頁、方案比較、聯絡我們 3 頁"],[1,"用客戶的品牌色"],[0,"今天 18:00 前附 Figma 連結"]], why:"明天上午跟客戶簡報"},
-  {id:"1188", cat:"活動", title:"職涯博覽會活動頁", role:"recv", st:"進行中", from:"xiaowen", people:["xiaowen","akai*"], more:"+1", diff:4, skills:["活動頁","前端","文案","手機和桌機尺寸"],
+  {id:"1188", cat:"活動", title:"職涯博覽會活動頁", role:"recv", st:"進行中", from:"xiaowen", people:["xiaowen","akai*","amy"], diff:4, skills:["活動頁","前端","文案","手機和桌機尺寸"],
    due:{d:"2026-12-02", t:"18:00", label:"設計稿 12/2 交件"}, sent:"11/24", fav:true, mine:"你是設計這一棒",
    handoffLine:'行銷 ✓ ─ <b>設計（你）●</b> ─ 研發 ○ ─ 驗收 ○', calSub:"我接的・設計稿交件・小雯（人資市集・PM）",
    launch:[{d:"2026-12-11", title:"職涯博覽會報名開放", sub:"我參與的專案・主任務"}],
-   turn:{order:3, k:"有人在等你", note:"有人在等你・阿凱（研發）", when:"已等 2 天", people:["akai*","xiaowen"]},
+   turn:{d:"2026-12-02", k:"有人在等你", note:"有人在等你・阿凱（研發）", when:"已等 2 天", people:["akai*","xiaowen"]},
    footBtn:{label:"交件給下一棒：研發處", go:"deliver"}, partLine:"小雯（PM）、Amy（企劃）、你、阿凱（工程師）", partPeople:["xiaowen","amy","hank","akai"],
    handoff:[
      {st:"done", p:"xiaowen", who:"人資市集・小雯（PM）", what:"發需求", when:"11/24 10:00"},
@@ -683,12 +684,12 @@ const SEED_TASKS = [
   // 我發的
   {id:"1196", cat:"設計", title:"招生頁表單精簡", role:"sent", st:"等你驗收", from:"hank", to:"azhe", people:["azhe"], diff:2, skills:["表單","UX"],
    due:{d:"2026-12-01", t:"", label:"明天前驗收"}, sent:"11/24", action:"review",
-   turn:{order:2, k:"去驗收", note:"去驗收・阿哲（設計處）交件了", when:"明天", people:["azhe"]},
+   turn:{d:"2026-12-01", k:"去驗收", note:"去驗收・阿哲（設計處）交件了", when:"明天", people:["azhe"]},
    what:"報名表從 12 欄減到 6 欄", crit:[[1,"只留姓名、電話、Email、學校、科系、場次"],[1,"手機一頁看得完"],[1,"錯誤訊息寫在欄位下面"]], why:"表單太長，一半的人填到一半就走",
    links:[{icon:"link", t:"表單設計稿（Figma）", s:"阿哲・11/30 09:10"}]},
   {id:"1179", cat:"開發", title:"課程頁面調整", role:"sent", st:"被退回", from:"hank", to:"akai", people:["akai"], diff:0, skills:["頁面調整"],
    due:{d:"2026-11-29", t:"", label:"11/29 退回，等你回應"}, sent:"11/27", action:"backresp", backReason:"時間不夠",
-   turn:{order:4, k:"回應退回", note:"回應退回・阿凱（研發）時間不夠", when:"11/29 退回", people:["akai"]},
+   turn:{d:"2026-11-29", k:"回應退回", note:"回應退回・阿凱（研發）時間不夠", when:"11/29 退回", people:["akai"]},
    what:"課程頁加上課程大綱和講師介紹", crit:[[0,"大綱可以展開收合"],[0,"講師照片和介紹"],[0,"手機版排版正常"]], why:"客服常被問課程內容"},
   {id:"1205", cat:"設計", title:"結帳頁改版", role:"sent", st:"等人接", from:"hank", toText:"設計處、研發處", people:["none"], diff:0, skills:["改版","前端","UX"],
    due:{d:"2026-12-18", t:"", label:"12/18 上線"}, sent:"11/30", launch:[{d:"2026-12-18", title:"結帳頁改版上線", sub:"我發的・設計處、研發處"}],
@@ -718,7 +719,7 @@ const SEED_NOTIFS = [
   {id:"n5", icon:"star", kind:"驗收通過", text:"小芸（行銷・企劃）驗收「11 月電子報版頭」，+2 點", time:"11/27", unread:false, cody:"mine"}
 ];
 const CANDIDATES = {
-  "設計處": [{p:"hank", why:"手上 2 個任務，做過招生頁", ai:true}, {p:"azhe", why:"手上 1 個任務，做過表單"}],
+  "設計處": [{p:"azhe", why:"手上 1 個任務，做過招生頁表單", ai:true}, {p:"hank", why:"你自己：手上 2 個任務，做過招生頁"}],
   "研發處": [{p:"akai", why:"手上 1 個任務，做過報名系統", ai:true}, {p:"jie", why:"手上 3 個任務，做過會員中心"}],
   "行銷處": [{p:"mia", why:"手上 4 個任務，寫過年終活動文案", ai:true}, {p:"amy", why:"手上 2 個任務，寫過活動文案"}],
   "資料處": [{p:"an", why:"手上 1 個任務，做過報名數據追蹤", ai:true}],
@@ -726,7 +727,7 @@ const CANDIDATES = {
   "法務處": [{p:"lin", why:"手上 1 個任務，看過個資同意條款", ai:true}]
 };
 const DEPT_DUTY = {"設計處":"活動頁設計", "研發處":"報名表和確認信", "行銷處":"活動文案", "資料處":"報名數據追蹤", "客服處":"報名問題回覆", "法務處":"個資同意條款"};
-const SEED_DEPTS = [{n:"設計處", p:"hank"}, {n:"研發處", p:"akai"}, {n:"行銷處", p:"amy", swapped:true}];
+const SEED_DEPTS = [{n:"設計處", p:"azhe"}, {n:"研發處", p:"akai"}, {n:"行銷處", p:"amy", swapped:true}];
 const WIDGETS = {turn:"輪到你", sent:"我發出的需求", recv:"我接的需求", due:"這週期限"};
 const CODY = {
   room:{title:"專案會議室", code:"接受之後的第一頁，原本的 A5", items:["成員：這個案子的所有人（人帶職務）","主任務單：發起人定稿，底下有各部門的子任務","聊天","「開會」：用公司原本的視訊工具，開會前告知錄音；AI 整理會議記錄和子任務草稿","各部門主管在這裡定難易度、派工"], spec:"細節規格 › 專案會議室、主任務單"},
@@ -738,7 +739,7 @@ const CODY = {
 };
 
 /* ---------- 狀態：讀檔、存檔、重設 ---------- */
-const KEY = "xuqiu-flow-v3";
+const KEY = "xuqiu-flow-v4"; // 11-29 示範資料改過（輪到你期限、推薦阿哲），換新位置讓大家打開就是新資料
 const clone = o => JSON.parse(JSON.stringify(o));
 function seed() {
   return { tasks: clone(SEED_TASKS), notifs: clone(SEED_NOTIFS), widgets: Object.keys(WIDGETS).map(k => ({k, on: true})),
@@ -778,7 +779,7 @@ const counts = () => {
   return { sent: {total: sent.length, 等人接: c("等人接"), 進行中: c("進行中"), 等你驗收: c("等你驗收"), 被退回: c("被退回")},
            recv: {total: recv.length, 待開工: r("待開工"), 進行中: r("進行中"), 等上一棒: r("等上一棒"), 已交件: r("已交件")} };
 };
-const turns = () => S.tasks.filter(t => t.turn && ["recv","sent"].includes(t.role)).sort((a, b) => a.turn.order - b.turn.order);
+const turns = () => S.tasks.filter(t => t.turn && ["recv","sent"].includes(t.role)).sort((a, b) => a.turn.d.localeCompare(b.turn.d)); // 輪到你照期限排，最早的在前（hank 11-29）
 function num(key, v) { // 數字變了加跳動
   const changed = key in U.prevNums && U.prevNums[key] !== v; U.prevNums[key] = v;
   return `<span class="num ${changed ? "bump" : ""}">${v}</span>`;
@@ -914,7 +915,7 @@ function rHome() {
     <div class="h-glow"></div>
     <div class="h-top">
       <div class="h-hi">早安，Hank</div>
-      <div class="h-sum">${n ? `今天有<b>${n}</b>新任務等你回覆` : "新任務都回覆完了"}</div>
+      <div class="h-sum">${n ? `今天有<b>${n}</b>件新任務等你回覆` : "新任務都回覆完了"}</div>
     </div>
     <div class="stack n${Math.min(n, 3)}"><div class="bk bk1" data-act="heronext" role="button" aria-label="下一張"></div><div class="bk bk2" data-act="heronext" role="button" aria-label="下一張"></div>${hero}${tag}</div>
     ${n > 1 ? `<div class="h-dots" role="tablist" aria-label="待接受的任務">${p.map((x, i) => `<button class="${i === U.heroIdx ? "is-on" : ""}" data-herogo="${i}" role="tab" aria-selected="${i === U.heroIdx}" aria-label="第 ${i + 1} 件：${x.title}"><i></i></button>`).join("")}</div>` : ""}
@@ -986,11 +987,11 @@ const inTab = (t, tab) => ({all: ["recv","sent"].includes(t.role) && (t.role !==
 const matchSt = (t, sts) => !sts.length || sts.some(s => s === "輪到你" ? !!t.turn : t.st === s);
 const matchDue = (t, due) => !due || (due === "today" ? t.due.d === TODAY : due === "week" ? t.due.d >= TODAY && t.due.d <= addD(monday(TODAY), 6) : t.due.d > addD(monday(TODAY), 6));
 function listRows(tab, q, f) {
-  q = (q || "").trim().toLowerCase();
+  q = (q || "").trim().toLowerCase().replace(/處$/, ""); // 「行銷處」也找得到寫「行銷」的
   return S.tasks.filter(t => inTab(t, tab))
     .filter(t => !f.cat.length || f.cat.includes(t.cat)).filter(t => matchSt(t, f.st)).filter(t => matchDue(t, f.due))
-    .filter(t => !q || [t.id, "#" + t.id, t.title, t.cat, P[t.from].n, t.to ? P[t.to].n : "", t.toText || "", ...t.skills].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => (a.turn ? a.turn.order : 9) - (b.turn ? b.turn.order : 9) || a.due.d.localeCompare(b.due.d));
+    .filter(t => !q || [t.id, "#" + t.id, t.title, t.cat, P[t.from].n, P[t.from].dept, t.to ? P[t.to].n + " " + P[t.to].dept : "", t.toText || "", ...t.people.map(k => P[k.replace("*", "")].dept), ...t.skills].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (a.turn ? 0 : 1) - (b.turn ? 0 : 1) || (a.turn && b.turn ? a.turn.d.localeCompare(b.turn.d) : 0) || a.due.d.localeCompare(b.due.d));
 }
 const metaOf = t => t.role === "sent" ? `#${t.id}・${t.cat}・我發給${t.to ? short(t.to) : t.toText}` : `#${t.id}・${t.cat}・${short(t.from)}發的${t.role === "open" ? "・開放認領" : ""}`;
 function statusTag(t) {
@@ -1008,7 +1009,7 @@ function card(t) {
     <div class="tags">${statusTag(t)}${t.skills.slice(0, 3).map(s => `<span class="tag tag-ink">${s}</span>`).join("")}</div>
     <div class="diff">${t.diff ? `難易度 ${stars(t.diff)}` : t.est ? `預估難易度 ${stars(t.est)}` : "難易度待定（開工會議後由主管定）"}</div>
     ${t.handoffLine ? `<div class="handoff">${ic("users")}${t.handoffLine}</div>` : ""}
-    <div class="tc-foot"><span class="due"><span class="${t.due.d === TODAY && t.role === "recv" ? "dot-danger" : ""}">${ic("clock")}</span>${t.due.label || mdw(t.due.d) + " 交件"}</span>${avs(t.people)}${t.more ? `<span class="t-caption text-2">${t.more}</span>` : ""}${t.action ? `<button class="btn btn-sm btn-primary" data-taskact="${t.id}">${ACT[t.action]}</button>` : ""}</div></div>`;
+    <div class="tc-foot"><span class="due"><span class="${t.due.d === TODAY && t.role === "recv" ? "dot-danger" : ""}">${ic("clock")}</span>${t.due.label || mdw(t.due.d) + " 交件"}</span>${avs(t.people)}${t.action ? `<button class="btn btn-sm btn-primary" data-taskact="${t.id}">${ACT[t.action]}</button>` : ""}</div></div>`;
 }
 function rList(o) {
   if (o.tab) U.tab = o.tab;
