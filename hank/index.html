@@ -63,8 +63,8 @@ input, textarea { font: inherit; color: inherit; }
 .navwrap { position: absolute; left: 8px; right: 8px; bottom: var(--bot); z-index: 25; }
 .pad-nav { height: 120px; }
 .toastwrap { position: absolute; left: 16px; right: 16px; bottom: 104px; display: flex; justify-content: center; z-index: 80; pointer-events: none; }
-.toast { opacity: 0; transform: translateY(16px); transition: opacity var(--motion-duration-fast), transform var(--motion-duration-fast); max-width: 343px; pointer-events: auto; }
-.toast.on { opacity: 1; transform: none; }
+.toast { opacity: 0; transform: translateY(16px); transition: opacity var(--motion-duration-fast), transform var(--motion-duration-fast); max-width: 343px; pointer-events: none; } /* 藏起來時點不到，不然會蓋住底下的按鈕（11-29 登入箭頭按不下去就是它） */
+.toast.on { opacity: 1; transform: none; pointer-events: auto; }
 
 /* ---- 深色頁首 ---- */
 .dhead { padding: calc(var(--top) + 6px) var(--space-gutter) 18px; }
