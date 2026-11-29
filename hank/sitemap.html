@@ -116,6 +116,12 @@ footer { padding: var(--space-8) 0 var(--space-10); }
   .thumb { width: 112px; height: 243px; border-radius: 14px; }
   .thumb iframe { transform: scale(.2987); }
   .links .lbl { width: 100%; }
+  /* 手機：篩選列只佔一行，左右滑 */
+  .bar { padding: var(--space-2) 0; }
+  .bar .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .bar .wrap::-webkit-scrollbar { display: none; }
+  .bar .chip, .switch-row { flex: none; }
+  .bar .sp { display: none; }
 }
 </style>
 </head>
