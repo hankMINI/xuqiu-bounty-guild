@@ -2,6 +2,11 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>
+/* hank 12-01：主要版本改成 3D 辦公室版。直接打開這個網址會跳過去；
+   架構圖裡的縮圖（嵌在頁面裡）不跳，網址後面加 ?app 也不跳（要看手機版原型時用） */
+if (window.top === window.self && !/[?&](app|capture)/.test(location.search)) location.replace("../office/");
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
