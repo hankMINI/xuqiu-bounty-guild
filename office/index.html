@@ -15,7 +15,17 @@ if (location.hash.includes("figmacapture")) { document.documentElement.classList
 html.cap, html.cap body { height: auto; overflow: visible; }
 html.cap .panel { position: absolute; bottom: auto; min-height: calc(100vh - 186px); }
 html.cap .panel .pb { overflow: visible; flex: none; }
-html.cap .toasts, html.cap .rv-fab, html.cap .rv-ui { display: none !important; }</style><!-- 12-03 桌機規範：字級、間距、圓角都從這裡拿 -->
+html.cap .toasts, html.cap .rv-fab, html.cap .rv-ui { display: none !important; }/* 12-04 第 4 段：左上本季點數、點數飛進來、成果球網 */
+.rail > button.ptschip { order: 1; flex: none; width: auto; max-width: none; height: 36px; padding: 0 var(--d-sp-3); border-radius: var(--d-r-pill); background: var(--d-accent-soft) !important; color: var(--d-accent-ink); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); font-weight: 600; display: inline-flex; align-items: center; gap: var(--d-sp-1); white-space: nowrap; }
+.rail > button.ptschip b { font: 800 var(--d-fs-title-s) var(--display); color: var(--d-ink); }
+.rail > button.ptschip.on { background: var(--d-accent-soft) !important; color: var(--d-accent-ink); }
+.rail > button.ptschip.bump { animation: ptsbump .6s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 0 0 4px rgba(224,160,80,.35); }
+@keyframes ptsbump { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.ptsfly { position: fixed; z-index: 90; left: 0; top: 0; pointer-events: none; font: 900 var(--d-fs-title-l) var(--display); color: var(--d-ink); background: var(--d-accent); padding: var(--d-sp-1) var(--d-sp-4); border-radius: var(--d-r-pill); box-shadow: 0 10px 30px rgba(181,100,0,.35); white-space: nowrap; transition: transform .9s cubic-bezier(.55,0,.35,1), opacity .25s; }
+.goal3d { position: fixed; transform: translate(-50%, -100%); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); font-weight: 600; color: var(--d-ink); background: rgba(255,255,255,.85); padding: 2px var(--d-sp-3); border-radius: var(--d-r-pill); pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.goal3d b { color: var(--d-accent-ink); margin-left: var(--d-sp-1); }
+body.login .goal3d { opacity: 0; }
+</style><!-- 12-03 桌機規範：字級、間距、圓角都從這裡拿 -->
 <style>
 /* ======================================================================
    需球・辦公室版（桌機）2026-12-01
@@ -343,7 +353,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .dayl { background: var(--card); border-radius: var(--d-r-card); padding: var(--d-sp-4); overflow-y: auto; display: grid; gap: var(--d-sp-2); align-content: start; }
 
 /* ---- 登入（桌機版：左邊登入、右邊是辦公室） ---- */
-.login { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: minmax(460px, 40%) 1fr; pointer-events: none; transition: opacity .6s; }
+.login { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: minmax(460px, 560px) 1fr; pointer-events: none; transition: opacity .6s; }
 .login .side { background: var(--ink); color: #fff; padding: 56px 64px; display: flex; flex-direction: column; pointer-events: auto; position: relative; overflow: hidden; transition: transform .7s cubic-bezier(.6,0,.2,1); }
 .login .side::after { content: ""; position: absolute; right: -120px; bottom: -120px; width: 360px; height: 360px; border-radius: 50%; background: var(--lime); opacity: .1; }
 .login .brand { display: flex; align-items: center; gap: var(--d-sp-3); font-size: var(--d-fs-caption); letter-spacing: .18em; color: var(--t2); font-weight: 700; }
@@ -621,6 +631,9 @@ body:has(#panel:not(.closed)) .rail { border-radius: var(--d-r-panel) var(--d-r-
 .kicktag i { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(224,160,80,.35); }
 .kicktag span { font-weight: 500; color: var(--lime); }
 .kicktag.land { opacity: 0; transition-delay: 1.6s; }
+.act3d { position: absolute; transform: translate(-50%, -100%); background: rgba(255,255,255,.92); color: var(--t2); font-size: var(--d-fs-caption); line-height: 1; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.12); pointer-events: none; }
+.act3d.bang { background: var(--d-accent); color: var(--d-ink); font-weight: 900; font-size: 18px; padding: 4px 11px; }
+#pins.far .act3d:not(.bang) { display: none !important; }
 
 /* ======================================================================
    2026-12-03 hank：介面主色只用黑、灰、白（辦公室以外）
@@ -791,7 +804,7 @@ body.noglass .dk, body.noglass .trow { background: var(--card); }
 .trow .foot .ho { flex-basis: 100%; order: 9; white-space: normal; }   /* 接力進度自己一排 */
 
 /* ======================================================================
-   2026-12-03 hank：輔色咖啡黃（照 參考圖）——只用在「提醒」和「進度」
+   2026-12-03 hank：輔色咖啡黃（照 Movara 參考圖）——只用在「提醒」和「進度」
    數值：guideline-辦公室版 --d-accent #E0A050（填色）、--d-accent-ink #9A5B12（寫成字）
    辦公室的球、你房間的框、推薦色、名牌、圖例也一起換成咖啡黃（整頁只有一種暖色）
    ====================================================================== */
@@ -837,6 +850,62 @@ body:not([data-lv="boss"]).not-hank .rail [data-rail="map"] { display: none; }
 .mg-up { flex-wrap: wrap; } .mg-up .m { flex: 1 1 100%; } .mg-up .acts { display: flex; gap: var(--d-sp-2); flex-wrap: wrap; }
 .login h1 { margin-top: var(--d-sp-8); }
 .c-hbar { grid-template-columns: 96px 1fr 40px; }
+
+/* ======================================================================
+   2026-12-03 hank Figma 1702-59 規範（統一全部頁面）
+   - 深色改暖深咖啡 #1B1207（選中、首頁大卡、主要按鈕）；咖啡色 #B56400 當「主要動作」實心按鈕（接球）
+   - 面板、選單實心白；卡片淺灰 #F2F2F2（不再毛玻璃）
+   - 期限標籤純黑白字；「＋」發需求只有圖示；任務列左邊改短條；這週期限日期都是白卡（今天不反黑）
+   ====================================================================== */
+:root { --ink: #1B1207; --d-ink: #1B1207; --color-base-ink: #1B1207; --d-brand: #B56400; --card: #F2F2F2; --card2: #EAEAE7; --d-fill: #F2F2F2; }
+/* 12-04 hank：卡片維持毛玻璃（面板、選單半透明白＋模糊；面板裡的卡片半透明）——Figma 的顏色照套，材質不改成實心 */
+.dk, .trow, .hero.empty, .cv-mini, .cv-sum div, .cv-ev, .cv-strip button { background: var(--glass-in); box-shadow: inset 0 1px 0 rgba(255,255,255,.85); border-color: var(--glass-edge); }
+.trow:hover, .trow.hl, .cv-ev:hover { background: #fff; box-shadow: 0 0 0 1px var(--line), var(--d-shadow-card); }
+.search-bar, .field, .chip, .btn-s { background: rgba(255,255,255,.72); }
+/* 主要動作：咖啡色實心 */
+.btn-p { background: var(--d-ink); color: #fff; }
+.hero .acts .btn-ink, .hero .acts .btn-p { background: var(--d-brand); color: #fff; } .hero .acts .btn-ink:hover { background: #9E5700; }
+.hero .acts .btn-s { background: #fff; color: var(--d-ink); }
+[data-act="accept"].btn-p, [data-act="claim"].btn-p { background: var(--d-brand); color: #fff; } [data-act="accept"].btn-p:hover, [data-act="claim"].btn-p:hover { background: #9E5700; }   /* 接球＝咖啡色，全站一致 */
+.hero .due, .deadline { background: #000; color: #fff; box-shadow: none; }
+/* 「＋」發需求：只有圖示 */
+.rail > button.add { background: transparent; box-shadow: none; color: var(--d-ink); } .rail > button.add:hover { background: var(--card); }
+.rail > button.add.on { background: var(--d-ink); color: #fff; }
+/* 任務列左邊短條 */
+.row .bar { align-self: center; height: 16px; width: 4px; border-radius: 2px; }
+/* 這週期限：白卡、今天不反黑 */
+.wk5 button, .wk5 .today { background: #fff; color: var(--d-ink); box-shadow: none; } .wk5 .today .wd { opacity: 1; color: var(--t2); }
+.wk5 .today .dots i, .wk5 .dots i { background: var(--d-ink); }
+/* logo（SVG） */
+.rail .logo, .login .brand i { background: transparent !important; padding: 0; }
+.rail .logo svg, .login .brand i svg { width: 40px; height: 40px; display: block; }
+
+/* 12-04 hank：字再大一點、上下距離多一點（數值在 guideline-辦公室版 tokens） */
+#panel, .dialog, .modal { line-height: 1.6; }
+.row .m1, .trow b, .ev b { line-height: 1.5; } .row .m2, .trow .meta, .trow .foot, .fine, .muted { line-height: 1.6; }
+.row .m { display: grid; gap: var(--d-sp-1); }
+/* 12-04 hank：小工具卡裡的列表——拿掉左邊黑短條，改成淺淺的橫向虛線分隔（標題和列表之間、每列之間） */
+.dk .rows .row .bar { display: none; }
+.dk .w-top + .rows, .dk .w-top + * .rows { border-top: 1px dashed rgba(27,18,7,.16); margin-top: var(--d-sp-3); padding-top: var(--d-sp-1); }
+.dk .rows .row { border-radius: var(--d-r-control); padding: var(--d-sp-3) var(--d-sp-2); }
+.dk .rows .row + .row { border-top: 1px dashed rgba(27,18,7,.16); border-radius: 0; }
+.dk .rows .row:hover { border-radius: var(--d-r-control); }
+/* 12-04 第 5 段：街景、白天晚上、天氣 */
+body { transition: background .8s; }
+body.dusk { background: radial-gradient(42% 38% at 96% 104%, rgba(224,160,80,.45), transparent 70%), linear-gradient(#E6D8C8, #EDE6DD); }
+body.rainy:not(.night) { background: radial-gradient(42% 38% at 96% 104%, rgba(224,160,80,.22), transparent 70%), linear-gradient(#D6D9DC, #E3E4E4); }
+body.night { background: radial-gradient(42% 38% at 96% 104%, rgba(224,160,80,.22), transparent 70%), linear-gradient(#181C28, #252A3A); --glass: rgba(255,255,255,.88); --glass-in: rgba(255,255,255,.66); }
+body.night .goal3d, body.night .legend { background: rgba(255,255,255,.9); }
+.wx { position: fixed; top: 32px; height: 44px; z-index: 6; display: inline-flex; align-items: center; gap: var(--d-sp-2); padding: 0 var(--d-sp-4); border-radius: var(--d-r-pill); background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 10px 30px rgba(0,0,0,.08); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-ink); white-space: nowrap; }
+.wx:hover { background: #fff; }
+.wx svg { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wx b { font-weight: 700; } .wx .demo { color: var(--d-accent-ink); font-weight: 600; }
+.wx-menu { position: fixed; top: 84px; z-index: 7; min-width: 220px; padding: var(--d-sp-2); border-radius: var(--d-r-card); background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: var(--d-shadow-panel); display: grid; gap: 2px; }
+.wx-menu[hidden] { display: none; }
+.wx-menu .h { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-3); padding: var(--d-sp-1) var(--d-sp-3); }
+.wx-menu button { text-align: left; min-height: 40px; padding: 0 var(--d-sp-3); border-radius: var(--d-r-control); font-size: var(--d-fs-caption); color: var(--d-ink); }
+.wx-menu button:hover { background: var(--d-fill); } .wx-menu button.on { background: var(--d-ink); color: #fff; }
+body.login .wx, body.login .wx-menu, body.cine .wx, body.cine .wx-menu { opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body class="login">
@@ -849,7 +918,7 @@ body:not([data-lv="boss"]).not-hank .rail [data-rail="map"] { display: none; }
 </section>
 
 <nav class="rail" aria-label="功能表">
-  <div class="logo" aria-hidden="true">需</div>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="25" r="10" fill="#1B1207"/><path d="M24 14 Q29 6 37 6" fill="none" stroke="#B56400" stroke-width="3.2" stroke-linecap="round"/></svg></div><!-- 12-03 logo 方案 A（03-成品/logo/） -->
   <button data-rail="home" aria-label="首頁"><svg class="i" data-i="home"></svg><span class="tipr">首頁</span></button>
   <button data-rail="list" aria-label="任務"><svg class="i" data-i="clipboard"></svg><span class="tipr">任務</span></button>
   <button data-rail="new" class="add" aria-label="發需求"><svg class="i" data-i="plus"></svg><span class="tipr">發需求</span></button>
@@ -868,12 +937,12 @@ body:not([data-lv="boss"]).not-hank .rail [data-rail="map"] { display: none; }
 <button class="skipb" id="skip">略過動畫</button>
 <button class="fab" id="overview"><svg class="i" data-i="eye"></svg>看全景</button>
 <div class="legend" aria-label="圖例">
-  <b>球的顏色</b>
-  <span><i style="background:var(--color-base-lime);box-shadow:inset 0 0 0 1.5px var(--color-base-ink)"></i>輪到你</span>
-  <span><i style="background:var(--color-base-ink);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--color-base-green)"></i>別人在做（綠圈＝做到哪）</span>
-  <span><i style="background:var(--color-gray-500)"></i>完成</span>
-  <span><i style="background:var(--color-base-warning);width:8px;height:8px;margin:0 var(--d-sp-1)"></i>今天要處理</span>
-  <b style="margin-top:var(--d-sp-1)">球的大小、光圈、旗子</b><span><i style="width:18px;height:18px;background:var(--color-base-ink)"></i>越大＝懸賞越高</span><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-accent)"></i>咖啡黃光圈＝8 小時內到期</span><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-red)"></i>紅光圈＝過期</span><span><i style="width:3px;height:16px;border-radius:0;background:var(--color-base-ink);margin:0 6px"></i>小黑旗＝重點案</span>
+  <b>球的顏色＝懸賞多少（自動）</b>
+  <span><i style="background:#EDE6DA;box-shadow:inset 0 0 0 1.5px #1B1207;width:11px;height:11px;margin:0 1.5px"></i>小幫忙・15 點以下</span>
+  <span><i style="background:#B56400;width:13px;height:13px;margin:0 .5px"></i>一般・16–35 點</span>
+  <span><i style="background:#E2582B"></i>大需求・36–70 點</span>
+  <span><i style="background:#1B1207;box-shadow:0 0 6px 2px rgba(224,160,80,.8)"></i>重點案・71 點以上或老闆標的</span>
+  <b style="margin-top:var(--d-sp-1)">球周圍</b><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-accent)"></i>呼吸光圈＝輪到你</span><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-accent),0 0 0 4px #fff,0 0 0 5.5px var(--d-accent)"></i>外圈閃咖啡黃＝8 小時內到期</span><span><i style="background:transparent;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--d-red)"></i>外圈紅＝過期</span><span><i style="width:3px;height:16px;border-radius:0;background:var(--color-base-ink);margin:0 6px"></i>小黑旗＝老闆標的重點案</span><span><i style="background:#9A9A96;opacity:.45"></i>半透明＝完成</span>
   <details class="lg-ops"><summary>操作說明</summary><span>左鍵拖曳：轉動（繞中間的圓點）</span><span>空白鍵＋拖曳（或右鍵）：移動，圓點跟著移</span><span>滾輪：拉近拉遠</span><span>點房間：拉近，圓點移到那間</span></details>
 </div>
 
@@ -1102,8 +1171,93 @@ const CODY = {
   mine:{title:"我的成果", code:"資料來自 Cody B3–B5", items:["本季點數（驗收通過才入帳，點數＝難易度）","每月完成、準時、一次通過","幫過的單位、需求從哪裡來","評語、半年互評準備（選 3 位以上，複製名單）"], spec:"細節規格 › 我的成果、規則表 › 點數規則"}
 };
 
+
+/* ======================================================================
+   12-04 第 1 段：每個人自己的角度（hank：行銷的人登入就看到行銷的案件；老闆看到的視角更不一樣）
+   - 每個帳號一本自己的案件簿 S.books[帳號]，格式跟 Hank 那本一樣 → 接球、回踢、出題、交件、Cody 的頁面每個員工都能用
+   - 案件只寫一次「誰出題 from、誰在做 to、到哪一步 st」，程式產生兩邊各自看到的樣子（viewTask）
+   - 主管、老闆、辦公室裡的球：看全工作室合起來的那一份（worldTasks）
+   - st（世界的說法）：待接受／等人接／待開工／進行中／已交件／被退回／已往上送／已完成
+   ====================================================================== */
+const NEW_SPECS = [
+  {id:"1301", cat:"文案", title:"客戶提案簡報文案", from:"kiki", to:"xiaoyun", st:"進行中", pts:30, due:"2026-12-03", what:"年度提案 12 頁的簡報文案", crit:["每頁一句標題＋三點","語氣正式","12/3 前交"], why:"12/4 要跟客戶提案", done:1},
+  {id:"1302", cat:"品牌", title:"客戶 Logo 提案三款", from:"kiki", to:"yu", st:"待接受", pts:40, due:"2026-12-09", reply:{d:"2026-12-01", t:"12:00"}, what:"新客戶的 Logo 三款方向", crit:["三款不同方向","附應用示意","12/9 前交"], why:"客戶下週要選"},
+  {id:"1303", cat:"開發", title:"報名系統串接", from:"xiaowen", to:"jie", st:"進行中", pts:50, due:"2026-12-09", what:"職涯博覽會報名表串接後台", crit:["送出存到後台","寄確認信","錯誤時提示","12/9 前上線"], why:"博覽會 12/11 開放報名", done:2},
+  {id:"1304", cat:"動態", title:"網站載入動畫", from:"jie", to:"an", st:"已交件", pts:20, due:"2026-12-01", what:"官網載入時的小動畫", crit:["2 秒內播完","交 Lottie 檔"], why:"載入太久，先給畫面"},
+  {id:"1305", cat:"動態", title:"年終活動短影片 15 秒", from:"mia", to:"an", st:"待接受", pts:60, due:"2026-12-10", reply:{d:"2026-11-30", t:"18:00"}, what:"年終活動社群短影片 15 秒", crit:["直式 9:16","前 3 秒有重點","12/10 前交"], why:"12/12 活動開跑要上社群"},
+  {id:"1306", cat:"品牌", title:"影片片頭 Logo 動態", from:"an", to:"yu", st:"被退回", pts:30, due:"2026-12-05", backReason:"時間不夠", what:"片頭 3 秒的 Logo 動態稿", crit:["交 AI 原始檔","色票照品牌手冊"], why:"年終影片要用"},
+  {id:"1307", cat:"文案", title:"品牌手冊文案校對", from:"yu", to:null, openTo:["文案企劃組"], st:"等人接", pts:10, due:"2026-12-08", what:"品牌手冊 24 頁的文字校對", crit:["錯字和標點","用語一致"], why:"月底要送印"},
+  {id:"1308", cat:"設計", title:"報帳流程說明圖", from:"nana", to:"azhe", st:"待開工", pts:20, due:"2026-12-07", what:"報帳流程一張圖看懂", crit:["5 個步驟","附表單位置"], why:"新人常問怎麼報帳"},
+  {id:"1309", cat:"文案", title:"社群貼文 5 則", from:"xiaoyun", to:"mia", st:"進行中", pts:20, due:"2026-12-04", what:"年終活動預熱貼文 5 則", crit:["每則 100 字內","附 hashtag","12/4 前交"], why:"活動前一週要開始預熱", done:2},
+  {id:"1310", cat:"開發", title:"設計元件轉成程式", from:"azhe", to:"jie", st:"進行中", pts:40, due:"2026-12-08", what:"按鈕、輸入框、卡片三種元件做成程式", crit:["三種狀態都要有","手機桌機都能用","12/8 前交"], why:"新專案都要用同一套", done:1},
+  {id:"1311", cat:"行政", title:"專案請款單整理", from:"grace", to:"nana", st:"已交件", pts:10, due:"2026-12-01", what:"11 月專案請款單整理成表", crit:["依客戶分類","附發票號碼"], why:"月初要請款"},
+  {id:"1312", cat:"業務", title:"印刷廠報價比較", from:"joy", to:"kiki", st:"進行中", pts:10, due:"2026-12-03", what:"三家印刷廠報價比較", crit:["同一個規格比價","附交期"], why:"品牌手冊要送印", done:1},
+  {id:"1313", cat:"品牌", title:"年終活動 KV 延伸 5 尺寸", from:"amy", to:"yu", st:"待接受", pts:30, due:"2026-12-06", reply:{d:"2026-12-01", t:"18:00"}, what:"年終活動主視覺延伸成 5 種尺寸", crit:["官網、IG、LINE、海報、看板","12/6 前交"], why:"各通路要同時上"},
+  {id:"1314", cat:"動態", title:"專案時程表動態版", from:"xiaowen", to:null, openTo:["動態影像組","UI/UX 組"], st:"等人接", pts:20, due:"2026-12-11", what:"專案時程表做成動態說明", crit:["1 分鐘內","重點節點有動畫"], why:"給客戶看進度"},
+  {id:"1315", cat:"行政", title:"合約範本更新確認", from:"lin", to:"xiaowen", st:"進行中", pts:10, due:"2026-12-02", what:"新版合約範本請專案端確認", crit:["付款條件","交付時程","12/2 前回"], why:"12 月新案要用新版合約"},
+  {id:"1316", cat:"業務", title:"大客戶年度提案", key:true, from:"leo", to:"xiaowen", st:"進行中", pts:80, due:"2026-12-12", what:"大客戶明年度合作提案（跨四組）", crit:["提案簡報","報價","時程規劃","案例整理"], why:"年度最大的案子", done:1}
+];
+const roomOfK = k => { const d = (P[String(k || "").replace("*", "")] || {}).dept; return d || null; };
+function canonOf(t, owner) {   // 某人簿子裡的一件 → 世界的一件
+  const now = ((t.handoff || []).find(h => h.st === "now") || {}).p, hold = now ? now.replace("*", "") : null;
+  const base = {id: t.id, t, owner};
+  if (t.role === "pending") return {...base, from: t.from, to: owner, hold: owner, st: "待接受"};
+  if (t.role === "open") return {...base, from: t.from, to: null, hold: null, st: "等人接"};
+  if (t.role === "gone") return {...base, from: t.from, to: owner, hold: null, st: "被退回"};
+  if (t.role === "recv") { const st = t.st === "等上一棒" ? "進行中" : t.st; return {...base, from: t.from, to: owner, hold: st === "已交件" ? (hold || t.from) : (hold || owner), st}; }
+  if (t.role === "sent") { const st = t.st === "等人接" && t.to ? "待接受" : ({等人接: "等人接", 進行中: "進行中", 等你驗收: "已交件", 被退回: "被退回"})[t.st] || t.st;
+    return {...base, from: owner, to: t.to || null, hold: st === "已交件" ? owner : (t.to || null), st}; }
+  return null;
+}
+function specFromHank(t) {   // Hank 簿子裡的一件 → 可以給其他人產生畫面的規格
+  const c = canonOf(t, "hank"); if (!c) return null;
+  return {id: t.id, cat: t.cat, title: t.title, from: c.from, to: c.to, st: c.st, key: t.key, pts: t.points || (t.diff || t.est || 2) * 10,
+    due: t.due && t.due.d, reply: t.reply, what: t.what, crit: (t.crit || []).map(x => x[1]), done: (t.crit || []).filter(x => x[0]).length, why: t.why, backReason: t.backReason,
+    openTo: t.role === "open" ? ["UI/UX 組"] : t.toText ? t.toText.split("、") : null, sent: t.sent};
+}
+function viewTask(c, me) {   // 世界的一件 → me 看到的樣子（跟 Hank 簿子同格式）
+  const isFrom = c.from === me, isTo = c.to === me, myRoom = roomOfK(me);
+  const crit = (c.crit || []).map((x, i) => [i < (c.done || 0) ? 1 : 0, x]), dueD = c.due || TODAY;
+  const dueLabel = dueD === TODAY ? "今天 18:00 交件" : `${mdw(dueD)} 交件`;
+  const t = {id: c.id, cat: c.cat, title: c.title, from: c.from, points: c.pts, key: c.key, skills: [c.cat], due: {d: dueD, t: "18:00", label: dueLabel}, reply: c.reply,
+    sent: c.sent || "11/28", what: c.what, crit, why: c.why, backReason: c.backReason, whoLine: `${short(c.from)}發的`, peep: `${full(c.from)}發起，你（${myRoom}・${(P[me] || {}).role || ""}）負責`};
+  if (isFrom) {
+    const st = ({待接受: "等人接", 等人接: "等人接", 待開工: "進行中", 進行中: "進行中", 已交件: "等你驗收", 被退回: "被退回", 已完成: "已完成", 已往上送: "已往上送"})[c.st] || c.st;
+    Object.assign(t, {role: "sent", st, to: c.to || undefined, toText: c.to ? undefined : (c.openTo || []).join("、"), people: [c.to || "none"]});
+    if (st === "等你驗收") Object.assign(t, {action: "review", turn: {d: dueD, k: "去驗收", note: `去驗收・${short(c.to)}交件了`, when: mdw(dueD), people: [c.to]}});
+    if (st === "被退回") Object.assign(t, {action: "backresp", turn: {d: TODAY, k: "處理回踢", note: `處理回踢・${short(c.to)}${c.backReason || ""}`, when: "回踢", people: [c.to]}, due: {d: TODAY, t: "", label: "回踢，等你議價"}});
+    return t;
+  }
+  if (isTo) {
+    if (c.st === "待接受") return Object.assign(t, {role: "pending", st: "待接受", people: [c.from], est: Math.round((c.pts || 20) / 10)});
+    if (c.st === "被退回") return Object.assign(t, {role: "gone", st: "你已回踢", people: [c.from]});
+    Object.assign(t, {role: "recv", st: c.st === "已往上送" ? "進行中" : c.st, people: [c.from]});
+    if (t.st === "進行中") Object.assign(t, {action: "deliver", turn: {d: dueD, k: "交件", note: `交件・${short(c.from)}`, when: dueD === TODAY ? "今天 18:00" : mdw(dueD), hot: dueD === TODAY, people: [c.from]}});
+    return t;
+  }
+  if (c.st === "等人接" && !c.to && (c.openTo || []).includes(myRoom)) return Object.assign(t, {role: "open", st: "等人接", action: "claim", people: [c.from]});
+  return null;
+}
+function genBook(me) { const specs = [...SEED_TASKS.map(specFromHank).filter(Boolean), ...NEW_SPECS];
+  return specs.map(c => viewTask(c, me)).filter(Boolean); }
+function genNotifs(book) { const out = [];
+  book.forEach(t => { if (t.role === "pending") out.push({id: "g" + t.id, icon: "inbox", kind: "新任務", text: `${full(t.from)}發了「${t.title}」給你`, time: "今天", unread: true, task: t.id});
+    if (t.role === "sent" && t.st === "等你驗收") out.push({id: "g" + t.id, icon: "check-circle", kind: "待你驗收", text: `${full(t.to)}交件「${t.title}」`, time: "今天", unread: true, task: t.id});
+    if (t.role === "sent" && t.st === "被退回") out.push({id: "g" + t.id, icon: "corner-up-left", kind: "被回踢", text: `${full(t.to)}回踢「${t.title}」，原因：${t.backReason || ""}`, time: "昨天", unread: false, task: t.id}); });
+  return out; }
+function installBooks() {   // 讀檔或重設後呼叫：沒有簿子就產生；S.tasks／S.notifs 變成「目前登入的人那一本」
+  if (!S.books) { S.books = {hank: S.tasks || clone(SEED_TASKS)}; S.notifBooks = {hank: S.notifs || clone(SEED_NOTIFS)}; delete S.tasks; delete S.notifs; }
+  Object.keys(ACCT).forEach(k => { if (k === "hank" || S.books[k]) return; S.books[k] = ACCT[k].lv === "boss" ? [] : genBook(k); S.notifBooks[k] = genNotifs(S.books[k]); });
+  Object.defineProperty(S, "tasks", {get: () => S.books[ME] || [], set: v => { S.books[ME] = v; }, enumerable: false, configurable: true});
+  Object.defineProperty(S, "notifs", {get: () => S.notifBooks[ME] || [], set: v => { S.notifBooks[ME] = v; }, enumerable: false, configurable: true});
+}
+function worldTasks() { const out = new Map();   // 全工作室：目前登入的人那本優先（他剛做的動作才看得到）
+  [ME, ...Object.keys(S.books).filter(k => k !== ME)].forEach(k => (S.books[k] || []).forEach(t => { if (out.has(t.id)) return; const c = canonOf(t, k); if (c) out.set(t.id, c); }));
+  return [...out.values()]; }
+window.WORLD = () => worldTasks(); window.CUR = () => ME; window.MY_ROOM = () => (ACCT[ME] || {}).room || "UI/UX 組";
+
 /* ---------- 狀態：讀檔、存檔、重設 ---------- */
-const KEY = "xuqiu-office-v3";   // 12-03 換成設計工作室，換新位置讓舊進度不會對不上
+const KEY = "xuqiu-office-v4";   // 12-04 每個人自己的案件簿，換新位置   // 12-03 換成設計工作室，換新位置讓舊進度不會對不上
 // // 辦公室版自己一份資料，不影響正本 App // 11-29 示範資料改過（輪到你期限、推薦阿哲），換新位置讓大家打開就是新資料
 const clone = o => JSON.parse(JSON.stringify(o));
 function seed() {
@@ -1117,7 +1271,7 @@ let save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (
 const U = { tab: "all", q: "", filter: {cat: [], st: [], due: ""}, cal: {mode: "day", ws: monday(TODAY), month: TODAY.slice(0, 7), sel: TODAY},
   draft: {text: "12 月職涯博覽會要做一個報名活動頁，下週五前要上線，要能收報名資料", att: []}, chips: {"姓名":1,"電話":1,"Email":1,"學校科系":0,"想參加的場次":0,"其他":0},
   sheetFields: null, newId: null, follow: true, prevNums: {} };
-const T = id => S.tasks.find(t => t.id === id);
+const T = id => S.tasks.find(t => t.id === id) || Object.values(S.books || {}).flat().find(t => t.id === id);   // 自己簿子沒有就找別人的（主管、老闆點進去用）
 const pend = () => S.tasks.filter(t => t.role === "pending");
 
 /* ---------- 從資料算出來的東西 ---------- */
@@ -1181,18 +1335,19 @@ function statusTag(t) {
   return `<span class="tag">${t.st}</span>`;
 }
 const ACT = {deliver:"去交件", review:"去驗收", backresp:"處理回踢", progress:"看進度", claim:"我來接"};
+const meWho = () => `${(P[ME] || {}).dept}・${accName(ME)}（你）`;
 function handoffOf(t) {
   if (t.handoff) return t.handoff;
-  if (t.role === "gone") return [{st: "done", p: t.from, who: tlName(t.from), what: "發需求", when: t.sent}, {st: "back", p: "hank", who: "UI/UX 組・Hank（你）", what: "你已回踢，發起人會重新議價", when: "11/30"}];
+  if (t.role === "gone") return [{st: "done", p: t.from, who: tlName(t.from), what: "發需求", when: t.sent}, {st: "back", p: ME, who: meWho(), what: "你已回踢，發起人會重新議價", when: "11/30"}];
   if (t.role === "sent") {
     const rec = t.to || "none", stMap = {被退回: ["back", "回踢：" + (t.backReason || "")], 等你驗收: ["done", "已交件"], 等人接: ["", "還沒有人接"], 進行中: ["now", "做・目前這一棒"]}[t.st] || ["", t.st];
-    return [{st: "done", p: "hank", who: "UI/UX 組・Hank（你）", what: "發需求", when: t.sent},
+    return [{st: "done", p: ME, who: meWho(), what: "發需求", when: t.sent},
       {st: stMap[0], p: rec, who: t.to ? tlName(t.to) : t.toText, what: stMap[1], when: t.st === "被退回" ? "11/29" : t.st === "等你驗收" ? "11/30 09:10" : "預計 " + mdw(t.due.d)},
-      {st: t.st === "等你驗收" ? "now" : "", p: "hank", who: "Hank（你）", what: "驗收", when: ""}];
+      {st: t.st === "等你驗收" ? "now" : "", p: ME, who: accName(ME) + "（你）", what: "驗收", when: ""}];
   }
   const from = t.from;
   return [{st: "done", p: from, who: tlName(from), what: "發需求", when: t.sent},
-    {st: t.role === "open" ? "" : "now", p: t.role === "open" ? "none" : "hank", who: t.role === "open" ? "還沒有人認領" : "UI/UX 組・Hank（你）", what: t.role === "open" ? "開放認領中" : t.st === "待開工" ? "待開工（還沒開工會議）" : "做・交件・目前這一棒", when: "預計 " + mdw(t.due.d)},
+    {st: t.role === "open" ? "" : "now", p: t.role === "open" ? "none" : ME, who: t.role === "open" ? "還沒有人認領" : meWho(), what: t.role === "open" ? "開放認領中" : t.st === "待開工" ? "待開工（還沒開工會議）" : "做・交件・目前這一棒", when: "預計 " + mdw(t.due.d)},
     {st: "", p: from, who: tlName(from), what: "驗收", when: ""}];
 }
 function footOf(t) {
@@ -1208,7 +1363,7 @@ function footOf(t) {
 }
 function exportMd(id) {
   const t = T(id);
-  const lines = [`# #${t.id} ${t.title}`, "", `- 編號：#${t.id}`, `- 分類：${t.cat}`, `- 發起人：${t.from === "hank" ? "Hank（UI/UX 組・產品設計師）" : full(t.from)}`, `- 期限：${t.due.label || mdw(t.due.d)}`, "",
+  const lines = [`# #${t.id} ${t.title}`, "", `- 編號：#${t.id}`, `- 分類：${t.cat}`, `- 發起人：${t.from === ME ? full(ME) : full(t.from)}`, `- 期限：${t.due.label || mdw(t.due.d)}`, "",
     "## 要什麼", t.what, "", "## 做到哪", ...t.crit.map(([d, x]) => `- [${d ? "x" : " "}] ${x}`), "", "## 為什麼", t.why, "", "## 修改項目",
     ...(t.revs ? t.revs.flatMap((r, i) => [`${i + 1}. ${r.t}（${r.ref.split("：")[0]}；${r.st === "todo" ? "待修改" : "已修改"}；${r.when}）`, ...Array.from({length: r.shots}, (_, k) => `   ![截圖 ${k + 1}](截圖連結-${i + 1}-${k + 1})`)]) : ["（目前沒有）"]), ""];
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/markdown"}));
@@ -1234,7 +1389,7 @@ function sendNeed() {
   const title = (F.what.split(/[，,]/)[0] || "新的需求").slice(0, 18);
   const dm = F.what.match(/(\d{1,2})\/(\d{1,2})/);
   const d = dm ? `2026-${dm[1].padStart(2, "0")}-${dm[2].padStart(2, "0")}` : addD(TODAY, 14);
-  S.tasks.unshift({id, cat: /活動|博覽會/.test(F.what) ? "活動" : "設計", title, role: "sent", st: "等人接", from: "hank", toText: S.depts.map(x => x.n).join("、"),
+  S.tasks.unshift({id, cat: /活動|博覽會/.test(F.what) ? "活動" : "設計", title, role: "sent", st: "等人接", from: ME, toText: S.depts.map(x => x.n).join("、"),
     people: S.depts.map(x => x.p), diff: 0, points: F.pts || 40, skills: ["活動頁","表單"].slice(0, 2), due: {d, t: "", label: `${md(d)} 上線`}, sent: "11/30",
     launch: [{d, title: title + "上線", sub: "我發的・" + S.depts.map(x => x.n).join("、")}], what: F.what, crit: F.done.map(x => [0, x]), why: F.why});
   U.newId = id; save();
@@ -1242,7 +1397,7 @@ function sendNeed() {
 
 /* ---------- 傳球動畫（場景播；播完才改資料，球才會出現在新位置） ---------- */
 const roomOf = k => { k = (k || "").replace("*", ""); if (!P[k] || P[k].empty) return null; const d = P[k].dept; return d; };
-const playPass = steps => (W3() && W3().play ? W3().play(steps) : Promise.resolve());
+const playPass = (steps, t) => (W3() && W3().play ? W3().play(steps, true, t && window.TIER_OF ? TIER_OF(window.PTS_OF ? PTS_OF(t) : (t.points || 30), t.key) : 1) : Promise.resolve());   // 12-04：帶上這顆球的等級，踢的輕重和特效跟著變
 function replayHandoff(id) {   // D：照交接順序一棒一棒踢（延伸，hank 12-01 同意）
   const t = T(id), rows = handoffOf(t).filter(r => r.p && roomOf(r.p)), stop = rows.findIndex(r => r.st === "now");
   const use = stop >= 0 ? rows.slice(0, stop + 1) : rows.filter(r => r.st === "done");
@@ -1267,7 +1422,7 @@ function show(key, o = {}, push = true) {
   if (key !== "cody") W3() && W3().flows && W3().flows(null);
   W3() && W3().recommend(key === "s4" ? S.depts.map(d => d.n) : []);
   if (key === "detail") { W3() && W3().route(o.id); W3() && W3().focus(o.id); } else W3() && W3().route(null);
-  if (key === "home" && !U.bannerOnce && ME === "hank") { U.bannerOnce = true; setTimeout(banner, 1600); }   // 新任務通知只給 Hank（12-03 多角色）
+  if (key === "home" && !U.bannerOnce && meA().lv === "emp") { U.bannerOnce = true; setTimeout(banner, 1600); }   // 新任務通知只給 Hank（12-03 多角色）
 }
 function back() { const p = VH.pop(); if (p) show(p.key, p.o, false); else show("home", {}, false); }
 function hidePanel() { W3() && W3().flows && W3().flows(null); V = null; $("#panel").classList.add("closed"); markRail(); W3() && W3().panelWidth(0); W3() && W3().route(null); W3() && W3().recommend([]); }
@@ -1289,7 +1444,7 @@ function pHome() {
   const evWeek = week.map(d => eventsOn(d).length), evToday = eventsOn(TODAY).length, evTotal = evWeek.reduce((a, b) => a + b, 0);
   const firstReview = S.tasks.find(x => x.role === "sent" && x.st === "等你驗收"), firstDone = S.tasks.find(x => x.role === "recv" && x.st === "已交件");
   const Wd = {
-    turn: () => `<div class="dk"><button class="w-top" data-go="list" data-o='{"tab":"all","st":["輪到你"]}'><span class="ico">${ic("check-circle")}</span><span class="t"><span class="t1">輪到你 ${tu.length}</span><span class="t2">今天 ${tu.filter(x => x.turn.hot).length} 件要交・照期限排</span></span>${ic("arrow-right")}</button>
+    turn: () => `<div class="dk"><button class="w-top" data-go="list" data-o='{"tab":"all","st":["輪到你"]}'><span class="t"><span class="t1">輪到你 ${tu.length}</span><span class="t2">今天 ${tu.filter(x => x.turn.hot).length} 件要交・照期限排</span></span>${ic("arrow-right")}</button>
       <div class="rows">${tu.length ? tu.map(x => `<button class="row" data-detail="${x.id}"><span class="bar"></span><span class="m"><span class="m1">${x.title}</span><span class="m2">${x.turn.note}</span></span><span class="r"><span class="${x.turn.hot ? "hot" : ""}">${x.turn.when}</span>${avs(x.turn.people)}</span></button>`).join("") : '<p class="muted">目前沒有輪到你的事</p>'}</div></div>`,
     sent: () => `<div class="dk"><button class="w-top" data-go="list" data-o='{"tab":"sent"}'><span class="ico">${ic("send")}</span><span class="t"><span class="t1">我發出的需求 ${c.sent.total}</span><span class="t2">${firstReview ? firstReview.title + " 交件了，等你驗收" : "沒有要你驗收的"}</span></span>${ic("arrow-right")}</button>
       <div class="cells">${["等人接","進行中","等你驗收","被退回"].map(s => `<button data-go="list" data-o='{"tab":"${s === "被退回" ? "back" : "sent"}","st":["${s}"]}' data-ids="${S.tasks.filter(x => x.role === "sent" && x.st === s).map(x => x.id).join(",")}"><span class="num ${s === "等你驗收" && c.sent[s] ? "alert" : ""}">${c.sent[s]}</span><div class="lb">${stLb(s)}</div></button>`).join("")}</div></div>`,
@@ -1298,7 +1453,7 @@ function pHome() {
     due: () => `<div class="dk"><button class="w-top" data-cal="${TODAY}"><span class="ico">${ic("calendar")}</span><span class="t"><span class="t1">這週期限 ${evTotal}</span><span class="t2">今天 ${evToday} 件，這週還有 ${evTotal - evToday} 件</span></span>${ic("arrow-right")}</button>
       <div class="wk5">${week.map((d, i) => `<button class="${d === TODAY ? "today" : ""}" data-cal="${d}" data-ids="${[...new Set(eventsOn(d).map(e => e.id))].join(",")}"><span class="wd">週${"一二三四五"[i]}</span><span class="dd">${md(d)}</span><span class="dots">${"<i></i>".repeat(Math.min(evWeek[i], 3))}</span></button>`).join("")}</div></div>`
   };
-  return `${head("早安，Hank", n ? `今天有<b>${n}</b>件新任務等你回覆` : "新任務都回覆完了")}
+  return `${head(`早安，${accName(ME)}`, n ? `今天有<b>${n}</b>件新任務等你回覆` : "新任務都回覆完了")}
   <div class="pb">
     <button class="search-bar" data-go="list" data-o='{"tab":"all","focus":true}'>${ic("search")}搜尋任務、編號、部門或人</button>
     ${t ? `<div class="hero n${Math.min(n, 3)}" data-ids="${t.id}"><span class="due">${mdw(t.reply.d)} ${t.reply.t} 前回覆</span>
@@ -1354,8 +1509,8 @@ function pList(o) {
 /* ---------- 任務詳情：左右兩欄 ---------- */
 function pDetail(o) {
   const t = T(o.id) || T("1188"), done = t.crit.filter(c => c[0]).length;
-  const people = t.partPeople || [...new Set([t.from, ...(t.to ? [t.to] : []), "hank"].filter(Boolean))];
-  const partLine = t.partLine || people.map(k => k === "hank" ? "你" : short(k)).join("、");
+  const people = t.partPeople || [...new Set([t.from, ...(t.to ? [t.to] : []), ME].filter(Boolean))];
+  const partLine = t.partLine || people.map(k => k === ME ? "你" : short(k)).join("、");
   const mineTag = t.mine ? `<span class="tag acc">${t.mine}</span>` : t.role === "recv" ? '<span class="tag acc">你負責這件</span>' : t.role === "sent" ? '<span class="tag">你是發起人</span>' : "";
   const from = VH.length && VH[VH.length - 1].key === "list" ? ["任務", "list"] : ["首頁", "home"];
   return `${head(t.title, t.role === "sent" ? `#${t.id}・${t.cat}・我發給${t.to ? full(t.to) : t.toText}` : `#${t.id}・${t.cat}・${P[t.from].dept} ${short(t.from)}發的`,
@@ -1400,7 +1555,7 @@ function pCody(o) {
 
 /* ---------- 發需求（左邊加寬大卡，上面是步驟條） ---------- */
 const STEP_N = ["一句話", "AI 問清楚", "懸賞卡", "找誰做", "送出"];
-const myBudget = () => window.BUDGET_OF ? BUDGET_OF(deptName("hank")) : {total: 300, used: 220, left: 80};
+const myBudget = () => window.BUDGET_OF ? BUDGET_OF(deptName(ME)) : {total: 300, used: 220, left: 80};
 const wizHead = (n, title, sub) => `<div class="ph"><div class="tt"><div class="crumb"><span>發需求</span>${ic("chevron-right")}<span>第 ${n} 步，共 5 步</span></div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div><button class="ibtn" data-act="wizclose" aria-label="關閉發需求">${ic("x")}</button></div>
   <div class="steps">${STEP_N.map((s, i) => `<div class="${i < n ? "on" : ""} ${i === n - 1 ? "cur" : ""}">${i + 1}. ${s}</div>`).join("")}</div>`;
 const needLen = () => U.draft.text.replace(/\s/g, "").length;
@@ -1447,13 +1602,13 @@ function pS3() {
     <div class="dk sheetcard"><div class="lbl">為什麼<button data-edit="why" aria-label="改為什麼">${ic("edit-2", "i-sm")}</button></div><div class="ed" id="e-why">${esc(F.why)}</div></div>
     <div class="dk sheetcard"><div class="lbl">點數（懸賞）</div>
       <div style="display:flex;align-items:center;gap:var(--d-sp-3)"><button class="btn btn-s btn-sm" data-ptsd="-10" aria-label="少 10 點">−</button><b class="c-num" style="font-size:var(--d-fs-title-m);min-width:56px;text-align:center">+${F.pts}</b><button class="btn btn-s btn-sm" data-ptsd="10" aria-label="多 10 點">＋</button>
-        <span class="${over ? "hot" : "muted"}" style="margin-left:auto">${esc(deptName("hank"))}本季預算剩 ${b.left}${over ? "，超過了" : ""}</span></div></div>
+        <span class="${over ? "hot" : "muted"}" style="margin-left:auto">${esc(deptName(ME))}本季預算剩 ${b.left}${over ? "，超過了" : ""}</span></div></div>
     <div class="okline" id="okline">${ic("check-circle")}<span></span></div></div>
   <div class="pf"><button class="btn btn-s" data-go="s2">${ic("chevron-left", "i-sm")}上一步</button><span style="flex:1"></span><span id="s3go"></span></div>`;
 }
 function s3Check() {
   const F = U.sheetFields, b = myBudget(), clear = F.what.replace(/\s/g, "").length >= 4 && F.done.join("").replace(/\s/g, "").length >= 4 && F.why.replace(/\s/g, "").length >= 4 && F.due.replace(/\s/g, "").length >= 2;
-  const over = F.pts > b.left, ok = clear && !over, whyNot = !clear ? "五欄都要寫清楚才能找人" : `懸賞 ${F.pts} 點超過${deptName("hank")}本季預算（剩 ${b.left}）`;
+  const over = F.pts > b.left, ok = clear && !over, whyNot = !clear ? "五欄都要寫清楚才能找人" : `懸賞 ${F.pts} 點超過${deptName(ME)}本季預算（剩 ${b.left}）`;
   $("#okline").classList.toggle("bad", !ok);
   $("#okline span").textContent = ok ? "五欄都清楚，可以找人了。懸賞從部門季預算扣，驗收通過才入帳。" : !clear ? "還有欄位沒寫清楚，寫好才能找人。" : `${whyNot}，調低點數才能送。`;
   $("#s3go").innerHTML = `<button class="btn btn-p ${ok ? "" : "dis"}" ${ok ? 'data-go="s4"' : `data-why="${whyNot}"`}>下一步：找誰做${ic("arrow-right")}</button>`; hydrate($("#s3go"));
@@ -1479,7 +1634,7 @@ function pS4() {
 function pS5() {
   const t = T(U.newId);
   return `${wizHead(5, "需求送出了", "")}
-  <div class="pb"><div class="done-ball"></div><div class="done-txt"><h2>需求送出了</h2><p>已經送給 ${S.depts.length} 個部門，懸賞 +${(U.sheetFields || {}).pts || 40} 從${deptName("hank")}季預算扣；對方接球或回踢都會通知你${t ? `（#${t.id}）` : ""}。球已經放到大廳櫃台，等人來接。</p></div>
+  <div class="pb"><div class="done-ball"></div><div class="done-txt"><h2>需求送出了</h2><p>已經送給 ${S.depts.length} 個部門，懸賞 +${(U.sheetFields || {}).pts || 40} 從${deptName(ME)}季預算扣；對方接球或回踢都會通知你${t ? `（#${t.id}）` : ""}。球已經放到大廳櫃台，等人來接。</p></div>
     <div class="dk">${S.depts.map(d => `<div style="display:flex;gap:var(--d-sp-3);align-items:center;padding:var(--d-sp-2) 0">${av(d.p, "av-lg")}<span style="flex:1"><b>${d.n}</b><div class="muted">${short(d.p)}</div></span><span class="tag">等人接</span></div>`).join("")}</div></div>
   <div class="pf"><button class="btn btn-s btn-wide" data-go="home">回首頁</button><button class="btn btn-p btn-wide" data-go="list" data-o='{"tab":"sent"}'>看我發出的需求</button></div>`;
 }
@@ -1565,7 +1720,7 @@ function dNew({id}) {
   return `${dHead(t.title, `${open ? "開放認領" : "新任務"}・${P[t.from].dept} ${short(t.from)}發的`, `<span class="deadline">${open ? "開放認領・" + md(t.due.d) + " 交件" : `請於 ${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} ${t.reply.t} 前回覆`}</span><div style="height:10px"></div>`)}
   <div class="pb"><div class="info" style="margin:0"><span>${ic("clock", "i-sm")}${mdw(t.due.d)}交件</span><span>${ic("user", "i-sm")}${t.joinCount || t.people.length + (open ? 0 : 1)} 人參與</span><span>${ic("star", "i-sm")}<b>懸賞 +${bounty(t)}・${deptName(t.from)}出題</b></span>
       <button class="fav ${t.fav ? "on" : ""}" data-fav="${t.id}" aria-label="收藏" style="margin-left:auto">${ic("bookmark")}</button></div>
-    <div class="whohears">${avs(open ? [t.from] : [t.from, "hank"])}<span>${open ? `${full(t.from)}發起，開放給大家認領` : t.peep}</span></div>
+    <div class="whohears">${avs(open ? [t.from] : [t.from, ME])}<span>${open ? `${full(t.from)}發起，開放給大家認領` : t.peep}</span></div>
     <div><div class="lbl">需要的技能</div><div class="tags">${t.skills.map(s => `<span class="tag line">${s}</span>`).join("")}</div></div>
     <div class="dk"><div class="dk-h"><h3>懸賞卡</h3><span class="s">AI 整理，${P[t.from].n}確認過</span></div>
       <div class="lbl">要什麼</div><p class="ptext">${t.what}</p><div class="lbl">做到哪（驗收標準）</div>${t.crit.map(c => `<div class="chk">${CHK_ON}${c[1]}</div>`).join("")}<div class="lbl">期限</div><p class="ptext">${mdw(t.due.d)}交件</p><div class="lbl">為什麼</div><p class="ptext">${t.why}</p><div class="lbl">點數</div><p class="ptext">懸賞 +${bounty(t)}，從${deptName(t.from)}季預算付</p></div>
@@ -1617,7 +1772,7 @@ const dForgot = () => `${dHead("忘記密碼", "")}<div class="pb"><div class="w
 const DEMO_ACC = "hank", DEMO_PW = "1234";
 function renderLogin() {
   const A = U.auth || (U.auth = {acc: DEMO_ACC, pw: DEMO_PW, show: false, err: {}});
-  $("#loginSide").innerHTML = `<div class="brand"><i>需</i>需球・BOUNTY GUILD</div>
+  $("#loginSide").innerHTML = `<div class="brand"><i><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="25" r="10" fill="#1B1207"/><path d="M24 14 Q29 6 37 6" fill="none" stroke="#B56400" stroke-width="3.2" stroke-linecap="round"/></svg></i>需球・BOUNTY GUILD</div>
     <h1>需求來了，<br><em>讓我踢。</em></h1><p class="tl">把每個需求變成一顆好球，<br>接住的人，付出被看見。</p>
     <form id="lf" novalidate>
       <label class="l" for="si-acc">公司帳號</label>
@@ -1676,6 +1831,7 @@ const ACCT = {   // k：帳號；lv：emp 員工／mgr 主管／boss 老闆；ro
 };
 const LV_N = {emp: "員工", mgr: "主管", boss: "老闆"};
 let ME = "hank";
+installBooks();
 const meA = () => ACCT[ME] || ACCT.hank;
 const accName = k => (P[ACCT[k].p] || {n: k}).n;
 const accLine = k => { const a = ACCT[k]; return a.lv === "boss" ? "老闆・負責人" : `${LV_N[a.lv]}・${a.room}`; };
@@ -1703,13 +1859,29 @@ function switchTo(k) {   // 登入後換人，不用登出
   toast(`現在是 ${accName(k)}（${accLine(k)}）`, {icon: "user"});
 }
 function applyRole() {
-  const a = meA(); document.body.dataset.lv = a.lv; document.body.classList.toggle("not-hank", ME !== "hank");
+  const a = meA(); document.body.dataset.lv = a.lv; document.body.classList.toggle("not-hank", meA().lv !== "emp"); window.CODY_ME && CODY_ME(ME); W3() && W3().setData && W3().setData();
   const m = $("#railMe"); if (m) { const img = m.querySelector(".av"); if (img) img.remove(); m.insertAdjacentHTML("afterbegin", accAv(ME, "av-lg")); }
   let w = $(".rail .who"); if (!w) { $(".rail .logo").insertAdjacentHTML("afterend", '<div class="who"></div>'); w = $(".rail .who"); }
   w.innerHTML = `<b>${accName(ME)}</b><span>${accLine(ME)}</span>`;
+  if (!$("#ptsChip")) $(".rail .sp").insertAdjacentHTML("afterend", '<button class="ptschip" id="ptsChip" data-rail="mine" aria-label="本季點數，看我的成果">本季 <b id="ptsN">0</b> 點</button>');
+  const inb = (S.cody && S.cody.inbox) || {}, owe = inb[ME] || 0; PTS_SET(owe);
+  if (owe) { delete inb[ME]; save(); setTimeout(() => PTS_FLY(owe), 3200); }   // 別人驗收通過、你不在的時候入帳的 → 登入後飛進來
   W3() && W3().setMe && W3().setMe(a.room || "負責人室");
 }
-function homeOf() { const a = meA(); return a.lv === "boss" ? pBoss() : a.lv === "mgr" ? pMgr() : ME === "hank" ? pHome() : pEmpLite(); }
+/* 12-04 第 4 段：左上「本季 N 點」；入帳時「+N」從入帳卡飛過來，數字往上跳 */
+function PTS_SET(minus = 0) { const n = $("#ptsN"); if (n && window.SEASON_PTS) n.textContent = SEASON_PTS(ME) - minus; }
+function PTS_FLY(add, fromEl) { const chip = $("#ptsChip"), n = $("#ptsN"); if (!chip || !n || chip.offsetParent === null) return PTS_SET();
+  const f = document.createElement("div"); f.className = "ptsfly"; f.textContent = `+${add} 點`; document.body.appendChild(f);
+  const r0 = fromEl && fromEl.isConnected ? fromEl.getBoundingClientRect() : {left: innerWidth / 2 - 60, top: innerHeight / 2 - 30, width: 120, height: 60}, r1 = n.getBoundingClientRect();
+  const x0 = r0.left + r0.width / 2 - f.offsetWidth / 2, y0 = r0.top + r0.height / 2 - f.offsetHeight / 2;
+  f.style.transform = `translate(${x0}px, ${y0}px) scale(1.3)`; f.getBoundingClientRect();
+  f.style.transform = `translate(${r1.left + r1.width / 2 - f.offsetWidth / 2}px, ${r1.top + r1.height / 2 - f.offsetHeight / 2}px) scale(.5)`;
+  setTimeout(() => { f.style.opacity = "0"; chip.classList.remove("bump"); void chip.offsetWidth; chip.classList.add("bump");
+    const to = SEASON_PTS(ME), from = to - add, t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 700); n.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); setTimeout(() => f.remove(), 300); }, 900); }
+window.PTS_SET = PTS_SET; window.PTS_FLY = PTS_FLY;
+function homeOf() { const a = meA(); return a.lv === "boss" ? pBoss() : a.lv === "mgr" ? pMgr() : pHome(); }   // 12-04：每個員工都是完整首頁
 
 /* 其他員工：我手上的球（簡版） */
 function pEmpLite() {
@@ -1722,20 +1894,20 @@ function pEmpLite() {
 }
 
 /* 主管首頁：組員誰太多、誰卡住、有沒有要我分配或決定的 */
-function pMgr() {
+function pMgr() {   // 12-04：資料改看全工作室（worldTasks），只取自己這組
   const a = meA(), room = a.room, members = Object.keys(ACCT).filter(k => ACCT[k].room === room && k !== ME);
-  const live = S.tasks.filter(inHand);
-  const load = members.map(k => ({k, n: live.filter(t => holderOf(t) === ACCT[k].p).length}));
+  const W = worldTasks(), live = W.filter(c => ["待開工", "進行中"].includes(c.st));
+  const load = members.map(k => ({k, n: live.filter(c => c.hold === ACCT[k].p).length}));
   const maxN = Math.max(3, ...load.map(x => x.n));
-  const toSplit = live.filter(t => t.st === "待開工" && P[holderOf(t)] && roomOfDeptName(P[holderOf(t)].dept) === room);
-  const stuck = tasksOfRoom(room).filter(t => ["被退回", "已往上送"].includes(t.st) || (t.due && t.due.d < TODAY));
-  const ups = escalList().filter(e => !e.done && /主管/.test(e.to) && T(e.id) && roomOfDeptName(P[T(e.id).from].dept) === room);
+  const toSplit = W.filter(c => c.st === "待開工" && roomOfK(c.to) === room);
+  const stuck = W.filter(c => (["被退回", "已往上送"].includes(c.st) || (c.t.due && c.t.due.d < TODAY && c.st !== "已完成")) && (roomOfK(c.from) === room || roomOfK(c.hold) === room || roomOfK(c.to) === room));
+  const ups = escalList().filter(e => !e.done && /主管/.test(e.to) && T(e.id) && roomOfK(T(e.id).from === "hank" ? "hank" : (W.find(c => c.id === e.id) || {}).from) === room);
   const bud = window.BUDGET_OF ? BUDGET_OF(room) : {total: 0, used: 0, left: 0};
-  const card = t => `<button class="row" data-detail="${t.id}"><span class="bar"></span><span class="m"><span class="m1">${t.title}</span><span class="m2">#${t.id}・${stLb(t.st)}・${P[holderOf(t)] ? "現在在 " + P[holderOf(t)].n : "等出題的人處理"}</span></span><span class="r">${t.due ? mdw(t.due.d) : ""}</span></button>`;
+  const card = c => `<button class="row" data-detail="${c.id}"><span class="bar"></span><span class="m"><span class="m1">${c.t.title}</span><span class="m2">#${c.id}・${c.st === "被退回" ? "被回踢" : c.st}・${P[c.hold] ? "現在在 " + P[c.hold].n : "等出題的人處理"}</span></span><span class="r">${c.t.due ? mdw(c.t.due.d) : ""}</span></button>`;
   return `${head(`早安，${accName(ME)}`, `${room}・${a.title}・今天有<b>${toSplit.length + ups.length}</b>件要你處理`)}
   <div class="pb">
     <div class="dk"><div class="dk-h"><h3>要你分配懸賞 ${toSplit.length}</h3><span class="r muted">開工會議後確認怎麼分</span></div>
-      <div class="rows">${toSplit.map(t => `<div class="mg-row"><span class="m"><b>${t.title}</b><small>#${t.id}・懸賞 +${window.PTS_OF ? PTS_OF(t) : ""}・${P[holderOf(t)].n} 接的</small></span><button class="btn btn-p btn-sm" data-cody="room" data-id="${t.id}">去分配</button></div>`).join("") || '<p class="muted">沒有等你分配的</p>'}</div></div>
+      <div class="rows">${toSplit.map(c => `<div class="mg-row"><span class="m"><b>${c.t.title}</b><small>#${c.id}・懸賞 +${window.PTS_OF ? PTS_OF(c.t) : ""}・${P[c.to].n} 接的</small></span><button class="btn btn-p btn-sm" data-cody="room" data-id="${c.id}">去分配</button></div>`).join("") || '<p class="muted">沒有等你分配的</p>'}</div></div>
     <div class="dk"><div class="dk-h"><h3>往上送給你的 ${ups.length}</h3><span class="r muted">組員排不出來，送到你這層</span></div>
       <div class="rows">${ups.map(e => { const t = T(e.id); return `<div class="mg-up"><span class="m"><b>${t.title}</b><small>#${t.id}・原因：${e.reason || "—"}・${e.when || ""}</small></span>
         <div class="acts"><button class="btn btn-s btn-sm" data-mgr="swap" data-id="${t.id}">組內調人</button><button class="btn btn-p btn-sm" data-mgr="boss" data-id="${t.id}">送老闆</button></div></div>`; }).join("") || '<p class="muted">沒有往上送的。組員處理回踢選「往上送」，就會到這裡</p>'}</div></div>
@@ -1750,25 +1922,25 @@ function pMgr() {
 }
 
 /* 老闆首頁：只看各組總數，不看個人 */
-function pBoss() {
-  const D = window.BUDGET_OF ? ["UI/UX 組", "專案管理組", "業務組", "前端開發組", "文案企劃組", "動態影像組", "品牌設計組", "行政財務組"] : [];
+function pBoss() {   // 12-04：資料改看全工作室；只看各組，不看個人
+  const D = ["UI/UX 組", "專案管理組", "業務組", "前端開發組", "文案企劃組", "動態影像組", "品牌設計組", "行政財務組"];
+  const W = worldTasks(), live = W.filter(c => ["待開工", "進行中"].includes(c.st));
   const ups = escalList().filter(e => !e.done && /老闆/.test(e.to) && T(e.id));
-  const keys = S.tasks.filter(t => t.key && !isDone(t));
-  const live = S.tasks.filter(inHand);
-  const busy = D.map(d => ({d, n: live.filter(t => P[holderOf(t)] && roomOfDeptName(P[holderOf(t)].dept) === d).length, b: BUDGET_OF(d)}));
+  const keys = W.filter(c => c.t.key && c.st !== "已完成");
+  const busy = D.map(d => ({d, n: live.filter(c => roomOfK(c.hold) === d).length, b: window.BUDGET_OF ? BUDGET_OF(d) : {total: 0, left: 0}}));
   const maxN = Math.max(3, ...busy.map(x => x.n)), low = [...busy].sort((a, b) => a.b.left - b.b.left)[0];
   return `${head("早安，陳總", `工作室負責人・今天有<b>${ups.length}</b>件等你決定`)}
   <div class="pb">
     <div class="dk"><div class="dk-h"><h3>等你決定 ${ups.length}</h3><span class="r muted">組長也排不出來的</span></div>
-      <div class="rows">${ups.map(e => { const t = T(e.id); return `<div class="mg-up"><span class="m"><b>${t.title}</b><small>#${t.id}・${roomOfDeptName(P[t.from].dept)}出題・原因：${e.reason || "—"}</small></span>
+      <div class="rows">${ups.map(e => { const t = T(e.id); return `<div class="mg-up"><span class="m"><b>${t.title}</b><small>#${t.id}・${roomOfK(t.from)}出題・原因：${e.reason || "—"}</small></span>
         <div class="acts"><button class="btn btn-s btn-sm" data-boss="delay" data-id="${t.id}">延一週</button><button class="btn btn-s btn-sm" data-boss="out" data-id="${t.id}">外包</button><button class="btn btn-p btn-sm" data-boss="add" data-id="${t.id}">加預算 +20</button></div></div>`; }).join("") || '<p class="muted">沒有等你決定的。組長選「送老闆」就會到這裡</p>'}</div></div>
-    <div class="dk"><div class="dk-h"><h3>重點案 ${keys.length}</h3><span class="r muted">你標的</span></div>
-      <div class="rows">${keys.map(t => `<button class="row" data-detail="${t.id}"><span class="bar"></span><span class="m"><span class="m1">${t.title}</span><span class="m2">#${t.id}・${roomOfDeptName(P[t.from].dept)} → ${P[holderOf(t)] ? roomOfDeptName(P[holderOf(t)].dept) : "等人接"}・懸賞 +${window.PTS_OF ? PTS_OF(t) : ""}</span></span><span class="r">${t.due ? mdw(t.due.d) : ""}</span></button>`).join("") || '<p class="muted">還沒有標重點案</p>'}</div></div>
+    <div class="dk"><div class="dk-h"><h3>重點案 ${keys.length}</h3><span class="r muted">跨組的大案子</span></div>
+      <div class="rows">${keys.map(c => `<button class="row" data-detail="${c.id}"><span class="bar"></span><span class="m"><span class="m1">${c.t.title}</span><span class="m2">#${c.id}・${roomOfK(c.from)} → ${roomOfK(c.hold) || "等人接"}・懸賞 +${window.PTS_OF ? PTS_OF(c.t) : ""}</span></span><span class="r">${c.t.due ? mdw(c.t.due.d) : ""}</span></button>`).join("") || '<p class="muted">還沒有重點案</p>'}</div></div>
     <div class="dk"><div class="dk-h"><h3>各組手上的球</h3><span class="r muted">只看組，不看個人</span></div>
       ${busy.map(x => `<div class="c-hbar"><span>${x.d}</span><span class="tr"><i style="width:${x.n / maxN * 100}%"></i></span><span class="v">${x.n}</span></div>`).join("")}</div>
     <div class="dk"><div class="dk-h"><h3>各組出題預算剩多少</h3><span class="r muted">本季</span></div>
       ${busy.map(x => `<div class="c-hbar"><span>${x.d}</span><span class="tr"><i style="width:${x.b.total ? x.b.left / x.b.total * 100 : 0}%"></i></span><span class="v">${x.b.left}</span></div>`).join("")}
-      ${low ? `<p class="fine" style="margin-top:var(--d-sp-2)">${low.d}剩最少（${low.b.left}），需求出得最多；要不要加預算，看協作地圖。</p>` : ""}</div>
+      ${low ? `<p class="fine" style="margin-top:var(--d-sp-2)">${low.d}剩最少（${low.b.left}），要不要加預算，看協作地圖。</p>` : ""}</div>
     <button class="btn btn-p btn-wide" data-rail="map">看協作地圖：點數往哪流${ic("arrow-right")}</button>
   </div>`;
 }
@@ -1828,7 +2000,7 @@ document.addEventListener("click", e => {
   if (d.act === "wizclose") { show("home"); return toast("先不發了，剛剛寫的還留著", {icon: "info"}); }
   if (d.act === "pwshow") { const A = U.auth; A.show = !A.show; renderLogin(); return $("#si-pw").focus(); }
   if (d.act === "logout") return logout();
-  if (d.act === "reset") { try { localStorage.removeItem(KEY); } catch (x) {} S = seed(); U.newId = null; U.sheetFields = null; U.draft.att = []; save(); toast("示範資料重設好了"); return logout(); }
+  if (d.act === "reset") { try { localStorage.removeItem(KEY); } catch (x) {} S = seed(); installBooks(); U.newId = null; U.sheetFields = null; U.draft.att = []; save(); toast("示範資料重設好了"); return logout(); }
   if (d.act === "locate") { W3() && W3().focus(d.id, 22); return W3() && W3().highlight([d.id]); }
   if (d.fav) { e.stopPropagation(); const t = T(d.fav); t.fav = !t.fav; save(); refresh(); return toast(t.fav ? "已收藏，在任務清單「收藏」分頁" : "已取消收藏", t.fav ? {} : {icon: "bookmark", undo: () => { t.fav = true; save(); refresh(); }}); }
   if (d.taskact) { e.stopPropagation(); const t = T(d.taskact);
@@ -1854,10 +2026,10 @@ document.addEventListener("click", e => {
   if (d.act === "fapply") { U.filter = clone(DLG.f); closeDlg(); return renderPanel(); }
   if (d.reason !== undefined) { DLG.r = +d.reason; $$("#dialog .opt").forEach((o, k) => { o.classList.toggle("sel", k === DLG.r); o.setAttribute("aria-pressed", k === DLG.r); }); $("#rej-who").textContent = REASONS[DLG.r][3](T(DLG.id)); return; }
   // B：發起人把球踢給你，你接住後球帶到會議室
-  if (d.act === "accept") { const id = d.id, t = T(id); closeDlg(); return playPass([[roomOf(t.from), "UI/UX 組"]]).then(() => { accept(id); toast(`已接受「${t.title}」，球送到會議室，等開工會議`); show("cody", {kind: "room", id}); }); }
-  if (d.act === "claim") { const id = d.id, t = T(id); closeDlg(); return playPass([["desk", "UI/UX 組"]]).then(() => { claim(id); toast(`你接了「${t.title}」，移到指派給我`); show("cody", {kind: "room", id}); }); }
+  if (d.act === "accept") { const id = d.id, t = T(id); closeDlg(); return playPass([[roomOf(t.from), meA().room || "UI/UX 組"]], t).then(() => { accept(id); toast(`已接受「${t.title}」，球送到會議室，等開工會議`); show("cody", {kind: "room", id}); }); }
+  if (d.act === "claim") { const id = d.id, t = T(id); closeDlg(); return playPass([["desk", meA().room || "UI/UX 組"]], t).then(() => { claim(id); toast(`你接了「${t.title}」，移到指派給我`); show("cody", {kind: "room", id}); }); }
   // C：你把球踢回發起人
-  if (d.act === "reject") { const id = d.id, r = DLG.r || 0, t = T(id); closeDlg(); return playPass([["UI/UX 組", roomOf(t.from)]]).then(() => { t.role = "gone"; t.st = "你已回踢"; save(); renderPanel(); toast(REASONS[r][3](t).replace("會收到", "收到了")); }); }
+  if (d.act === "reject") { const id = d.id, r = DLG.r || 0, t = T(id); closeDlg(); return playPass([[meA().room || "UI/UX 組", roomOf(t.from)]], t).then(() => { t.role = "gone"; t.st = "你已回踢"; save(); renderPanel(); toast(REASONS[r][3](t).replace("會收到", "收到了")); }); }
   if (d.act === "replay") return replayHandoff(d.id);
   if (d.act === "export") return exportMd(d.id);
   if (d.act === "follow") { U.follow = !U.follow; renderPanel(); return toast(U.follow ? "每一棒交件都會通知你" : "已取消追蹤", {icon: "bell"}); }
@@ -1878,7 +2050,7 @@ document.addEventListener("click", e => {
   if (d.pickp) { const [i, p] = d.pickp.split("|"); S.depts[+i].p = p; save(); $$("#dialog .opt").forEach(o => o.classList.toggle("sel", o.dataset.pickp === d.pickp)); return renderPanel(); }
   if (d.adddept) { closeDlg(); return addDept(d.adddept); }
   // A：你把需求踢到大廳櫃台，等人接
-  if (d.act === "send") return playPass([["UI/UX 組", "desk"]]).then(() => { sendNeed(); show("s5"); W3() && W3().focus(U.newId, 40); });
+  if (d.act === "send") return playPass([[meA().room || "UI/UX 組", "desk"]], {points: (U.sheetFields || {}).pts || 40}).then(() => { sendNeed(); show("s5"); W3() && W3().focus(U.newId, 40); });
 });
 function addDept(n) {
   if (S.depts.some(d => d.n === n)) return toast(`${n}已經在名單裡，要拿掉按 X`, {icon: "info"});
@@ -1899,6 +2071,7 @@ let hoverKey = "";
 
 /* ---------- 場景回呼：點球、點房間 ---------- */
 window.UI = {
+  P: k => (P[String(k || "").replace("*", "")] || {}).dept || null,   // 12-04：3D 用來查某人在哪一組
   onBall(id) { if (document.body.classList.contains("login")) return; const t = T(id); if (!t) return; closeCal(); if (t.role === "pending" || t.role === "open") return openDlg("new", {id}); show("detail", {id}); },
   onRoom(n) { if (V && V.key === "s4") { if (CANDIDATES[n]) return addDept(n); return toast(`${n}不在這次能找的部門裡`, {icon: "info"}); } },
   data: () => S
@@ -1947,7 +2120,10 @@ const DEPT_X = {
 const CHAT0 = {"1188": [["xiaowen", "文案 Amy 交了，設計稿 12/2 給阿凱可以嗎？", "11/28 14:10"], ["hank", "可以，我先出手機版", "11/28 14:20"], ["akai*", "表單欄位定了先丟給我，我好先建 API", "11/29 09:05"]],
   "1201": [["leo", "Demo 下週五要給客戶看，這單決定本季業績，懸賞 40 點", "11/27 10:00"], ["akai*", "首頁動畫要多一週，我先回踢：建議先用靜態轉場", "11/27 15:20"], ["leo", "可以，轉場先靜態，動畫下週補。點數照舊 40，設計 25、開發 15", "11/27 16:00"], ["hank", "收到，12/4 給阿凱設計稿", "11/27 16:10"]]};
 const C = () => { if (!S.cody) S.cody = {chat: {}, given: [], escal: [], v: 0}; return S.cody; };
-const me = "hank";
+let me = "hank"; window.CODY_ME = k => { me = k; };
+// 12-04 第 4 段：本季點數＝我的成果那個數字（以前驗收通過＋這次畫面上入帳給我的），左上角也用這個
+function seasonPts(k = me) { const q = HIST.filter(h => h.d >= "2026-10-01"); return q.reduce((a, h) => a + h.pts, 0) + C().given.reduce((a, g) => a + (g.list || []).filter(x => x[0] === k).reduce((b, x) => b + x[1], 0), 0); }
+window.SEASON_PTS = seasonPts;   // 12-04：Cody 的頁面跟著目前登入的人
 // 點數規則（照 Cody 12-02）
 const ptsOf = t => t.points || (t.diff || t.est || 2) * 10;            // 懸賞點數（舊資料沒有就用難易度 ×10 換算）
 const deptOf = k => (P[String(k).replace("*", "")] || {}).dept;
@@ -2009,6 +2185,9 @@ function payout(list, title, cmt) {   // 入帳畫面＋辦公室裡每個人頭
     <div class="s">${list.map(([k, n]) => `${E(short(k))} +${n}`).join("・")}</div><div class="s">「${E(title)}」照驗收標準通過</div>${cmt ? `<div class="s" style="margin-top:var(--d-sp-3)">你的評語：${E(cmt)}</div>` : ""}</div>`;
   document.body.appendChild(el); const off = () => el.remove(); el.addEventListener("click", off); setTimeout(off, 2800);
   list.forEach(([k, n]) => S3() && S3().popPoints && S3().popPoints(roomOf(k), `+${n} 點`));
+  const mine = list.filter(x => x[0] === me).reduce((a, x) => a + x[1], 0), inbox = C().inbox || (C().inbox = {});
+  list.forEach(([k, n]) => { if (k !== me) inbox[k] = (inbox[k] || 0) + n; }); save();   // 別人的點數：他登入時看到飛進來
+  if (mine) setTimeout(() => window.PTS_FLY && PTS_FLY(mine, el.querySelector(".num")), 1000); else window.PTS_SET && PTS_SET();
 }
 
 /* ---------- C1 專案會議室 ---------- */
@@ -2077,7 +2256,7 @@ function doDeliver(t) {
   if (!t.links.length) t.links = [{icon: "link", t: "交件連結", s: "Hank・" + when}];
   if (t.handoff) { const i = t.handoff.findIndex(h => h.st === "now"); if (i >= 0) Object.assign(t.handoff[i], {st: "done", what: "已交件", when}); if (t.handoff[i + 1]) t.handoff[i + 1].st = "now";
     t.handoffLine = t.handoff.filter(h => h.p).map(h => `${h.st === "now" ? "<b>" : ""}${h.who.split("・")[0]} ${h.st === "done" ? "✓" : h.st === "now" ? "●" : "○"}${h.st === "now" ? "</b>" : ""}`).join(" ─ "); }
-  else t.handoff = [{st: "done", p: t.from, who: tlName(t.from), what: "發需求", when: t.sent}, {st: "done", p: me, who: "UI/UX 組・Hank（你）", what: "已交件", when}, {st: "now", p: t.from, who: tlName(t.from), what: "驗收中", when: ""}];
+  else t.handoff = [{st: "done", p: t.from, who: tlName(t.from), what: "發需求", when: t.sent}, {st: "done", p: me, who: (P[me] || {}).dept + "・" + (P[me] || {}).n + "（你）", what: "已交件", when}, {st: "now", p: t.from, who: tlName(t.from), what: "驗收中", when: ""}];
   Object.assign(t, {st: "已交件", action: "progress"}); delete t.footBtn; delete t.turn;
   C().chat[t.id] = [...(C().chat[t.id] || []), {p: "sys", x: `Hank 交件給 ${nx.last ? P[t.from].n + "驗收" : P[nx.p].n}・${when}`}];
   save(); toast(nx.last ? `已交件，${P[t.from].n}收到「待你驗收」` : `已交件，${P[nx.p].n}收到「上一棒交件了」`);
@@ -2181,7 +2360,7 @@ const DEMO_MD = t => [`# #${t.id} ${t.title}`, "", "## 修改項目", ...(t.revs
 
 /* ---------- C6 我的成果 ---------- */
 function mine() {
-  const X = C(), q = HIST.filter(h => h.d >= "2026-10-01"), pts = q.reduce((a, h) => a + h.pts, 0) + X.given.reduce((a, g) => a + (g.list || []).filter(x => x[0] === me).reduce((b, x) => b + x[1], 0), 0);
+  const X = C(), q = HIST.filter(h => h.d >= "2026-10-01"), pts = seasonPts(me);
   const bud = budgetOf(deptOf(me));
   const onTime = Math.round(q.filter(h => h.onTime).length / q.length * 100), first = Math.round(q.filter(h => h.first).length / q.length * 100);
   const months = [["9 月", "2026-09"], ["10 月", "2026-10"], ["11 月", "2026-11"], ["12 月", "2026-12"]].map(([l, k]) => ({l, n: HIST.filter(h => h.d.startsWith(k)).length, on: k >= "2026-10"})), mx = Math.max(...months.map(m => m.n), 1);
@@ -2284,31 +2463,33 @@ document.addEventListener("click", e => {
       if (L.length === 1 || j < 0 || L[i][1] + v < 5) return toast("點數要剛好分完", {icon: "info"});
       L[i][1] += v; L[j][1] -= v; return re(); }
     // C1 開工：Vivian 確認點數怎麼分，球從會議桌踢回你的房間
-    case "start": return playPass([["meeting", "UI/UX 組"]]).then(() => { Object.assign(t, {split: U.cSplit.map(x => [...x]), st: "進行中", action: "deliver"}); U.cSplit = null;
+    case "start": return playPass([["meeting", (window.MY_ROOM ? MY_ROOM() : "UI/UX 組")]], t).then(() => { Object.assign(t, {split: U.cSplit.map(x => [...x]), st: "進行中", action: "deliver"}); U.cSplit = null;
       C().chat[t.id].push({p: "sys", x: `會議確認：懸賞 ${ptsOf(t)} 點，${t.split.map(([k, n]) => short(k) + " " + n).join("、")}・開工`}); save(); re(); toast(`開工了，驗收通過你入帳 ${(t.split.find(x => x[0] === me) || [0, 0])[1]} 點`); });
     case "crit": t.crit[+d.i][0] ^= 1; save(); return re();
     case "addlink": { const v = $("#c-link").value.trim(); if (!v) return toast("先貼連結", {icon: "info"});
       U.cLinks = U.cLinks || {}; (U.cLinks[t.id] = U.cLinks[t.id] || []).push({icon: "link", t: /figma/i.test(v) ? "設計稿（Figma）" : "交件連結", s: v.slice(0, 40)}); re(); return toast("加了連結"); }
     // C2 交件：你把球踢給下一棒（最後一棒踢回發起人）
-    case "deliver": { const nx = nextOf(t); return playPass([["UI/UX 組", roomOf(nx.p)]]).then(() => doDeliver(t)); }
+    case "deliver": { const nx = nextOf(t); return playPass([[MY_ROOM(), roomOf(nx.p)]], t).then(() => doDeliver(t)); }
     case "rv": U.cRev.a[+d.i] = +d.v; return re();
     case "cmt": U.cRev.cmt = U.cRev.cmt === d.v ? "" : d.v; return re();
     // C3 退回修改：你把球踢回做的人
     case "fail": { const R = U.cRev, miss = R.a.map((a, i) => a === 0 && !R.why[i].trim() ? i + 1 : 0).filter(Boolean);
       if (miss.length) return toast(`第 ${miss.join("、")} 條還沒寫要改什麼`, {icon: "info"}); const doer = t.to || t.from;
-      return playPass([["UI/UX 組", roomOf(doer)]]).then(() => {
+      return playPass([[MY_ROOM(), roomOf(doer)]], t).then(() => {
         t.revs = [...(t.revs || []), ...R.a.map((a, i) => a === 0 ? {t: R.why[i].trim(), st: "todo", ref: `對應第 ${i + 1} 條：${t.crit[i][1]}`, shots: 0, by: me, when: `Hank・${nowStr()}`} : null).filter(Boolean)];
         Object.assign(t, {st: "進行中", action: null}); delete t.turn; U.cRev = null; save(); toast(`還沒過，已請${P[doer].n}修改 ${R.a.filter(a => a === 0).length} 項（不扣點，改好再驗收）`); show("detail", {id: t.id}); }); }
     // C3 驗收通過：懸賞照分配入帳，每個人頭上冒自己的點數，球變灰（完成）
-    case "pass": return busy(el, () => { const R = U.cRev, list = splitOf(t), cmt = ($("#c-cmt") || {}).value || R.cmt;
-      t.crit.forEach(c => c[0] = 1); Object.assign(t, {st: "已完成", action: null, review: {cmt, when: nowStr()}}); delete t.turn;
-      C().given.push({id: t.id, title: t.title, from: me, list, cmt, when: nowStr()}); U.cRev = null; save(); show("detail", {id: t.id}); payout(list, t.title, cmt); });
+    case "pass": return busy(el, () => { const R = U.cRev, list = splitOf(t), cmt = ($("#c-cmt") || {}).value || R.cmt, doer = (list[0] || [t.to || t.from])[0];
+      // 12-04 第 4 段：做的人把完成的球踢進中央大廳的成果球網（灑彩帶），再入帳
+      return playPass([[roomOf(doer), "goal"]], t).then(() => {
+        t.crit.forEach(c => c[0] = 1); Object.assign(t, {st: "已完成", action: null, review: {cmt, when: nowStr()}}); delete t.turn;
+        C().given.push({id: t.id, title: t.title, from: me, list, cmt, when: nowStr()}); U.cRev = null; save(); show("detail", {id: t.id}); payout(list, t.title, cmt); }); });
     case "way": U.cBack.way = d.v; return re();
     case "add": U.cBack.add = +d.v; return re();
     case "days": U.cBack.days = +d.v; return re();
     case "keep": U.cBack.keep[+d.i] ^= 1; return re();
     // C4：延期、改小＝重新踢給對方；往上送＝球滾進電梯，老闆出來接
-    case "backgo": { const who = t.to || "akai"; return playPass(U.cBack.way === "up" ? [["UI/UX 組", "elevator"]] : [["UI/UX 組", roomOf(who)]]).then(() => doBack(t)); }
+    case "backgo": { const who = t.to || "akai"; return playPass(U.cBack.way === "up" ? [[MY_ROOM(), "elevator"]] : [[MY_ROOM(), roomOf(who)]], t).then(() => doBack(t)); }
     case "ref": U.cNew.txt = $("#c-rtxt").value; U.cNew.ref = +d.i; return re();
     case "addrev": return busy(el, () => { const N = U.cNew;
       t.revs = [...(t.revs || []), {t: N.txt.trim(), st: "todo", ref: `對應第 ${N.ref + 1} 條：${t.crit[N.ref][1]}`, shots: N.imgs.length, imgs: N.imgs, by: me, when: `Hank・${nowStr()}`}];
@@ -2371,7 +2552,7 @@ renderer.setClearColor(0x000000, 0);
 host.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(26, 1, 1, 500);
-scene.add(new THREE.HemisphereLight(0xffffff, 0xd8c6ae, 1.9));
+const hemi = new THREE.HemisphereLight(0xffffff, 0xd8c6ae, 1.9); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff1de, 1.35); sun.position.set(-16, 30, 20); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, {left: -32, right: 32, top: 24, bottom: -24, near: 1, far: 100}); sun.shadow.radius = 4; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
 scene.add(sun);
@@ -2534,9 +2715,180 @@ const R = n => ROOMS.find(r => r.n === n);
 
 // 樓板：整層淺木地板（組員的木紋）
 box(X1 - X0 + 1.2, 1.2, Z1 - Z0 + 1.2, M(0xFBFBFA, {roughness: .95}), 0, -1.2, 0, scene, false);   // 12-03：白色底座（原本米色、比較薄）
-{ const tex = cnv(512, 512, g => { const r = g.createRadialGradient(256, 256, 60, 256, 256, 256); r.addColorStop(0, "rgba(40,30,20,.55)"); r.addColorStop(.55, "rgba(40,30,20,.32)"); r.addColorStop(1, "rgba(40,30,20,0)"); g.fillStyle = r; g.fillRect(0, 0, 512, 512); });   // 12-03：模型底下一塊柔和的大陰影，看起來浮在背景上
-  const sh = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0 + 34, Z1 - Z0 + 26), new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, toneMapped: false})); sh.rotation.x = -Math.PI / 2; sh.position.set(5, -5, 6); sh.renderOrder = -1; scene.add(sh); }
+{ // 12-03 hank：陰影太深 → 改成「底座邊緣一圈淡淡的接觸陰影」＋「很淡的暖色大陰影」，模型還是浮著，但不會一塊黑
+  const soft = (inner, mid) => cnv(512, 512, g => { const r = g.createRadialGradient(256, 256, 0, 256, 256, 256); r.addColorStop(0, inner); r.addColorStop(.6, mid); r.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = r; g.fillRect(0, 0, 512, 512); });
+  const plane = (w, d, tex, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, toneMapped: false})); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = -1; scene.add(m); };
+  plane(X1 - X0 + 30, Z1 - Z0 + 24, soft("rgba(154,91,18,.14)", "rgba(154,91,18,.07)"), 3, -5, 4);        // 暖色很淡的大陰影
+  plane(X1 - X0 + 9, Z1 - Z0 + 9, soft("rgba(27,18,7,.22)", "rgba(27,18,7,.16)"), 0.8, -2.5, 1.2); }   // 底座正下方的接觸陰影
 box(X1 - X0, 0.04, Z1 - Z0, new THREE.MeshStandardMaterial({map: woodTex(12, 7), roughness: .75}), 0, -0.02, 0, scene, false);
+/* ======================================================================
+   12-04 第 5 段（hank 改）：不繞圈，是一條「街」
+   - 辦公室正門前一條直的大街（左右延伸），辦公室兩旁是一排店面，跟辦公室同一排、門口都朝街
+   - 對街人行道：路樹、路燈、公車亭、長椅；辦公室後面只有很淡的遠方樓房輪廓
+   - 街和辦公室地板同一個高度，客戶從人行道走進正門
+   - 路人（線條風格）兩側人行道雙向走：有人停在櫥窗前看、有人過斑馬線、有人牽狗；下雨撐傘走快一點；晚上人變少
+   - 車子左進右出（雙向），有人過斑馬線就停下來等
+   - 白天黑線、晚上淺線，店面櫥窗和樓上窗戶亮燈、路燈亮、車開大燈、房間亮暖燈
+   ====================================================================== */
+const ENV = (() => {
+  const G = 0, rr = (a, b) => a + Math.random() * (b - a), XE = 72;
+  const NS = Z1 + 3.9, NS2 = Z1 + 4.6, CURB = Z1 + 5.4, MID = Z1 + 10.4, FAR = Z1 + 15.4, FS = Z1 + 16.6, FS2 = Z1 + 17.6, BACK = Z1 + 19.4;   // 人行道、路緣、中線、對街
+  const lineM = new THREE.LineBasicMaterial({color: 0x1B1207, transparent: true, opacity: .42, toneMapped: false});
+  const farM = new THREE.LineBasicMaterial({color: 0x1B1207, transparent: true, opacity: .14, toneMapped: false});
+  const fillM = new THREE.MeshBasicMaterial({color: 0xECECEA, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide});
+  const inkM = new THREE.MeshBasicMaterial({color: 0x1B1207, toneMapped: false});
+  const winOn = new THREE.MeshBasicMaterial({color: 0xFFD27A, transparent: true, opacity: 0, toneMapped: false, side: THREE.DoubleSide, depthWrite: false});
+  const L = [], LF = [], WQ = [];
+  const seg = (a, b, arr = L) => arr.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+  const rectV = (pts, arr = L) => { for (let i = 0; i < pts.length; i++) seg(pts[i], pts[(i + 1) % pts.length], arr); };
+  const quadZ = (x0, y0, x1, y1, z, lit) => { rectV([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]); if (lit) WQ.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y0, z, x1, y1, z, x0, y1, z); };
+  const edges = (geo, m, arr = L) => { m.updateMatrixWorld(true); const p = new THREE.EdgesGeometry(geo, 25).attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); arr.push(v.x, v.y, v.z); } };
+  const solid = (geo, x, y, z, rx = 0) => { const m = new THREE.Mesh(geo, fillM); m.position.set(x, y, z); m.rotation.x = rx; scene.add(m); edges(geo, m); return m; };
+  const dashedX = (z, on = 1.8, off = 1.6) => { for (let x = -XE; x < XE; x += on + off) seg([x, G, z], [Math.min(XE, x + on), G, z]); };
+  // 街：人行道線、路緣、雙黃中線（虛線）、對街路緣、斑馬線
+  [CURB, FAR, BACK].forEach(z => seg([-XE, G, z], [XE, G, z])); dashedX(MID - .12); dashedX(MID + .12);
+  for (let x = -4; x <= 3.5; x += 1) rectV([[x, G, CURB + .5], [x + .5, G, CURB + .5], [x + .5, G, FAR - .5], [x, G, FAR - .5]]);
+  // 號誌桿：斑馬線兩頭
+  [[-5, CURB - .5], [5, FAR + .5]].forEach(([x, z]) => { seg([x, G, z], [x, 3.2, z]); rectV([[x - .25, 2.4, z], [x + .25, 2.4, z], [x + .25, 3.4, z], [x - .25, 3.4, z]]); });
+  // 店面：辦公室左右兩旁，門口朝街
+  const SIGN = (txt) => cnv(256, 64, g => { g.clearRect(0, 0, 256, 64); g.strokeStyle = "#fff"; g.lineWidth = 5; g.strokeRect(4, 4, 248, 56); g.fillStyle = "#fff"; g.font = "600 34px 'Noto Sans TC', 'PingFang TC', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 128, 34); });
+  const signMats = [];
+  const shop = (x0, w, name) => { const h = name.h, d = 8, cx = x0 + w / 2, fz = Z1 - .2, cz = fz - d / 2;
+    solid(new THREE.BoxGeometry(w, h, d), cx, h / 2, cz);
+    const wx1 = x0 + w - 2.4; quadZ(x0 + .7, .5, wx1, 2.4, fz + .02, true); quadZ(wx1 + .3, 0, x0 + w - .7, 2.5, fz + .02, false);   // 櫥窗、門
+    seg([x0 + .7 + (wx1 - x0 - .7) / 2, .5, fz + .02], [x0 + .7 + (wx1 - x0 - .7) / 2, 2.4, fz + .02]);
+    const aw = new THREE.BoxGeometry(w - .5, .08, 1.5); solid(aw, cx, 2.95, fz + .7, .32);                                         // 遮雨棚
+    for (let x = x0 + .6; x < x0 + w - .5; x += .9) seg([x, 2.72, fz + 1.42], [x, 2.55, fz + 1.42]);
+    const sm = new THREE.MeshBasicMaterial({map: SIGN(name.n), transparent: true, toneMapped: false, color: 0x1B1207, depthWrite: false}); signMats.push(sm);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w * .7, 4.4), 1.1), sm); sg.position.set(cx, 3.75, fz + .04); scene.add(sg);
+    for (let y = 4.9; y <= h - .9; y += 2.1) for (let x = x0 + 1; x <= x0 + w - 1.8; x += 2) quadZ(x, y, x + 1, y + 1.1, fz + .02, Math.random() < .55);
+    if (Math.random() < .5) { solid(new THREE.BoxGeometry(.9, .7, .5), x0 + .9, .35, fz + .6); }   // 門口盆栽
+  };
+  const NAMES_L = [{n: "花店", h: 4.6}, {n: "麵包坊", h: 7}, {n: "便利商店", h: 5}, {n: "文具", h: 8.6}], NAMES_R = [{n: "咖啡", h: 5}, {n: "早餐", h: 8.6}, {n: "書店", h: 6.6}, {n: "眼鏡行", h: 4.6}];
+  { let x = -26.2; NAMES_L.forEach(nm => { const w = rr(8.5, 10.5); shop(x - w, w, nm); x -= w + .4; }); }
+  { let x = 26.2; NAMES_R.forEach(nm => { const w = rr(8.5, 10.5); shop(x, w, nm); x += w + .4; }); }
+  // 對街：路樹、路燈、公車亭、長椅
+  const tree = (x, z) => { seg([x, G, z], [x, 2, z]); solid(new THREE.IcosahedronGeometry(1.1, 1), x, 2.9, z); rectV([[x - .7, G, z - .7], [x + .7, G, z - .7], [x + .7, G, z + .7], [x - .7, G, z + .7]]); };
+  for (let x = -60; x <= 60; x += 12) if (Math.abs(x - 12) > 3) tree(x, FS + .9);
+  for (let x = -66; x <= 66; x += 12) if (Math.abs(x) > 27) tree(x, CURB - .6);   // 辦公室前不種，店面前種
+  const lampHeads = [];
+  const lamp = (x, z, dz) => { seg([x, G, z], [x, 5, z]); seg([x, 5, z], [x, 5, z + dz]); lampHeads.push(new THREE.Vector3(x, 4.8, z + dz)); };
+  for (let x = -54; x <= 54; x += 18) { lamp(x, CURB - .3, .9); lamp(x + 9, FAR + .3, -.9); }
+  const glows = lampHeads.map(v => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: radialTex("rgba(255,214,140,1)"), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending})); sp.position.copy(v); sp.scale.setScalar(5); scene.add(sp); return sp; });
+  { const x = 12, z = FS + .4; rectV([[x - 2, G, z + 1], [x + 2, G, z + 1], [x + 2, 2.6, z + 1], [x - 2, 2.6, z + 1]]); seg([x - 2, 2.6, z + 1], [x - 2.2, 2.7, z - .6]); seg([x + 2, 2.6, z + 1], [x + 2.2, 2.7, z - .6]); seg([x - 2.2, 2.7, z - .6], [x + 2.2, 2.7, z - .6]);
+    seg([x - 2, 2.6, z + 1], [x - 2, G, z + 1]); seg([x + 2, 2.6, z + 1], [x + 2, G, z + 1]); solid(new THREE.BoxGeometry(3, .12, .6), x, .55, z + .6); seg([x + 2.6, G, z - .3], [x + 2.6, 3, z - .3]); rectV([[x + 2.3, 2.5, z - .3], [x + 2.9, 2.5, z - .3], [x + 2.9, 3.1, z - .3], [x + 2.3, 3.1, z - .3]]); }   // 公車亭＋站牌
+  [-30, -6, 30, 46].forEach(x => solid(new THREE.BoxGeometry(2.2, .12, .6), x, .5, FS2 + .5));                                          // 長椅
+  // 辦公室後面：很淡的遠方樓房輪廓（只有線）
+  for (let x = -70; x < 70;) { const w = rr(6, 12), h = rr(8, 22), z = -rr(22, 34); const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 6)); b.position.set(x + w / 2, h / 2 - 2, z); edges(b.geometry, b, LF); x += w + rr(.5, 3); }
+  // 車：雙向，左進右出；有人過斑馬線就停
+  const cars = [], carGeo = new THREE.BoxGeometry(2.6, .9, 1.25), topGeo = new THREE.BoxGeometry(1.4, .6, 1.1);
+  const carLines = new THREE.LineBasicMaterial({color: 0x1B1207, transparent: true, opacity: .55, toneMapped: false});
+  [[CURB + 2.5, 1, -60], [CURB + 2.5, 1, 10], [FAR - 2.5, -1, 40], [FAR - 2.5, -1, -20], [FAR - 2.5, -1, -58]].forEach(([z, dir, x]) => {
+    const g = new THREE.Group(); scene.add(g);
+    [[carGeo, 0, .75], [topGeo, -.1, 1.5]].forEach(([geo, cx, y]) => { const m = new THREE.Mesh(geo, fillM); m.position.set(cx, y, 0); g.add(m); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), carLines); e.position.copy(m.position); g.add(e); });
+    [-.8, .8].forEach(cx => [-.63, .63].forEach(cz => { const w = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .12, 12), inkM); w.rotation.x = Math.PI / 2; w.position.set(cx, .3, cz); g.add(w); }));
+    const hl = new THREE.Sprite(new THREE.SpriteMaterial({map: radialTex("rgba(255,240,200,1)"), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending})); hl.position.set(1.5, .8, 0); hl.scale.setScalar(2.4); g.add(hl);
+    g.rotation.y = dir > 0 ? 0 : Math.PI; cars.push({g, hl, z, dir, x, v: 7, vmax: rr(6, 8)}); });
+  // 路人：線條人（身體、頭、兩條腿）；雨天撐傘
+  const bodyGeo = new THREE.CylinderGeometry(.2, .26, .66, 6), headGeo = new THREE.IcosahedronGeometry(.2, 0), legGeo = new THREE.BoxGeometry(.09, .56, .09), umbGeo = new THREE.ConeGeometry(.78, .34, 8, 1, true);
+  const mkLine = (geo, parent, pos) => { const m = new THREE.Mesh(geo, fillM); m.position.copy(pos); parent.add(m); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), lineM); e.position.copy(pos); parent.add(e); return [m, e]; };
+  const LANES = [{z: NS, dir: 1}, {z: NS2, dir: -1}, {z: FS, dir: 1}, {z: FS2, dir: -1}];
+  const peds = [];
+  for (let i = 0; i < 16; i++) { const g = new THREE.Group(); scene.add(g); const ln = LANES[i % 4];
+    mkLine(bodyGeo, g, new THREE.Vector3(0, .9, 0)); mkLine(headGeo, g, new THREE.Vector3(0, 1.45, 0));
+    const legs = [-.1, .1].map(x => { const hip = new THREE.Group(); hip.position.set(x, .58, 0); g.add(hip); const l = new THREE.Mesh(legGeo, inkM); l.position.y = -.28; hip.add(l); return hip; });
+    const umb = new THREE.Group(); umb.position.set(0, 2.05, 0); g.add(umb); mkLine(umbGeo, umb, new THREE.Vector3(0, 0, 0)); { const st = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .7, 4), inkM); st.position.y = -.4; umb.add(st); } umb.visible = false;
+    const p = {g, legs, umb, lane: ln, z: ln.z, x: rr(-XE, XE), dir: ln.dir, v0: rr(1.05, 1.5), v: 1.2, st: "walk", until: 0, ph: rr(0, 6), night: i % 2 === 1, tz: 0, crossed: false};
+    if (i === 3) { const dog = new THREE.Group(); g.add(dog); dog.position.set(.6, 0, .5); mkLine(new THREE.BoxGeometry(.55, .26, .22), dog, new THREE.Vector3(0, .3, 0)); mkLine(new THREE.BoxGeometry(.2, .2, .2), dog, new THREE.Vector3(.33, .48, 0)); p.dog = dog; }
+    peds.push(p); }
+  const crossing = () => peds.some(p => p.st === "cross");
+  // 合成靜態線條
+  { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(L, 3)); scene.add(new THREE.LineSegments(g, lineM)); }
+  { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(LF, 3)); scene.add(new THREE.LineSegments(g, farM)); }
+  { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(WQ, 3)); scene.add(new THREE.Mesh(g, winOn)); }
+  // 雨
+  const RN = 2600, rp = new Float32Array(RN * 6); for (let i = 0; i < RN; i++) { const x = rr(-62, 62), z = rr(-40, 46), y = rr(-5, 34); rp.set([x, y, z, x - .15, y - 1.4, z], i * 6); }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.BufferAttribute(rp, 3));
+  const rainM = new THREE.LineBasicMaterial({color: 0x4E5A6A, transparent: true, opacity: 0, toneMapped: false, depthWrite: false}); const rain = new THREE.LineSegments(rg, rainM); rain.frustumCulled = false; rain.visible = false; scene.add(rain);
+  // 晚上房間亮暖燈
+  const roomLights = [[-13.5, -8], [13.5, -8], [-20, 7.5], [-13.5, 7.5], [13.5, 7.5], [20.5, 7.5], [0, 3], [-20, -2], [17, -1]].map(([x, z]) => { const l = new THREE.PointLight(0xFFC88A, 0, 16, 1.4); l.position.set(x, 2.4, z); scene.add(l); return l; });
+  const DAY = {hs: new THREE.Color(0xffffff), hg: new THREE.Color(0xd8c6ae), sun: new THREE.Color(0xfff1de), line: new THREE.Color(0x1B1207), fill: new THREE.Color(0xECECEA)};
+  const NIGHT = {hs: new THREE.Color(0x8E9AC8), hg: new THREE.Color(0x3A3346), sun: new THREE.Color(0x9FB2FF), line: new THREE.Color(0xC9CEDD), fill: new THREE.Color(0x222736)};
+  const DUSK = {hs: new THREE.Color(0xFFD9B8), hg: new THREE.Color(0xC9A88A), sun: new THREE.Color(0xFFB070)};
+  const cur = {night: 0, dusk: 0, rain: 0, cloud: 0}, tgt = {night: 0, dusk: 0, rain: 0, cloud: 0}, tmp = new THREE.Color(); let last = 0, snap = true;
+  function people(dt, t) { const rainy = cur.rain > .3, nightNow = cur.night > .5;
+    for (const p of peds) {
+      p.g.visible = !(nightNow && p.night && p.st !== "cross"); p.umb.visible = rainy;
+      const sp = p.v0 * (rainy ? 1.3 : 1);
+      if (p.st === "look") { p.legs.forEach(l => l.rotation.x *= .8); if (t > p.until) { p.st = "walk"; } continue; }
+      if (p.st === "cross") { const dz = p.tz - p.z, step = Math.sign(dz) * sp * dt; p.v = sp;
+        if (Math.abs(dz) <= Math.abs(step)) { p.z = p.tz; p.st = "walk"; p.lane = LANES.find(l => l.z === p.tz); p.dir = p.lane.dir; } else p.z += step;
+        p.g.rotation.y = dz > 0 ? 0 : Math.PI; }
+      else {
+        let v = sp; for (const q of peds) if (q !== p && q.st !== "cross" && q.lane === p.lane && q.g.visible) { const ahead = (q.x - p.x) * p.dir; if (ahead > 0 && ahead < 1.3) v = Math.min(v, q.st === "look" ? 0 : q.v); }   // 前面有人就放慢、不重疊
+        p.v = v; p.x += p.dir * v * dt; p.g.rotation.y = p.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+        if (p.x * p.dir > XE) { p.x = -p.dir * XE; p.crossed = false; }
+        if (!p.crossed && Math.abs(p.x) < .4 && !p.dog) { p.crossed = true; if (Math.random() < .4) { p.st = "cross"; const near = p.z < CURB; p.tz = near ? (Math.random() < .5 ? FS : FS2) : (Math.random() < .5 ? NS : NS2); } }   // 走到斑馬線，有時過馬路
+        if (p.z < CURB && Math.abs(p.x) > 27 && Math.random() < dt * .05) { p.st = "look"; p.until = t + rr(2.5, 5); p.g.rotation.y = Math.PI; }   // 停在店面櫥窗前看
+      }
+      p.ph += dt * p.v * 5.5; const sw = Math.sin(p.ph) * .55 * Math.min(1, p.v); p.legs[0].rotation.x = sw; p.legs[1].rotation.x = -sw;
+      if (p.dog) p.dog.rotation.y = 0;
+      p.g.position.set(p.x, G + Math.abs(Math.sin(p.ph)) * .04 * Math.min(1, p.v), p.z); } }
+  function tick(t) { const dt = Math.min(.1, Math.max(0, t - last)); last = t; for (const k in cur) cur[k] = snap ? tgt[k] : cur[k] + (tgt[k] - cur[k]) * Math.min(1, dt * 1.6); snap = false;
+    const n = cur.night, dk = cur.dusk * (1 - n), cl = Math.max(cur.cloud, cur.rain);
+    tmp.copy(DAY.hs).lerp(DUSK.hs, dk).lerp(NIGHT.hs, n); hemi.color.copy(tmp); tmp.copy(DAY.hg).lerp(DUSK.hg, dk).lerp(NIGHT.hg, n); hemi.groundColor.copy(tmp);
+    hemi.intensity = (1.9 - .85 * n) * (1 - .18 * cl); sun.color.copy(DAY.sun).lerp(DUSK.sun, dk).lerp(NIGHT.sun, n); sun.intensity = (1.35 - 1.05 * n) * (1 - .55 * cl); fill.intensity = .45 * (1 - .7 * n);
+    lineM.color.copy(DAY.line).lerp(NIGHT.line, n); lineM.opacity = .42 + .1 * n; farM.color.copy(lineM.color); farM.opacity = .14 + .06 * n; fillM.color.copy(DAY.fill).lerp(NIGHT.fill, n); carLines.color.copy(lineM.color); inkM.color.copy(DAY.line).lerp(NIGHT.line, n * .6);
+    signMats.forEach(m => m.color.copy(DAY.line).lerp(new THREE.Color(0xFFD9A0), n));
+    winOn.opacity = .88 * n; glows.forEach(g => g.material.opacity = .9 * n); cars.forEach(c => c.hl.material.opacity = .95 * n); roomLights.forEach(l => l.intensity = 9 * n);
+    rainM.opacity = .75 * cur.rain; rainM.color.set(n > .5 ? 0xC6D2EA : 0x4E5A6A); rain.visible = cur.rain > .02;
+    if (rain.visible) { const a = rg.attributes.position.array; for (let i = 0; i < RN; i++) { const o = i * 6; let y = a[o + 1] - dt * 30; if (y < -5) y += 39; a[o + 1] = y; a[o + 4] = y - 1.4; } rg.attributes.position.needsUpdate = true; }
+    const cr = crossing();
+    cars.forEach(c => { const front = c.x + c.dir * 1.3, toCross = (c.dir > 0 ? -4.6 - front : front - 4.6);   // 車頭離斑馬線多遠
+      const stop = cr && toCross > 0 && toCross < 7, ahead = cars.some(o => o !== c && o.dir === c.dir && (o.x - c.x) * c.dir > 0 && (o.x - c.x) * c.dir < 4.5);
+      const want = stop || ahead ? 0 : c.vmax; c.v += (want - c.v) * Math.min(1, dt * (want < c.v ? 4 : 1.2)); c.x += c.dir * c.v * dt;
+      if (c.x * c.dir > XE + 4) c.x = -c.dir * (XE + 4); c.g.position.set(c.x, G, c.z); });
+    people(dt, t); }
+  return {tick, set(o, now) { Object.assign(tgt, o); if (now) snap = true; }, cur, peds};
+})();
+window.ENV = ENV;
+/* 右上「台北 18°・小雨・晚上 8:12」：點開可切示範（白天、傍晚、晚上、下雨），回到「即時」就照真的 */
+const WX = (() => {
+  const chip = document.createElement("button"); chip.className = "wx"; chip.setAttribute("aria-haspopup", "true"); chip.setAttribute("aria-label", "現在的時間和天氣，點開可切換示範");
+  const menu = document.createElement("div"); menu.className = "wx-menu"; menu.hidden = true; menu.setAttribute("role", "menu");
+  document.body.append(chip, menu);
+  const OPTS = [["live", "即時（照台北現在）"], ["day", "示範：白天晴天"], ["dusk", "示範：傍晚"], ["night", "示範：晚上"], ["dayrain", "示範：白天下雨"], ["nightrain", "示範：晚上下雨"]];
+  let mode = "live", real = {temp: null, code: 0, ok: false};
+  const ICON = {sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', cloud: '<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+    rain: '<path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/><path d="M8 19v2M8 13v2M16 19v2M16 13v2M12 21v2M12 15v2"/>'};
+  const kind = c => c >= 51 && c <= 67 || c >= 80 && c <= 82 || c >= 95 ? "rain" : c >= 2 ? "cloud" : "clear";
+  const WORD = c => c >= 95 ? "雷雨" : c >= 80 ? "陣雨" : c >= 61 ? "下雨" : c >= 51 ? "毛毛雨" : c >= 45 ? "起霧" : c >= 3 ? "陰天" : c === 2 ? "多雲" : "晴";
+  const tpe = () => { const p = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", hour12: false}).formatToParts(new Date()); const h = +p.find(x => x.type === "hour").value % 24, m = +p.find(x => x.type === "minute").value; return {h, m}; };
+  const part = h => h >= 19 || h < 5 ? "night" : h >= 17 || h < 6 ? "dusk" : "day";
+  const PART = {day: "白天", dusk: "傍晚", night: "晚上"};
+  function apply(first) {
+    const {h, m} = tpe(); let pt = part(h), w = real.ok ? kind(real.code) : "clear";
+    if (mode !== "live") { pt = mode.startsWith("night") ? "night" : mode === "dusk" ? "dusk" : "day"; w = mode.endsWith("rain") ? "rain" : "clear"; }
+    ENV.set({night: pt === "night" ? 1 : 0, dusk: pt === "dusk" ? 1 : 0, rain: w === "rain" ? 1 : 0, cloud: w === "cloud" ? .6 : 0}, first);
+    document.body.classList.toggle("night", pt === "night"); document.body.classList.toggle("dusk", pt === "dusk"); document.body.classList.toggle("rainy", w === "rain" || w === "cloud");
+    const ic = w === "rain" ? "rain" : w === "cloud" ? "cloud" : pt === "night" ? "moon" : "sun";
+    const hh = h % 12 || 12, time = `${h < 5 ? "凌晨" : h < 12 ? "上午" : h < 18 ? "下午" : "晚上"} ${hh}:${String(m).padStart(2, "0")}`;
+    const wtxt = mode === "live" ? (real.ok ? `${Math.round(real.temp)}°・${WORD(real.code)}` : "天氣讀取中") : (w === "rain" ? "下雨" : "晴");
+    chip.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg><span><b>台北</b> ${wtxt}・${mode === "live" ? time : PART[pt]}</span>${mode !== "live" ? '<span class="demo">示範中</span>' : ""}`;
+    menu.innerHTML = `<div class="h">切換時間和天氣（只換畫面，不影響資料）</div>${OPTS.map(([k, t]) => `<button role="menuitemradio" aria-checked="${k === mode}" class="${k === mode ? "on" : ""}" data-wx="${k}">${t}</button>`).join("")}`;
+    place(); }
+  function place() { const f = document.getElementById("overview"), r = f && f.getBoundingClientRect(); const right = r && r.width ? innerWidth - r.left + 12 : 160; chip.style.right = right + "px"; chip.style.top = (r && r.width ? r.top : 32) + "px"; menu.style.right = right + "px"; menu.style.top = ((r && r.width ? r.bottom : 76) + 8) + "px"; }
+  async function fetchWx() { try {   // 只送台北市的座標，不送任何個人資料
+      const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=25.04&longitude=121.56&current=temperature_2m,weather_code&timezone=Asia%2FTaipei");
+      const j = await res.json(); if (j && j.current) { real = {temp: j.current.temperature_2m, code: j.current.weather_code, ok: true}; } } catch (e) { real.ok = false; } apply(); }
+  chip.addEventListener("click", e => { e.stopPropagation(); menu.hidden = !menu.hidden; chip.setAttribute("aria-expanded", String(!menu.hidden)); });
+  menu.addEventListener("click", e => { const b = e.target.closest("[data-wx]"); if (!b) return; mode = b.dataset.wx; menu.hidden = true; apply(); });
+  document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target) && e.target !== chip) menu.hidden = true; });
+  addEventListener("resize", place); apply(true); fetchWx(); setInterval(apply, 60e3); setInterval(fetchWx, 15 * 60e3);
+  return {set(k) { mode = k; apply(); }, get mode() { return mode; }, get real() { return real; }};
+})();
+window.WX = WX;
 const floors = [], overlays = {};
 ROOMS.forEach(r => {
   // 點房間用的感應面（看不見），選取／推薦時蓋一層顏色
@@ -2564,7 +2916,8 @@ ROOMS.forEach(r => { if (r.open) return; let tex = null;
   if (tex) tex.repeat.set(r.w / 2, r.d / 2);
   const mat = tex ? new THREE.MeshStandardMaterial({map: tex, roughness: .95}) : new THREE.MeshStandardMaterial({map: woodTex(3, 2), color: 0xB89470, roughness: .7});
   const f = new THREE.Mesh(new THREE.PlaneGeometry(r.w - WT, r.d - WT), mat); f.rotation.x = -Math.PI / 2; f.position.set(r.cx, .024, r.cz); f.receiveShadow = true; scene.add(f);
-  if (r.dept && r.z[0] !== Z0) { const a = new THREE.Mesh(new THREE.PlaneGeometry(r.w - WT - .02, WALL_H - .02), M(lighten(r.dot, .35))); a.position.set(r.cx, WALL_H / 2, r.z[0] + WT / 2 + .012); a.receiveShadow = true; scene.add(a); }
+  if (r.dept && r.z[0] !== Z0) { const mat = M(lighten(r.dot, .35)), L = r.x[0] + WT / 2, Rr = r.x[1] - WT / 2, d0 = r.cx - .85, d1 = r.cx + .85;   // 12-04：主題色牆在門口留空（原本整面蓋住門）
+    [[L, d0], [d1, Rr]].forEach(([x0, x1]) => { if (x1 - x0 < .05) return; const a = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, WALL_H - .02), mat); a.position.set((x0 + x1) / 2, WALL_H / 2, r.z[0] + WT / 2 + .012); a.receiveShadow = true; scene.add(a); }); }
 });
 /* 12-03 hank 第 4 項：外型改成有進有退——房間位置不動（球的路線、Cody 的動畫都照舊），在外圍加陽台和露台做出凹凸
    木棧板地板＋玻璃欄杆＋盆栽，底座跟主樓同一塊白色 */
@@ -2661,6 +3014,122 @@ ROOMS.filter(r => r.dept).forEach((r, i) => {
     const v = makeChar("vivian"); v.g.position.set(r.cx - 2.2, 0, dz + 1.45); v.g.rotation.y = .25; scene.add(v.g); people.push(v); r.boss = v; }   // Cody 新增的UI/UX 組主管 Vivian
 });
 const CEO = makeChar("ceo"); { const l = ROOMS.find(r => r.n === "電梯・樓梯"); CEO.g.position.set(l.x[0] + 1.6, 0, l.z[0] + 1.0); } CEO.g.visible = false; scene.add(CEO.g); people.push(CEO);   // 工作室老闆：往上送時才從電梯出來
+
+/* ======================================================================
+   12-04 第 2 段：辦公室動起來（hank：人不要傻傻呆在那邊；公共區域也要有人；櫃台、清潔、訪客；你自己待在座位）
+   - 每個人輪流：打電腦（大部分時間）、去茶水間、去大廳走走、去別組討論、進會議室，待一下再走回座位
+   - 走路照走廊走（門口 → 走廊 → 對方門口），不會穿牆
+   - 傳球時：對方停下、頭上冒「！」、轉身在原地接，接完走回座位（pass 裡處理）
+   ====================================================================== */
+const rnd = (a, b) => a + Math.random() * (b - a);
+const roomAt = (x, z) => ROOMS.find(r => !r.open && x >= r.x[0] && x <= r.x[1] && z >= r.z[0] && z <= r.z[1]) || R("中央大廳");
+Object.assign(ROLE, {
+  member1: {...ROLE.engB, top: 0xB7A68E, hair: 0x3A2A20, style: "bob"}, member2: {...ROLE.pmA, top: 0x8FA3B8, style: "swept"},
+  member3: {...ROLE.desB, top: 0xD7C4A3, hair: 0x2B2320, style: "ponytail"}, member4: {...ROLE.salesB, top: 0x9C8AA8, style: "buzz"},
+  reception: {...ROLE.pm, top: 0xF4F1EC, inner: 0x1B1207, hair: 0x2B2320, style: "ponytail", outfit: "blazer", prop: null},
+  cleaner: {...ROLE.engB, top: 0x6F8F9E, pants: 0x55707C, hair: 0x5A5048, style: "buzz", outfit: "overalls", glasses: 0},
+  visitor1: {...ROLE.ceo, top: 0x2F3B4A, hair: 0x2B2320, style: "swept", glasses: 0, prop: "tablet"},
+  visitor2: {...ROLE.sales, top: 0xC9B79C, hair: 0x5A3A25, style: "wavyLong", prop: "phone"}
+});
+// 每間部門房再坐一位組員（第二張桌子旁）
+const MEMBER_LOOK = ["member1", "member2", "member3", "member4"];
+ROOMS.filter(r => r.dept && !r.me).forEach((r, i) => { const dz = r.z[0] + Math.min(2.0, r.d * .28);
+  const m = makeChar(MEMBER_LOOK[i % MEMBER_LOOK.length]); m.g.position.set(r.cx - (r.w > 7.5 ? 2.3 : 2.0) + .2, 0, dz + 1.45); m.g.rotation.y = .25; scene.add(m.g); people.push(m); r.member = m; });
+people.forEach(c => { if (c === CEO) return; c.home = {x: c.g.position.x, z: c.g.position.z, ry: c.g.rotation.y}; c.homeRoom = roomAt(c.home.x, c.home.z); c.typing = Math.random() < .7; c.speed = rnd(1.1, 1.55); });
+// 公共區域的人（不能點、沒有帳號，只是讓辦公室活起來）
+function npc(look, x, z, ry, kind) { const c = makeChar(look); c.g.position.set(x, 0, z); c.g.rotation.y = ry; scene.add(c.g); people.push(c); c.npc = kind; c.home = {x, z, ry}; c.homeRoom = roomAt(x, z); return c; }
+const RECEPTION = npc("reception", 0, 2.7, 0, "static");                                  // 大廳櫃台
+{ const p = R("茶水間"); npc("member2", p.cx + 2.2, p.z[0] + 1.6, Math.PI * .85, "sip"); }   // 茶水間喝咖啡
+{ const p = R("影印區"); npc("member3", p.cx + .8, p.cz + .2, -Math.PI / 2, "print"); }     // 影印區
+const BOSS_DESK = (() => { const p = R("負責人室"); return npc("ceo", p.cx + 2.5, p.cz + .2, -Math.PI / 2, "static"); })();   // 陳總在負責人室
+const CLEANER = npc("cleaner", -22, -4, Math.PI / 2, "clean");
+{ const cart = new THREE.Group(); cart.position.set(0, 0, .55); CLEANER.g.add(cart); box(.5, .55, .4, M(0x6F8F9E), 0, .05, 0, cart); box(.42, .08, .32, M(0xE8E2D6), 0, .62, 0, cart); }
+CLEANER.loop = [{x: 22, z: -4}, {x: 2, z: -4}, {x: 2, z: 2}, {x: 22, z: 2}, {x: -22, z: 2}, {x: -2, z: 2}, {x: -2, z: -4}, {x: -22, z: -4}]; CLEANER.speed = .7;   // 12-04：只走走廊和大廳，不穿房間
+const VISITORS = [npc("visitor1", 0, Z1 + 1.2, Math.PI, "visit"), npc("visitor2", .7, Z1 + 1.6, Math.PI, "visit")];
+VISITORS.forEach((v, i) => { v.g.visible = false; v.next = 4 + i * 9; v.speed = 1.3; });
+// 頭上的小字（倒咖啡、開會…）
+const actEl = new Map();
+function setAct(c, text, until) { let el = actEl.get(c); if (!el) { el = document.createElement("div"); el.className = "act3d"; pinsEl.appendChild(el); actEl.set(c, el); } el.textContent = text; el.style.display = ""; c.actUntil = until; }
+function clearAct(c) { const el = actEl.get(c); if (el) el.style.display = "none"; c.actUntil = 0; }
+const ACT_OF = r => r.open ? "走走" : r.n === "茶水間" ? "倒咖啡" : r.n === "會議室" ? "開會" : "找人討論";
+const DEST = ["茶水間", "中央大廳", "茶水間", "會議室"];
+function pickDest(c) { if (Math.random() < .35) { const o = ROOMS.filter(r => r.dept && r !== c.homeRoom); return o[Math.floor(Math.random() * o.length)]; } return R(DEST[Math.floor(Math.random() * DEST.length)]); }
+function freeSpot(r) { for (let i = 0; i < 8; i++) { const p = targetIn(r); if (people.every(o => !o.home || Math.hypot((o.claim || o.g.position).x - p.x, (o.claim || o.g.position).z - p.z) > 1.1)) return p; } return targetIn(r); }
+function targetIn(r) { if (r.open) return {x: rnd(-4, 4), z: rnd(6, 9)}; if (r.n === "茶水間") return {x: r.cx + rnd(-2.5, 1), z: r.z[0] + 2.4 + rnd(0, 1.2)}; if (r.n === "會議室") return {x: r.cx + rnd(-2.2, 2.2), z: r.cz + 1.9};
+  return {x: r.cx + rnd(-1.6, 1.6), z: r.z[1] - 2.4 + rnd(-.4, .4)}; }
+const insideOf = r => r.open ? null : r.z[1] <= -5 ? {x: r.cx + rnd(-.15, .15), z: -6.2} : r.z[0] >= 3 ? {x: r.cx + rnd(-.15, .15), z: 4.2} : null;   // 門口內側一步
+function pathBetween(a, b, target) {   // 12-04：一定從門口正中間進出；走廊走不同車道；穿大廳的位置每次不同 → 路線不會都一樣
+  const out = []; if (a !== b) { const lane = rnd(-.45, .45), crossX = rnd(-6, 6), da = doorOf(a), db = doorOf(b), ia = insideOf(a), ib = insideOf(b);
+    if (ia) out.push(ia);
+    if (!a.open) out.push({x: da.x, z: da.z + lane});
+    if (a.open || b.open || Math.abs(da.z - db.z) > .1) { const za = a.open ? null : da.z + lane, zb = b.open ? null : db.z + lane;
+      if (za !== null) out.push({x: crossX, z: za}); if (zb !== null) out.push({x: crossX, z: zb}); else out.push({x: crossX, z: rnd(4, 7)}); }
+    if (!b.open) out.push({x: db.x, z: db.z + lane});
+    if (ib) out.push(ib); }
+  out.push(target); return out; }
+function meChar() { const me = window.CUR ? CUR() : "hank", room = window.UI && UI.P ? UI.P(me) : null, r = room && R(room); if (!r) return null; return me === "vivian" ? r.boss : r.char; }
+function walkStep(c, dt, t) { const p = c.path[0], g = c.g.position, dx = p.x - g.x, dz = p.z - g.z, d = Math.hypot(dx, dz), sp = (c.speed || 1.4) * dt;
+  c.walking = true;
+  let ax = 0, az = 0;   // 12-04：前面有人就往旁邊閃，不會穿過去或疊在一起
+  people.forEach(o => { if (o === c || !o.g.visible) return; const ox = g.x - o.g.position.x, oz = g.z - o.g.position.z, od = Math.hypot(ox, oz);
+    if (od < .95 && od > .001) { const k = (.95 - od) / .95; ax += ox / od * k; az += oz / od * k; if (dx * -ox + dz * -oz > 0) { ax += -dz / (d || 1) * k * .8; az += dx / (d || 1) * k * .8; } } });
+  if (d <= sp) { g.x = p.x; g.z = p.z; c.path.shift(); if (!c.path.length) { c.path = null; c.walking = false; c.claim = null; const f = c.onArrive; c.onArrive = null; f && f(t); } }
+  else { const mx = dx / d * sp + ax * sp * 1.2, mz = dz / d * sp + az * sp * 1.2; g.x += mx; g.z += mz; if (Math.hypot(mx, mz) > .001) c.g.rotation.y = dampAng(c.g.rotation.y, Math.atan2(mx, mz), 8, dt); } }
+function goHome(c) { c.away = false; c.path = pathBetween(roomAt(c.g.position.x, c.g.position.z), c.homeRoom, c.home); c.onArrive = t => { c.g.rotation.y = c.home.ry; c.next = t + rnd(25, 60); c.typing = Math.random() < .8; }; }
+/* 12-04 作息：大部分人在原地做事（打電腦最多），少數人在走；開會隨機湊 3–4 人 */
+const ACTS = [["type", .5, 15, 40, ""], ["phone", .12, 10, 20, "講電話"], ["think", .12, 6, 12, "…"], ["video", .08, 15, 25, "視訊中"], ["stretch", .06, 3, 5, ""], ["drink", .07, 3, 6, "喝水"]];
+function pickStill(c, t) { let r = Math.random() * ACTS.reduce((a, x) => a + x[1], 0), pick = ACTS[0]; for (const x of ACTS) { r -= x[1]; if (r <= 0) { pick = x; break; } }
+  c.act = {kind: pick[0], until: t + rnd(pick[2], pick[3])}; c.typing = pick[0] === "type"; c.next = c.act.until; if (pick[4]) setAct(c, pick[4], c.act.until); else clearAct(c); }
+const atHome = o => o.home && !o.path && !o.away && Math.hypot(o.g.position.x - o.home.x, o.g.position.z - o.home.z) < .5;
+function pickActivity(c, t) { const r = Math.random(), walkers = people.filter(o => o.walking && !o.npc).length;
+  if (r < .1 && walkers < 3) { const d = pickDest(c), tgt = freeSpot(d); c.claim = tgt; c.typing = false; c.act = null; clearAct(c); c.path = pathBetween(c.homeRoom, d, tgt);
+    c.onArrive = tt => { c.away = true; c.stayUntil = tt + rnd(10, 24); setAct(c, ACT_OF(d), tt + 4); }; return; }
+  if (r < .2 && walkers < 3) { const mine = meChar(), pals = people.filter(o => o !== c && !o.npc && !o.busy && !o.meeting && !o.talkWith && atHome(o));
+    const o = pals[Math.floor(Math.random() * pals.length)];
+    if (o) { const a = Math.random() * Math.PI * 2, spot = {x: o.home.x + Math.sin(a) * .95, z: o.home.z + Math.cos(a) * .95}; c.claim = spot; c.typing = false; c.act = null; clearAct(c); o.talkWith = c; c.talkWith = o;
+      c.path = pathBetween(c.homeRoom, o.homeRoom, spot);
+      c.onArrive = tt => { const until = tt + rnd(12, 20); c.away = true; c.stayUntil = until; c.act = {kind: "talk", until}; c.g.rotation.y = Math.atan2(o.g.position.x - c.g.position.x, o.g.position.z - c.g.position.z);
+        if (o !== mine || true) { o.act = {kind: "talk", until}; o.g.rotation.y = Math.atan2(c.g.position.x - o.g.position.x, c.g.position.z - o.g.position.z); }
+        setAct(c, "討論中", until); }; return; } }
+  pickStill(c, t); }
+function endTalk(c) { const o = c.talkWith; if (o) { o.talkWith = null; if (o.act && o.act.kind === "talk") { o.act = null; clearAct(o); } if (o.home && !o.away) o.g.rotation.y = o.home.ry; } c.talkWith = null; }
+const MEET = {active: false, next: 25, until: 0, people: [], arrived: 0};
+function meetingTick(t, mine) { const m = R("會議室");
+  if (!MEET.active && t > MEET.next) { const cand = people.filter(o => !o.npc && o !== mine && !o.busy && !o.meeting && !o.talkWith && atHome(o)).sort(() => Math.random() - .5);
+    const n = Math.random() < .5 ? 3 : 4; if (cand.length < n) { MEET.next = t + 20; return; }
+    const seats = [{x: m.cx - 1.4, z: m.cz - 1.15}, {x: m.cx + 1.4, z: m.cz - 1.15}, {x: m.cx - 1.4, z: m.cz + .75}, {x: m.cx + 1.4, z: m.cz + .75}].sort(() => Math.random() - .5);
+    MEET.active = true; MEET.people = cand.slice(0, n); MEET.arrived = 0; MEET.until = 0;
+    MEET.people.forEach((o, i) => { o.meeting = true; o.presenter = i === 0; o.act = null; clearAct(o); o.typing = false;
+      setTimeout(() => { if (!o.meeting) return; o.path = pathBetween(o.homeRoom, m, seats[i]); o.onArrive = tt => { o.g.rotation.y = Math.atan2(m.cx - o.g.position.x, (m.cz - .2) - o.g.position.z); MEET.arrived++; setAct(o, o.presenter ? "簡報中" : "開會中", tt + 6); if (MEET.arrived === n) MEET.until = tt + rnd(30, 45); }; }, i * 1500 + rnd(0, 800)); }); }
+  if (MEET.active && MEET.until && t > MEET.until) { MEET.people.forEach(o => { o.meeting = false; o.presenter = false; o.away = true; o.stayUntil = 0; o.next = t + rnd(20, 40); }); MEET.active = false; MEET.next = t + rnd(60, 150); } }
+function liveTick(t, dt) { const mine = meChar(); meetingTick(t, mine);
+  people.forEach(c => { if (!c.home || c === CEO) return;
+    if (c.actUntil && t > c.actUntil) clearAct(c);
+    if (c.busy) return;                                                  // 正在傳球、接球
+    if (c.npc === "static") return;
+    if (c.npc === "sip" || c.npc === "print") { c.sipping = Math.sin(t * .8 + c.seed) > .55; return; }
+    if (c.npc === "clean") { if (!c.path) { c.path = c.loop.map(p => ({...p})); c.onArrive = () => {}; } walkStep(c, dt, t); return; }
+    if (c.npc === "visit") { if (c.path) return walkStep(c, dt, t);
+      if (c.stayUntil && t < c.stayUntil) return;
+      if (c.stage === "meeting") { c.stage = "leaving"; c.path = [{x: -4, z: -4}, {x: 0, z: -4}, {x: 0, z: 6}, {x: c.home.x, z: Z1 + 1.2}, {x: c.home.x, z: Z1 + 4.2}, {x: c.home.x + 24, z: Z1 + 4.2}]; c.onArrive = tt => { c.g.visible = false; c.stage = ""; c.next = tt + rnd(12, 20); }; return; }
+      if (!c.stage && t > (c.next || 0)) { c.stage = "coming"; c.g.visible = true; c.g.position.set(c.home.x - 22, 0, Z1 + 4.2); /* 12-04：從街上人行道走過來 */ const m = R("會議室");
+        c.path = [{x: c.home.x, z: Z1 + 4.2}, {x: c.home.x, z: Z1 + 1.2}, {x: c.home.x, z: 6}, {x: 0, z: 0.8}, {x: 0, z: -4}, {x: m.cx, z: -4}, {x: m.cx + (c === VISITORS[0] ? -1.3 : 1.3), z: m.cz + 1.3}];
+        c.onArrive = tt => { c.stage = "meeting"; c.stayUntil = tt + rnd(18, 28); c.g.rotation.y = Math.PI; setAct(c, "客戶開會", c.stayUntil); }; }
+      return; }
+    if (c === mine) { if (c.path) return walkStep(c, dt, t); if (c.away) return goHome(c); if (!c.act || t > c.act.until) pickStill(c, t); return; }   // 你自己待在座位，但也會輪流做事
+    if (c.path) return walkStep(c, dt, t);
+    if (c.meeting) return;                                                // 開會中（meetingTick 管）
+    if (c.stayUntil && t < c.stayUntil) return;
+    if (c.away) { endTalk(c); c.act = null; return goHome(c); }
+    if (c.talkWith) return;                                               // 別人來找他討論，等對方走
+    if (c.act && t < c.act.until) return;
+    if (c.act) { c.act = null; clearAct(c); }
+    if (c.next === undefined) c.next = t + rnd(1, 25);
+    if (t > c.next) pickActivity(c, t);
+  });
+  actEl.forEach((el, c) => { if (el.style.display === "none") return; const [x, y] = toScreen(c.g.position.x, 2.55, c.g.position.z); el.style.left = x + "px"; el.style.top = y + "px"; });
+}
+
 // 公設
 (function () {
   const m = R("會議室"); { const top = new THREE.Mesh(new THREE.CapsuleGeometry(.75, 2.6, 8, 24), MAT.wood); top.rotation.z = Math.PI / 2; top.scale.set(.08, 1, 1); top.position.set(m.cx, .76, m.cz - .2); top.castShadow = true; scene.add(top);
@@ -2685,9 +3154,41 @@ const CEO = makeChar("ceo"); { const l = ROOMS.find(r => r.n === "電梯・樓�
   [[-7.6, 6], [-7.6, 7.6]].forEach(([x, z]) => armchair(x, z, Math.PI / 2)); [[7.6, 6], [7.6, 7.6]].forEach(([x, z]) => armchair(x, z, -Math.PI / 2));
 })();
 
+/* ---------- 12-04 第 4 段：成果球網（中央大廳左前方，開口朝大廳中間）：驗收通過的球踢進來 ---------- */
+const GOAL = {x: -6, z: 9.4, w: 2.4, h: 1.5, d: 1.0};
+const goalG = new THREE.Group(); goalG.position.set(GOAL.x, 0, GOAL.z); scene.add(goalG);
+{ const post = new THREE.MeshStandardMaterial({color: 0xFFFFFF, roughness: .4}), r = .06, W = GOAL.w / 2;
+  const cyl = (len, x, y, z, rx = 0, rz = 0) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), post); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); m.castShadow = true; goalG.add(m); };
+  cyl(GOAL.h, -W, GOAL.h / 2, 0); cyl(GOAL.h, W, GOAL.h / 2, 0); cyl(GOAL.w + r * 2, 0, GOAL.h, 0, 0, Math.PI / 2);   // 兩根門柱＋橫桿
+  const nm = new THREE.LineBasicMaterial({color: 0x1B1207, transparent: true, opacity: .35}), pts = [], D = GOAL.d, H = GOAL.h, st = .2;
+  for (let x = -W; x <= W + 1e-6; x += st) { pts.push(x, H, 0, x, H * .35, D, x, H * .35, D, x, 0, D); }          // 網子：頂斜下來到後面
+  for (let y = 0; y <= H * .35 + 1e-6; y += st) pts.push(-W, y, D, W, y, D);
+  for (let k = 0; k <= 1.0001; k += .2) { const y = H - (H * .65) * k, z = D * k; pts.push(-W, y, z, W, y, z); }
+  [-W, W].forEach(x => { for (let k = 0; k <= 1.0001; k += .2) { pts.push(x, 0, D * k, x, H - H * .65 * k, D * k); } });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)); const net = new THREE.LineSegments(geo, nm); goalG.add(net); goalG.userData.net = net;
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w + .6, GOAL.d + .7), new THREE.MeshBasicMaterial({color: 0xE0A050, transparent: true, opacity: .16, depthWrite: false})); mat.rotation.x = -Math.PI / 2; mat.position.set(0, .015, GOAL.d / 2); goalG.add(mat); }
+const goalEl = document.createElement("div"); goalEl.className = "goal3d"; goalEl.innerHTML = '成果球網<b id="goalN">0</b>'; document.body.appendChild(goalEl);
+let netShakeUntil = 0;
+function fxConfetti(p) { const C = [0xE0A050, 0xB56400, 0xE2582B, 0x1B1207, 0xFFFFFF, 0xEDE6DA];
+  for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.12, .2), new THREE.MeshBasicMaterial({color: C[i % C.length], side: THREE.DoubleSide, transparent: true}));
+    const a = Math.random() * Math.PI * 2, sp = 1.5 + Math.random() * 2.5, vx = Math.cos(a) * sp, vz = Math.sin(a) * sp, vy = 4 + Math.random() * 3.5, sx = Math.random() * 9, sy = Math.random() * 9;
+    m.position.set(p.x, 1.2, p.z); fxAdd(m, 1.8 + Math.random() * .6, k => { const tt = k * 2; m.position.set(p.x + vx * tt * .6, Math.max(.03, 1.2 + vy * tt - 4.2 * tt * tt), p.z + vz * tt * .6); m.rotation.set(sx * tt, sy * tt, 0); m.material.opacity = k > .75 ? (1 - k) * 4 : 1; }); }
+  netShakeUntil = clock.getElapsedTime() + .7; }
 /* ---------- 球：每件任務一顆，放在現在在誰手上的房間 ---------- */
 const ROOM_OF = k => { const d = P[k.replace("*", "")].dept; return d; };
 const doneRatio = t => t.crit && t.crit.length ? t.crit.filter(c => c[0]).length / t.crit.length : 0;
+function ballOfC(c) {   // 12-04：世界的一件 → 球放哪、什麼顏色（輪到目前登入的人＝咖啡黃）
+  const me = window.CUR ? CUR() : "hank", t = c.t, RO = k => { const d = (window.UI.P && UI.P(k)) || null; return d; };
+  if (c.st === "待接受") return c.to === me ? {room: RO(me), kind: "lime", label: "待接受", attn: !!(t.reply && t.reply.d === TODAY), pend: true} : {room: RO(c.to) || "中央大廳", kind: "ink", label: "待接受"};
+  if (c.st === "等人接") return {room: "中央大廳", kind: "ink", label: t.role === "open" ? "認領" : "等人接"};
+  if (c.st === "待開工") return {room: "會議室", kind: c.to === me ? "lime" : "ink", label: "等開工會議"};
+  if (c.st === "進行中") { const p = doneRatio(t); return {room: RO(c.hold) || RO(c.to), kind: c.hold === me ? "lime" : "ink", pct: p, label: p ? Math.round(p * 100) + "%" : "剛開工", attn: c.hold === me && !!(t.turn && t.turn.hot)}; }
+  if (c.st === "已交件") return {room: RO(c.from), kind: c.from === me ? "lime" : "ink", label: c.from === me ? "去驗收" : "驗收中", attn: c.from === me};
+  if (c.st === "被退回") return {room: RO(c.from), kind: c.from === me ? "lime" : "ink", label: "回踢・" + (t.backReason || "")};
+  if (c.st === "已往上送") return {room: "電梯・樓梯", kind: "ink", label: "往上送"};
+  if (c.st === "已完成") return {room: "成果球網", kind: "done", label: "", net: true};   // 12-04 第 4 段：完成的球都在大廳的成果球網
+  return null;
+}
 function ballOf(t) {
   if (t.role === "pending") return {room: "UI/UX 組", kind: "lime", label: "待接受", attn: t.reply && t.reply.d === TODAY, pend: true};
   if (t.role === "open") return {room: "中央大廳", kind: "ink", label: "認領"};
@@ -2704,18 +3205,28 @@ function ballOf(t) {
     if (t.st === "等你驗收") return {room: "UI/UX 組", kind: "lime", label: "去驗收", attn: true};
     if (t.st === "被退回") return {room: "UI/UX 組", kind: "lime", label: "回踢・" + (t.backReason || "")};
   }
-  if (t.st === "已完成") return {room: ROOM_OF(t.to || t.from), kind: "done", label: "完成"};          // Cody C3：驗收通過
+  if (t.st === "已完成") return {room: "成果球網", kind: "done", label: "", net: true};          // Cody C3：驗收通過
   if (t.st === "已往上送") return {room: "電梯・樓梯", kind: "ink", label: "往上送"};                  // Cody C4：往上送
   return null;
 }
 const pinsEl = document.getElementById("pins");
 const balls = []; let hlIds = [];
+/* 12-04 第 3 段：球照懸賞點數自動分四級（不用選）：顏色越強烈＝案子越大
+   小幫忙 ≤15 米白｜一般 16–35 咖啡｜大需求 36–70 橘紅｜重點案 ≥71 或老闆標的重點案 黑底發金光
+   「輪到你」改成球底下一圈咖啡黃呼吸光圈；完成的球變半透明 */
+const tierOf = (pts, key) => key || pts >= 71 ? 3 : pts >= 36 ? 2 : pts >= 16 ? 1 : 0;
+const TIER = [{c: 0xEDE6DA, sc: .78, n: "小幫忙"}, {c: 0xB56400, sc: .95, n: "一般"}, {c: 0xE2582B, sc: 1.15, n: "大需求", em: 0x7A2200, ei: .25}, {c: 0x1B1207, sc: 1.38, n: "重點案", em: 0xE0A050, ei: .45}];
+const BT = TIER.map(x => new THREE.MeshStandardMaterial({color: x.c, roughness: .42, metalness: x.em === 0xE0A050 ? .35 : 0, emissive: x.em || 0, emissiveIntensity: x.ei || 0}));
+const BDONE = new THREE.MeshStandardMaterial({color: 0xBDBDB8, roughness: .6, transparent: true, opacity: .45});
+const GLOW = new THREE.SpriteMaterial({map: radialTex("rgba(255,196,90,0.85)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending});
+window.TIER_OF = tierOf;
 function makeBall(info, t, pos) {
   const g = new THREE.Group(); g.position.set(pos.x, pos.y || 0, pos.z); scene.add(g);
   // 12-03 hank 球分級：大小＝懸賞（≤20 小、30–40 中、≥50 大）；光圈＝急迫（8 小時內咖啡黃閃、過期紅）；小黑旗＝老闆標的重點案
-  const pts = window.PTS_OF ? window.PTS_OF(t) : 30, sc = pts <= 20 ? 0.78 : pts <= 40 ? 1 : 1.32, y0 = 0.12 + 0.3 * sc;
-  const s = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 20), info.kind === "lime" ? BM.lime : info.kind === "done" ? BM.g500 : BM.ink); s.scale.setScalar(sc); s.position.y = y0; s.castShadow = true; g.add(s);
-  if (info.kind === "lime") { const o = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.025, 8, 32), BM.ink); o.rotation.x = Math.PI / 2; s.add(o); }
+  const pts = window.PTS_OF ? window.PTS_OF(t) : 30, tier = tierOf(pts, t.key), sc = TIER[tier].sc, y0 = 0.12 + 0.3 * sc;
+  const s = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 20), info.kind === "done" ? BDONE : BT[tier]); s.scale.setScalar(sc); s.position.y = y0; s.castShadow = info.kind !== "done"; g.add(s);
+  { const o = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.018, 8, 32), BM.ink); o.rotation.x = Math.PI / 2; o.material = tier === 0 ? BM.ink : BT[tier]; if (tier > 0) o.visible = false; s.add(o); }   // 米白球加一圈細線才看得到
+  let glow = null; if (tier === 3 && info.kind !== "done") { glow = new THREE.Sprite(GLOW); glow.scale.setScalar(1.7 * sc); glow.position.y = y0; g.add(glow); }
   const dueH = (() => { const d = t.role === "pending" && t.reply ? t.reply.d : t.due && t.due.d, tm = (t.role === "pending" && t.reply ? t.reply.t : t.due && t.due.t) || "18:00";
     if (!d || ["已完成", "已交件"].includes(t.st)) return null; const days = Math.round((new Date(d) - new Date("2026-11-30")) / 864e5); return days * 24 + (+tm.split(":")[0]) - 12; })();
   const urg = dueH == null ? null : dueH < 0 ? "late" : dueH <= 8 ? "soon" : null;
@@ -2724,31 +3235,35 @@ function makeBall(info, t, pos) {
   if (info.pct) base(0.44, 0.56, 0x84BD00, 0.065, Math.PI * 2 * info.pct);
   if (info.attn) { const a = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 8), BM.warn); a.position.set(0.22, 0.68, 0.1); g.add(a); }
   const hl = base(0.68, 0.82, 0xE0A050, 0.07); hl.visible = false;
-  let ring = null; if (urg) { ring = base(0.6 * sc, 0.72 * sc, urg === "late" ? 0xE5484D : 0xE0A050, 0.075); }
+  let ring = null; if (urg) { ring = base(0.74 * sc, 0.84 * sc, urg === "late" ? 0xE5484D : 0xE0A050, 0.075); }
+  const turnRing = info.kind === "lime" ? base(0.46 * sc, 0.62 * sc, 0xE0A050, 0.07) : null;   // 輪到你：呼吸光圈
   if (t.key) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 8), BM.ink); pole.position.set(0, y0 + 0.3 * sc + 0.5, 0); g.add(pole);
     const fs = new THREE.Shape(); fs.moveTo(0, 0); fs.lineTo(0.62, -0.17); fs.lineTo(0, -0.34); fs.lineTo(0, 0);
     const flag = new THREE.Mesh(new THREE.ShapeGeometry(fs), new THREE.MeshBasicMaterial({color: 0x1C1C1C, side: THREE.DoubleSide})); flag.position.set(0.03, y0 + 0.3 * sc + 1.04, 0); flag.rotation.y = -0.6; g.add(flag); }
   const el = document.createElement("div"); el.className = "blb" + (info.kind === "lime" ? " lime" : ""); el.textContent = info.label; pinsEl.appendChild(el);
-  g.userData = {sphere: s, hl, info, ids: info.ids || [t.id], id: t.id, hop: info.kind === "lime", el, y0, ring, key: !!t.key}; balls.push(g); return g;
+  g.userData = {sphere: s, hl, info, ids: info.ids || [t.id], id: t.id, hop: info.kind === "lime", el, y0, ring, key: !!t.key, turnRing, glow, tier}; balls.push(g); return g;
 }
 let firstBuild = true;
 function buildBalls() {
   const S = window.UI.data(), old = {};
   balls.forEach(b => { b.userData.ids.forEach(i => old[i] = (b.userData.move ? b.userData.move.to : b.position).clone()); scene.remove(b); b.userData.el.remove(); }); balls.length = 0;
-  const list = S.tasks.map(t => ({t, info: ballOf(t)})).filter(x => x.info), groups = {};
+  const list = (window.WORLD ? WORLD() : []).map(c => ({t: c.t, info: ballOfC(c)})).filter(x => x.info && x.info.room), groups = {};   // 12-04：球看全工作室，輪到誰照目前登入的人
   const pend = list.filter(x => x.info.pend); if (pend.length) { pend[0].info.label = `待接受 ${pend.length}`; pend[0].info.ids = pend.map(x => x.t.id); }
   list.forEach(x => { if (x.info.pend && x !== pend[0]) return; (groups[x.info.room] = groups[x.info.room] || []).push(x); });
   Object.entries(groups).forEach(([n, arr]) => { const r = R(n);
     arr.forEach((x, i) => { let pos;
-      if (n === "中央大廳") { const a = Math.PI * (1.02 + i * 0.22); pos = {x: Math.cos(a) * 2.2, z: 3 - Math.sin(a) * 2.2 * 1.0, y: 1.25}; }
+      if (n === "成果球網") { const W = GOAL.w / 2 - .3, per = 5, c = i % per, row = Math.floor(i / per) % 3, lay = Math.floor(i / (per * 3));
+        pos = {x: GOAL.x - W + c * (W * 2 / (per - 1)) + (row % 2) * .2, z: GOAL.z + .25 + row * .28, y: lay * .35}; }
+      else if (n === "中央大廳") { const a = Math.PI * (1.02 + i * 0.22); pos = {x: Math.cos(a) * 2.2, z: 3 - Math.sin(a) * 2.2 * 1.0, y: 1.25}; }
       else if (!r.px) pos = {x: r.cx - 1 + i * 1.2, z: r.cz + .6};
       else if (n === "會議室") pos = {x: r.cx - 1.3 + (i % 3) * 1.3, z: r.cz - 0.2, y: 0.78};
       else if (r.me) { const c = i % 3, rr = Math.floor(i / 3); pos = {x: r.x[0] + 1.3 + c * 2.1, z: r.pz + 1.4 + rr * 1.6}; }
       else pos = {x: r.px + (i - (arr.length - 1) / 2) * 1.4, z: r.pz + 1.3};
-      makeBall(x.info, x.t, pos); }); });
+      const b = makeBall(x.info, x.t, pos); if (x.info.net) { b.scale.setScalar(.7); b.userData.el.style.display = "none"; b.userData.net = true; } }); });
+  { const gn = document.getElementById("goalN"); if (gn) gn.textContent = (groups["成果球網"] || []).length + " 顆"; }
   const me = R("UI/UX 組"), t0 = clock.getElapsedTime();
   balls.forEach(b => { const from = b.userData.ids.map(i => old[i]).find(Boolean) || (!firstBuild ? new THREE.Vector3(me.px, 0, me.pz + 0.8) : null);
-    if (!firstBuild && from && from.distanceTo(b.position) > 0.3) { b.userData.move = {from: from.clone(), to: b.position.clone(), t0, dur: 1.4}; b.position.copy(from); } });
+    if (!firstBuild && from && from.distanceTo(b.position) > 0.3 && !b.userData.net) { b.userData.move = {from: from.clone(), to: b.position.clone(), t0, dur: 1.4}; b.position.copy(from); } });
   firstBuild = false; highlight(hlIds); if (routeId) route(routeId);
 }
 function highlight(ids) { hlIds = ids || []; balls.forEach(b => { const on = hlIds.length && b.userData.ids.some(i => hlIds.includes(i)); b.userData.hl.visible = !!on; b.userData.el.classList.toggle("hl", !!on); }); }
@@ -2793,13 +3308,14 @@ const CV = {x: 0, z: 0.5, dist: 120, elev: 0.82, azim: 0};              // 現�
 let fly = null, panelPx = 0, offX = 0, loginMode = true;
 const PV = {x: 0, z: 0.5};   // 軸心：轉動時繞這一點（預設是辦公室中心；空白鍵／右鍵拖曳、點房間會移動它）
 let spaceDown = false;
-const FULL = () => panelPx ? 120 : 92;
+const FULL = () => panelPx ? 132 : 104;   // 12-04：全景把門前大街也框進來
 const ISO = -0.62;   // 2026-12-03：全景改成斜 45 度看整層（像模型屋），不再正面平視
 const easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 function flyTo(to, dur = 1.5) { fly = {from: {...CV}, to: {...CV, ...to}, t0: clock.getElapsedTime(), dur}; }
 const closeUp = (x, z, d = 26) => { PV.x = x; PV.z = z; flyTo({x, z, dist: d, elev: 1.08, azim: Math.abs(CV.azim) < .05 ? -0.42 : CV.azim}); };       // 拉近：轉個斜角、往下看（使用者轉過角度就保留他的角度）
-const overview = (d = 1.5) => { PV.x = 0; PV.z = 0.5; flyTo({x: 0, z: 0.5, dist: FULL(), elev: 0.9, azim: ISO}, d); };
-const isOverview = () => Math.abs(CV.azim - ISO) < .02 && Math.hypot(CV.x, CV.z - .5) < 1 && !fly;
+const OVZ = 6;   // 12-04：全景中心往街那邊移，辦公室和大街一起看得到
+const overview = (d = 1.5) => { PV.x = 0; PV.z = OVZ; flyTo({x: 0, z: OVZ, dist: FULL(), elev: 0.9, azim: ISO}, d); };
+const isOverview = () => Math.abs(CV.azim - ISO) < .02 && Math.hypot(CV.x, CV.z - OVZ) < 1 && !fly;
 function size() { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }
 addEventListener("resize", size); size();
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
@@ -2847,11 +3363,28 @@ const flyBall = new THREE.Mesh(new THREE.SphereGeometry(.26, 32, 20), BM.lime); 
 { const o = new THREE.Mesh(new THREE.TorusGeometry(.26, .022, 8, 32), BM.ink); o.rotation.x = Math.PI / 2; flyBall.add(o); }
 function spotFor(k) { // k：房間名、"desk"（大廳櫃台）、"meeting"（會議桌）
   if (k === "desk") return {pos: new THREE.Vector3(0, 0, .9), y: 1.25};
+  if (k === "goal") return {pos: new THREE.Vector3(GOAL.x, 0, GOAL.z + GOAL.d * .55), y: .3, goal: true};
   if (k === "meeting") { const m = R("會議室"); return {pos: new THREE.Vector3(m.cx, 0, m.cz - .2), y: .8}; }
   if (k === "elevator") return {pos: CEO.g.position.clone(), char: CEO, y: .22, boss: true};
   const r = R(k); return r && r.char ? {pos: r.char.g.position.clone(), char: r.char, y: .22} : {pos: new THREE.Vector3(r.cx, 0, r.cz), y: .22}; }
-async function pass(fromK, toK) {
+/* 12-04 第 3 段：踢的輕重和特效（照球的等級） */
+const FX = []; let shakeUntil = 0;
+function fxAdd(m, d, u) { scene.add(m); FX.push({m, d, u, t0: clock.getElapsedTime()}); }
+function fxTick(t) { for (let i = FX.length - 1; i >= 0; i--) { const f = FX[i], k = (t - f.t0) / f.d; if (k >= 1) { scene.remove(f.m); FX.splice(i, 1); continue; } f.u(k); } }
+const TRAIL_C = [0, 0xB56400, 0xE2582B, 0xFFB347];
+function fxTrail(x, y, z, tier) { if (!tier) return; const m = new THREE.Mesh(new THREE.SphereGeometry(.05 + tier * .035, 8, 6), new THREE.MeshBasicMaterial({color: tier === 3 && Math.random() < .5 ? 0xFF6A1E : TRAIL_C[tier], transparent: true, opacity: [0, .3, .55, .85][tier], depthWrite: false}));
+  m.position.set(x, y, z); const o0 = m.material.opacity; fxAdd(m, .25 + tier * .12, k => { m.material.opacity = o0 * (1 - k); m.scale.setScalar(1 - k * .6); }); }
+function fxRing(p, color, R, d, op = .8) { const m = new THREE.Mesh(new THREE.RingGeometry(.8, 1, 48), new THREE.MeshBasicMaterial({color, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false})); m.rotation.x = -Math.PI / 2; m.position.set(p.x, .06, p.z);
+  fxAdd(m, d, k => { m.scale.setScalar(.2 + k * R); m.material.opacity = op * (1 - k); }); }
+function fxFlash(p, y = .4) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: radialTex("rgba(255,240,200,1)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); sp.position.set(p.x, y, p.z); fxAdd(sp, .35, k => { sp.scale.setScalar(.5 + k * 3); sp.material.opacity = 1 - k; }); }
+function fxLand(p, tier) { if (tier === 0) fxRing(p, 0xBDBDB8, 1, .5, .5); if (tier === 1) fxRing(p, 0xB56400, 1.4, .5, .5);
+  if (tier === 2) { fxRing(p, 0xE2582B, 2.2, .6, .9); fxRing(p, 0xE2582B, 1.4, .45, .6); }
+  if (tier === 3) { fxRing(p, 0xE0A050, 3.2, .75, 1); fxRing(p, 0xFFB347, 2, .55, .8); fxFlash(p, .5); shakeUntil = clock.getElapsedTime() + .4; } }
+window.FX_LAND = fxLand; window.FX_TRAIL = fxTrail;
+async function pass(fromK, toK, tier = 1) {
   const A = spotFor(fromK), B = spotFor(toK); if (!A || !B) return;
+  [A.char, B.char].forEach(c => { if (c) { c.busy = true; c.path = null; c.walking = false; c.typing = false; } });   // 12-04：叫住（走到一半也停下）
+  if (B.char && B.char.home) { B.pos = B.char.g.position.clone(); setAct(B.char, "！", clock.getElapsedTime() + 1.6); const el = actEl.get(B.char); if (el) el.classList.add("bang"); }
   if (B.boss) { CEO.g.visible = true; CEO.g.rotation.y = 0; }
   const dx = B.pos.x - A.pos.x, dz = B.pos.z - A.pos.z, D = Math.hypot(dx, dz) || 1, face = Math.atan2(dx, dz), back = Math.atan2(-dx, -dz);
   // 1. 鏡頭到踢球的人身後，人轉身瞄準
@@ -2859,28 +3392,34 @@ async function pass(fromK, toK) {
   const a0 = A.char ? A.char.g.rotation.y : 0;
   await tween(1.0, k => { const e = easeIO(k); for (const key in tgt) CV[key] = key === "azim" ? lerpAng(c0.azim, tgt.azim, e) : c0[key] + (tgt[key] - c0[key]) * e; if (A.char) A.char.g.rotation.y = lerpAng(a0, face, e); });
   // 2. 抬腳踢（組員人物的踢球動作）
+  flyBall.material = BT[tier]; flyBall.scale.setScalar(TIER[tier].sc * 1.15); if (flyBall.children[0]) flyBall.children[0].visible = tier === 0;
+  if (A.char && tier >= 2) { const st = A.char.g.position.clone(), bk = tier === 3 ? .9 : .4;   // 大需求退一步、重點案助跑
+    await tween(tier === 3 ? .45 : .3, k => A.char.g.position.set(st.x - Math.sin(face) * bk * k, 0, st.z - Math.cos(face) * bk * k));
+    await tween(tier === 3 ? .28 : .2, k => A.char.g.position.set(st.x - Math.sin(face) * bk * (1 - k), 0, st.z - Math.cos(face) * bk * (1 - k))); }
   const foot = A.pos.clone().add(new THREE.Vector3(Math.sin(face) * .38, 0, Math.cos(face) * .38)); flyBall.position.set(foot.x, .26, foot.z); flyBall.visible = true;
-  if (A.char) { A.char.kick = 1; setExpr(A.char, "serious"); } await sleep(.22);
+  if (A.char) { A.char.kick = 1; setExpr(A.char, tier === 0 ? "calm" : "serious"); } if (tier === 3) fxFlash(foot); await sleep(tier === 0 ? .15 : .22);
   // 3. 球飛出去，鏡頭跟著球
   const end = B.char ? B.pos.clone().add(new THREE.Vector3(-Math.sin(face) * .4, 0, -Math.cos(face) * .4)) : B.pos.clone();
-  const T = .95 + D * .045, peak = 2.4 + D * .08, b0 = B.char ? B.char.g.rotation.y : 0, c1 = {...CV};
+  const T = (.95 + D * .045) * [1.15, 1, .95, .85][tier], peak = (2.4 + D * .08) * [.55, 1, 1.1, 1.3][tier], b0 = B.char ? B.char.g.rotation.y : 0, c1 = {...CV};
   await tween(T, k => { const x = foot.x + (end.x - foot.x) * k, z = foot.z + (end.z - foot.z) * k, y = .26 + (B.y - .26 + .04) * k + Math.sin(Math.PI * k) * peak;
-    flyBall.position.set(x, y, z); flyBall.rotation.x -= .25; flyBall.rotation.z += .08;
+    flyBall.position.set(x, y, z); flyBall.rotation.x -= .25; flyBall.rotation.z += .08; fxTrail(x, y, z, tier);
     CV.x += (x - CV.x) * .14; CV.z += (z - CV.z) * .14; CV.dist = c1.dist + (Math.min(26, 16 + D * .25) - c1.dist) * Math.min(1, k * 2); CV.elev = c1.elev + (.78 - c1.elev) * k;
     if (B.char && k > .35) B.char.g.rotation.y = lerpAng(b0, back, Math.min(1, (k - .35) / .4));
     if (B.char && k > .75) B.char.catching = true; });
   // 4. 接住
+  fxLand(end, tier); if (B.goal) fxConfetti(end);   // 進網：灑彩帶、網子晃
   if (B.char) { setExpr(B.char, "happy"); flyBall.position.set(end.x, .26, end.z); } else flyBall.position.set(end.x, B.y + .02, end.z);
   if (A.char) setExpr(A.char, "calm");
   await tween(.35, k => { flyBall.position.y = (B.char ? .26 : B.y) + Math.sin(Math.PI * k) * .25; });
   await sleep(.6);
   flyBall.visible = false; if (B.char) { B.char.catching = false; setExpr(B.char, "calm"); }
   if (B.boss) { await tween(.6, k => { CEO.g.position.y = k * .4; CEO.g.scale.setScalar(1 - k * .9); }); CEO.g.visible = false; CEO.g.position.y = 0; CEO.g.scale.setScalar(1); }   // 老闆抱著球搭電梯上樓
-  [A.char, B.char].forEach(c => { if (c) { const r0 = c.g.rotation.y; tween(.8, k => c.g.rotation.y = lerpAng(r0, -.2, easeIO(k))); } });
+  [A.char, B.char].forEach(c => { if (c) { c.busy = false; const el = actEl.get(c); if (el) el.classList.remove("bang"); if (c.home && Math.hypot(c.g.position.x - c.home.x, c.g.position.z - c.home.z) > .4) { c.away = true; c.stayUntil = 0; } } });   // 12-04：接完走回座位
+  [A.char, B.char].forEach(c => { if (c && !c.away) { const r0 = c.g.rotation.y; tween(.8, k => c.g.rotation.y = lerpAng(r0, -.2, easeIO(k))); } });
 }
-async function play(steps, back = true) {
+async function play(steps, back = true, tier = 1) {
   if (cine) return; cine = true; cineSkip = false; document.body.classList.add("cine"); const saved = {...CV}; fly = null;
-  for (const [a, b] of steps) { if (a === b) continue; await pass(a, b); if (cineSkip) break; }
+  for (const [a, b] of steps) { if (a === b) continue; await pass(a, b, tier); if (cineSkip) break; }
   flyBall.visible = false; people.forEach(c => { c.catching = false; c.kick = 0; setExpr(c, "calm"); });
   cineSkip = false; cine = false; document.body.classList.remove("cine");
   if (back) flyTo(saved, 1.2);
@@ -2940,19 +3479,30 @@ const toScreen = (x, y, z) => { v.set(x, y, z).project(cam); return [(v.x + 1) /
 let arrive = null;
 function loop() {
   const t = clock.getElapsedTime();
-  if (loginMode && !fly) { CV.x = Math.sin(t * .12) * 2; CV.dist = 118; CV.elev = .82; CV.azim = Math.sin(t * .1) * .08; }
+  if (loginMode && !fly) { CV.x = Math.sin(t * .12) * 1.5; CV.z = 1.5; CV.dist = 84; CV.elev = .88; CV.azim = ISO + Math.sin(t * .1) * .06; }   // 12-03 hank：登入畫面右邊太空 → 拉近、斜 45 度，模型填滿右邊
   if (fly && !cine) { const k = Math.min(1, (t - fly.t0) / fly.dur), e2 = easeIO(k); for (const key of ["x", "z", "dist", "elev", "azim"]) CV[key] = fly.from[key] + (fly.to[key] - fly.from[key]) * e2;
     CV.dist += Math.sin(Math.PI * e2) * Math.abs(fly.to.dist - fly.from.dist) * .12;          // 飛的途中稍微拉高一點，像參考網站那樣有弧度
     if (k >= 1) fly = null; }
-  const px = loginMode ? innerWidth * 0.4 : panelPx ? panelPx + 56 : 0;              // 左邊被蓋住多少，辦公室就往右讓多少
+  const px = loginMode ? ((document.querySelector(".login .side") || {}).offsetWidth || innerWidth * 0.4) : panelPx ? panelPx + 56 : 0;   // 12-04：登入頁照左邊實際寬度讓位（寬螢幕不再空一大片）              // 左邊被蓋住多少，辦公室就往右讓多少
   const off = px / 2 * (2 * CV.dist * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) / innerHeight); offX += (off - offX) * 0.1;
   const ca = Math.cos(CV.azim), sa = Math.sin(CV.azim), lx = CV.x - offX * ca, lz = CV.z + offX * sa;
   cam.position.set(lx + Math.sin(CV.azim) * Math.cos(CV.elev) * CV.dist, Math.sin(CV.elev) * CV.dist, lz + Math.cos(CV.azim) * Math.cos(CV.elev) * CV.dist); cam.lookAt(lx, 0, lz);
+  if (goalG.userData.net) { const k = Math.max(0, netShakeUntil - t); goalG.userData.net.scale.z = 1 + Math.sin(t * 40) * .12 * k; goalG.userData.net.scale.x = 1 + Math.sin(t * 33) * .04 * k; }
+  { const [gx, gy] = toScreen(GOAL.x, GOAL.h + .55, GOAL.z); goalEl.style.left = gx + "px"; goalEl.style.top = gy + "px"; }
+  ENV.tick(t);
+  fxTick(t); if (t < shakeUntil) { cam.position.x += (Math.random() - .5) * .25; cam.position.y += (Math.random() - .5) * .25; }   // 12-04：特效、重點案落地震一下
   const dt = Math.min(.05, t - (loop.last || t)); loop.last = t;
   for (let i = frameFns.length - 1; i >= 0; i--) if (frameFns[i](t)) frameFns.splice(i, 1);
   cutaway();
+  liveTick(t, dt);   // 12-04：作息、走路、訪客、清潔
   people.forEach((c, i) => { const s = t * 1.4 + c.seed; c.body.position.y = Math.sin(s * 2) * 0.008; c.head.rotation.y = cine ? 0 : Math.sin(s * .5) * .25; c.head.rotation.x = Math.sin(s * .7) * .05;
-    c.arms.forEach((a, k) => a.rotation.x = c.catching ? -1.25 : Math.sin(s + k * Math.PI) * 0.06);
+    if (c.walking && !c.catching) { const w = Math.sin(t * 9 + c.seed); c.legs[0].rotation.x = w * .55; c.legs[1].rotation.x = -w * .55; c.arms.forEach((a, k) => a.rotation.x = (k ? -w : w) * .4); c.body.position.y = Math.abs(w) * .035; c.head.rotation.y = 0; return; }
+    const ak = !c.path && c.act ? c.act.kind : c.meeting && !c.path ? (c.presenter ? "present" : "sit") : null;
+    if (ak === "phone" && c.home && !c.away && !c.busy) { c.g.position.x = c.home.x + Math.sin(t * .45 + c.seed) * .35; c.g.rotation.y = c.home.ry + Math.cos(t * .45 + c.seed) * .9; }   // 講電話：座位旁小步走
+    const POSE = {type: [-.55 + Math.sin(t * 15 + c.seed) * .07, -.55 + Math.sin(t * 15 + 1.7 + c.seed) * .07], phone: [-2.3, Math.sin(s) * .08], think: [-2.05, 0], video: [0, -2.5 + Math.sin(t * 6) * .35], stretch: [-3, -3], drink: [-1.9, 0],
+      talk: [-.5 + Math.sin(t * 3 + c.seed) * .45, -.3 + Math.sin(t * 2.4 + c.seed) * .3], present: [-1.3 + Math.sin(t * 2) * .45, 0], sit: [-.35, -.35]};
+    if (ak === "think") c.head.rotation.x = .2;
+    c.arms.forEach((a, k) => a.rotation.x = c.catching ? -1.25 : c.sipping && k === 0 ? -1.9 : ak && POSE[ak] ? POSE[ak][k] : (c.typing && !c.path) ? -.55 + Math.sin(t * 15 + k * 1.7 + c.seed) * .07 : Math.sin(s + k * Math.PI) * 0.06);
     c.legs[0].rotation.x = 0; c.legs[1].rotation.x = c.kick > 0 ? -Math.sin((1 - c.kick) * Math.PI) * 1.3 : 0; c.kick = Math.max(0, c.kick - dt * 2.4);
     if (!cine) setExpr(c, Math.sin(s * .3) > .9 ? "happy" : "calm"); });
   balls.forEach(b => { const s = b.userData.sphere, mv = b.userData.move;
@@ -2961,6 +3511,8 @@ function loop() {
       b.position.y = mv.to.y * e2 + Math.sin(Math.PI * e2) * (mv.peak || 0.8); s.rotation.x = -t * 6; if (k >= 1) { b.position.copy(mv.to); b.userData.move = null; } }
     s.position.y = (b.userData.y0 || 0.42) + (b.userData.hop && !mv ? Math.abs(Math.sin(t * 2.4)) * 0.28 : 0); s.rotation.y = t;
     if (b.userData.ring) { const k = .5 + .5 * Math.sin(t * 4); b.userData.ring.material.opacity = .35 + .65 * k; b.userData.ring.scale.setScalar(1 + .12 * k); }
+    if (b.userData.turnRing) { const k = .5 + .5 * Math.sin(t * 1.6); b.userData.turnRing.material.opacity = .45 + .55 * k; }
+    if (b.userData.glow) { const k = .5 + .5 * Math.sin(t * 2); b.userData.glow.material.opacity = .55 + .45 * k; b.userData.glow.position.y = s.position.y; }
     if (b.userData.hl.visible) b.userData.hl.material.opacity = .55 + Math.sin(t * 5) * .45; });
   pinsEl.classList.toggle("far", CV.dist > 135);
   if (flowG) flowG.children.forEach(o => { if (o.userData.curve) o.position.copy(o.userData.curve.getPoint((t * .25 + o.userData.off) % 1)); });
@@ -2979,6 +3531,8 @@ window.Scene = {
   panelWidth(px) { const ov = isOverview(); panelPx = px; if (ov && !loginMode) overview(.9); },
   overview: () => overview(),
   play, look, popPoints, flows, flowFocus,
+  walkTo(n) { const r = R(n), c = r && r.char; if (!c) return; c.path = pathBetween(c.homeRoom, R("中央大廳"), {x: 3, z: 7}); c.onArrive = tt => { c.away = true; c.stayUntil = tt + 30; }; },   // 測試用：叫某組的人去大廳
+  where(n) { const r = R(n), c = r && r.char; if (!c) return null; return {x: +c.g.position.x.toFixed(1), z: +c.g.position.z.toFixed(1), home: c.home, walking: !!c.walking, busy: !!c.busy}; },
   setMe(room) { ROOMS.forEach(r => r.pin && r.pin.classList.toggle("me", r.n === room)); },   // 12-03 多角色：名牌標出登入的人在哪組
   intro(roomName = "UI/UX 組") { loginMode = false; const me = roomName ? R(roomName) : null; fly = null; flyTo({x: -1, z: 2.5, dist: 120, elev: 0.92, azim: ISO}, 1.6);   // 12-03 hank：登入後先轉成斜 45 度看全景
     const f0 = fly; if (me) setTimeout(() => { if (fly !== null && fly !== f0) return; PV.x = me.cx; PV.z = me.cz; flyTo({x: me.cx, z: me.cz - 0.4, dist: 34, elev: 1.0, azim: ISO}, 3.6); }, 6000);   // 球落地後停一下，再慢慢推近到你的房間（中途使用者自己點了別的就不搶鏡頭）
@@ -2986,6 +3540,7 @@ window.Scene = {
     const st = balls.find(b => b.userData.ids.length > 1 || (window.UI.data().tasks.find(t => t.id === b.userData.id) || {}).role === "pending");
     if (!st) return;
     const task = window.UI.data().tasks.find(t => st.userData.ids.includes(t.id) && t.role === "pending") || {}, A = task.from && R(ROOM_OF(task.from)), Ach = A && A.char;
+    if (Ach) { Ach.busy = true; Ach.path = null; Ach.walking = false; if (Ach.home) Ach.g.position.set(Ach.home.x, 0, Ach.home.z); }   // 12-04：踢球的人先回到座位、站好
     const end = st.position.clone(), from = Ach ? Ach.g.position.clone() : new THREE.Vector3(0, 0, Z1 + 1.2);
     const face = Math.atan2(end.x - from.x, end.z - from.z), foot = from.clone().add(new THREE.Vector3(Math.sin(face) * .45, 0, Math.cos(face) * .45));
     const S0 = clock.getElapsedTime(), kickAt = S0 + 1.6, flyDur = 2.6, peak = 4.2 + foot.distanceTo(end) * .05, a0 = Ach ? Ach.g.rotation.y : 0;
@@ -3002,13 +3557,13 @@ window.Scene = {
       const p = t < kickAt + .15 ? (Ach ? Ach.g.position : foot) : st.position, [x, y] = toScreen(p.x, (t < kickAt + .15 ? 2.6 : p.y + 1.4), p.z);
       tag.style.left = x + "px"; tag.style.top = y + "px";
       if (t > kickAt + flyDur + .3) tag.classList.add("land");
-      if (t > kickAt + flyDur + 2.6) { tag.remove(); scene.remove(arc); if (Ach) { const r0 = Ach.g.rotation.y; tween(.8, k => Ach.g.rotation.y = lerpAng(r0, -.2, easeIO(k))); } return true; }
+      if (t > kickAt + flyDur + 2.6) { tag.remove(); scene.remove(arc); if (Ach) { Ach.busy = false; const r0 = Ach.g.rotation.y; tween(.8, k => Ach.g.rotation.y = lerpAng(r0, -.2, easeIO(k))); } return true; }
     }); },
   at(cx, cy) {   // 12-03 留言工具用：畫面上這一點是哪間房、哪顆球
     mouse.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); ray.setFromCamera(mouse, cam);
     const hb = ray.intersectObjects(balls.map(b => b.userData.sphere))[0], b = hb && balls.find(x => x.userData.sphere === hb.object), hf = ray.intersectObjects(floors)[0];
     return {room: hf ? hf.object.userData.room.n : null, ball: b ? b.userData.ids : null}; },
-  loginView() { loginMode = true; flyTo({x: 0, z: .5, dist: 104, elev: .82, azim: 0}, 1.6); route(null); highlight([]); recommend([]); }
+  loginView() { loginMode = true; flyTo({x: 0, z: 1.5, dist: 84, elev: .88, azim: ISO}, 1.6); route(null); highlight([]); recommend([]); }
 };
 buildBalls(); loop();
 
@@ -3024,136 +3579,6 @@ buildBalls(); loop();
   requestAnimationFrame(tick); })();
 </script>
 
-<!-- ======================================================================
-     留言工具（2026-12-03 hank 要的）：在畫面上點一下留言 → 整理成修改用的 prompt → 複製貼給 Claude
-     - 只在本機打開檔案時出現（file://）；線上網址要加 ?留言 或 ?review 才會出現，一般訪客看不到
-     - 留言存在瀏覽器（xq-review-notes），跟示範資料分開，按「重設示範資料」不會清掉
-     ====================================================================== -->
-<style>
-.rv-fab { position: fixed; top: 32px; right: 160px; z-index: 92; height: 44px; padding: 0 var(--d-sp-4) 0 var(--d-sp-4); border-radius: var(--d-r-pill); background: #fff; font-weight: 700; font-size: var(--d-fs-caption); display: flex; align-items: center; gap: var(--d-sp-2); box-shadow: 0 1px 0 var(--line), 0 6px 16px rgba(0,0,0,.12); }
-.rv-fab b { min-width: 22px; height: 22px; padding: 0 var(--d-sp-2); border-radius: var(--d-r-pill); background: var(--card2); font: 700 var(--d-fs-caption) var(--display); display: grid; place-items: center; }
-.rv-fab.on { background: var(--ink); color: #fff; } .rv-fab.on b { background: #fff; color: var(--ink); }
-body.login .rv-fab { top: 20px; right: 20px; }
-body.rv-mode, body.rv-mode * { cursor: crosshair !important; }
-body.rv-mode .rv-ui, body.rv-mode .rv-ui * { cursor: auto !important; } body.rv-mode .rv-ui button { cursor: pointer !important; }
-.rv-hl { position: fixed; z-index: 90; pointer-events: none; border: 2px solid var(--ink); border-radius: var(--d-r-control); background: rgba(28,28,28,.06); transition: all .06s; display: none; }
-body.rv-mode .rv-hl { display: block; }
-.rv-hint { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 92; background: var(--ink); color: #fff; padding: var(--d-sp-3) var(--d-sp-5); border-radius: var(--d-r-pill); font-size: var(--d-fs-caption); display: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-.rv-hint em { font-style: normal; color: #fff; text-decoration: underline; font-weight: 700; } body.rv-mode .rv-hint { display: block; }
-.rv-pin { position: fixed; z-index: 91; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50% 50% 50% 4px; background: var(--ink); color: #fff; font: 800 var(--d-fs-caption) var(--display); display: grid; place-items: center; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0,0,0,.25); display: none; }
-body.rv-mode .rv-pin { display: grid; } .rv-pin.cur { background: #fff; color: var(--ink); }
-.rv-pop { position: fixed; z-index: 93; width: 320px; background: #fff; border-radius: var(--d-r-card); padding: var(--d-sp-4); box-shadow: 0 1px 0 var(--line), 0 24px 50px rgba(0,0,0,.22); display: none; }
-.rv-pop.on { display: block; }
-.rv-pop .where { font-size: var(--d-fs-caption); color: var(--t2); line-height: 1.5; margin-bottom: var(--d-sp-2); } .rv-pop .where b { color: var(--t1); }
-.rv-pop textarea { width: 100%; min-height: 84px; border: 1px solid var(--line); border-radius: var(--d-r-control); padding: var(--d-sp-3) var(--d-sp-3); font: var(--d-fs-caption)/1.6 "Noto Sans TC", sans-serif; resize: vertical; outline: none; }
-.rv-pop textarea:focus { border-color: var(--ink); }
-.rv-row { display: flex; gap: var(--d-sp-2); justify-content: flex-end; margin-top: var(--d-sp-3); align-items: center; } .rv-row .sp { flex: 1; font-size: var(--d-fs-caption); color: var(--t3); }
-.rv-btn { height: 36px; padding: 0 var(--d-sp-4); border-radius: var(--d-r-pill); font-size: var(--d-fs-caption); font-weight: 700; background: var(--card2); }
-.rv-btn.p { background: var(--ink); color: #fff; } .rv-btn.dz { background: #FFF1F1; color: var(--danger); } .rv-btn:disabled { opacity: .4; }
-.rv-drawer { position: fixed; top: 88px; right: 36px; bottom: 36px; width: 380px; z-index: 92; background: #fff; border-radius: var(--d-r-panel); box-shadow: 0 1px 0 var(--line), 0 24px 60px rgba(0,0,0,.18); display: none; flex-direction: column; overflow: hidden; }
-body.rv-mode .rv-drawer { display: flex; }
-.rv-drawer h3 { font: 700 var(--d-fs-title-s) var(--display); padding: var(--d-sp-5) var(--d-sp-5) var(--d-sp-1); } .rv-drawer .sub { font-size: var(--d-fs-caption); color: var(--t2); padding: 0 var(--d-sp-5) var(--d-sp-3); border-bottom: 1px solid var(--line); }
-.rv-list { flex: 1; overflow-y: auto; padding: var(--d-sp-3) var(--d-sp-3); display: grid; gap: var(--d-sp-2); align-content: start; }
-.rv-item { display: grid; grid-template-columns: 28px 1fr; gap: var(--d-sp-3); padding: var(--d-sp-3); border-radius: var(--d-r-card); background: var(--card); }
-.rv-item .n { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 var(--d-fs-caption) var(--display); display: grid; place-items: center; }
-.rv-item .pg { font-size: var(--d-fs-caption); color: var(--t2); line-height: 1.5; } .rv-item p { font-size: var(--d-fs-caption); line-height: 1.55; margin-top: 2px; white-space: pre-wrap; }
-.rv-item .act { display: flex; gap: var(--d-sp-3); margin-top: var(--d-sp-2); } .rv-item .act button { font-size: var(--d-fs-caption); color: var(--t2); text-decoration: underline; } .rv-item .act button:hover { color: var(--t1); }
-.rv-empty { font-size: var(--d-fs-caption); color: var(--t2); text-align: center; padding: var(--d-sp-8) var(--d-sp-3); line-height: 1.7; }
-.rv-foot { padding: var(--d-sp-3) var(--d-sp-4) var(--d-sp-4); border-top: 1px solid var(--line); display: grid; gap: var(--d-sp-2); }
-.rv-out { width: 100%; height: 180px; border: 1px solid var(--line); border-radius: var(--d-r-control); padding: var(--d-sp-3); font: var(--d-fs-caption)/1.6 ui-monospace, Menlo, monospace; resize: none; background: var(--card); display: none; }
-.rv-out.on { display: block; }
-</style>
-<script>
-(() => {
-  const qs = location.search;
-  if (!(location.protocol === "file:" || /review|%E7%95%99%E8%A8%80|留言/.test(qs))) return;
-  const KEY_RV = "xq-review-notes", FILE = "02-製作/需球-辦公室-外觀.html";
-  let notes = []; try { notes = JSON.parse(localStorage.getItem(KEY_RV) || "[]"); } catch (e) { notes = []; }
-  const save = () => { try { localStorage.setItem(KEY_RV, JSON.stringify(notes)); } catch (e) {} };
-  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const PG = {home: "首頁", notif: "通知", cards: "首頁小工具", list: "任務清單", detail: "任務詳情", s1: "發需求第 1 步・一句話", s2: "發需求第 2 步・AI 問清楚", s3: "發需求第 3 步・懸賞卡", s4: "發需求第 4 步・找誰做", s5: "發需求第 5 步・送出"};
-  const CK = {room: "專案會議室（Cody C1）", deliver: "交件（Cody C2）", review: "驗收（Cody C3）", backresp: "處理回踢（Cody C4）", revision: "修改版（Cody C5）", mine: "我的成果（Cody C6）", map: "協作地圖（Cody C7）"};
-  const DG = {new: "新任務通知視窗", reject: "回踢視窗", ask: "先問一下視窗", filter: "篩選視窗", mail: "貼 mail 視窗", swap: "換人視窗", adddept: "加部門視窗", me: "我的帳號視窗", forgot: "忘記密碼視窗"};
-  function pageNow() {
-    if (document.body.classList.contains("login")) return "登入頁";
-    const parts = [];
-    try { if (V && !document.getElementById("panel").classList.contains("closed")) { let n = V.key === "cody" ? CK[V.o && V.o.kind] || "Cody 頁面" : PG[V.key] || V.key; if (V.o && V.o.id) n += ` #${V.o.id}`; if (V.o && V.o.tab) n += `（分頁 ${V.o.tab}）`; parts.push("左邊面板：" + n); } } catch (e) {}
-    try { const d = document.getElementById("dialog"); if (d.classList.contains("on") && DLG) parts.push(DG[DLG.kind] || "小視窗"); } catch (e) {}
-    if (document.getElementById("modal").classList.contains("on")) parts.push("行事曆大視窗");
-    return parts.length ? parts.join("＋") : "只有辦公室（面板收起來）";
-  }
-  function describe(el, x, y) {
-    if (!el) return "";
-    if (el.tagName === "CANVAS") { const a = window.Scene && Scene.at ? Scene.at(x, y) : {}; return "3D 辦公室" + (a.room ? `：${a.room}` : "") + (a.ball ? `（球 #${a.ball.join("、#")}）` : ""); }
-    const zone = el.closest(".rail") ? "左上選單" : el.closest("#panel") ? "左邊面板" : el.closest("#dialog") ? "小視窗" : el.closest("#modal") ? "行事曆" : el.closest("#pins") ? "辦公室名牌" : el.closest(".legend") ? "右下圖例" : el.closest(".stitle") ? "右上大標" : el.closest(".toasts") ? "右上通知" : el.closest(".login") ? "登入頁" : "畫面";
-    const tgt = el.closest("button, a, input, textarea, label, .trow, .hero, .dk, .row, .pin, .tag, .chip, h1, h2, h3, p, li") || el;
-    const txt = (tgt.getAttribute("aria-label") || tgt.innerText || tgt.placeholder || "").replace(/\s+/g, " ").trim().slice(0, 50);
-    const kind = {BUTTON: "按鈕", A: "連結", INPUT: "輸入框", TEXTAREA: "輸入框", H1: "標題", H2: "標題", H3: "小標", P: "文字"}[tgt.tagName] || (tgt.classList.contains("trow") ? "任務卡" : tgt.classList.contains("hero") ? "大卡片" : tgt.classList.contains("dk") ? "卡片" : tgt.classList.contains("pin") ? "名牌" : tgt.classList.contains("tag") ? "標籤" : tgt.classList.contains("chip") ? "篩選膠囊" : "區塊");
-    const card = tgt.closest(".dk, .trow, .hero"), cardT = card && card !== tgt ? (card.querySelector("h3, b, .tt") || {}).innerText : "";
-    const cls = [...tgt.classList].slice(0, 3).join("."), data = [...tgt.attributes].filter(a => a.name.startsWith("data-")).slice(0, 2).map(a => `${a.name}="${a.value}"`).join(" ");
-    return `${zone} > ${cardT ? `「${cardT.replace(/\s+/g, " ").trim().slice(0, 24)}」裡的` : ""}${kind}${txt ? `「${txt}」` : ""}（${tgt.tagName.toLowerCase()}${cls ? "." + cls : ""}${data ? " " + data : ""}）`;
-  }
-  // ---- 介面 ----
-  const ui = document.createElement("div"); ui.className = "rv-ui";
-  ui.innerHTML = `<button class="rv-fab" id="rvFab" aria-pressed="false">留言 <b id="rvN">0</b></button>
-    <div class="rv-hl" id="rvHl"></div><div class="rv-hint">留言模式：<em>點畫面任何地方</em>留言；按 Esc 或再按一次「留言」離開</div>
-    <div id="rvPins"></div>
-    <div class="rv-pop" id="rvPop"><div class="where" id="rvWhere"></div><textarea id="rvTxt" placeholder="這裡要改什麼？例：按鈕字改成「接球」、間距太擠"></textarea>
-      <div class="rv-row"><span class="sp">⌘＋Enter 儲存</span><button class="rv-btn" id="rvCancel">取消</button><button class="rv-btn p" id="rvSave">儲存</button></div></div>
-    <aside class="rv-drawer" aria-label="留言清單"><h3>留言清單</h3><p class="sub">點畫面留言，整理好按「產生 prompt」複製給 Claude</p>
-      <div class="rv-list" id="rvList"></div>
-      <div class="rv-foot"><textarea class="rv-out" id="rvOut" readonly aria-label="產生的 prompt"></textarea>
-        <div class="rv-row" style="margin:0"><button class="rv-btn dz" id="rvClear">全部清掉</button><span class="sp"></span><button class="rv-btn p" id="rvGen">產生 prompt</button></div></div></aside>`;
-  document.body.appendChild(ui);
-  const $r = id => document.getElementById(id);
-  let mode = false, draft = null, editIdx = -1, clearArm = false;
-  function setMode(on) { mode = on; document.body.classList.toggle("rv-mode", on); $r("rvFab").classList.toggle("on", on); $r("rvFab").setAttribute("aria-pressed", on); if (!on) closePop(); render(); }
-  function render() {
-    $r("rvN").textContent = notes.length;
-    $r("rvPins").innerHTML = notes.map((n, i) => `<div class="rv-pin ${i === editIdx ? "cur" : ""}" style="left:${n.x}px;top:${n.y}px" title="${E(n.text)}">${i + 1}</div>`).join("") + (draft && editIdx < 0 ? `<div class="rv-pin cur" style="left:${draft.x}px;top:${draft.y}px">${notes.length + 1}</div>` : "");
-    $r("rvList").innerHTML = notes.length ? notes.map((n, i) => `<div class="rv-item"><span class="n">${i + 1}</span><div><div class="pg">${E(n.page)}<br>${E(n.target)}</div><p>${E(n.text)}</p>
-      <div class="act"><button data-rv-edit="${i}">修改</button><button data-rv-del="${i}">刪除</button></div></div></div>`).join("") : `<div class="rv-empty">還沒有留言。<br>點畫面上想改的地方，寫下要怎麼改。</div>`;
-    $r("rvGen").disabled = !notes.length; $r("rvClear").disabled = !notes.length; $r("rvClear").textContent = clearArm ? "確定清掉？再按一次" : "全部清掉";
-  }
-  function openPop(x, y, where, text) {
-    const p = $r("rvPop"); $r("rvWhere").innerHTML = where; $r("rvTxt").value = text || "";
-    p.classList.add("on"); const w = 320, h = p.offsetHeight || 200;
-    p.style.left = Math.min(innerWidth - w - 16, Math.max(16, x + 20)) + "px"; p.style.top = Math.min(innerHeight - h - 16, Math.max(16, y - 20)) + "px";
-    setTimeout(() => $r("rvTxt").focus(), 0); }
-  function closePop() { $r("rvPop").classList.remove("on"); draft = null; editIdx = -1; render(); }
-  function commit() { const t = $r("rvTxt").value.trim(); if (!t) return closePop();
-    if (editIdx >= 0) notes[editIdx].text = t; else if (draft) notes.push({...draft, text: t, at: new Date().toLocaleString("zh-TW", {hour12: false})});
-    save(); $r("rvOut").classList.remove("on"); closePop(); }
-  $r("rvFab").onclick = () => setMode(!mode);
-  $r("rvSave").onclick = commit; $r("rvCancel").onclick = closePop;
-  $r("rvTxt").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); commit(); } });
-  $r("rvList").addEventListener("click", e => { const ed = e.target.closest("[data-rv-edit]"), dl = e.target.closest("[data-rv-del]");
-    if (ed) { const i = +ed.dataset.rvEdit, n = notes[i]; editIdx = i; draft = null; render(); openPop(n.x, n.y, `<b>${E(n.page)}</b><br>${E(n.target)}`, n.text); }
-    if (dl) { notes.splice(+dl.dataset.rvDel, 1); save(); $r("rvOut").classList.remove("on"); render(); } });
-  $r("rvClear").onclick = () => { if (!clearArm) { clearArm = true; render(); setTimeout(() => { clearArm = false; render(); }, 3000); return; } notes = []; clearArm = false; save(); $r("rvOut").classList.remove("on"); render(); };
-  $r("rvGen").onclick = async () => {
-    const lines = [`請照下面 ${notes.length} 則留言修改 ${FILE}（需球辦公室版）。`, `只改留言提到的地方，其他不要動；Cody 那段（C1–C7）的內容如果要改，先列出來問我。改完截圖給我看。`, ""];
-    notes.forEach((n, i) => { lines.push(`${i + 1}. 【頁面】${n.page}`, `   【位置】${n.target}`, `   【要改】${n.text}`, ""); });
-    const out = $r("rvOut"); out.value = lines.join("\n").trim(); out.classList.add("on"); out.select();
-    let ok = false; try { await navigator.clipboard.writeText(out.value); ok = true; } catch (e) { try { ok = document.execCommand("copy"); } catch (e2) {} }
-    $r("rvGen").textContent = ok ? "已複製" : "請手動複製"; setTimeout(() => $r("rvGen").textContent = "產生 prompt", 1800); };
-  // ---- 留言模式：滑過框起來、點一下留言（不會觸發原本的按鈕） ----
-  const inUI = el => el && el.closest && el.closest(".rv-ui");
-  addEventListener("mousemove", e => { if (!mode) return; const el = document.elementFromPoint(e.clientX, e.clientY), hl = $r("rvHl");
-    if (!el || inUI(el) || el.tagName === "CANVAS") { hl.style.display = "none"; return; }
-    const t = el.closest("button, a, input, textarea, .trow, .hero, .dk, .pin, .tag, .chip, h1, h2, h3, p") || el, r = t.getBoundingClientRect();
-    hl.style.display = ""; Object.assign(hl.style, {left: r.left - 3 + "px", top: r.top - 3 + "px", width: r.width + 6 + "px", height: r.height + 6 + "px"}); }, true);
-  ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "dblclick", "wheel"].forEach(tp => addEventListener(tp, e => {
-    if (!mode || inUI(e.target)) return;
-    if (tp === "wheel") return;   // 留言模式還是可以滾輪縮放辦公室
-    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    if (tp !== "click") return;
-    const el = document.elementFromPoint(e.clientX, e.clientY); if ($r("rvPop").classList.contains("on") && $r("rvTxt").value.trim()) return;   // 有寫到一半的先別蓋掉
-    editIdx = -1; draft = {x: e.clientX, y: e.clientY, page: pageNow(), target: describe(el, e.clientX, e.clientY)}; render();
-    openPop(e.clientX, e.clientY, `<b>${E(draft.page)}</b><br>${E(draft.target)}`, ""); }, {capture: true, passive: false}));
-  addEventListener("keydown", e => { if (e.key === "Escape" && mode) { if ($r("rvPop").classList.contains("on")) closePop(); else setMode(false); } }, true);
-  render();
-})();
-</script>
+<!-- 12-04 hank：留言工具拿掉（舊版備份在 _封存/2026-12-03_辦公室外觀_Figma規範前/） -->
 </body>
 </html>

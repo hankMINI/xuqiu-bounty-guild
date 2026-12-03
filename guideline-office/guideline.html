@@ -97,7 +97,7 @@ td code { font: var(--d-fs-caption)/var(--d-lh-caption) ui-monospace, Menlo, mon
     <h2>顏色</h2>
     <p class="note">介面只用黑灰白。重點靠填色深淺分：黑底白字＝最重要／選取中；白底灰框＝次要；淺灰底＝一般。</p>
     <div class="sw">
-      <div><i style="background:var(--d-ink)"></i><p><b>墨黑 #1C1C1C</b>主要文字、選取中</p></div>
+      <div><i style="background:var(--d-ink)"></i><p><b>暖深咖啡 #1B1207</b>文字、選取中、首頁大卡</p></div>
       <div><i style="background:var(--d-text-2)"></i><p><b>深灰 #5A5A57</b>次要文字</p></div>
       <div><i style="background:var(--d-text-3)"></i><p><b>灰 #6E6E6A</b>說明文字（最淺）</p></div>
       <div><i style="background:var(--d-fill)"></i><p><b>淺灰 #ECECE9</b>未選分頁、一般標籤</p></div>
@@ -106,7 +106,8 @@ td code { font: var(--d-fs-caption)/var(--d-lh-caption) ui-monospace, Menlo, mon
     <div class="rules" style="margin-top:16px">
       <div><span class="dot" style="background:var(--d-accent)"></span><b>輔色・咖啡黃 #E0A050</b>：只用在「提醒」和「進度」——未讀小點、今天到期、8 小時內到期的進度線、期限標籤、logo、背景光暈、辦公室的球和名牌。只當填色；要寫成字用 <b style="color:var(--d-accent-ink)">#9A5B12</b></div>
       <div><span class="dot" style="background:var(--d-red)"></span><b>紅 #E5484D</b>：只給錯誤訊息、被回踢（＝出問題；咖啡黃＝要注意）</div>
-      <div><span class="dot" style="background:var(--d-ink)"></span><b>選取一律墨黑</b>：不另外用紫色或其他顏色表示選中</div>
+      <div><span class="dot" style="background:var(--d-brand)"></span><b>咖啡色 #B56400</b>：主要正向動作的實心按鈕（接球、我來接），白字</div>
+      <div><span class="dot" style="background:var(--d-ink)"></span><b>選取一律暖深咖啡</b>：不另外用紫色或其他顏色表示選中；期限標籤用純黑底白字</div>
     </div>
     <div class="row" style="margin-top:16px"><span class="k" style="background:var(--d-accent);color:var(--d-ink)">18:00 前回覆</span><span style="font-size:14px;color:var(--d-accent-ink);font-weight:700">● 今天到期</span>
       <span style="display:inline-block;width:200px;height:2px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 7px);position:relative"><i style="position:absolute;left:0;top:0;height:2px;width:70%;background:var(--d-accent)"></i><i style="position:absolute;left:70%;top:-4px;width:24px;height:10px;margin-left:-12px;border-radius:3px;background:var(--d-accent)"></i></span>
@@ -129,7 +130,7 @@ td code { font: var(--d-fs-caption)/var(--d-lh-caption) ui-monospace, Menlo, mon
     <h2>按鈕與標籤</h2>
     <p class="note">按鈕高 44（小按鈕 36）、標籤高 28；字最小 14。</p>
     <div class="glass">
-      <div class="row"><button class="btn p">接球</button><button class="btn s">回踢</button><button class="btn p sm">去驗收</button><button class="btn s sm">今天</button><button class="btn p dis">還有 3 條沒確認</button></div>
+      <div class="row"><button class="btn p" style="background:var(--d-brand)">接球</button><button class="btn s">回踢</button><button class="btn p sm">去驗收</button><button class="btn s sm">今天</button><button class="btn p dis">還有 3 條沒確認</button></div>
       <div class="row" style="margin-top:16px"><span class="k reply">回覆</span><span class="k ship">交件</span><span class="k check">驗收</span><span class="k live">上線</span><span class="k">進行中</span><span class="k red">被回踢：時間不夠</span></div>
     </div>
   </section>
