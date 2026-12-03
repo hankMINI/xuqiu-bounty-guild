@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>需球辦公室版規範</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: var(--d-fw-regular) var(--d-fs-body)/var(--d-lh-body) var(--d-font-sans); color: var(--d-ink); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(42% 38% at 96% 104%, var(--d-glow), transparent 70%), radial-gradient(40% 40% at 15% 20%, #E6D2B5 0, transparent 70%), var(--d-bg); background-attachment: fixed; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--d-sp-8) var(--d-sp-6) 96px; }
+h1 { font: var(--d-fw-medium) var(--d-fs-display)/var(--d-lh-display) var(--d-font-display); letter-spacing: -.02em; }
+.lead { color: var(--d-text-2); margin-top: var(--d-sp-2); }
+section { margin-top: 56px; }
+h2 { font: var(--d-fw-semibold) var(--d-fs-title-m)/var(--d-lh-title-m) var(--d-font-display); margin-bottom: var(--d-sp-1); }
+.note { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-3); margin-bottom: var(--d-sp-5); }
+.glass { background: var(--d-glass); -webkit-backdrop-filter: var(--d-blur); backdrop-filter: var(--d-blur); border-radius: var(--d-r-panel); box-shadow: inset 0 0 0 1px var(--d-glass-edge), var(--d-shadow-panel); padding: var(--d-sp-6); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font: var(--d-fw-medium) var(--d-fs-caption)/var(--d-lh-caption) var(--d-font-sans); color: var(--d-text-3); padding: var(--d-sp-2) var(--d-sp-3); border-bottom: 1px solid var(--d-line); }
+td { padding: var(--d-sp-3); border-bottom: 1px solid var(--d-line); vertical-align: middle; font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-2); }
+td code { font: var(--d-fs-caption)/var(--d-lh-caption) ui-monospace, Menlo, monospace; color: var(--d-ink); }
+.sp-bar { height: 16px; background: var(--d-ink); border-radius: 4px; }
+.r-box { width: 72px; height: 48px; background: var(--d-surface); box-shadow: inset 0 0 0 1px var(--d-line); }
+.sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--d-sp-3); }
+.sw div { border-radius: var(--d-r-card); overflow: hidden; background: var(--d-surface); box-shadow: inset 0 0 0 1px var(--d-line); }
+.sw i { display: block; height: 72px; }
+.sw p { padding: var(--d-sp-2) var(--d-sp-3); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-2); } .sw p b { display: block; color: var(--d-ink); font-weight: var(--d-fw-bold); }
+.row { display: flex; flex-wrap: wrap; gap: var(--d-sp-3); align-items: center; }
+.btn { height: var(--d-h-btn); padding: 0 var(--d-sp-5); border-radius: var(--d-r-pill); font: var(--d-fw-bold) var(--d-fs-body)/1 var(--d-font-sans); border: 0; display: inline-flex; align-items: center; }
+.btn.p { background: var(--d-ink); color: #fff; } .btn.s { background: rgba(255,255,255,.72); box-shadow: inset 0 0 0 1px var(--d-line); color: var(--d-ink); }
+.btn.sm { height: var(--d-h-btn-sm); padding: 0 var(--d-sp-4); font-size: var(--d-fs-caption); } .btn.dis { opacity: .4; }
+.k { height: var(--d-h-tag); padding: 0 var(--d-sp-3); border-radius: var(--d-r-pill); font: var(--d-fw-bold) var(--d-fs-caption)/1 var(--d-font-sans); display: inline-flex; align-items: center; background: var(--d-fill); }
+.k.reply { background: var(--d-ink); color: #fff; } .k.ship { background: #fff; box-shadow: inset 0 0 0 1.5px var(--d-ink); } .k.check { background: #fff; box-shadow: inset 0 0 0 1px var(--d-line); } .k.live { background: transparent; box-shadow: inset 0 0 0 1px var(--d-line); color: var(--d-text-2); } .k.red { background: #FFF1F1; color: var(--d-red); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--d-sp-3); }
+.card { border-radius: var(--d-r-card); padding: var(--d-sp-5); background: var(--d-glass-in); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); display: grid; gap: var(--d-sp-1); }
+.card.on { background: var(--d-surface); box-shadow: var(--d-shadow-card); }
+.card .t { display: flex; gap: var(--d-sp-2); align-items: center; font-weight: var(--d-fw-bold); }
+.card .m { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-2); }
+.card .n { font: var(--d-fw-semibold) var(--d-fs-num)/var(--d-lh-num) var(--d-font-display); margin-top: var(--d-sp-2); } .card .n span { font: var(--d-fw-regular) var(--d-fs-caption) var(--d-font-sans); color: var(--d-text-3); margin-left: var(--d-sp-1); }
+.rules { display: grid; gap: var(--d-sp-3); }
+.rules div { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-2); } .rules b { color: var(--d-ink); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: 1px; margin-right: var(--d-sp-1); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>需球辦公室版規範</h1>
+  <p class="lead">桌機版（辦公室版）專用。2026-12-03 定：最小字 14px、介面黑灰白＋毛玻璃＋輔色咖啡黃。數值正本在同資料夾的 <code>tokens.css</code>；手機版規範在 <code>../guideline/</code>，不受影響。</p>
+
+  <section>
+    <h2>字級</h2>
+    <p class="note">只用 8 級。最小 14px，不准再小。數字和英文標題用 Archivo，其餘用 Noto Sans TC。</p>
+    <div class="glass"><table>
+      <tr><th>名稱</th><th>樣子</th><th>字級／行高</th><th>用在哪</th></tr>
+      <tr><td><code>caption</code></td><td style="font-size:var(--d-fs-caption);line-height:var(--d-lh-caption);color:var(--d-ink)">小字 說明 12/2 交件</td><td>14 / 20</td><td>說明、標籤、日期、單位、圖例</td></tr>
+      <tr><td><code>body</code></td><td style="font-size:var(--d-fs-body);color:var(--d-ink)">內文 小雯出題，懸賞 +30</td><td>16 / 24</td><td>內文、卡片說明；粗體＝卡片標題、按鈕</td></tr>
+      <tr><td><code>title-s</code></td><td style="font:700 var(--d-fs-title-s)/var(--d-lh-title-s) var(--d-font-sans);color:var(--d-ink)">區塊標題</td><td>18 / 26</td><td>卡片內的小標</td></tr>
+      <tr><td><code>title-m</code></td><td style="font:600 var(--d-fs-title-m)/var(--d-lh-title-m) var(--d-font-sans);color:var(--d-ink)">頁面標題</td><td>22 / 30</td><td>面板標題（早安 Hank、任務清單）</td></tr>
+      <tr><td><code>title-l</code></td><td style="font:600 var(--d-fs-title-l)/var(--d-lh-title-l) var(--d-font-sans);color:var(--d-ink)">首頁 Banner 換圖</td><td>28 / 36</td><td>大卡任務名、視窗標題</td></tr>
+      <tr><td><code>num</code></td><td style="font:600 var(--d-fs-num)/var(--d-lh-num) var(--d-font-display);color:var(--d-ink)">78<span style="font:400 14px var(--d-font-sans);color:var(--d-text-3)"> %</span></td><td>24 / 30</td><td>統計數字；單位用 caption 淡色</td></tr>
+      <tr><td><code>display</code></td><td style="font:500 var(--d-fs-display)/var(--d-lh-display) var(--d-font-display);color:var(--d-ink)">需球辦公室</td><td>44 / 52</td><td>辦公室大標、登入大標</td></tr>
+      <tr><td><code>hero</code></td><td style="font:500 var(--d-fs-hero)/var(--d-lh-hero) var(--d-font-display);color:var(--d-ink);letter-spacing:-.04em">30</td><td>72 / 72</td><td>行事曆大日期、本季點數、入帳數字</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>間距</h2>
+    <p class="note">只用 4 的倍數 7 種。同一件事的資訊靠近、不同件事拉開。</p>
+    <div class="glass"><table>
+      <tr><th>名稱</th><th>數值</th><th style="width:40%">長度</th><th>用在哪</th></tr>
+      <tr><td><code>sp-1</code></td><td>4</td><td><div class="sp-bar" style="width:4px"></div></td><td>標題和副標</td></tr>
+      <tr><td><code>sp-2</code></td><td>8</td><td><div class="sp-bar" style="width:8px"></div></td><td>圖示和文字、標籤和標籤</td></tr>
+      <tr><td><code>sp-3</code></td><td>12</td><td><div class="sp-bar" style="width:12px"></div></td><td>卡片和卡片、欄位名稱和輸入框</td></tr>
+      <tr><td><code>sp-4</code></td><td>16</td><td><div class="sp-bar" style="width:16px"></div></td><td>按鈕左右內距、控制項內距</td></tr>
+      <tr><td><code>sp-5</code></td><td>20</td><td><div class="sp-bar" style="width:20px"></div></td><td>卡片內距</td></tr>
+      <tr><td><code>sp-6</code></td><td>24</td><td><div class="sp-bar" style="width:24px"></div></td><td>面板內距、區塊和區塊</td></tr>
+      <tr><td><code>sp-8</code></td><td>32</td><td><div class="sp-bar" style="width:32px"></div></td><td>視窗內距、大段落</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>圓角</h2>
+    <p class="note">4 種。小記號（進度條、長條）可以用 4px 以下。</p>
+    <div class="glass"><div class="row">
+      <div><div class="r-box" style="border-radius:var(--d-r-control)"></div><p class="note" style="margin:8px 0 0">control 12・按鈕、輸入框</p></div>
+      <div><div class="r-box" style="border-radius:var(--d-r-card)"></div><p class="note" style="margin:8px 0 0">card 16・卡片</p></div>
+      <div><div class="r-box" style="border-radius:var(--d-r-panel)"></div><p class="note" style="margin:8px 0 0">panel 24・面板、視窗</p></div>
+      <div><div class="r-box" style="border-radius:var(--d-r-pill)"></div><p class="note" style="margin:8px 0 0">pill・標籤、膠囊</p></div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>顏色</h2>
+    <p class="note">介面只用黑灰白。重點靠填色深淺分：黑底白字＝最重要／選取中；白底灰框＝次要；淺灰底＝一般。</p>
+    <div class="sw">
+      <div><i style="background:var(--d-ink)"></i><p><b>墨黑 #1C1C1C</b>主要文字、選取中</p></div>
+      <div><i style="background:var(--d-text-2)"></i><p><b>深灰 #5A5A57</b>次要文字</p></div>
+      <div><i style="background:var(--d-text-3)"></i><p><b>灰 #6E6E6A</b>說明文字（最淺）</p></div>
+      <div><i style="background:var(--d-fill)"></i><p><b>淺灰 #ECECE9</b>未選分頁、一般標籤</p></div>
+      <div><i style="background:var(--d-surface)"></i><p><b>白 #FFFFFF</b>選中卡、視窗</p></div>
+    </div>
+    <div class="rules" style="margin-top:16px">
+      <div><span class="dot" style="background:var(--d-accent)"></span><b>輔色・咖啡黃 #E0A050</b>：只用在「提醒」和「進度」——未讀小點、今天到期、8 小時內到期的進度線、期限標籤、logo、背景光暈、辦公室的球和名牌。只當填色；要寫成字用 <b style="color:var(--d-accent-ink)">#9A5B12</b></div>
+      <div><span class="dot" style="background:var(--d-red)"></span><b>紅 #E5484D</b>：只給錯誤訊息、被回踢（＝出問題；咖啡黃＝要注意）</div>
+      <div><span class="dot" style="background:var(--d-ink)"></span><b>選取一律墨黑</b>：不另外用紫色或其他顏色表示選中</div>
+    </div>
+    <div class="row" style="margin-top:16px"><span class="k" style="background:var(--d-accent);color:var(--d-ink)">18:00 前回覆</span><span style="font-size:14px;color:var(--d-accent-ink);font-weight:700">● 今天到期</span>
+      <span style="display:inline-block;width:200px;height:2px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 7px);position:relative"><i style="position:absolute;left:0;top:0;height:2px;width:70%;background:var(--d-accent)"></i><i style="position:absolute;left:70%;top:-4px;width:24px;height:10px;margin-left:-12px;border-radius:3px;background:var(--d-accent)"></i></span>
+      <span style="width:40px;height:40px;border-radius:12px;background:var(--d-accent);display:grid;place-items:center;font-weight:900">需</span></div>
+  </section>
+
+  <section>
+    <h2>毛玻璃</h2>
+    <p class="note">面板、選單、浮在辦公室上的卡：白 62%＋模糊 22px＋白亮邊。面板裡的卡再疊白 50%，不再另外模糊。選中的卡、跳出的視窗用實心白。畫面太慢會自動改回實心白。</p>
+    <div class="glass">
+      <div class="cards">
+        <div class="card"><span class="t"><span class="k check">驗收</span>招生頁表單精簡</span><span class="m">阿哲（設計處）交件了・懸賞 +20</span><span class="n">今天<span>輪到你</span></span></div>
+        <div class="card on"><span class="t"><span class="k reply">回覆</span>首頁 Banner 換圖</span><span class="m">小雯（產品部・PM）出題・18:00 前接或回踢</span><span class="n">6<span>小時</span></span></div>
+      </div>
+      <p class="note" style="margin:12px 0 0">左：一般卡（半透明）　右：選中／最急的卡（實心白＋陰影）</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>按鈕與標籤</h2>
+    <p class="note">按鈕高 44（小按鈕 36）、標籤高 28；字最小 14。</p>
+    <div class="glass">
+      <div class="row"><button class="btn p">接球</button><button class="btn s">回踢</button><button class="btn p sm">去驗收</button><button class="btn s sm">今天</button><button class="btn p dis">還有 3 條沒確認</button></div>
+      <div class="row" style="margin-top:16px"><span class="k reply">回覆</span><span class="k ship">交件</span><span class="k check">驗收</span><span class="k live">上線</span><span class="k">進行中</span><span class="k red">被回踢：時間不夠</span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
