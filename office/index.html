@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>需球 辦公室</title>
-<!-- 放上 GitHub 的複製檔：正本在 hank 電腦的 02-製作/需球-辦公室-外觀.html，路徑改成英文 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- 放上 GitHub 的複製檔：正本在 hank 電腦的 02-製作/需球-辦公室-外觀.html，路徑改成英文 -->
 <link rel="stylesheet" href="../guideline/tokens.css">
 <style>
 /* ======================================================================
@@ -504,6 +504,7 @@ body.cine .panel { opacity: .55; transition: opacity .3s; }
 
 /* ---- Cody 的頁面（C1–C7）辦公室版 ---- */
 .c-cols { grid-template-columns: 1fr 1fr; }
+.c-num { font: 700 16px var(--display); }
 .c-mem { display: flex; gap: 10px; align-items: center; padding: 6px 0; } .c-mem .m { flex: 1; } .c-mem b { font-size: 14px; display: block; } .c-mem small { font-size: 12px; color: var(--t2); }
 .c-sub-task { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); margin-top: 6px; font-size: 13px; }
 .c-stars { display: flex; gap: 6px; margin-top: 12px; } .c-stars button { width: 40px; height: 40px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; }
@@ -632,7 +633,11 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", 
 const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${FE[n] || ""}</svg>`;
 FE["eye"] = FE["eye"] || '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
 const STAR = '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>';
-const stars = n => `<span class="stars" aria-label="難易度 ${n}">${[1,2,3,4,5].map(i => `<svg viewBox="0 0 24 24" class="${i > n ? "off" : ""}">${STAR}</svg>`).join("")}</span>`;
+// 懸賞制（12-03 照網站）：每件的懸賞點數、出題部門、狀態顯示用詞
+const bounty = t => (window.PTS_OF ? PTS_OF(t) : t.points || (t.diff || t.est || 2) * 10);
+const deptName = k => (P[String(k).replace("*", "")] || {}).dept || "";
+const stLb = s => ({被退回: "被回踢"})[s] || s;
+const stars = n =>`<span class="stars" aria-label="難易度 ${n}">${[1,2,3,4,5].map(i => `<svg viewBox="0 0 24 24" class="${i > n ? "off" : ""}">${STAR}</svg>`).join("")}</span>`;
 const CHK_ON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--color-surface-dark)"/><polyline points="7 12.5 10.5 16 17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHK_OFF = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="var(--color-text-tertiary)" stroke-width="1.6"/></svg>';
 
@@ -648,7 +653,7 @@ const wsvg = k => `<span class="wicon"><svg viewBox="0 0 34 34" fill="none" aria
 
 /* ---------- 人（都是假的） ---------- */
 const P = {
-  xiaowen:{n:"小雯", dept:"人資市集", role:"PM", img:"../hank/avatars/xiaowen.jpg"},
+  xiaowen:{n:"小雯", dept:"產品部", role:"PM", img:"../hank/avatars/xiaowen.jpg"},
   azhe:{n:"阿哲", dept:"設計處", role:"設計師", img:"../hank/avatars/azhe.jpg"},
   akai:{n:"阿凱", dept:"研發處", role:"工程師", img:"../hank/avatars/akai.jpg"},
   leo:{n:"Leo", dept:"業務部", role:"客戶經理", img:"../hank/avatars/leo.jpg"},
@@ -688,7 +693,7 @@ const monday = s => { const d = dP(s); d.setDate(d.getDate() - (d.getDay() + 6) 
 const SEED_TASKS = [
   // 待接受（首頁疊卡 1/3、2/3、3/3）
   {id:"1207", cat:"設計", title:"首頁 Banner 換圖", heroTitle:"首頁  Banner  換圖", role:"pending", st:"待接受", from:"xiaowen", people:["xiaowen","amy"], joinCount:2, whoLine:"小雯（PM）發的・Amy 寫文案",
-   peep:"小雯（人資市集・PM）發起，你（設計處・產品設計師）負責設計", est:3, skills:["Banner 設計","Figma","活動視覺","手機和桌機尺寸"],
+   peep:"小雯（產品部・PM）發起，你（設計處・產品設計師）負責設計", est:3, skills:["Banner 設計","Figma","活動視覺","手機和桌機尺寸"],
    reply:{d:"2026-11-30", t:"18:00"}, due:{d:"2026-12-03", t:"18:00"}, sent:"11/30",
    what:"首頁 Banner 換成 12 月職涯博覽會的 3 張主視覺", crit:[[0,"桌機 1200×400、手機 750×750 各一套"],[0,"12/3 前附 Figma 連結交件"],[0,"文案用活動頁定稿版"]], why:"12/5 博覽會開始報名，首頁要先幫活動頁導流"},
   {id:"1209", cat:"設計", title:"會員中心圖示統一", role:"pending", st:"待接受", from:"akai", people:["akai"], whoLine:"阿凱（工程師）發的",
@@ -706,16 +711,16 @@ const SEED_TASKS = [
    what:"給大客戶簡報用的 Demo 畫面 3 頁", crit:[[1,"首頁、方案比較、聯絡我們 3 頁"],[1,"用客戶的品牌色"],[0,"今天 18:00 前附 Figma 連結"]], why:"明天上午跟客戶簡報"},
   {id:"1188", cat:"活動", title:"職涯博覽會活動頁", role:"recv", st:"進行中", from:"xiaowen", people:["xiaowen","akai*","amy"], diff:4, skills:["活動頁","前端","文案","手機和桌機尺寸"],
    due:{d:"2026-12-02", t:"18:00", label:"設計稿 12/2 交件"}, sent:"11/24", fav:true, mine:"你是設計這一棒",
-   handoffLine:'行銷 ✓ ─ <b>設計（你）●</b> ─ 研發 ○ ─ 驗收 ○', calSub:"我接的・設計稿交件・小雯（人資市集・PM）",
+   handoffLine:'行銷 ✓ ─ <b>設計（你）●</b> ─ 研發 ○ ─ 驗收 ○', calSub:"我接的・設計稿交件・小雯（產品部・PM）",
    launch:[{d:"2026-12-11", title:"職涯博覽會報名開放", sub:"我參與的專案・主任務"}],
    turn:{d:"2026-12-02", k:"有人在等你", note:"有人在等你・阿凱（研發）", when:"已等 2 天", people:["akai*","xiaowen"]},
    footBtn:{label:"交件給下一棒：研發處", go:"deliver"}, partLine:"小雯（PM）、Amy（企劃）、你、阿凱（工程師）", partPeople:["xiaowen","amy","hank","akai"],
    handoff:[
-     {st:"done", p:"xiaowen", who:"人資市集・小雯（PM）", what:"發需求", when:"11/24 10:00"},
+     {st:"done", p:"xiaowen", who:"產品部・小雯（PM）", what:"發需求", when:"11/24 10:00"},
      {st:"done", p:"amy", who:"行銷處・Amy（企劃）", what:"文案交件", when:"11/28 14:00"},
      {st:"now", p:"hank", who:"設計處・Hank（你）", what:"設計稿交件・目前這一棒", when:"預計 12/2（三）"},
      {st:"", p:"akai*", who:"研發處・阿凱（工程師）", what:"開發・在等你的設計稿", when:"預計 12/9（三）"},
-     {st:"", p:"xiaowen", who:"人資市集・小雯（PM）", what:"驗收", when:"預計 12/10（四）"},
+     {st:"", p:"xiaowen", who:"產品部・小雯（PM）", what:"驗收", when:"預計 12/10（四）"},
      {st:"", p:"", who:"上線", what:"職涯博覽會報名開放", when:"12/11（五）"}],
    what:"12 月職涯博覽會的報名活動頁，12/11（五）上線",
    crit:[[1,"報名表收姓名、電話、Email"],[0,"手機和桌機都能報名","還有 1 個修改項目"],[1,"版面用活動主視覺"],[0,"送出後寄確認信","研發這一棒"]],
@@ -752,8 +757,8 @@ const SEED_TASKS = [
    what:"報名表從 12 欄減到 6 欄", crit:[[1,"只留姓名、電話、Email、學校、科系、場次"],[1,"手機一頁看得完"],[1,"錯誤訊息寫在欄位下面"]], why:"表單太長，一半的人填到一半就走",
    links:[{icon:"link", t:"表單設計稿（Figma）", s:"阿哲・11/30 09:10"}]},
   {id:"1179", cat:"開發", title:"課程頁面調整", role:"sent", st:"被退回", from:"hank", to:"akai", people:["akai"], diff:0, skills:["頁面調整"],
-   due:{d:"2026-11-29", t:"", label:"11/29 退回，等你回應"}, sent:"11/27", action:"backresp", backReason:"時間不夠",
-   turn:{d:"2026-11-29", k:"回應退回", note:"回應退回・阿凱（研發）時間不夠", when:"11/29 退回", people:["akai"]},
+   due:{d:"2026-11-29", t:"", label:"11/29 回踢，等你議價"}, sent:"11/27", action:"backresp", backReason:"時間不夠",
+   turn:{d:"2026-11-29", k:"處理回踢", note:"處理回踢・阿凱（研發）時間不夠", when:"11/29 回踢", people:["akai"]},
    what:"課程頁加上課程大綱和講師介紹", crit:[[0,"大綱可以展開收合"],[0,"講師照片和介紹"],[0,"手機版排版正常"]], why:"客服常被問課程內容"},
   {id:"1205", cat:"設計", title:"結帳頁改版", role:"sent", st:"等人接", from:"hank", toText:"設計處、研發處", people:["none"], diff:0, skills:["改版","前端","UX"],
    due:{d:"2026-12-18", t:"", label:"12/18 上線"}, sent:"11/30", launch:[{d:"2026-12-18", title:"結帳頁改版上線", sub:"我發的・設計處、研發處"}],
@@ -776,9 +781,9 @@ const SEED_TASKS = [
    what:"週報 5 種圖表的樣式", crit:[[0,"顏色照品牌規範"],[0,"手機也看得清楚"],[0,"12/11 前交"]], why:"週報要發給全處"}
 ];
 const SEED_NOTIFS = [
-  {id:"n1", icon:"inbox", kind:"新任務", text:"小雯（人資市集・PM）發了「首頁 Banner 換圖」給你", time:"10 分鐘前", unread:true, task:"1207"},
+  {id:"n1", icon:"inbox", kind:"新任務", text:"小雯（產品部・PM）發了「首頁 Banner 換圖」給你", time:"10 分鐘前", unread:true, task:"1207"},
   {id:"n2", icon:"check-circle", kind:"待你驗收", text:"阿哲（設計處・設計師）交件「招生頁表單精簡」", time:"09:10", unread:true, task:"1196"},
-  {id:"n3", icon:"corner-up-left", kind:"被退回", text:"阿凱（研發處・工程師）退回「課程頁面調整」，原因：時間不夠", time:"昨天", unread:false, task:"1179"},
+  {id:"n3", icon:"corner-up-left", kind:"被回踢", text:"阿凱（研發處・工程師）回踢「課程頁面調整」，原因：時間不夠", time:"昨天", unread:false, task:"1179"},
   {id:"n4", icon:"arrow-right-circle", kind:"上一棒交件", text:"Amy（行銷・企劃）交了「職涯博覽會活動頁」的文案，輪到你", time:"11/28", unread:false, task:"1188"},
   {id:"n5", icon:"star", kind:"驗收通過", text:"小芸（行銷・企劃）驗收「11 月電子報版頭」，+2 點", time:"11/27", unread:false, cody:"mine"}
 ];
@@ -829,7 +834,7 @@ function eventsOf(t) {
   }
   if (t.role === "sent") {
     if (t.st === "等你驗收") out.push({d: t.due.d, title: t.title, sub: "我發的・" + full(t.to), label: "輪到你驗收", kind: "lime", id: t.id});
-    if (t.st === "被退回") out.push({d: "2026-11-29", title: t.title, sub: "我發的・" + full(t.to), label: "退回，等你回應", kind: "hot", id: t.id});
+    if (t.st === "被退回") out.push({d: "2026-11-29", title: t.title, sub: "我發的・" + full(t.to), label: "回踢，等你議價", kind: "hot", id: t.id});
     (t.launch || []).forEach(l => out.push({...l, label: "上線日", kind: "", id: t.id}));
   }
   return out;
@@ -859,7 +864,7 @@ const hydrate = root => $$("svg[data-i]", root || document).forEach(s => { s.set
 const W3 = () => window.Scene; // 3D 場景（下面 module 載入後才有）
 
 /* ---------- 正本裡的規則（照抄，只改呈現） ---------- */
-const TABS = [["all","全部任務"],["open","開放認領"],["mine","指派給我"],["sent","我發出的"],["back","被退回的"],["fav","收藏"]];
+const TABS = [["all","全部任務"],["open","開放認領"],["mine","指派給我"],["sent","我發出的"],["back","被回踢的"],["fav","收藏"]];
 const inTab = (t, tab) => ({all: ["recv","sent"].includes(t.role) && (t.role !== "recv" || recvSt.includes(t.st)), open: t.role === "open", mine: t.role === "recv" && recvSt.includes(t.st),
   sent: t.role === "sent", back: t.role === "sent" && t.st === "被退回", fav: !!t.fav && t.role !== "gone"})[tab];
 const matchSt = (t, sts) => !sts.length || sts.some(s => s === "輪到你" ? !!t.turn : t.st === s);
@@ -869,22 +874,22 @@ function listRows(tab, q, f) {
   return S.tasks.filter(t => inTab(t, tab))
     .filter(t => !f.cat.length || f.cat.includes(t.cat)).filter(t => matchSt(t, f.st)).filter(t => matchDue(t, f.due))
     .filter(t => !q || [t.id, "#" + t.id, t.title, t.cat, P[t.from].n, P[t.from].dept, t.to ? P[t.to].n + " " + P[t.to].dept : "", t.toText || "", ...t.people.map(k => P[k.replace("*", "")].dept), ...t.skills].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => (a.turn ? 0 : 1) - (b.turn ? 0 : 1) || (a.turn && b.turn ? a.turn.d.localeCompare(b.turn.d) : 0) || a.due.d.localeCompare(b.due.d));
+    .sort((a, b) => (a.turn ? 0 : 1) - (b.turn ? 0 : 1) || (a.turn && b.turn ? a.turn.d.localeCompare(b.turn.d) : 0) || bounty(b) - bounty(a) || a.due.d.localeCompare(b.due.d));   // 輪到你照期限排，其他點數高的在前（12-03 照網站）
 }
 const metaOf = t => t.role === "sent" ? `#${t.id}・${t.cat}・我發給${t.to ? short(t.to) : t.toText}` : `#${t.id}・${t.cat}・${short(t.from)}發的${t.role === "open" ? "・開放認領" : ""}`;
 function statusTag(t) {
   if (t.role === "sent" && t.st === "等你驗收") return '<span class="tag acc">輪到你驗收</span>';
-  if (t.st === "被退回") return `<span class="tag red">被退回：${t.backReason}</span>`;
+  if (t.st === "被退回") return `<span class="tag red">被回踢：${t.backReason}</span>`;
   if (t.role === "open") return '<span class="tag">開放認領</span>';
-  if (t.role === "gone") return '<span class="tag">你已退回</span>';
+  if (t.role === "gone") return '<span class="tag">你已回踢</span>';
   return `<span class="tag">${t.st}</span>`;
 }
-const ACT = {deliver:"去交件", review:"去驗收", backresp:"回應退回", progress:"看進度", claim:"我來接"};
+const ACT = {deliver:"去交件", review:"去驗收", backresp:"處理回踢", progress:"看進度", claim:"我來接"};
 function handoffOf(t) {
   if (t.handoff) return t.handoff;
-  if (t.role === "gone") return [{st: "done", p: t.from, who: tlName(t.from), what: "發需求", when: t.sent}, {st: "back", p: "hank", who: "設計處・Hank（你）", what: "你已退回，發起人會處理", when: "11/30"}];
+  if (t.role === "gone") return [{st: "done", p: t.from, who: tlName(t.from), what: "發需求", when: t.sent}, {st: "back", p: "hank", who: "設計處・Hank（你）", what: "你已回踢，發起人會重新議價", when: "11/30"}];
   if (t.role === "sent") {
-    const rec = t.to || "none", stMap = {被退回: ["back", "退回：" + (t.backReason || "")], 等你驗收: ["done", "已交件"], 等人接: ["", "還沒有人接"], 進行中: ["now", "做・目前這一棒"]}[t.st] || ["", t.st];
+    const rec = t.to || "none", stMap = {被退回: ["back", "回踢：" + (t.backReason || "")], 等你驗收: ["done", "已交件"], 等人接: ["", "還沒有人接"], 進行中: ["now", "做・目前這一棒"]}[t.st] || ["", t.st];
     return [{st: "done", p: "hank", who: "設計處・Hank（你）", what: "發需求", when: t.sent},
       {st: stMap[0], p: rec, who: t.to ? tlName(t.to) : t.toText, what: stMap[1], when: t.st === "被退回" ? "11/29" : t.st === "等你驗收" ? "11/30 09:10" : "預計 " + mdw(t.due.d)},
       {st: t.st === "等你驗收" ? "now" : "", p: "hank", who: "Hank（你）", what: "驗收", when: ""}];
@@ -895,13 +900,13 @@ function handoffOf(t) {
     {st: "", p: from, who: tlName(from), what: "驗收", when: ""}];
 }
 function footOf(t) {
-  if (t.role === "pending") return `<button class="btn btn-p btn-wide" data-dlg="new" data-id="${t.id}">看新任務、接受或退回</button>`;
+  if (t.role === "pending") return `<button class="btn btn-p btn-wide" data-dlg="new" data-id="${t.id}">看新任務、接球或回踢</button>`;
   if (t.role === "open") return `<button class="btn btn-p btn-wide" data-dlg="new" data-id="${t.id}">我來接</button>`;
-  if (t.role === "gone") return `<button class="btn btn-s btn-wide dis" data-why="你已經退回這件，發起人會處理">你已退回</button>`;
+  if (t.role === "gone") return `<button class="btn btn-s btn-wide dis" data-why="你已經回踢這件，發起人會重新議價">你已回踢</button>`;
   if (t.footBtn) return `<button class="btn btn-p btn-wide" data-cody="${t.footBtn.go}" data-id="${t.id}">${t.footBtn.label}${ic("send")}</button>`;
   if (t.role === "recv" && t.st === "進行中") return `<button class="btn btn-p btn-wide" data-cody="deliver" data-id="${t.id}">交件${ic("send")}</button>`;
   if (t.role === "sent" && t.st === "等你驗收") return `<button class="btn btn-p btn-wide" data-cody="review" data-id="${t.id}">去驗收</button>`;
-  if (t.role === "sent" && t.st === "被退回") return `<button class="btn btn-p btn-wide" data-cody="backresp" data-id="${t.id}">回應退回</button>`;
+  if (t.role === "sent" && t.st === "被退回") return `<button class="btn btn-p btn-wide" data-cody="backresp" data-id="${t.id}">處理回踢</button>`;
   if (t.role === "sent" && t.st === "等人接") return `<button class="btn btn-p btn-wide dis" data-why="還沒有人接，有人接了才有專案會議室">進專案會議室</button>`;
   return `<button class="btn btn-p btn-wide" data-cody="room" data-id="${t.id}">進專案會議室${ic("message-square")}</button>`;
 }
@@ -916,7 +921,7 @@ function exportMd(id) {
 }
 function sheetDefaults() {
   const picked = Object.keys(U.chips).filter(k => U.chips[k]);
-  return {what: "12 月職涯博覽會的報名活動頁，12/11（五）上線", done: [`報名表收${(picked.length ? picked : ["姓名","電話","Email"]).join("、")}`, "手機和桌機都能報名", "送出後寄確認信", "12/11（五）上線"], why: "博覽會 12/20 開始，要先開放報名，預估 300 人"};
+  return {what: "12 月職涯博覽會的報名活動頁，12/11（五）上線", done: [`報名表收${(picked.length ? picked : ["姓名","電話","Email"]).join("、")}`, "手機和桌機都能報名", "送出後寄確認信", "12/11（五）上線"], why: "博覽會 12/20 開始，要先開放報名，預估 300 人", due: "12/11（五）上線", pts: 40};
 }
 const REASONS = [
   ["clock","時間不夠","先送給發起人：延期或把需求改小", t => `${full(t.from)}會收到，可以選延期或把需求改小`],
@@ -934,7 +939,7 @@ function sendNeed() {
   const dm = F.what.match(/(\d{1,2})\/(\d{1,2})/);
   const d = dm ? `2026-${dm[1].padStart(2, "0")}-${dm[2].padStart(2, "0")}` : addD(TODAY, 14);
   S.tasks.unshift({id, cat: /活動|博覽會/.test(F.what) ? "活動" : "設計", title, role: "sent", st: "等人接", from: "hank", toText: S.depts.map(x => x.n).join("、"),
-    people: S.depts.map(x => x.p), diff: 0, skills: ["活動頁","表單"].slice(0, 2), due: {d, t: "", label: `${md(d)} 上線`}, sent: "11/30",
+    people: S.depts.map(x => x.p), diff: 0, points: F.pts || 40, skills: ["活動頁","表單"].slice(0, 2), due: {d, t: "", label: `${md(d)} 上線`}, sent: "11/30",
     launch: [{d, title: title + "上線", sub: "我發的・" + S.depts.map(x => x.n).join("、")}], what: F.what, crit: F.done.map(x => [0, x]), why: F.why});
   U.newId = id; save();
 }
@@ -991,7 +996,7 @@ function pHome() {
     turn: () => `<div class="dk"><button class="w-top" data-go="list" data-o='{"tab":"all","st":["輪到你"]}'><span class="ico">${ic("check-circle")}</span><span class="t"><span class="t1">輪到你 ${tu.length}</span><span class="t2">今天 ${tu.filter(x => x.turn.hot).length} 件要交・照期限排</span></span>${ic("arrow-right")}</button>
       <div class="rows">${tu.length ? tu.map(x => `<button class="row" data-detail="${x.id}"><span class="bar"></span><span class="m"><span class="m1">${x.title}</span><span class="m2">${x.turn.note}</span></span><span class="r"><span class="${x.turn.hot ? "hot" : ""}">${x.turn.when}</span>${avs(x.turn.people)}</span></button>`).join("") : '<p class="muted">目前沒有輪到你的事</p>'}</div></div>`,
     sent: () => `<div class="dk"><button class="w-top" data-go="list" data-o='{"tab":"sent"}'><span class="ico">${ic("send")}</span><span class="t"><span class="t1">我發出的需求 ${c.sent.total}</span><span class="t2">${firstReview ? firstReview.title + " 交件了，等你驗收" : "沒有要你驗收的"}</span></span>${ic("arrow-right")}</button>
-      <div class="cells">${["等人接","進行中","等你驗收","被退回"].map(s => `<button data-go="list" data-o='{"tab":"${s === "被退回" ? "back" : "sent"}","st":["${s}"]}' data-ids="${S.tasks.filter(x => x.role === "sent" && x.st === s).map(x => x.id).join(",")}"><span class="num ${s === "等你驗收" && c.sent[s] ? "alert" : ""}">${c.sent[s]}</span><div class="lb">${s}</div></button>`).join("")}</div></div>`,
+      <div class="cells">${["等人接","進行中","等你驗收","被退回"].map(s => `<button data-go="list" data-o='{"tab":"${s === "被退回" ? "back" : "sent"}","st":["${s}"]}' data-ids="${S.tasks.filter(x => x.role === "sent" && x.st === s).map(x => x.id).join(",")}"><span class="num ${s === "等你驗收" && c.sent[s] ? "alert" : ""}">${c.sent[s]}</span><div class="lb">${stLb(s)}</div></button>`).join("")}</div></div>`,
     recv: () => `<div class="dk"><button class="w-top" data-go="list" data-o='{"tab":"mine"}'><span class="ico">${ic("clipboard")}</span><span class="t"><span class="t1">我接的需求 ${c.recv.total}</span><span class="t2">${firstDone ? `${firstDone.title} 等${P[firstDone.from].n}（${P[firstDone.from].dept}）驗收` : "沒有等驗收的"}</span></span>${ic("arrow-right")}</button>
       <div class="cells">${["待開工","進行中","等上一棒","已交件"].map(s => `<button data-go="list" data-o='{"tab":"mine","st":["${s}"]}' data-ids="${S.tasks.filter(x => x.role === "recv" && x.st === s).map(x => x.id).join(",")}"><span class="num">${c.recv[s]}</span><div class="lb">${s}</div></button>`).join("")}</div></div>`,
     due: () => `<div class="dk"><button class="w-top" data-cal="${TODAY}"><span class="ico">${ic("calendar")}</span><span class="t"><span class="t1">這週期限 ${evTotal}</span><span class="t2">今天 ${evToday} 件，這週還有 ${evTotal - evToday} 件</span></span>${ic("arrow-right")}</button>
@@ -1004,8 +1009,8 @@ function pHome() {
       ${n > 1 ? `<div class="pager"><button data-hero="-1" aria-label="上一件">${ic("chevron-left", "i-sm")}</button>${U.heroIdx + 1}/${n}<button data-hero="1" aria-label="下一件">${ic("chevron-right", "i-sm")}</button></div>` : ""}
       <div class="meta">#${t.id}・${t.cat}・待接受</div><h3>${t.title}</h3>
       <div class="who">${avs(t.people)}${t.whoLine}</div>
-      <div class="est">預估 +${t.est} 點 ${stars(t.est)}<span style="font-weight:400;opacity:.7">開工會議後由主管確認</span></div>
-      <div class="acts"><button class="btn btn-s btn-wide" data-dlg="reject" data-id="${t.id}">退回</button><button class="btn btn-ink btn-wide" data-dlg="new" data-id="${t.id}">看內容、接受</button></div></div>`
+      <div class="est">懸賞 +${bounty(t)}・${deptName(t.from)}出題<span style="font-weight:400;opacity:.7">照驗收標準通過才入帳</span></div>
+      <div class="acts"><button class="btn btn-s btn-wide" data-dlg="reject" data-id="${t.id}">回踢</button><button class="btn btn-ink btn-wide" data-dlg="new" data-id="${t.id}">看內容、接球</button></div></div>`
       : `<div class="hero empty"><div class="meta">待接受的任務 0</div><h3>沒有新任務</h3><p class="muted" style="margin-top:6px">新任務來了，球會從玻璃大門滾進來</p></div>`}
     <div class="sec-h"><h3>個人化助手</h3><button data-go="cards">編輯</button></div>
     ${S.widgets.filter(w => w.on).map(w => Wd[w.k]()).join("")}
@@ -1041,12 +1046,12 @@ function pList(o) {
   <div class="lhead"><div class="lsearch"><label class="field">${ic("search")}<input id="q" type="search" placeholder="搜尋任務、編號、部門或人" value="${esc(U.q)}" aria-label="搜尋任務"></label>
       <button class="ibtn ${has ? "on" : ""}" data-dlg="filter" aria-label="篩選" style="width:48px;height:48px">${ic("sliders")}</button></div>
     <div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button class="${U.tab === k ? "on" : ""}" data-tab="${k}" role="tab" aria-selected="${U.tab === k}">${n}<span class="n">${S.tasks.filter(t => inTab(t, k)).length}</span></button>`).join("")}</div>
-    ${has ? `<div class="fchips">${[...f.cat.map(x => ["cat", x]), ...f.st.map(x => ["st", x]), ...(f.due ? [["due", f.due]] : [])].map(([g, v]) => `<button class="chip sel" data-unf="${g}|${v}">${g === "due" ? dueLb[v] : v}${ic("x", "i-sm")}</button>`).join("")}</div>` : ""}</div>
+    ${has ? `<div class="fchips">${[...f.cat.map(x => ["cat", x]), ...f.st.map(x => ["st", x]), ...(f.due ? [["due", f.due]] : [])].map(([g, v]) => `<button class="chip sel" data-unf="${g}|${v}">${g === "due" ? dueLb[v] : stLb(v)}${ic("x", "i-sm")}</button>`).join("")}</div>` : ""}</div>
   <div class="pb" style="padding-top:0">${rows.length ? rows.map(t => `<div class="trow ${U.newId === t.id ? "new" : ""}" data-detail="${t.id}" data-ids="${t.id}" role="button" tabindex="0">
       <div><div class="meta">${metaOf(t)}</div><div class="tt">${t.title}</div><div class="tags">${statusTag(t)}${t.skills.slice(0, 3).map(s => `<span class="tag line">${s}</span>`).join("")}</div></div>
       <div class="side"><button class="fav ${t.fav ? "on" : ""}" data-fav="${t.id}" aria-label="收藏" aria-pressed="${!!t.fav}">${ic("bookmark")}</button>${t.action ? `<button class="btn btn-p btn-sm" data-taskact="${t.id}">${ACT[t.action]}</button>` : ""}</div>
       <div class="foot"><span class="due">${ic("clock", "i-sm")}<span class="${t.due.d === TODAY && t.role === "recv" ? "hot" : ""}">${t.due.label || mdw(t.due.d) + " 交件"}</span></span>
-        <span>${t.diff ? `難易度 ${stars(t.diff)}` : t.est ? `預估 ${stars(t.est)}` : "難易度待定"}</span>${t.handoffLine ? `<span class="ho">${t.handoffLine}</span>` : ""}<span class="sp"></span>${avs(t.people)}</div></div>`).join("")
+        <span class="c-num" style="font-size:14px">懸賞 +${bounty(t)}</span>${t.handoffLine ? `<span class="ho">${t.handoffLine}</span>` : ""}<span class="sp"></span>${avs(t.people)}</div></div>`).join("")
     : `<div class="empty">${U.q ? `找不到「${esc(U.q)}」` : has ? "沒有符合篩選的任務" : U.tab === "fav" ? "還沒有收藏的任務<br>在任務右上按書籤就會收進來" : "這裡目前沒有任務"}</div>`}</div>`;
 }
 
@@ -1098,7 +1103,8 @@ function pCody(o) {
 }
 
 /* ---------- 發需求（左邊加寬大卡，上面是步驟條） ---------- */
-const STEP_N = ["一句話", "AI 問清楚", "需求單", "找誰做", "送出"];
+const STEP_N = ["一句話", "AI 問清楚", "懸賞卡", "找誰做", "送出"];
+const myBudget = () => window.BUDGET_OF ? BUDGET_OF(deptName("hank")) : {total: 300, used: 220, left: 80};
 const wizHead = (n, title, sub) => `<div class="ph"><div class="tt"><div class="crumb"><span>發需求</span>${ic("chevron-right")}<span>第 ${n} 步，共 5 步</span></div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div><button class="ibtn" data-act="wizclose" aria-label="關閉發需求">${ic("x")}</button></div>
   <div class="steps">${STEP_N.map((s, i) => `<div class="${i < n ? "on" : ""} ${i === n - 1 ? "cur" : ""}">${i + 1}. ${s}</div>`).join("")}</div>`;
 const needLen = () => U.draft.text.replace(/\s/g, "").length;
@@ -1135,37 +1141,49 @@ function answer(skip) {
 }
 function pS3() {
   if (!U.sheetFields) U.sheetFields = sheetDefaults(); const F = U.sheetFields;
-  return `${wizHead(3, "AI 整理好的需求單", "三欄都可以改，三欄都清楚才能送出")}
+  if (F.pts == null) F.pts = 40; if (F.due == null) F.due = "12/11（五）上線";
+  const b = myBudget(), over = F.pts > b.left;
+  return `${wizHead(3, "AI 整理好的懸賞卡", "五欄都可以改；寫清楚、點數不超過部門預算才能送出")}
   <div class="pb">
     <div class="dk sheetcard"><div class="lbl">要什麼<button data-edit="what" aria-label="改要什麼">${ic("edit-2", "i-sm")}</button></div><div class="ed" id="e-what">${esc(F.what)}</div></div>
     <div class="dk sheetcard"><div class="lbl">做到哪（驗收標準，一條一條）<button data-edit="done" aria-label="改做到哪">${ic("edit-2", "i-sm")}</button></div><div class="ed" id="e-done">${F.done.map(x => `<div class="chk">${CHK_ON}${esc(x)}</div>`).join("")}</div></div>
+    <div class="dk sheetcard"><div class="lbl">期限<button data-edit="due" aria-label="改期限">${ic("edit-2", "i-sm")}</button></div><div class="ed" id="e-due">${esc(F.due)}</div></div>
     <div class="dk sheetcard"><div class="lbl">為什麼<button data-edit="why" aria-label="改為什麼">${ic("edit-2", "i-sm")}</button></div><div class="ed" id="e-why">${esc(F.why)}</div></div>
+    <div class="dk sheetcard"><div class="lbl">點數（懸賞）</div>
+      <div style="display:flex;align-items:center;gap:10px"><button class="btn btn-s btn-sm" data-ptsd="-10" aria-label="少 10 點">−</button><b class="c-num" style="font-size:22px;min-width:56px;text-align:center">+${F.pts}</b><button class="btn btn-s btn-sm" data-ptsd="10" aria-label="多 10 點">＋</button>
+        <span class="${over ? "hot" : "muted"}" style="margin-left:auto">${esc(deptName("hank"))}本季預算剩 ${b.left}${over ? "，超過了" : ""}</span></div></div>
     <div class="okline" id="okline">${ic("check-circle")}<span></span></div></div>
   <div class="pf"><button class="btn btn-s" data-go="s2">${ic("chevron-left", "i-sm")}上一步</button><span style="flex:1"></span><span id="s3go"></span></div>`;
 }
 function s3Check() {
-  const F = U.sheetFields, ok = F.what.replace(/\s/g, "").length >= 4 && F.done.join("").replace(/\s/g, "").length >= 4 && F.why.replace(/\s/g, "").length >= 4;
+  const F = U.sheetFields, b = myBudget(), clear = F.what.replace(/\s/g, "").length >= 4 && F.done.join("").replace(/\s/g, "").length >= 4 && F.why.replace(/\s/g, "").length >= 4 && F.due.replace(/\s/g, "").length >= 2;
+  const over = F.pts > b.left, ok = clear && !over, whyNot = !clear ? "五欄都要寫清楚才能找人" : `懸賞 ${F.pts} 點超過${deptName("hank")}本季預算（剩 ${b.left}）`;
   $("#okline").classList.toggle("bad", !ok);
-  $("#okline span").textContent = ok ? "三欄都清楚，可以找人了。發需求不用點數，也沒有額度。" : "還有欄位沒寫清楚，寫好才能找人。";
-  $("#s3go").innerHTML = `<button class="btn btn-p ${ok ? "" : "dis"}" ${ok ? 'data-go="s4"' : 'data-why="三欄都要寫清楚才能找人"'}>下一步：找誰做${ic("arrow-right")}</button>`; hydrate($("#s3go"));
+  $("#okline span").textContent = ok ? "五欄都清楚，可以找人了。懸賞從部門季預算扣，驗收通過才入帳。" : !clear ? "還有欄位沒寫清楚，寫好才能找人。" : `${whyNot}，調低點數才能送。`;
+  $("#s3go").innerHTML = `<button class="btn btn-p ${ok ? "" : "dis"}" ${ok ? 'data-go="s4"' : `data-why="${whyNot}"`}>下一步：找誰做${ic("arrow-right")}</button>`; hydrate($("#s3go"));
+}
+function deptSplit() {   // 出題第 ④ 步：懸賞先照部門平分（5 點為單位，零頭給第一個），開工會議再調
+  const total = (U.sheetFields || sheetDefaults()).pts || 40, n = S.depts.length || 1, unit = Math.floor(total / n / 5) * 5;
+  return S.depts.map((_, i) => unit + (i === 0 ? total - unit * n : 0));
 }
 function pS4() {
-  const ok = S.depts.length > 0;
+  const ok = S.depts.length > 0, sp = deptSplit(), total = (U.sheetFields || sheetDefaults()).pts || 40;
   return `${wizHead(4, "AI 推薦這樣分工", "右邊辦公室裡亮起來的就是推薦的部門；點虛線以外的部門房間，也可以直接加進來")}
   <div class="pb">${S.depts.map((d, i) => {
       const c = (CANDIDATES[d.n] || []).find(x => x.p === d.p) || {why: ""}, ai = (CANDIDATES[d.n] || []).find(x => x.ai);
       const why = d.p === (ai && ai.p) ? c.why : `你換的（原本建議 ${P[ai.p].n}，${ai.why.split("，")[0]}）`;
-      return `<div class="dk dept" data-room="${d.n}"><div class="dh"><span class="ico">${ic("users")}</span><span class="m"><b>${d.n}</b><small>負責：${DEPT_DUTY[d.n]}</small></span><button class="ibtn" data-rmdept="${i}" aria-label="刪掉${d.n}">${ic("x", "i-sm")}</button></div>
+      return `<div class="dk dept" data-room="${d.n}"><div class="dh"><span class="ico">${ic("users")}</span><span class="m"><b>${d.n}</b><small>負責：${DEPT_DUTY[d.n]}</small></span><span class="tag acc">分到 ${sp[i]} 點</span><button class="ibtn" data-rmdept="${i}" aria-label="刪掉${d.n}">${ic("x", "i-sm")}</button></div>
         <div class="person">${av(d.p, "av-lg")}<span class="m"><b>${short(d.p)}</b>${why}</span><button class="btn btn-s btn-sm" data-dlg="swap" data-i="${i}">${ic("refresh-cw", "i-sm")}換人</button></div></div>`;
     }).join("")}
-    <button class="adddept ${Object.keys(CANDIDATES).every(n => S.depts.some(d => d.n === n)) ? "dis" : ""}" data-dlg="adddept" data-why="所有部門都加進來了">${ic("plus")}加部門</button></div>
-  <div class="pf"><button class="btn btn-s" data-go="s3">${ic("chevron-left", "i-sm")}上一步</button><span class="note" style="flex:1;text-align:right">送出後對方會收到通知，可以接受或退回</span>
+    <button class="adddept ${Object.keys(CANDIDATES).every(n => S.depts.some(d => d.n === n)) ? "dis" : ""}" data-dlg="adddept" data-why="所有部門都加進來了">${ic("plus")}加部門</button>
+    <p class="fine">懸賞 ${total} 點先照部門平分，開工會議上由接球部門的主管再調。</p></div>
+  <div class="pf"><button class="btn btn-s" data-go="s3">${ic("chevron-left", "i-sm")}上一步</button><span class="note" style="flex:1;text-align:right">送出後對方會收到通知，可以先問、接球或回踢</span>
     <button class="btn btn-p ${ok ? "" : "dis"}" ${ok ? 'data-act="send"' : 'data-why="至少要有一個部門才能送出"'}>確認送出${ic("send")}</button></div>`;
 }
 function pS5() {
   const t = T(U.newId);
   return `${wizHead(5, "需求送出了", "")}
-  <div class="pb"><div class="done-ball"></div><div class="done-txt"><h2>需求送出了</h2><p>已經送給 ${S.depts.length} 個部門，對方接受或退回都會通知你${t ? `（#${t.id}）` : ""}。球已經放到大廳櫃台，等人來接。</p></div>
+  <div class="pb"><div class="done-ball"></div><div class="done-txt"><h2>需求送出了</h2><p>已經送給 ${S.depts.length} 個部門，懸賞 +${(U.sheetFields || {}).pts || 40} 從${deptName("hank")}季預算扣；對方接球或回踢都會通知你${t ? `（#${t.id}）` : ""}。球已經放到大廳櫃台，等人來接。</p></div>
     <div class="dk">${S.depts.map(d => `<div style="display:flex;gap:12px;align-items:center;padding:8px 0">${av(d.p, "av-lg")}<span style="flex:1"><b>${d.n}</b><div class="muted">${short(d.p)}</div></span><span class="tag">等人接</span></div>`).join("")}</div></div>
   <div class="pf"><button class="btn btn-s btn-wide" data-go="home">回首頁</button><button class="btn btn-p btn-wide" data-go="list" data-o='{"tab":"sent"}'>看我發出的需求</button></div>`;
 }
@@ -1175,7 +1193,7 @@ const after = {
   s1: () => $("#need").addEventListener("input", e => { U.draft.text = e.target.value; $("#need-cnt").textContent = needLen() + " 字"; const ok = needLen() >= 6, b = $("#s1f .btn-p");
     b.classList.toggle("dis", !ok); if (ok) { b.dataset.go = "s2"; delete b.dataset.why; } else { delete b.dataset.go; b.dataset.why = "少於 6 個字不能送，多寫一點讓 AI 知道你要什麼"; } }),
   s2: () => $("#chat-in").addEventListener("keydown", e => { if (e.key === "Enter") answer(false); }),
-  s3: () => { ["what","done","why"].forEach(k => $("#e-" + k).addEventListener("input", () => { const F = U.sheetFields; F[k] = k === "done" ? $("#e-done").innerText.split("\n").filter(Boolean) : $("#e-" + k).innerText; s3Check(); })); s3Check(); }
+  s3: () => { ["what","done","due","why"].forEach(k => $("#e-" + k).addEventListener("input", () => { const F = U.sheetFields; F[k] = k === "done" ? $("#e-done").innerText.split("\n").filter(Boolean) : $("#e-" + k).innerText; s3Check(); })); s3Check(); }
 };
 
 /* ---------- 行事曆（畫面中間的大卡） ---------- */
@@ -1203,7 +1221,7 @@ function renderCal() {
 function openDlg(kind, data = {}) { DLG = {kind, ...data}; $("#dialog").classList.add("on"); $("#scrimD").classList.add("on"); renderDlg(); markRail();
   if (data.id && ["new","reject"].includes(kind)) { W3() && W3().highlight([data.id]); W3() && W3().focus(data.id); } }
 function closeDlg(silent) { DLG = null; $("#dialog").classList.remove("on"); $("#scrimD").classList.remove("on"); if (!silent) markRail(); }
-const DLG_FN = {new: (o) => dNew(o), reject: (o) => dReject(o), filter: (o) => dFilter(o), mail: (o) => dMail(o), swap: (o) => dSwap(o), adddept: (o) => dAdd(o), me: (o) => dMe(o), forgot: (o) => dForgot(o)};
+const DLG_FN = {new: (o) => dNew(o), reject: (o) => dReject(o), ask: (o) => dAsk(o), filter: (o) => dFilter(o), mail: (o) => dMail(o), swap: (o) => dSwap(o), adddept: (o) => dAdd(o), me: (o) => dMe(o), forgot: (o) => dForgot(o)};
 function renderDlg() {
   const d = $("#dialog"); d.innerHTML = DLG_FN[DLG.kind](DLG); hydrate(d);
   if (DLG.kind === "reject") { const ta = $("#rej-txt"); ta.addEventListener("input", () => $("#rej-cnt").textContent = `${ta.value.length} / 60`); }
@@ -1214,26 +1232,36 @@ const dHead = (title, sub, left = "") => `<div class="ph"><div class="tt">${left
 function dNew({id}) {
   const t = T(id), open = t.role === "open", d = t.reply ? dP(t.reply.d) : null;
   return `${dHead(t.title, `${open ? "開放認領" : "新任務"}・${P[t.from].dept} ${short(t.from)}發的`, `<span class="deadline">${open ? "開放認領・" + md(t.due.d) + " 交件" : `請於 ${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} ${t.reply.t} 前回覆`}</span><div style="height:10px"></div>`)}
-  <div class="pb"><div class="info" style="margin:0"><span>${ic("clock", "i-sm")}${mdw(t.due.d)}交件</span><span>${ic("user", "i-sm")}${t.joinCount || t.people.length + (open ? 0 : 1)} 人參與</span><span>${ic("star", "i-sm")}<b>${t.est ? `預估 +${t.est} 點` : "難易度待定"}</b></span>
+  <div class="pb"><div class="info" style="margin:0"><span>${ic("clock", "i-sm")}${mdw(t.due.d)}交件</span><span>${ic("user", "i-sm")}${t.joinCount || t.people.length + (open ? 0 : 1)} 人參與</span><span>${ic("star", "i-sm")}<b>懸賞 +${bounty(t)}・${deptName(t.from)}出題</b></span>
       <button class="fav ${t.fav ? "on" : ""}" data-fav="${t.id}" aria-label="收藏" style="margin-left:auto">${ic("bookmark")}</button></div>
     <div class="whohears">${avs(open ? [t.from] : [t.from, "hank"])}<span>${open ? `${full(t.from)}發起，開放給大家認領` : t.peep}</span></div>
     <div><div class="lbl">需要的技能</div><div class="tags">${t.skills.map(s => `<span class="tag line">${s}</span>`).join("")}</div></div>
-    <div class="dk"><div class="dk-h"><h3>需求單</h3><span class="s">AI 整理，${P[t.from].n}確認過</span></div>
-      <div class="lbl">要什麼</div><p class="ptext">${t.what}</p><div class="lbl">做到哪（驗收標準）</div>${t.crit.map(c => `<div class="chk">${CHK_ON}${c[1]}</div>`).join("")}<div class="lbl">為什麼</div><p class="ptext">${t.why}</p></div>
-    ${t.est ? '<p class="fine">預估點數：開工會議後由接需求部門的主管確認。</p>' : ""}</div>
+    <div class="dk"><div class="dk-h"><h3>懸賞卡</h3><span class="s">AI 整理，${P[t.from].n}確認過</span></div>
+      <div class="lbl">要什麼</div><p class="ptext">${t.what}</p><div class="lbl">做到哪（驗收標準）</div>${t.crit.map(c => `<div class="chk">${CHK_ON}${c[1]}</div>`).join("")}<div class="lbl">期限</div><p class="ptext">${mdw(t.due.d)}交件</p><div class="lbl">為什麼</div><p class="ptext">${t.why}</p><div class="lbl">點數</div><p class="ptext">懸賞 +${bounty(t)}，從${deptName(t.from)}季預算付</p></div>
+    <p class="fine">照驗收標準通過才入帳；怎麼分給各棒，開工會議上由主管確認。有不清楚的，接球前可以先問。</p></div>
   <div class="pf">${open ? `<button class="btn btn-s btn-wide" data-act="dlgclose">先不用</button><button class="btn btn-p btn-wide" data-act="claim" data-id="${t.id}">我來接</button>`
-    : `<button class="btn btn-s btn-wide" data-dlg="reject" data-id="${t.id}">退回</button><button class="btn btn-p btn-wide" data-act="accept" data-id="${t.id}">接受</button>`}</div>`;
+    : `<button class="btn btn-s btn-wide" data-dlg="reject" data-id="${t.id}">回踢</button><button class="btn btn-s btn-wide" data-dlg="ask" data-id="${t.id}">${ic("message-square", "i-sm")}先問一下</button><button class="btn btn-p btn-wide" data-act="accept" data-id="${t.id}">接球</button>`}</div>`;
+}
+// 接球前可以先問（網站規則 01）：問題送給出題的人，回覆會出現在通知
+function dAsk({id}) {
+  const t = T(id);
+  return `${dHead("先問一下", `${t.title}・問${full(t.from)}，問清楚再決定接球或回踢`)}
+  <div class="pb"><div class="whohears">${avs([t.from])}<span>${full(t.from)}會收到你的問題，回覆會出現在通知。</span></div>
+    <div><div class="lbl">想問什麼</div><div class="tags">${["素材什麼時候給？", "可以先做手機版嗎？", "期限可以再談嗎？"].map(x => `<button class="chip" data-askfill="${x}">${x}</button>`).join("")}</div>
+    <label class="field" style="margin-top:10px"><textarea id="ask-txt" rows="3" maxlength="120" aria-label="想問什麼" placeholder="例：素材什麼時候給？"></textarea></label></div></div>
+  <div class="pf"><button class="btn btn-s btn-wide" data-dlg="new" data-id="${t.id}">回到任務</button><button class="btn btn-p btn-wide" data-act="asksend" data-id="${t.id}">送出問題${ic("send", "i-sm")}</button></div>`;
 }
 function dReject({id, r = 0}) {
   const t = T(id);
-  return `${dHead("退回這個任務", `${t.title}・選一個原因，系統會送到能解決的那一層`)}
+  return `${dHead("回踢這個任務", `${t.title}・回踢不扣分，是重新議價；選一個原因，附上限制和建議`)}
   <div class="pb"><div class="optlist">${REASONS.map(([i, a, b], k) => `<button class="opt ${k === r ? "sel" : ""}" data-reason="${k}" aria-pressed="${k === r}"><span class="ico">${ic(i)}</span><span class="m"><b>${a}</b><small>${b}</small></span><span class="radio">${ic("check")}</span></button>`).join("")}</div>
-    <div><div class="lbl">一句說明</div><label class="field"><textarea id="rej-txt" maxlength="60" rows="2" aria-label="一句說明">這週已經排滿，12/8 之後可以開始</textarea></label><p class="fine" id="rej-cnt" style="text-align:right;margin-top:4px">16 / 60</p></div>
+    <div><div class="lbl">限制（一句說明）</div><label class="field"><textarea id="rej-txt" maxlength="60" rows="2" aria-label="限制">這週已經排滿，12/8 之後可以開始</textarea></label><p class="fine" id="rej-cnt" style="text-align:right;margin-top:4px">16 / 60</p></div>
+    <div><div class="lbl">你的建議</div><label class="field"><textarea id="rej-sug" maxlength="60" rows="2" aria-label="你的建議">期限延到 12/12，或先拆成手機版一頁</textarea></label></div>
     <div class="whohears">${ic("user")}<span id="rej-who">${REASONS[r][3](t)}</span></div></div>
-  <div class="pf"><button class="btn btn-s btn-wide" data-dlg="new" data-id="${t.id}">取消</button><button class="btn btn-p btn-wide" data-act="reject" data-id="${t.id}">送出退回</button></div>`;
+  <div class="pf"><button class="btn btn-s btn-wide" data-dlg="new" data-id="${t.id}">取消</button><button class="btn btn-p btn-wide" data-act="reject" data-id="${t.id}">送出回踢</button></div>`;
 }
 const fBody = f => `<div><div class="lbl">分類</div><div class="tags">${F_CAT.map(x => `<button class="chip ${f.cat.includes(x) ? "sel" : ""}" data-fpick="cat|${x}"><span class="ck">${ic("check", "i-sm")}</span>${x}</button>`).join("")}</div></div>
-  <div><div class="lbl">狀態</div><div class="tags">${F_ST.map(x => `<button class="chip ${f.st.includes(x) ? "sel" : ""}" data-fpick="st|${x}"><span class="ck">${ic("check", "i-sm")}</span>${x}</button>`).join("")}</div></div>
+  <div><div class="lbl">狀態</div><div class="tags">${F_ST.map(x => `<button class="chip ${f.st.includes(x) ? "sel" : ""}" data-fpick="st|${x}"><span class="ck">${ic("check", "i-sm")}</span>${stLb(x)}</button>`).join("")}</div></div>
   <div><div class="lbl">期限</div><div class="tags">${F_DUE.map(([v, n]) => `<button class="chip ${f.due === v ? "sel" : ""}" data-fpick="due|${v}"><span class="ck">${ic("check", "i-sm")}</span>${n}</button>`).join("")}</div></div>`;
 function dFilter() { if (!DLG.f) DLG.f = clone(U.filter);
   return `${dHead("篩選", "選好按「看幾件」")}<div class="pb" id="fbody">${fBody(DLG.f)}</div><div class="pf"><button class="btn btn-s" data-act="fclear">清除</button><button class="btn btn-p btn-wide" data-act="fapply" id="fapply">看 0 件</button></div>`; }
@@ -1317,6 +1345,11 @@ document.addEventListener("click", e => {
   if (d.act === "hide") return hidePanel();
   if (d.act === "back") return back();
   if (d.act === "calclose") return closeCal();
+  // 接球前先問一下、出題時調懸賞點數（12-03 照網站）
+  if (d.askfill !== undefined) { const ta = $("#ask-txt"); ta.value = d.askfill; return ta.focus(); }
+  if (d.act === "asksend") { const v = ($("#ask-txt").value || "").trim(), t = T(d.id); if (!v) return toast("先寫想問什麼", {icon: "info"});
+    return openDlg("new", {id: t.id}), toast(`問題送給${P[t.from].n}了，回覆會出現在通知`, {icon: "message-square"}); }
+  if (d.ptsd) { const F = U.sheetFields, n = F.pts + +d.ptsd; if (n < 10) return toast("懸賞至少 10 點", {icon: "info"}); F.pts = n; return renderPanel(); }
   if (d.act === "dlgclose") return closeDlg();
   if (d.act === "wizclose") { show("home"); return toast("先不發了，剛剛寫的還留著", {icon: "info"}); }
   if (d.act === "pwshow") { const A = U.auth; A.show = !A.show; renderLogin(); return $("#si-pw").focus(); }
@@ -1350,7 +1383,7 @@ document.addEventListener("click", e => {
   if (d.act === "accept") { const id = d.id, t = T(id); closeDlg(); return playPass([[roomOf(t.from), "設計處"]]).then(() => { accept(id); toast(`已接受「${t.title}」，球送到會議室，等開工會議`); show("cody", {kind: "room", id}); }); }
   if (d.act === "claim") { const id = d.id, t = T(id); closeDlg(); return playPass([["desk", "設計處"]]).then(() => { claim(id); toast(`你接了「${t.title}」，移到指派給我`); show("cody", {kind: "room", id}); }); }
   // C：你把球踢回發起人
-  if (d.act === "reject") { const id = d.id, r = DLG.r || 0, t = T(id); closeDlg(); return playPass([["設計處", roomOf(t.from)]]).then(() => { t.role = "gone"; t.st = "你已退回"; save(); renderPanel(); toast(REASONS[r][3](t).replace("會收到", "收到了")); }); }
+  if (d.act === "reject") { const id = d.id, r = DLG.r || 0, t = T(id); closeDlg(); return playPass([["設計處", roomOf(t.from)]]).then(() => { t.role = "gone"; t.st = "你已回踢"; save(); renderPanel(); toast(REASONS[r][3](t).replace("會收到", "收到了")); }); }
   if (d.act === "replay") return replayHandoff(d.id);
   if (d.act === "export") return exportMd(d.id);
   if (d.act === "follow") { U.follow = !U.follow; renderPanel(); return toast(U.follow ? "每一棒交件都會通知你" : "已取消追蹤", {icon: "bell"}); }
@@ -1400,9 +1433,10 @@ window.UI = {
 const _save = save; save = function () { _save(); W3() && W3().setData(S); markRail(); };
 
 /* ======================================================================
-   Cody 的畫面（C1–C7）辦公室版：規則照 Cody 的 cody.js（2026-12-01 收到的 cody-C1-C7.zip），畫面重畫成桌機面板，再接 3D 動畫
+   Cody 的畫面（C1–C7）辦公室版：規則照 Cody 的 cody.js（12-01 版，12-03 套上 12-02 懸賞版），畫面重畫成桌機面板，再接 3D 動畫
+   - 點數規則照組員網站（12/2 定案）：出題要付懸賞點數，從部門季預算扣；回踢不扣分，可以重新議價（範圍、期限、點數）；照驗收標準通過才入帳
    Cody 的原始檔沒有動；這裡是複製他的規則
-   C1 room 專案會議室｜C2 deliver 交件｜C3 review 驗收｜C4 backresp 處理退回｜C5 revision 修改項目｜C6 mine 我的成果｜C7 map 協作地圖
+   C1 room 專案會議室｜C2 deliver 交件｜C3 review 驗收｜C4 backresp 處理回踢｜C5 revision 修改項目｜C6 mine 我的成果｜C7 map 協作地圖
    ====================================================================== */
 (function () {
 /* ---------- 資料（照 Cody） ---------- */
@@ -1410,28 +1444,78 @@ P.vivian = {n: "Vivian", dept: "設計處", role: "主管", letter: "V"};
 P.boss = {n: "陳總", dept: "事業群", role: "老闆", letter: "陳"};
 const CHAR = {boss: "ceo", leo: "sales", akai: "eng", xiaowen: "pm", vivian: "des", hank: "desA", azhe: "pmA", amy: "salesA", an: "salesB", jie: "engA", yu: "engB", xiaoyun: "pmB", mia: "desB"};
 Object.entries(CHAR).forEach(([k, f]) => { if (P[k]) { P[k].img = `avatars/${f}.jpg`; delete P[k].letter; } });   // 頭像換成組員網站的 3D 角色（hank 12-01）
+// 我（Hank）本季以前驗收通過的紀錄：點數是對方出的懸賞，本季合計 270
 const HIST = [
-  {id: "1168", title: "11 月電子報版頭", by: "xiaoyun", pts: 2, d: "2026-11-27", onTime: 1, first: 1, cmt: "版頭很吸睛，一次到位"},
-  {id: "1161", title: "會員中心改版線稿", by: "akai", pts: 4, d: "2026-11-20", onTime: 1, first: 0, cmt: "修改回得很快，研發好接"},
-  {id: "1155", title: "雙 11 活動 Banner", by: "amy", pts: 3, d: "2026-11-08", onTime: 1, first: 1, cmt: "三種尺寸都很完整"},
-  {id: "1149", title: "招生頁主視覺", by: "xiaowen", pts: 3, d: "2026-11-03", onTime: 0, first: 1, cmt: "晚了一天，但品質很好"},
-  {id: "1142", title: "客服流程圖", by: "yu", pts: 2, d: "2026-10-28", onTime: 1, first: 1, cmt: "客服終於看得懂流程了"},
-  {id: "1137", title: "數據週報版型", by: "an", pts: 3, d: "2026-10-22", onTime: 1, first: 0, cmt: "圖表配色調過一次就很清楚"},
-  {id: "1130", title: "年中客戶簡報", by: "leo", pts: 4, d: "2026-10-15", onTime: 1, first: 1, cmt: "客戶當場說好看"},
-  {id: "1124", title: "個資同意頁版面", by: "lin", pts: 2, d: "2026-10-09", onTime: 1, first: 1, cmt: "條文排得很好讀"},
-  {id: "1118", title: "設計元件整理", by: "azhe", pts: 4, d: "2026-10-03", onTime: 0, first: 1, cmt: "整理完大家都在用"},
-  {id: "1102", title: "9 月電子報版頭", by: "xiaoyun", pts: 2, d: "2026-09-25", onTime: 1, first: 1, cmt: ""},
-  {id: "1096", title: "官網圖示", by: "akai", pts: 3, d: "2026-09-12", onTime: 1, first: 1, cmt: ""}];
-const FLOWS = [["設計處", "行銷處", 9, 24], ["設計處", "人資市集", 5, 14], ["設計處", "業務部", 4, 13], ["設計處", "研發處", 3, 9],
-  ["研發處", "設計處", 6, 21], ["研發處", "業務部", 7, 26], ["研發處", "人資市集", 4, 15], ["研發處", "資料處", 3, 10],
-  ["行銷處", "業務部", 6, 15], ["行銷處", "人資市集", 4, 9], ["資料處", "業務部", 4, 12], ["資料處", "行銷處", 3, 8],
-  ["客服處", "研發處", 3, 6], ["法務處", "人資市集", 2, 5], ["法務處", "行銷處", 2, 4]];
-const DEPT_X = {"設計處": {back: 2, onTime: 88}, "研發處": {back: 9, onTime: 71}, "行銷處": {back: 1, onTime: 92}, "業務部": {back: 0, onTime: 95},
-  "人資市集": {back: 0, onTime: 90}, "資料處": {back: 2, onTime: 85}, "客服處": {back: 1, onTime: 96}, "法務處": {back: 3, onTime: 80}};
+  {id: "1168", title: "11 月電子報版頭", by: "xiaoyun", pts: 20, d: "2026-11-27", onTime: 1, first: 1, cmt: "版頭很吸睛，一次到位"},
+  {id: "1161", title: "會員中心改版線稿", by: "akai", pts: 40, d: "2026-11-20", onTime: 1, first: 0, cmt: "修改回得很快，研發好接"},
+  {id: "1155", title: "雙 11 活動 Banner", by: "amy", pts: 30, d: "2026-11-08", onTime: 1, first: 1, cmt: "三種尺寸都很完整"},
+  {id: "1149", title: "招生頁主視覺", by: "xiaowen", pts: 30, d: "2026-11-03", onTime: 0, first: 1, cmt: "晚了一天，但品質很好"},
+  {id: "1142", title: "客服流程圖", by: "yu", pts: 20, d: "2026-10-28", onTime: 1, first: 1, cmt: "客服終於看得懂流程了"},
+  {id: "1137", title: "數據週報版型", by: "an", pts: 30, d: "2026-10-22", onTime: 1, first: 0, cmt: "圖表配色調過一次就很清楚"},
+  {id: "1130", title: "年中客戶簡報", by: "leo", pts: 40, d: "2026-10-15", onTime: 1, first: 1, cmt: "客戶當場說好看"},
+  {id: "1124", title: "個資同意頁版面", by: "lin", pts: 20, d: "2026-10-09", onTime: 1, first: 1, cmt: "條文排得很好讀"},
+  {id: "1118", title: "設計元件整理", by: "azhe", pts: 40, d: "2026-10-03", onTime: 0, first: 1, cmt: "整理完大家都在用"},
+  {id: "1102", title: "9 月電子報版頭", by: "xiaoyun", pts: 20, d: "2026-09-25", onTime: 1, first: 1, cmt: ""},
+  {id: "1096", title: "官網圖示", by: "akai", pts: 30, d: "2026-09-12", onTime: 1, first: 1, cmt: ""}];
+// 全公司本季（不含畫面上這幾件）：[接球的部門, 出題的部門, 件數, 點數]
+// 接球點數合計對網站「本季接球榜」：設計 320、研發 280、PM（產品部）180、業務 110
+const FLOWS = [
+  ["設計處", "業務部", 5, 120], ["設計處", "產品部", 4, 90], ["設計處", "行銷處", 3, 70], ["設計處", "研發處", 2, 40],
+  ["研發處", "業務部", 4, 110], ["研發處", "產品部", 3, 90], ["研發處", "設計處", 2, 50], ["研發處", "資料處", 1, 30],
+  ["產品部", "業務部", 3, 80], ["產品部", "設計處", 2, 60], ["產品部", "研發處", 1, 40],
+  ["業務部", "產品部", 2, 60], ["業務部", "行銷處", 2, 50],
+  ["行銷處", "業務部", 2, 50], ["行銷處", "產品部", 1, 40], ["資料處", "業務部", 1, 30], ["資料處", "研發處", 1, 30],
+  ["客服處", "研發處", 1, 30], ["法務處", "產品部", 1, 20]];
+// 各部門本季出題預算（季初發的）、回踢次數、準時率。業務的預算對網站：出了大客戶 Demo（−40）後剩 80
+const DEPT_X = {
+  "設計處": {budget: 300, back: 1, onTime: 88}, "研發處": {budget: 300, back: 6, onTime: 71}, "產品部": {budget: 400, back: 1, onTime: 90}, "業務部": {budget: 530, back: 0, onTime: 95},
+  "行銷處": {budget: 200, back: 0, onTime: 92}, "資料處": {budget: 150, back: 0, onTime: 85}, "客服處": {budget: 100, back: 0, onTime: 96}, "法務處": {budget: 100, back: 0, onTime: 80}};
 const CHAT0 = {"1188": [["xiaowen", "文案 Amy 交了，設計稿 12/2 給阿凱可以嗎？", "11/28 14:10"], ["hank", "可以，我先出手機版", "11/28 14:20"], ["akai*", "表單欄位定了先丟給我，我好先建 API", "11/29 09:05"]],
-  "1201": [["leo", "客戶明天 10 點看，今天 18:00 前要", "11/28 16:00"], ["hank", "收到，方案比較頁先做", "11/28 16:05"]]};
-const C = () => { if (!S.cody) S.cody = {chat: {}, given: [], escal: []}; return S.cody; };
+  "1201": [["leo", "Demo 下週五要給客戶看，這單決定本季業績，懸賞 40 點", "11/27 10:00"], ["akai*", "首頁動畫要多一週，我先回踢：建議先用靜態轉場", "11/27 15:20"], ["leo", "可以，轉場先靜態，動畫下週補。點數照舊 40，設計 25、研發 15", "11/27 16:00"], ["hank", "收到，12/4 給阿凱設計稿", "11/27 16:10"]]};
+const C = () => { if (!S.cody) S.cody = {chat: {}, given: [], escal: [], v: 0}; return S.cody; };
 const me = "hank";
+// 點數規則（照 Cody 12-02）
+const ptsOf = t => t.points || (t.diff || t.est || 2) * 10;            // 懸賞點數（舊資料沒有就用難易度 ×10 換算）
+const deptOf = k => (P[String(k).replace("*", "")] || {}).dept;
+function budgetOf(dept) {                                              // 出題預算：季初預算 − 本季已出的懸賞（含加碼）
+  const total = (DEPT_X[dept] || {budget: 200}).budget;
+  const past = FLOWS.filter(f => f[1] === dept).reduce((a, f) => a + f[3], 0);
+  const live = S.tasks.filter(t => ["sent", "recv", "open"].includes(t.role) && !["待接受"].includes(t.st) && deptOf(t.from) === dept).reduce((a, t) => a + ptsOf(t), 0);
+  return {total, used: past + live, left: Math.max(0, total - past - live)};
+}
+function defSplit(t) {                                                 // 開工會議前的建議分法：照參與的人平分，5 點為單位
+  const ppl = t.handoff ? [...new Set(t.handoff.filter(h => h.p && h.st !== "back" && !/出題|發需求|驗收|議價/.test(h.what)).map(h => h.p.replace("*", "")))].filter(k => k !== t.from) : [me];
+  const n = ppl.length || 1, unit = Math.floor(ptsOf(t) / n / 5) * 5;
+  const L = (ppl.length ? ppl : [me]).map(k => [k, unit]); L[0][1] += ptsOf(t) - unit * n;
+  return L;
+}
+const splitOf = t => t.split || [[(t.role === "sent" ? t.to : me) || me, ptsOf(t)]];   // 點數怎麼分：[[人, 點數], …]
+const splitLine = t => splitOf(t).map(([k, n]) => `${E(deptOf(k) || "")} ${n}`).join("・");
+window.PTS_OF = ptsOf; window.BUDGET_OF = budgetOf; window.DEPT_OF = deptOf;   // 給 Hank 那側的首頁、清單、出題用
+// 網站的主案例：業務 → 設計「大客戶 Demo 首頁」+40；研發回踢「首頁動畫要多一週」→ 改靜態轉場；驗收後設計 +25、研發 +15
+function migrate() {
+  const X = C();
+  if (X.v === 2) return;
+  S.tasks.forEach(t => { if (!t.points) t.points = ptsOf(t); });
+  const t = T("1201");
+  if (t) Object.assign(t, {
+    title: "大客戶 Demo 首頁", points: 40, split: [["hank", 25], ["akai", 15]], people: ["leo", "akai"],
+    what: "給大客戶簡報用的 Demo 首頁，讓客戶 3 秒看懂產品價值", why: "這單決定本季業績",
+    crit: [[1, "首頁一頁：產品價值 3 秒看得懂"], [1, "用客戶的品牌色"], [0, "轉場先用靜態（動畫下週補）"], [0, "研發接上真資料", "研發這一棒"]],
+    due: {d: "2026-12-04", t: "18:00", label: "下週五前（設計稿 12/4）"},
+    turn: {d: "2026-12-04", k: "交件", note: "交件給研發・阿凱", when: "12/4 18:00", people: ["akai"]},
+    handoff: [
+      {st: "done", p: "leo", who: "業務部・Leo（客戶經理）", what: "出題 +40・大客戶 Demo 首頁", when: "11/27 10:00"},
+      {st: "back", p: "akai", who: "研發處・阿凱（工程師）", what: "回踢：首頁動畫要多一週・建議先用靜態轉場", when: "11/27 15:20"},
+      {st: "done", p: "leo", who: "業務部・Leo（客戶經理）", what: "重新議價：轉場改靜態，動畫下週補", when: "11/27 16:00"},
+      {st: "now", p: "hank", who: "設計處・Hank（你）", what: "設計稿・目前這一棒（+25）", when: "預計 12/4（五）"},
+      {st: "", p: "akai*", who: "研發處・阿凱（工程師）", what: "接上真資料（+15）", when: "預計 12/9（三）"},
+      {st: "", p: "leo", who: "業務部・Leo（客戶經理）", what: "驗收", when: "預計 12/10（四）"}],
+    handoffLine: '業務 ✓ ─ 研發回踢 ✓ ─ <b>設計（你）●</b> ─ 研發 ○ ─ 驗收 ○', partPeople: ["leo", "hank", "akai"], mine: "你是設計這一棒"
+  });
+  if (t) { delete t.footBtn; t.action = "deliver"; t.diff = 0; }
+  X.v = 2; save();
+}
 const nowStr = () => { const d = new Date(); return `11/30 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 const E = s => esc(String(s).replace(/<[^>]+>/g, ""));
 const pick = (role, st, fb) => (S.tasks.find(t => t.role === role && (!st || st.includes(t.st))) || T(fb) || S.tasks[0]);
@@ -1442,14 +1526,15 @@ const S3 = () => window.Scene;
 /* ---------- 共用 ---------- */
 const hdr = t => `<div class="dk"><div class="muted" style="font-size:12px">${metaOf(t)}</div><div style="font:700 18px var(--display);margin-top:2px">${E(t.title)}</div>
   <div class="tags" style="margin-top:10px">${statusTag(t)}</div>
-  <div class="info"><span>${ic("clock", "i-sm")}${E(t.due.label || mdw(t.due.d) + " 交件")}</span><span>${ic("star", "i-sm")}${t.diff ? `難易度 ${t.diff}・+${t.diff} 點` : "難易度待定"}</span></div></div>`;
+  <div class="info"><span>${ic("clock", "i-sm")}${E(t.due.label || mdw(t.due.d) + " 交件")}</span><span>${ic("star", "i-sm")}懸賞 +${ptsOf(t)}${t.split ? `（${splitLine(t)}）` : ""}</span></div></div>`;
 const page = (title, sub, crumbsHtml, body, foot) => `${head(title, sub, "", crumbsHtml)}<div class="pb">${body}</div>${foot ? `<div class="pf">${foot}</div>` : ""}`;
 const fromCrumb = t => crumbs(["任務", "list"], [`#${t.id}`, ""]).replace(`<span>#${t.id}</span>`, `<button data-detail="${t.id}">#${t.id}</button>`);
-function payout(person, pts, title, cmt) {   // 入帳畫面＋辦公室裡那個人頭上冒點數
-  const el = document.createElement("div"); el.className = "c-pay";
-  el.innerHTML = `<div class="c-pay-card">${av(person, "av-xl")}<div class="num">+${pts}</div><div class="t">點數入帳 ${E(short(person))}</div><div class="s">「${E(title)}」驗收通過</div>${stars(pts)}${cmt ? `<div class="s" style="margin-top:10px">你的評語：${E(cmt)}</div>` : ""}</div>`;
+function payout(list, title, cmt) {   // 入帳畫面＋辦公室裡每個人頭上冒自己的點數；list: [[人, 點數], …]
+  const el = document.createElement("div"), sum = list.reduce((a, x) => a + x[1], 0); el.className = "c-pay";
+  el.innerHTML = `<div class="c-pay-card"><div style="display:flex;gap:8px;justify-content:center">${list.map(([k]) => av(k, "av-xl")).join("")}</div><div class="num">+${sum}</div><div class="t">點數入帳</div>
+    <div class="s">${list.map(([k, n]) => `${E(short(k))} +${n}`).join("・")}</div><div class="s">「${E(title)}」照驗收標準通過</div>${cmt ? `<div class="s" style="margin-top:10px">你的評語：${E(cmt)}</div>` : ""}</div>`;
   document.body.appendChild(el); const off = () => el.remove(); el.addEventListener("click", off); setTimeout(off, 2800);
-  S3() && S3().popPoints && S3().popPoints(roomOf(person), `+${pts} 點`);
+  list.forEach(([k, n]) => S3() && S3().popPoints && S3().popPoints(roomOf(k), `+${n} 點`));
 }
 
 /* ---------- C1 專案會議室 ---------- */
@@ -1458,7 +1543,9 @@ function room(t) {
   if (!X.chat[t.id]) X.chat[t.id] = (CHAT0[t.id] || [[t.from, `謝謝接下「${t.title}」，有問題在這裡問我`, t.sent]]).map(([p, x, w]) => ({p, x, w}));
   const people = [...new Set([t.from, ...(t.partPeople || []), ...(t.handoff || []).map(h => h.p).filter(Boolean), me].map(k => k.replace("*", "")))].filter(k => P[k] && !P[k].empty);
   const subs = t.handoff ? t.handoff.filter(h => h.p && h.what && !/發需求|驗收/.test(h.what)) : [{who: `設計處・${short(me)}`, what: t.title}];
-  const m = t.meet, started = t.st !== "待開工", sel = U.cDiff || t.est || 0;
+  const m = t.meet, started = t.st !== "待開工";
+  if (!started && m && !(U.cSplit && U.cSplitId === t.id)) { U.cSplit = defSplit(t); U.cSplitId = t.id; }
+  const sum = U.cSplit ? U.cSplit.reduce((a, x) => a + x[1], 0) : 0, okSplit = m && U.cSplit && U.cSplitId === t.id && sum === ptsOf(t);
   const left = `${hdr(t)}
     <div class="dk"><div class="dk-h"><h3>主任務單</h3><span class="r"><span class="tag">${E(P[t.from].n)}已定稿</span></span></div>
       <div class="lbl">要什麼</div><p class="ptext">${E(t.what)}</p>
@@ -1467,20 +1554,22 @@ function room(t) {
     <div class="dk"><div class="dk-h"><h3>開工會議</h3>${m ? '<span class="r"><span class="tag">已開過</span></span>' : ""}</div>
       ${m ? `<div class="ai-box"><span class="ai-ic">${ic("zap")}</span><span><b>AI 會議記錄・${E(m.when)}・${m.min} 分鐘</b><br>${m.notes.map(x => "・" + E(x)).join("<br>")}</span></div>`
         : `<p class="muted">用公司原本的視訊工具開。開始前會告知大家要錄音，結束後 AI 整理會議記錄和子任務草稿。</p><button class="btn btn-s" style="margin-top:12px" data-c="meet" data-id="${t.id}">${ic("message-square", "i-sm")}開會</button>`}</div>
-    <div class="dk" id="c-diff"><div class="dk-h"><h3>難易度和派工</h3>${t.diff ? `<span class="r"><span class="tag acc">+${t.diff} 點</span></span>` : ""}</div>
-      ${started && t.diff ? `<p class="muted">Vivian（設計處主管）定了難易度 ${stars(t.diff)}，派給你。驗收通過入帳 ${t.diff} 點。</p>`
-        : `<p class="muted">開完會由設計處主管定：點數＝難易度，驗收通過才入帳。${t.est ? `發起人預估 ${t.est}。` : ""}</p>
-           <div class="c-stars" role="radiogroup" aria-label="難易度">${[1, 2, 3, 4, 5].map(n => `<button class="${n <= sel ? "on" : ""}" data-c="star" data-n="${n}" aria-label="難易度 ${n}"><svg viewBox="0 0 24 24">${STARSVG}</svg></button>`).join("")}</div>
-           <p class="fine">${["還沒選", "半天內", "1–2 天", "3–5 天", "1–2 週", "跨部門大案"][sel] || "還沒選"}・示範時由你代主管（Vivian）按</p>`}</div>`;
+    <div class="dk" id="c-diff"><div class="dk-h"><h3>懸賞點數</h3><span class="r"><span class="tag acc">+${ptsOf(t)}</span></span></div>
+      <p class="muted">${E(P[t.from].n)}出題時從${E(deptOf(t.from))}季預算付了 ${ptsOf(t)} 點。照驗收標準通過，才入帳到接球的人。</p>
+      ${started ? splitOf(t).map(([k, n]) => `<div class="c-mem" style="margin-top:10px">${av(k)}<span class="m"><b>${E(full(k))}</b></span><b class="c-num">+${n}</b></div>`).join("")
+        : m ? `<div class="lbl" style="margin-top:12px">開工會議上確認怎麼分（示範時由你代主管 Vivian 按）</div>${U.cSplit.map(([k, n], i) => `<div class="c-mem" style="margin-top:8px">${av(k)}<span class="m"><b>${E(full(k))}</b><small>${E(deptOf(k))}</small></span>
+             <button class="btn btn-s btn-sm ${n <= 5 ? "dis" : ""}" data-why="至少 5 點" data-c="sp" data-i="${i}" data-v="-5" aria-label="少 5 點">−</button><b class="c-num" style="width:40px;text-align:center">${n}</b><button class="btn btn-s btn-sm" data-c="sp" data-i="${i}" data-v="5" aria-label="多 5 點">＋</button></div>`).join("")}
+           <p class="fine" style="margin-top:8px">合計 ${sum} / ${ptsOf(t)}${sum === ptsOf(t) ? "・可以開工" : "・要剛好分完"}。加給一個人，就從另一個人扣，總數不變。</p>`
+        : `<p class="fine" style="margin-top:8px">開完會，AI 會建議怎麼分給各棒，主管確認後開工。</p>`}</div>`;
   const right = `<div class="dk"><div class="dk-h"><h3>成員 ${people.length + 1}</h3></div>
       ${people.map(k => `<div class="c-mem">${av(k)}<span class="m"><b>${E(P[k].n)}${k === me ? "（你）" : ""}</b><small>${E(P[k].dept)}・${E(P[k].role)}${k === t.from ? "・發起人" : ""}</small></span></div>`).join("")}
-      <div class="c-mem">${av("vivian")}<span class="m"><b>Vivian</b><small>設計處・主管・定難易度和派工</small></span></div></div>
+      <div class="c-mem">${av("vivian")}<span class="m"><b>Vivian</b><small>設計處・主管・確認點數怎麼分、派工</small></span></div></div>
     <div class="dk"><div class="dk-h"><h3>聊天</h3></div><div class="c-chat" id="c-chat">${X.chat[t.id].map(c => c.p === "sys" ? `<div class="c-msg sys"><span class="bub">${E(c.x)}</span></div>`
         : `<div class="c-msg ${c.p === me ? "me" : ""}">${av(c.p.replace("*", ""))}<span class="bub"><small>${E(P[c.p.replace("*", "")].n)}・${E(c.w)}</small>${E(c.x)}</span></div>`).join("")}</div>
       <div class="c-send"><label class="field"><input id="c-msg" placeholder="說點什麼…" aria-label="訊息"></label><button class="btn btn-p" data-c="say" data-id="${t.id}" aria-label="送出">${ic("send")}</button></div></div>`;
   const f = started ? `<span style="flex:1"></span><button class="btn btn-p" data-c="go" data-k="deliver" data-id="${t.id}">去交件${ic("send")}</button>`
-    : `<span class="note" style="flex:1">${m ? (U.cDiff ? "可以定案了" : "先選難易度") : "先開開工會議，再定難易度"}</span><button class="btn btn-p ${m && U.cDiff ? "" : "dis"}" data-why="${m ? "先選難易度" : "先開開工會議，再定難易度"}" data-c="start" data-id="${t.id}">定案，開工</button>`;
-  return page("專案會議室", "接受之後的第一頁：開會、定難易度、開工", fromCrumb(t), `<div class="cols c-cols"><div>${left}</div><div>${right}</div></div>`, f);
+    : `<span class="note" style="flex:1">${m ? (okSplit ? "點數分完了，可以開工" : "點數要剛好分完") : "先開開工會議，再確認點數怎麼分"}</span><button class="btn btn-p ${okSplit ? "" : "dis"}" data-why="${m ? "點數要剛好分完" : "先開開工會議，再確認點數怎麼分"}" data-c="start" data-id="${t.id}">確認分配，開工</button>`;
+  return page("專案會議室", "接球之後的第一頁：開會、確認懸賞怎麼分、開工", fromCrumb(t), `<div class="cols c-cols"><div>${left}</div><div>${right}</div></div>`, f);
 }
 
 /* ---------- C2 交件 ---------- */
@@ -1533,36 +1622,46 @@ function review(t) {
     ${all ? `<div class="dk"><div class="dk-h"><h3>留一句評語</h3></div><p class="fine" style="margin:-6px 0 10px">${E(P[doer].n)}在我的成果看得到</p>
       <div class="tags">${["準時又仔細", "溝通很順", "一次到位", "超出預期"].map(x => `<button class="chip ${R.cmt === x ? "sel" : ""}" data-c="cmt" data-v="${x}"><span class="ck">${ic("check", "i-sm")}</span>${x}</button>`).join("")}</div>
       <label class="field" style="margin-top:12px"><textarea rows="2" id="c-cmt" placeholder="或自己寫一句" aria-label="評語">${esc(R.cmt)}</textarea></label>
-      <p class="fine" style="margin-top:8px">驗收通過，${E(P[doer].n)}拿到 ${t.diff || 1} 點（點數＝難易度）。</p></div>` : `<div class="dk"><p class="muted">每一條都選「達到了」，才能驗收通過、留評語。沒達到的會變成修改項目，退回給${E(P[doer].n)}。</p></div>`}`;
+      <p class="fine" style="margin-top:8px">驗收通過，懸賞 ${ptsOf(t)} 點入帳：${splitOf(t).map(([k, n]) => E(short(k)) + " +" + n).join("、")}。</p></div>` : `<div class="dk"><p class="muted">每一條都選「達到了」，才能驗收通過、留評語。沒達到的會變成修改項目，請${E(P[doer].n)}修改：不扣點，改好再驗收。</p></div>`}`;
   let f;
-  if (all) f = `<span style="flex:1"></span><button class="btn btn-p" data-c="pass" data-id="${t.id}">驗收通過，+${t.diff || 1} 點給${E(P[doer].n)}</button>`;
-  else if (anyNo) f = `<span class="note" style="flex:1">${undecided ? `還有 ${undecided} 條沒確認` : ""}</span><button class="btn btn-p ${undecided ? "dis" : ""}" data-why="還有 ${undecided} 條沒確認" data-c="fail" data-id="${t.id}">退回修改（${R.a.filter(x => x === 0).length} 項）</button>`;
+  if (all) f = `<span style="flex:1"></span><button class="btn btn-p" data-c="pass" data-id="${t.id}">驗收通過，+${ptsOf(t)} 點入帳</button>`;
+  else if (anyNo) f = `<span class="note" style="flex:1">${undecided ? `還有 ${undecided} 條沒確認` : "不扣點，改好再驗收"}</span><button class="btn btn-p ${undecided ? "dis" : ""}" data-why="還有 ${undecided} 條沒確認" data-c="fail" data-id="${t.id}">還沒過，請${E(P[doer].n)}修改（${R.a.filter(x => x === 0).length} 項）</button>`;
   else f = `<span style="flex:1"></span><button class="btn btn-p dis" data-why="還有 ${undecided} 條沒確認">還有 ${undecided} 條沒確認</button>`;
   return page("驗收", "照做到哪一條一條確認", fromCrumb(t), `<div class="cols c-cols"><div>${left}</div><div>${right}</div></div>`, f);
 }
 
-/* ---------- C4 處理退回 ---------- */
+/* ---------- C4 處理回踢 ---------- */
 function backresp(t) {
-  const B = U.cBack && U.cBack.id === t.id ? U.cBack : (U.cBack = {id: t.id, way: null, days: 7, keep: t.crit.map(() => 1)});
+  const B = U.cBack && U.cBack.id === t.id ? U.cBack : (U.cBack = {id: t.id, way: null, days: 7, add: 10, keep: t.crit.map(() => 1)});
   const reason = t.backReason || "時間不夠", isTime = reason === "時間不夠", who = t.to || "akai", R = REASONS.find(r => r[1] === reason) || REASONS[0], newDue = addD(t.due.d, B.days);
-  const ways = isTime ? [["delay", "calendar", "延期", "給對方更多時間，同一個人繼續做"], ["shrink", "edit-2", "把需求改小", "拿掉幾條，先做最重要的"], ["up", "arrow-right-circle", "往上送", "時間真的排不出來，請主管調人"]]
-    : [["up", "arrow-right-circle", "往上送", R[2]], ["shrink", "edit-2", "把需求改小", "改成現有資源做得到的範圍"]];
-  const left = `${hdr(t)}<div class="dk"><div class="dk-h"><h3>退回原因</h3><span class="r"><span class="tag red">${E(reason)}</span></span></div>
-      <div class="c-mem">${av(who, "av-lg")}<span class="m"><b>${E(full(who))}</b><small>${E(t.backNote || "這週已經排滿，12/8 之後可以開始")}</small></span></div></div>`;
-  const right = `<div class="dk"><div class="dk-h"><h3>你要怎麼處理</h3></div>
-      <div class="optlist">${ways.map(([k, i, a, b]) => `<button class="opt ${B.way === k ? "sel" : ""}" data-c="way" data-v="${k}" aria-pressed="${B.way === k}"><span class="ico">${ic(i)}</span><span class="m"><b>${a}</b><small>${E(b)}</small></span><span class="radio">${ic("check")}</span></button>`).join("")}</div>
-      ${B.way === "delay" ? `<div class="lbl" style="margin-top:14px">延多久</div><div class="tags">${[[3, "3 天"], [7, "1 週"], [14, "2 週"]].map(([n, l]) => `<button class="chip ${B.days === n ? "sel" : ""}" data-c="days" data-v="${n}"><span class="ck">${ic("check", "i-sm")}</span>${l}</button>`).join("")}</div><p class="fine" style="margin-top:8px">新期限 ${mdw(newDue)}，會重新送給${E(P[who].n)}確認。</p>` : ""}
-      ${B.way === "shrink" ? `<div class="lbl" style="margin-top:14px">留下哪幾條（至少一條）</div>${t.crit.map(([, x], i) => `<button class="c-chk" data-c="keep" data-i="${i}">${B.keep[i] ? CHK_ON : CHK_OFF}<span>${E(x)}</span></button>`).join("")}<p class="fine">拿掉的 ${B.keep.filter(k => !k).length} 條會另外開一張新需求，之後再發。</p>` : ""}
-      ${B.way === "up" ? `<div class="whohears" style="margin-top:12px">${ic("user")}<span>${isTime ? "設計處主管 Vivian 會收到，先在部門內調人；調不到再送事業群老闆" : E(R[3](t))}</span></div><p class="fine" style="margin-top:8px">辦公室裡，球會滾進電梯往上送。</p>` : ""}</div>`;
-  const okShrink = B.keep.some(Boolean) && B.keep.some(k => !k), why = !B.way ? "先選一種處理方式" : B.way === "shrink" && !okShrink ? "至少拿掉一條、留下一條" : "";
-  const label = {delay: `延到 ${md(newDue)}，重新送出`, shrink: "改小，重新送出", up: "往上送"}[B.way] || "送出";
-  return page("處理退回", "對方說了限制，你決定怎麼接", fromCrumb(t), `<div class="cols c-cols"><div>${left}</div><div>${right}</div></div>`,
+  const bud = budgetOf(deptOf(me));
+  const upTo = isTime || reason === "人力不夠" ? "設計處主管 Vivian 會收到，先在部門內調人；調不到再送事業群老闆" : E(R[3](t));
+  const ways = [
+    ...(isTime ? [["delay", "calendar", "改期限", "給對方更多時間，同一個人繼續做"]] : []),
+    ["shrink", "edit-2", "改範圍", "拿掉幾條，先做最重要的"],
+    ["add", "star", "加點數", `從${E(deptOf(me))}季預算再付一些，讓對方願意排進來（預算剩 ${bud.left}）`],
+    ["up", "arrow-right-circle", "往上送", isTime ? "真的排不出來，請主管調人" : R[2]]];
+  const left = `${hdr(t)}<div class="dk"><div class="dk-h"><h3>對方回踢的限制</h3><span class="r"><span class="tag red">${E(reason)}</span></span></div>
+      <div class="c-mem">${av(who, "av-lg")}<span class="m"><b>${E(full(who))}</b><small>${E(t.backNote || "這週已經排滿，12/8 之後可以開始")}</small></span></div>
+      <p class="fine" style="margin-top:10px">回踢不扣分，是重新議價：改範圍、改期限或點數，球還能踢。</p></div>`;
+  const right = `<div class="dk"><div class="dk-h"><h3>你要怎麼議價</h3></div>
+      <div class="optlist">${ways.map(([k, i, a, b]) => `<button class="opt ${B.way === k ? "sel" : ""}" data-c="way" data-v="${k}" aria-pressed="${B.way === k}"><span class="ico">${ic(i)}</span><span class="m"><b>${a}</b><small>${b}</small></span><span class="radio">${ic("check")}</span></button>`).join("")}</div>
+      ${B.way === "delay" ? `<div class="lbl" style="margin-top:14px">延多久</div><div class="tags">${[[3, "3 天"], [7, "1 週"], [14, "2 週"]].map(([n, l]) => `<button class="chip ${B.days === n ? "sel" : ""}" data-c="days" data-v="${n}"><span class="ck">${ic("check", "i-sm")}</span>${l}</button>`).join("")}</div><p class="fine" style="margin-top:8px">新期限 ${mdw(newDue)}，會重新踢給${E(P[who].n)}確認。</p>` : ""}
+      ${B.way === "shrink" ? `<div class="lbl" style="margin-top:14px">留下哪幾條（至少一條）</div>${t.crit.map(([, x], i) => `<button class="c-chk" data-c="keep" data-i="${i}">${B.keep[i] ? CHK_ON : CHK_OFF}<span>${E(x)}</span></button>`).join("")}<p class="fine">拿掉的 ${B.keep.filter(k => !k).length} 條另外開一顆球，之後再踢。點數照舊 ${ptsOf(t)}。</p>` : ""}
+      ${B.way === "add" ? `<div class="lbl" style="margin-top:14px">加多少</div><div class="tags">${[10, 20, 30].map(n => `<button class="chip ${B.add === n ? "sel" : ""} ${n > bud.left ? "dis" : ""}" data-why="預算只剩 ${bud.left}" data-c="add" data-v="${n}"><span class="ck">${ic("check", "i-sm")}</span>+${n}</button>`).join("")}</div>
+        <p class="fine" style="margin-top:8px">懸賞從 ${ptsOf(t)} 變成 ${ptsOf(t) + B.add}，${E(deptOf(me))}預算剩 ${bud.left - B.add}。重新踢給${E(P[who].n)}。</p>` : ""}
+      ${B.way === "up" ? `<div class="whohears" style="margin-top:12px">${ic("user")}<span>${upTo}</span></div><p class="fine" style="margin-top:8px">辦公室裡，球會滾進電梯往上送。</p>` : ""}</div>`;
+  const okShrink = B.keep.some(Boolean) && B.keep.some(k => !k);
+  const why = !B.way ? "先選一種議價方式" : B.way === "shrink" && !okShrink ? "至少拿掉一條、留下一條" : B.way === "add" && B.add > bud.left ? `預算只剩 ${bud.left}` : "";
+  const label = {delay: `改到 ${md(newDue)}，重新踢出`, shrink: "改範圍，重新踢出", add: `加到 +${ptsOf(t) + B.add}，重新踢出`, up: "往上送"}[B.way] || "送出";
+  return page("處理回踢", "回踢不扣分，是重新議價", fromCrumb(t), `<div class="cols c-cols"><div>${left}</div><div>${right}</div></div>`,
     `<span class="note" style="flex:1">${why}</span><button class="btn btn-p ${why ? "dis" : ""}" data-why="${why}" data-c="backgo" data-id="${t.id}">${label}</button>`);
 }
 function doBack(t) {
-  const B = U.cBack, who = t.to || "akai";
-  if (B.way === "delay") { const d = addD(t.due.d, B.days); Object.assign(t.due, {d, label: `${md(d)} 交件`}); Object.assign(t, {st: "等人接", action: null}); delete t.turn; toast(`已延到 ${md(d)}，重新送給${P[who].n}`); }
-  else if (B.way === "shrink") { const cut = t.crit.filter((_, i) => !B.keep[i]).length; t.crit = t.crit.filter((_, i) => B.keep[i]); Object.assign(t, {st: "等人接", action: null}); delete t.turn; toast(`拿掉 ${cut} 條，重新送給${P[who].n}`); }
+  const B = U.cBack, who = t.to || "akai", again = () => { Object.assign(t, {st: "等人接", action: null}); delete t.turn; };
+  if (B.way === "delay") { const d = addD(t.due.d, B.days); Object.assign(t.due, {d, label: `${md(d)} 交件`}); again(); toast(`期限改到 ${md(d)}，重新踢給${P[who].n}`); }
+  else if (B.way === "shrink") { const cut = t.crit.filter((_, i) => !B.keep[i]).length; t.crit = t.crit.filter((_, i) => B.keep[i]); again(); toast(`拿掉 ${cut} 條，重新踢給${P[who].n}`); }
+  else if (B.way === "add") { t.points = ptsOf(t) + B.add; again(); toast(`懸賞加到 +${t.points}，重新踢給${P[who].n}`); }
   else { const to = t.backReason === "時間不夠" || t.backReason === "人力不夠" ? "設計處主管" : "事業群老闆"; Object.assign(t, {st: "已往上送", action: null}); delete t.turn;
     C().escal.push({id: t.id, reason: t.backReason, to, when: nowStr()}); toast(`已往上送，${to}會處理`); }
   U.cBack = null; save(); show("detail", {id: t.id});
@@ -1608,7 +1707,8 @@ const DEMO_MD = t => [`# #${t.id} ${t.title}`, "", "## 修改項目", ...(t.revs
 
 /* ---------- C6 我的成果 ---------- */
 function mine() {
-  const X = C(), q = HIST.filter(h => h.d >= "2026-10-01"), pts = q.reduce((a, h) => a + h.pts, 0) + X.given.filter(g => g.to === me).reduce((a, g) => a + g.pts, 0);
+  const X = C(), q = HIST.filter(h => h.d >= "2026-10-01"), pts = q.reduce((a, h) => a + h.pts, 0) + X.given.reduce((a, g) => a + (g.list || []).filter(x => x[0] === me).reduce((b, x) => b + x[1], 0), 0);
+  const bud = budgetOf(deptOf(me));
   const onTime = Math.round(q.filter(h => h.onTime).length / q.length * 100), first = Math.round(q.filter(h => h.first).length / q.length * 100);
   const months = [["9 月", "2026-09"], ["10 月", "2026-10"], ["11 月", "2026-11"], ["12 月", "2026-12"]].map(([l, k]) => ({l, n: HIST.filter(h => h.d.startsWith(k)).length, on: k >= "2026-10"})), mx = Math.max(...months.map(m => m.n), 1);
   const byDept = {}; q.forEach(h => { const d = P[h.by].dept; byDept[d] = byDept[d] || {n: 0, pts: 0}; byDept[d].n++; byDept[d].pts += h.pts; });
@@ -1616,6 +1716,9 @@ function mine() {
   const body = `<div class="c-dash">
     <div class="c-hero"><div class="lb">本季點數</div><div class="big">${pts}<small>點</small></div>
       <div class="c-kpis"><div><b>${q.length}</b><span>完成件數</span></div><div><b>${onTime}%</b><span>準時</span></div><div><b>${first}%</b><span>一次通過</span></div></div></div>
+    <div class="dk"><div class="dk-h"><h3>${E(deptOf(me))}出題預算</h3><span class="r muted">本季</span></div>
+      <div class="c-hbar"><span>已付出</span><span class="tr"><i style="width:${Math.min(100, bud.used / bud.total * 100)}%"></i></span><span class="v">${bud.used}</span></div>
+      <p class="fine">季初 ${bud.total} 點，剩 ${bud.left}。我們部門出題，懸賞從這裡扣；回踢後加點也從這裡扣。</p></div>
     <div class="dk"><div class="dk-h"><h3>每月完成</h3><span class="r muted">件數</span></div>
       <div class="c-bars">${months.map(m => `<div class="col"><b>${m.n}</b><div class="bar ${m.on ? "on" : ""}" style="height:${m.n / mx * 80}%"></div><span>${m.l}</span></div>`).join("")}</div><p class="fine">深色是本季。12 月還在進行中。</p></div>
     <div class="dk"><div class="dk-h"><h3>幫過的單位</h3><span class="r muted">點數</span></div>
@@ -1624,15 +1727,18 @@ function mine() {
     <div class="dk"><div class="dk-h"><h3>半年互評準備</h3><span class="r muted">已選 ${sel.length}</span></div><p class="muted">選 3 位以上合作過的人，複製名單貼到公司的互評系統。</p>
       ${ppl.map(k => `<button class="c-chk" data-c="peer" data-v="${k}">${sel.includes(k) ? CHK_ON : CHK_OFF}${av(k)}<span>${E(full(k))}<small>合作 ${q.filter(h => h.by === k).length} 件</small></span></button>`).join("")}
       <button class="btn btn-p ${sel.length >= 3 ? "" : "dis"}" style="margin-top:12px;width:100%" data-why="再選 ${3 - sel.length} 位" data-c="copy">${ic("clipboard", "i-sm")}複製名單</button></div>
-    ${X.given.length ? `<div class="dk"><div class="dk-h"><h3>你給出的點數</h3></div>${X.given.map(g => `<div class="c-cmt"><div class="w">${av(g.to)}${E(short(g.to))}・${E(g.when)}</div><p>+${g.pts} 點・${E(g.title)}${g.cmt ? `・「${E(g.cmt)}」` : ""}</p></div>`).join("")}</div>` : ""}</div>`;
-  return page("我的成果", "2026 Q4・驗收通過才入帳，點數＝難易度", "", body, "");
+    ${X.given.length ? `<div class="dk"><div class="dk-h"><h3>你驗收通過、付出去的點數</h3></div>${X.given.map(g => `<div class="c-cmt"><div class="w">${avs((g.list || []).map(x => x[0]))}${(g.list || []).map(([k, n]) => E(short(k)) + " +" + n).join("、")}・${E(g.when)}</div><p>${E(g.title)}${g.cmt ? `・「${E(g.cmt)}」` : ""}</p></div>`).join("")}</div>` : ""}
+    <div class="dk c-row" style="align-items:flex-start">${ic("info", "i-sm")}<span class="muted">防灌水三道防線：點數來自部門季預算，總量有限；照驗收標準通過才入帳；看的是「幫了誰」，點數不直接換薪水。</span></div></div>`;
+  return page("我的成果", "2026 Q4・點數是出題部門付的懸賞，照驗收標準通過才入帳", "", body, "");
 }
 
 /* ---------- C7 協作地圖（老闆看的）：辦公室上空畫出部門之間的弧線 ---------- */
 function mapStats() {
   const X = C(), flows = FLOWS.map(f => [...f]);
-  X.given.forEach(g => { const a = P[g.to].dept === "行銷" ? "行銷處" : P[g.to].dept, b = "設計處", f = flows.find(x => x[0] === a && x[1] === b); if (f) { f[2]++; f[3] += g.pts; } else flows.push([a, b, 1, g.pts]); });
-  const D = Object.keys(DEPT_X), st = Object.fromEntries(D.map(d => [d, {took: 0, sent: 0, pts: 0}]));
+  const fix = d => d === "行銷" ? "行銷處" : d;
+  const add = (a, b, p) => { const f = flows.find(x => x[0] === a && x[1] === b); if (f) { f[2]++; f[3] += p; } else flows.push([a, b, 1, p]); };
+  X.given.forEach(g => (g.list || []).forEach(([k, p]) => add(fix(deptOf(k)), fix(deptOf(g.from || me)), p)));   // 畫面上剛驗收通過的也算進來
+  const D = Object.keys(DEPT_X), st = Object.fromEntries(D.map(d => [d, {took: 0, sent: 0, pts: 0, bud: budgetOf(d)}]));
   flows.forEach(([a, b, n, p]) => { if (st[a]) { st[a].took += n; st[a].pts += p; } if (st[b]) st[b].sent += n; });
   const rank = [...D].sort((a, b) => st[b].pts - st[a].pts), backRate = d => st[d].took ? Math.round(DEPT_X[d].back / (st[d].took + DEPT_X[d].back) * 100) : 0;
   return {flows, st, rank, backRate, busiest: rank[0], hot: [...D].sort((a, b) => backRate(b) - backRate(a))[0]};
@@ -1641,14 +1747,15 @@ function mapPage() {
   const {st, rank, backRate, busiest, hot} = mapStats(), stuck = S.tasks.filter(t => ["被退回", "已往上送"].includes(t.st));
   const body = `<div class="dk"><div class="dk-h"><h3>需要注意</h3></div>
       <div class="c-ins">${ic("info", "i-sm")}<span>${E(busiest)}接最多（${st[busiest].took} 件、${st[busiest].pts} 點），是全公司最常被找的部門。辦公室裡這間亮萊姆色。</span></div>
-      <div class="c-ins">${ic("info", "i-sm")}<span>${E(hot)}退回率 ${backRate(hot)}%，多半是人力或設備不夠，可能要補人。</span></div>
-      <div class="c-ins">${ic("info", "i-sm")}<span>現在卡住 ${stuck.length} 件${stuck.length ? "：" + stuck.map(t => `#${t.id} ${E(t.title)}（${E(t.st === "已往上送" ? "往上送" : t.backReason)}）`).join("、") : ""}。</span></div></div>
-    <div class="dk"><div class="dk-h"><h3>誰幫誰</h3></div><p class="muted">看右邊辦公室：弧線從接需求的部門拉到發需求的部門，線越粗點數越多。滑過下面的部門，只看它的線。</p></div>
+      <div class="c-ins">${ic("info", "i-sm")}<span>${E(hot)}回踢率 ${backRate(hot)}%，多半是人力或設備不夠，可能要補人。</span></div>
+      ${(() => { const D = Object.keys(DEPT_X), low = [...D].sort((a, b) => st[a].bud.left - st[b].bud.left)[0]; return `<div class="c-ins">${ic("info", "i-sm")}<span>${E(low)}出題預算只剩 ${st[low].bud.left}（季初 ${st[low].bud.total}），需求出得最多。</span></div>`; })()}
+      <div class="c-ins">${ic("info", "i-sm")}<span>現在卡住 ${stuck.length} 件${stuck.length ? "：" + stuck.map(t => `#${t.id} ${E(t.title)}（${E(t.st === "已往上送" ? "往上送" : "回踢：" + t.backReason)}）`).join("、") : ""}。</span></div></div>
+    <div class="dk"><div class="dk-h"><h3>誰幫誰</h3></div><p class="muted">看右邊辦公室：弧線從接球的部門拉到出題的部門，線越粗點數越多。滑過下面的部門，只看它的線。</p></div>
     <div class="dk"><div class="dk-h"><h3>各部門</h3></div>
-      <table class="c-tbl"><thead><tr><th>部門</th><th>接下</th><th>發出</th><th>退回率</th><th>準時</th><th>點數</th></tr></thead>
-      <tbody>${rank.map(d => `<tr data-mapdept="${d}"><td><b>${E(d)}</b></td><td>${st[d].took}</td><td>${st[d].sent}</td><td class="${backRate(d) >= 20 ? "hot" : ""}">${backRate(d)}%</td><td>${DEPT_X[d].onTime}%</td><td>${st[d].pts}</td></tr>`).join("")}</tbody></table>
-      <p class="fine" style="margin-top:8px">退回多不一定是壞事：代表限制在開工前就被說出來了。</p></div>`;
-  return page("協作地圖", "老闆、董事長看的：本季部門之間誰幫誰", "", body, "");
+      <table class="c-tbl"><thead><tr><th>部門</th><th>接球</th><th>出題</th><th>回踢率</th><th>準時</th><th>預算剩</th><th>點數</th></tr></thead>
+      <tbody>${rank.map(d => `<tr data-mapdept="${d}"><td><b>${E(d)}</b></td><td>${st[d].took}</td><td>${st[d].sent}</td><td class="${backRate(d) >= 20 ? "hot" : ""}">${backRate(d)}%</td><td>${DEPT_X[d].onTime}%</td><td>${st[d].bud.left}</td><td>${st[d].pts}</td></tr>`).join("")}</tbody></table>
+      <p class="fine" style="margin-top:8px">回踢多不一定是壞事：代表限制在開工前就被說出來了。回踢不扣分。老闆只看部門總數，看不到個人點數。</p></div>`;
+  return page("協作地圖", "老闆、董事長看的：點數往哪流，就知道需求卡在哪、誰在扛", "", body, "");
 }
 
 /* ---------- 接到辦公室版 ---------- */
@@ -1656,14 +1763,14 @@ const PAGES = {room: o => room(T(o.id) || pick("recv", ["待開工"], "1190")), 
   review: o => review(T(o.id) || pick("sent", ["等你驗收"], "1196")), backresp: o => backresp(T(o.id) || pick("sent", ["被退回"], "1179")),
   revision: o => revision(T(o.id) || T("1188")), mine: () => mine(), map: () => mapPage()};
 const PW = {room: 860, deliver: 820, review: 820, backresp: 820, revision: 860, mine: 640, map: 560};
-pCody = function (o) { C(); const html = (PAGES[o.kind] || PAGES.room)(o); setTimeout(() => after3D(o), 0); if (o.kind === "revision") setTimeout(paintShots, 0); return html; };
+pCody = function (o) { C(); migrate(); const html = (PAGES[o.kind] || PAGES.room)(o); setTimeout(() => after3D(o), 0); if (o.kind === "revision") setTimeout(paintShots, 0); return html; };
 window.CODY_PW = o => PW[o.kind] || 600;
 function after3D(o) { const sc = S3(); if (!sc) return;
   if (o.kind === "map") { const {flows, busiest} = mapStats(); sc.flows && sc.flows(flows, busiest); } else sc.flows && sc.flows(null);
   if (o.kind === "room") sc.look && sc.look("會議室"); }
 const hankFoot = footOf;
 footOf = t => {
-  if (t.st === "已完成") return `<button class="btn btn-s btn-wide dis" data-why="驗收通過，點數已入帳">已完成・+${t.diff || 1} 點已入帳</button>`;
+  if (t.st === "已完成") return `<button class="btn btn-s btn-wide dis" data-why="驗收通過，點數已入帳">已完成・+${ptsOf(t)} 點已入帳</button>`;
   if (t.st === "已往上送") return `<button class="btn btn-s btn-wide dis" data-why="主管或老闆處理完會通知你">已往上送，等主管處理</button>`;
   if (t.role === "recv" && t.st === "待開工") return `<button class="btn btn-p btn-wide" data-cody="room" data-id="${t.id}">進專案會議室・開工會議${ic("message-square")}</button>`;
   return hankFoot(t);
@@ -1696,13 +1803,15 @@ document.addEventListener("click", e => {
       $("#c-meetbtn").innerHTML = `<button class="btn btn-p btn-wide" data-c="meetend" data-id="${t.id}">結束會議</button>`;
       let s = 0; clearInterval(U.cTm); U.cTm = setInterval(() => { s += 37; const tm = $("#c-tm"); if (!tm) return clearInterval(U.cTm); tm.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }, 250); return; }
     case "meetend": return busy(el, () => { clearInterval(U.cTm);
-      t.meet = {when: nowStr(), min: 18, notes: [`範圍照主任務單：${t.crit.map(c => c[1]).slice(0, 2).join("、")}`, `${P[t.from].n}會在 ${md(addD(t.due.d, -2))} 前補齊素材`, `建議難易度 ${t.est || 2}（AI 依範圍和期限估）`, "子任務草稿：設計處・Hank 負責全部畫面"]};
-      U.cDiff = t.est || 2; C().chat[t.id].push({p: "sys", x: "開工會議結束・AI 會議記錄已放到會議室"}); save(); closeDlg(); re(); toast("AI 整理好會議記錄了");
+      t.meet = {when: nowStr(), min: 18, notes: [`範圍照主任務單：${t.crit.map(c => c[1]).slice(0, 2).join("、")}`, `${P[t.from].n}會在 ${md(addD(t.due.d, -2))} 前補齊素材`, `懸賞 ${ptsOf(t)} 點，AI 建議照工作量分：${defSplit(t).map(([k, n]) => short(k) + " " + n).join("、")}`, "子任務草稿：設計處・Hank 負責全部畫面"]};
+      U.cSplit = defSplit(t); U.cSplitId = t.id; C().chat[t.id].push({p: "sys", x: "開工會議結束・AI 會議記錄已放到會議室"}); save(); closeDlg(); re(); toast("AI 整理好會議記錄了");
       setTimeout(() => { const x = $("#c-diff"); if (x) x.scrollIntoView({behavior: "smooth", block: "center"}); }, 200); });
-    case "star": U.cDiff = +d.n; return re();
-    // C1 開工：Vivian 定好難易度，球從會議桌踢回你的房間
-    case "start": return playPass([["meeting", "設計處"]]).then(() => { Object.assign(t, {diff: U.cDiff, st: "進行中", action: "deliver"}); U.cDiff = null;
-      C().chat[t.id].push({p: "sys", x: `Vivian 定難易度 ${t.diff}，派給 Hank・開工`}); save(); re(); toast(`開工了，驗收通過入帳 ${t.diff} 點`); });
+    case "sp": { const L = U.cSplit, i = +d.i, v = +d.v, j = L.findIndex((x, k) => k !== i && x[1] - v >= 5); // 加給一個人，就從另一個人扣，總數不變
+      if (L.length === 1 || j < 0 || L[i][1] + v < 5) return toast("點數要剛好分完", {icon: "info"});
+      L[i][1] += v; L[j][1] -= v; return re(); }
+    // C1 開工：Vivian 確認點數怎麼分，球從會議桌踢回你的房間
+    case "start": return playPass([["meeting", "設計處"]]).then(() => { Object.assign(t, {split: U.cSplit.map(x => [...x]), st: "進行中", action: "deliver"}); U.cSplit = null;
+      C().chat[t.id].push({p: "sys", x: `會議確認：懸賞 ${ptsOf(t)} 點，${t.split.map(([k, n]) => short(k) + " " + n).join("、")}・開工`}); save(); re(); toast(`開工了，驗收通過你入帳 ${(t.split.find(x => x[0] === me) || [0, 0])[1]} 點`); });
     case "crit": t.crit[+d.i][0] ^= 1; save(); return re();
     case "addlink": { const v = $("#c-link").value.trim(); if (!v) return toast("先貼連結", {icon: "info"});
       U.cLinks = U.cLinks || {}; (U.cLinks[t.id] = U.cLinks[t.id] || []).push({icon: "link", t: /figma/i.test(v) ? "設計稿（Figma）" : "交件連結", s: v.slice(0, 40)}); re(); return toast("加了連結"); }
@@ -1715,12 +1824,13 @@ document.addEventListener("click", e => {
       if (miss.length) return toast(`第 ${miss.join("、")} 條還沒寫要改什麼`, {icon: "info"}); const doer = t.to || t.from;
       return playPass([["設計處", roomOf(doer)]]).then(() => {
         t.revs = [...(t.revs || []), ...R.a.map((a, i) => a === 0 ? {t: R.why[i].trim(), st: "todo", ref: `對應第 ${i + 1} 條：${t.crit[i][1]}`, shots: 0, by: me, when: `Hank・${nowStr()}`} : null).filter(Boolean)];
-        Object.assign(t, {st: "進行中", action: null}); delete t.turn; U.cRev = null; save(); toast(`已退回${P[doer].n}修改，${R.a.filter(a => a === 0).length} 個修改項目`); show("detail", {id: t.id}); }); }
-    // C3 驗收通過：點數入帳，對方頭上冒點數，球變灰（完成）
-    case "pass": return busy(el, () => { const R = U.cRev, doer = t.to || t.from, pts = t.diff || 1, cmt = ($("#c-cmt") || {}).value || R.cmt;
+        Object.assign(t, {st: "進行中", action: null}); delete t.turn; U.cRev = null; save(); toast(`還沒過，已請${P[doer].n}修改 ${R.a.filter(a => a === 0).length} 項（不扣點，改好再驗收）`); show("detail", {id: t.id}); }); }
+    // C3 驗收通過：懸賞照分配入帳，每個人頭上冒自己的點數，球變灰（完成）
+    case "pass": return busy(el, () => { const R = U.cRev, list = splitOf(t), cmt = ($("#c-cmt") || {}).value || R.cmt;
       t.crit.forEach(c => c[0] = 1); Object.assign(t, {st: "已完成", action: null, review: {cmt, when: nowStr()}}); delete t.turn;
-      C().given.push({id: t.id, title: t.title, to: doer, pts, cmt, when: nowStr()}); U.cRev = null; save(); show("detail", {id: t.id}); payout(doer, pts, t.title, cmt); });
+      C().given.push({id: t.id, title: t.title, from: me, list, cmt, when: nowStr()}); U.cRev = null; save(); show("detail", {id: t.id}); payout(list, t.title, cmt); });
     case "way": U.cBack.way = d.v; return re();
+    case "add": U.cBack.add = +d.v; return re();
     case "days": U.cBack.days = +d.v; return re();
     case "keep": U.cBack.keep[+d.i] ^= 1; return re();
     // C4：延期、改小＝重新踢給對方；往上送＝球滾進電梯，老闆出來接
@@ -1755,6 +1865,9 @@ document.addEventListener("change", e => { const el = e.target;
   if (el.matches("[data-cmd]") && el.files[0]) { const f = el.files[0], r = new FileReader(), t = T(el.dataset.cmd) || curT(); r.onload = () => showDiff(t, parseMd(String(r.result), t), f.name); r.readAsText(f); el.value = ""; } });
 // 協作地圖：滑過表格的部門，辦公室只亮它的線
 document.addEventListener("mouseover", e => { const r = e.target.closest("[data-mapdept]"); if (V && V.key === "cody" && V.o.kind === "map" && S3() && S3().flowFocus) S3().flowFocus(r ? r.dataset.mapdept : null); });
+// 資料對齊網站（主案例 #1201、每件的懸賞點數）：一打開就做；重設示範資料後，下次重畫也會補回來
+const _renderPanel = renderPanel; renderPanel = function () { C(); migrate(); return _renderPanel.apply(this, arguments); };
+C(); migrate();
 })();
 
 /* ---------- 開始 ---------- */
@@ -1918,7 +2031,7 @@ renderer.setClearColor(C.bg, 1);
 /* ---------- 平面配置：部門 8 間＋公設（位置不變，只換外觀） ---------- */
 const WALL_H = 1.1, WT = 0.2, OUT_H = 3.0, X0 = -24, X1 = 24, Z0 = -12, Z1 = 12;
 const ROOMS = [
-  {n: "人資市集", p: "小雯（PM）", x: [-24, -16], z: [-12, -5], dept: true, ch: "pm"},
+  {n: "產品部", p: "小雯（PM）", x: [-24, -16], z: [-12, -5], dept: true, ch: "pm"},
   {n: "業務部", p: "Leo（客戶經理）", x: [-16, -8], z: [-12, -5], dept: true, ch: "sales"},
   {n: "會議室", p: "開工會議", x: [-8, 0], z: [-12, -5], pub: "meeting"},
   {n: "茶水間", p: "", x: [0, 8], z: [-12, -5], pub: "pantry"},
@@ -2019,7 +2132,7 @@ ROOMS.filter(r => r.dept).forEach((r, i) => {
   const dz = r.z[0] + Math.min(2.0, r.d * .28);
   roundDesk(r.cx + .5, dz, 1.9, r.me ? 2 : i % 2); chair(r.cx + .35, dz + .7, Math.PI);
   roundDesk(r.cx - (r.w > 7.5 ? 2.3 : 2.0), dz, 1.6, (i + 1) % 2); chair(r.cx - (r.w > 7.5 ? 2.3 : 2.0), dz + .7, Math.PI);
-  if (["法務處", "人資市集", "行銷處"].includes(r.n)) bookshelf(r.x[1] - 1.1, r.z[0] + .3); else cabinet(r.x[1] - .8, r.z[0] + .4);
+  if (["法務處", "產品部", "行銷處"].includes(r.n)) bookshelf(r.x[1] - 1.1, r.z[0] + .3); else cabinet(r.x[1] - .8, r.z[0] + .4);
   plant(r.x[0] + .6, r.z[1] - .7, 1.05); plant(r.x[1] - .6, r.z[1] - .7, .85);
   if (r.d > 8) hedge(r.cx, r.z[1] - 1.6, 1.6);
   if (r.me) cardbox(r.x[0] + 1.0, r.z[0] + .6);                   // 組員故事裡裝足球的紙箱
