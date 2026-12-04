@@ -19,7 +19,7 @@ html.cap .toasts, html.cap .rv-fab, html.cap .rv-ui { display: none !important; 
 .rail > button.ptschip { order: 1; flex: none; width: auto; max-width: none; height: 36px; padding: 0 var(--d-sp-3); border-radius: var(--d-r-pill); background: var(--d-accent-soft) !important; color: var(--d-accent-ink); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); font-weight: 600; display: inline-flex; align-items: center; gap: var(--d-sp-1); white-space: nowrap; }
 .rail > button.ptschip b { font: 800 var(--d-fs-title-s) var(--display); color: var(--d-ink); }
 .rail > button.ptschip.on { background: var(--d-accent-soft) !important; color: var(--d-accent-ink); }
-.rail > button.ptschip.bump { animation: ptsbump .6s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 0 0 4px rgba(224,160,80,.35); }
+.rail > button.ptschip.bump { animation: ptsbump .6s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 0 0 4px rgba(198,244,90,.35); }
 @keyframes ptsbump { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 100% { transform: scale(1); } }
 .ptsfly { position: fixed; z-index: 90; left: 0; top: 0; pointer-events: none; font: 900 var(--d-fs-title-l) var(--display); color: var(--d-ink); background: var(--d-accent); padding: var(--d-sp-1) var(--d-sp-4); border-radius: var(--d-r-pill); box-shadow: 0 10px 30px rgba(181,100,0,.35); white-space: nowrap; transition: transform .9s cubic-bezier(.55,0,.35,1), opacity .25s; }
 .goal3d { position: fixed; transform: translate(-50%, -100%); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); font-weight: 600; color: var(--d-ink); background: rgba(255,255,255,.85); padding: 2px var(--d-sp-3); border-radius: var(--d-r-pill); pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
@@ -56,7 +56,7 @@ input, textarea { font: inherit; color: inherit; }
 .pin.me .card { background: var(--lime); } .pin.me .no { background: var(--ink); color: var(--lime); } .pin.me span.p { color: var(--ink); }
 .pin.pub .card { background: rgba(36,33,29,.8); color: #fff; padding: var(--d-sp-1) var(--d-sp-3); box-shadow: none; font-size: var(--d-fs-caption); }
 .pin.pub b { font-weight: 500; } .pin.pub span.p { color: var(--lime); font-size: var(--d-fs-caption); }
-.pin.rec .card { background: var(--lime); color: var(--ink); box-shadow: 0 0 0 4px rgba(224,160,80,.35); }
+.pin.rec .card { background: var(--lime); color: var(--ink); box-shadow: 0 0 0 4px rgba(198,244,90,.35); }
 .pin.rec span.p { color: var(--ink); }
 .pin .stem { width: 2px; height: 8px; background: #fff; } .pin.me .stem, .pin.rec .stem { background: var(--lime); } .pin.pub .stem { display: none; }
 #pins.far .pin span.p { display: none; } #pins.far .pin .card { padding-right: var(--d-sp-3); }
@@ -82,7 +82,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .rail button:hover { background: rgba(255,255,255,.18); }
 .rail button:active { transform: scale(.94); }
 .rail button.on { background: var(--lime); color: var(--ink); }
-.rail button.add { background: var(--lime); color: var(--ink); box-shadow: 0 0 0 4px rgba(224,160,80,.2); }
+.rail button.add { background: var(--lime); color: var(--ink); box-shadow: 0 0 0 4px rgba(198,244,90,.2); }
 .rail button .i { width: 22px; height: 22px; }
 .rail .tipr { position: absolute; left: 60px; top: 50%; transform: translateY(-50%); background: var(--ink); color: #fff; font-size: var(--d-fs-caption); font-weight: 500; padding: var(--d-sp-1) var(--d-sp-3); border-radius: var(--d-r-control); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .rail button:hover .tipr { opacity: 1; }
@@ -115,7 +115,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .dk-h h3 { font-size: var(--d-fs-body); font-weight: 700; }
 .dk-h .s { font-size: var(--d-fs-caption); color: var(--t2); }
 .dk-h .r { margin-left: auto; display: flex; gap: var(--d-sp-2); align-items: center; }
-.ico { width: 34px; height: 34px; border-radius: 50%; background: rgba(224,160,80,.14); color: var(--lime); display: grid; place-items: center; flex: none; }
+.ico { width: 34px; height: 34px; border-radius: 50%; background: rgba(198,244,90,.14); color: var(--lime); display: grid; place-items: center; flex: none; }
 .btn { height: 44px; padding: 0 var(--d-sp-5); border-radius: var(--d-r-pill); font-weight: 700; font-size: var(--d-fs-caption); display: inline-flex; align-items: center; justify-content: center; gap: var(--d-sp-2); transition: filter .15s, transform .1s, background .15s; white-space: nowrap; }
 .btn:active { transform: scale(.97); }
 .btn-p { background: var(--lime); color: var(--ink); } .btn-p:hover { filter: brightness(1.06); }
@@ -171,8 +171,8 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .search-bar { display: flex; align-items: center; gap: var(--d-sp-3); height: 46px; padding: 0 var(--d-sp-4); border-radius: var(--d-r-card); background: var(--card); border: 1px solid var(--line); color: var(--t2); font-size: var(--d-fs-caption); width: 100%; text-align: left; transition: border-color .15s; }
 .search-bar:hover { border-color: rgba(255,255,255,.25); }
 .hero { position: relative; background: var(--lime); color: var(--ink); border-radius: var(--d-r-panel); padding: var(--d-sp-5) var(--d-sp-6); margin-top: var(--d-sp-4); }
-.hero::before, .hero::after { content: ""; position: absolute; left: 16px; right: 16px; top: -9px; height: 22px; border-radius: var(--d-r-panel) var(--d-r-panel) 0 0; background: rgba(224,160,80,.45); z-index: -1; }
-.hero::after { left: 32px; right: 32px; top: -17px; background: rgba(224,160,80,.2); }
+.hero::before, .hero::after { content: ""; position: absolute; left: 16px; right: 16px; top: -9px; height: 22px; border-radius: var(--d-r-panel) var(--d-r-panel) 0 0; background: rgba(198,244,90,.45); z-index: -1; }
+.hero::after { left: 32px; right: 32px; top: -17px; background: rgba(198,244,90,.2); }
 .hero.n1::before, .hero.n1::after, .hero.n2::after { display: none; }
 .hero .due { position: absolute; top: -14px; left: 22px; background: var(--ink); color: var(--lime); font-size: var(--d-fs-caption); font-weight: 700; padding: var(--d-sp-1) var(--d-sp-3); border-radius: var(--d-r-pill); }
 .hero .meta { font-size: var(--d-fs-caption); font-weight: 500; opacity: .7; margin-top: var(--d-sp-1); }
@@ -249,7 +249,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .tl-row.done::before { background: var(--lime); }
 .tl-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--t3); display: grid; place-items: center; background: var(--ink); }
 .tl-row.done .tl-dot { background: var(--lime); border-color: var(--lime); color: var(--ink); } .tl-row.done .tl-dot .i { width: 13px; height: 13px; stroke-width: 3; }
-.tl-row.now .tl-dot { border-color: var(--lime); box-shadow: 0 0 0 4px rgba(224,160,80,.2); } .tl-row.now .tl-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+.tl-row.now .tl-dot { border-color: var(--lime); box-shadow: 0 0 0 4px rgba(198,244,90,.2); } .tl-row.now .tl-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
 .tl-row.back .tl-dot { border-color: var(--danger); background: var(--danger); }
 .tl-row .who { font-size: var(--d-fs-caption); font-weight: 700; } .tl-row .what { font-size: var(--d-fs-caption); color: var(--t2); margin-top: 2px; }
 .tl-row.back .what { color: #FF8A8E; } .tl-row.now .who { color: var(--lime); }
@@ -262,7 +262,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .rev .by { font-size: var(--d-fs-caption); color: var(--t2); display: flex; gap: var(--d-sp-2); align-items: center; margin-top: var(--d-sp-2); }
 .lnk { display: flex; align-items: center; gap: var(--d-sp-3); width: 100%; padding: var(--d-sp-3); border-radius: var(--d-r-control); text-align: left; transition: background .15s; }
 .lnk:hover { background: var(--card2); } .lnk .m { flex: 1; } .lnk b { font-size: var(--d-fs-caption); display: block; } .lnk small { font-size: var(--d-fs-caption); color: var(--t2); }
-.ai-box { display: flex; gap: var(--d-sp-3); padding: var(--d-sp-3); border-radius: var(--d-r-card); background: rgba(224,160,80,.1); font-size: var(--d-fs-caption); line-height: 1.6; margin-top: var(--d-sp-3); }
+.ai-box { display: flex; gap: var(--d-sp-3); padding: var(--d-sp-3); border-radius: var(--d-r-card); background: rgba(198,244,90,.1); font-size: var(--d-fs-caption); line-height: 1.6; margin-top: var(--d-sp-3); }
 .ai-ic { width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; flex: none; } .ai-ic .i { width: 14px; height: 14px; }
 .foot-act { display: grid; gap: var(--d-sp-2); }
 
@@ -307,7 +307,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .dept .person .m { flex: 1; font-size: var(--d-fs-caption); color: var(--t2); line-height: 1.5; } .dept .person b { font-size: var(--d-fs-caption); color: #fff; display: block; }
 .adddept { width: 100%; height: 52px; border-radius: var(--d-r-card); border: 1.5px dashed rgba(255,255,255,.25); color: var(--t2); display: flex; align-items: center; justify-content: center; gap: var(--d-sp-2); font-weight: 500; transition: border-color .15s, color .15s; }
 .adddept:hover { border-color: var(--lime); color: var(--lime); }
-.done-ball { width: 120px; height: 120px; border-radius: 50%; background: var(--lime); margin: var(--d-sp-3) auto 0; box-shadow: 0 0 0 16px rgba(224,160,80,.14), 0 0 0 34px rgba(224,160,80,.06); animation: pop .6s cubic-bezier(.2,1.4,.4,1); }
+.done-ball { width: 120px; height: 120px; border-radius: 50%; background: var(--lime); margin: var(--d-sp-3) auto 0; box-shadow: 0 0 0 16px rgba(198,244,90,.14), 0 0 0 34px rgba(198,244,90,.06); animation: pop .6s cubic-bezier(.2,1.4,.4,1); }
 @keyframes pop { from { transform: scale(.3); } to { transform: none; } }
 .done-txt { text-align: center; } .done-txt h2 { font-size: var(--d-fs-title-l); margin-top: var(--d-sp-6); } .done-txt p { color: var(--t2); font-size: var(--d-fs-caption); margin-top: var(--d-sp-2); }
 
@@ -449,7 +449,7 @@ h1, h2, h3, .ph h2, .hero h3, .cells .num, .wk5 .dd, .calbar .rng, .wcol .dh .d,
 .tl-row:not(:last-child)::before { background: var(--line); } .tl-row.done::before { background: var(--lime-ink); }
 .tl-dot { background: var(--white); border-color: rgba(60,48,34,.25); }
 .tl-row.done .tl-dot { background: var(--lime); border-color: var(--lime-ink); color: var(--ink); }
-.tl-row.now .tl-dot { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(224,160,80,.6); } .tl-row.now .tl-dot::after { background: var(--ink); }
+.tl-row.now .tl-dot { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(198,244,90,.6); } .tl-row.now .tl-dot::after { background: var(--ink); }
 .tl-row.now .who { color: var(--t1); } .tl-row.now .who::after { content: "目前這一棒"; margin-left: var(--d-sp-2); font-size: var(--d-fs-caption); background: var(--lime); padding: 1px var(--d-sp-2); border-radius: var(--d-r-pill); }
 .tl-row .what, .tl-row .when { color: var(--t2); } .tl-row.back .what { color: var(--danger); }
 .rev { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); } .rev .ref, .rev .by { color: var(--t2); } .rev .shot { background: var(--card2); }
@@ -471,7 +471,7 @@ h1, h2, h3, .ph h2, .hero h3, .cells .num, .wk5 .dd, .calbar .rng, .wcol .dh .d,
 .okline { color: var(--lime-ink); } .okline.bad { color: var(--danger); }
 .dept small, .dept .person .m { color: var(--t2); } .dept .person { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); } .dept .person b { color: var(--t1); }
 .adddept { border-color: rgba(60,48,34,.25); color: var(--t2); } .adddept:hover { border-color: var(--ink); color: var(--t1); }
-.done-ball { box-shadow: 0 0 0 16px rgba(224,160,80,.3), 0 0 0 34px rgba(224,160,80,.14); }
+.done-ball { box-shadow: 0 0 0 16px rgba(198,244,90,.3), 0 0 0 34px rgba(198,244,90,.14); }
 .done-txt p { color: var(--t2); }
 
 .scrim { background: rgba(60,48,34,.22); }
@@ -515,7 +515,7 @@ body.cine .panel { opacity: .55; transition: opacity .3s; }
 .rail button { background: rgba(255,255,255,.1); color: #fff; } .rail button:hover { background: rgba(255,255,255,.2); } .rail button.on, .rail button.add { background: var(--lime); color: var(--ink); }
 .rail .me { background: var(--lime); }
 .toast.banner p { color: rgba(255,255,255,.72); } .toast.banner small { color: rgba(255,255,255,.5); }
-.pivot { position: fixed; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 2px solid var(--ink); background: rgba(224,160,80,.6); pointer-events: none; z-index: 6; opacity: 0; transition: opacity .15s; }
+.pivot { position: fixed; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 2px solid var(--ink); background: rgba(198,244,90,.6); pointer-events: none; z-index: 6; opacity: 0; transition: opacity .15s; }
 .pivot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--ink); }
 .pivot.on { opacity: 1; }
 
@@ -568,7 +568,7 @@ body.cine .panel { opacity: .55; transition: opacity .3s; }
    - 辦公室：等角斜看整層、房間名牌拉一條細線指到房間（像模型屋標註）
    - 只改這個檔；guideline 的 tokens.css 不動，這裡蓋過去
    ====================================================================== */
-:root { --color-base-lime: #E0A050; --color-base-green: #F2A100; --color-base-green-50: #FFF4D6; --color-base-warning: #9A5B12; --color-base-ink: #1C1C1C;
+:root { --color-base-lime: #C6F45A; --color-base-green: #F2A100; --color-base-green-50: #FFF4D6; --color-base-warning: #4C7300; --color-base-ink: #1C1C1C;
   --lime-ink: #9A5B00; --bg: #ECECEA; --bg2: #E2E2DF; --card: #F6F6F4; --card2: #ECECE9; --t2: #6B6B68; --t3: rgba(107,107,104,.75); --line: rgba(0,0,0,.08);
   --outer: #DDDDDA; --glow1: rgba(255,122,40,.55); --glow2: rgba(255,190,110,.55); }
 body { background: radial-gradient(38% 34% at 96% 104%, rgba(255,150,70,.32), transparent 70%), var(--bg); }   /* 12-03：光暈收小，只留右下一點暖色；不加白框 */
@@ -618,7 +618,7 @@ body:has(#panel:not(.closed)) .rail { border-radius: var(--d-r-panel) var(--d-r-
 .pin .card { border-radius: var(--d-r-control); }
 .pin.pub .card { border-radius: var(--d-r-control); background: rgba(255,255,255,.9); }
 .pin.me .card { background: var(--ink); color: #fff; } .pin.me span.p { color: var(--lime); }
-.pin.rec .card { box-shadow: 0 0 0 4px rgba(224,160,80,.4); }
+.pin.rec .card { box-shadow: 0 0 0 4px rgba(198,244,90,.4); }
 /* 看全景：名牌在模型外圍，細線指進房間（線畫在 #leads） */
 #leads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 #leads line { stroke: rgba(28,28,28,.55); stroke-width: 1.2; } #leads circle { fill: var(--ink); stroke: #fff; stroke-width: 2; }
@@ -628,7 +628,7 @@ body:has(#panel:not(.closed)) .rail { border-radius: var(--d-r-panel) var(--d-r-
 /* 開場：誰踢過來的（跟著球走） */
 .kicktag { position: fixed; transform: translate(-50%, -100%); z-index: 6; pointer-events: none; display: flex; align-items: center; gap: var(--d-sp-2); white-space: nowrap;
   background: var(--ink); color: #fff; font-size: var(--d-fs-caption); font-weight: 700; padding: var(--d-sp-2) var(--d-sp-4) var(--d-sp-2) var(--d-sp-3); border-radius: var(--d-r-pill); box-shadow: 0 10px 24px rgba(0,0,0,.22); transition: opacity .4s; }
-.kicktag i { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(224,160,80,.35); }
+.kicktag i { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(198,244,90,.35); }
 .kicktag span { font-weight: 500; color: var(--lime); }
 .kicktag.land { opacity: 0; transition-delay: 1.6s; }
 .act3d { position: absolute; transform: translate(-50%, -100%); background: rgba(255,255,255,.92); color: var(--t2); font-size: var(--d-fs-caption); line-height: 1; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.12); pointer-events: none; }
@@ -641,7 +641,7 @@ body:has(#panel:not(.closed)) .rail { border-radius: var(--d-r-panel) var(--d-r-
    - 保留顏色：紅（錯誤、被回踢）、橘（未讀小圓點）
    - 算辦公室、保留黃色：3D 本身、名牌、球上的小標籤、踢球標籤、頭上冒的點數、右下「球的顏色」圖例
    ====================================================================== */
-:root { --lime: #E6E6E3; --lime-ink: #1C1C1C; --purple: #1C1C1C; --oacc: #E0A050; --oacc-ink: #9A5B12; }
+:root { --lime: #E6E6E3; --lime-ink: #1C1C1C; --purple: #1C1C1C; --oacc: #C6F45A; --oacc-ink: #4C7300; }
 /* 辦公室上的東西：黃色留著 */
 .pin.me span.p { color: var(--oacc); } .pin.pub span.p { color: var(--oacc-ink); }
 .pin.rec .card { background: var(--oacc); color: var(--ink); }
@@ -805,13 +805,13 @@ body.noglass .dk, body.noglass .trow { background: var(--card); }
 
 /* ======================================================================
    2026-12-03 hank：輔色咖啡黃（照 Movara 參考圖）——只用在「提醒」和「進度」
-   數值：guideline-辦公室版 --d-accent #E0A050（填色）、--d-accent-ink #9A5B12（寫成字）
+   數值：guideline-辦公室版 --d-accent #C6F45A（填色）、--d-accent-ink #4C7300（寫成字）
    辦公室的球、你房間的框、推薦色、名牌、圖例也一起換成咖啡黃（整頁只有一種暖色）
    ====================================================================== */
-body { background: radial-gradient(42% 38% at 96% 104%, var(--d-glow), transparent 70%), radial-gradient(30% 30% at 70% 112%, rgba(224,160,80,.22), transparent 70%), var(--bg); }
+body { background: radial-gradient(42% 38% at 96% 104%, var(--d-glow), transparent 70%), radial-gradient(30% 30% at 70% 112%, rgba(198,244,90,.22), transparent 70%), var(--bg); }
 .rail .logo, .login .brand i { background: var(--d-accent); color: var(--d-ink); }
 .rail .dot, .nrow.un::after { background: var(--d-accent); }
-.hero .due { background: var(--d-accent); color: var(--d-ink); box-shadow: 0 4px 12px rgba(154,91,18,.25); }
+.hero .due { background: var(--d-accent); color: var(--d-ink); box-shadow: 0 4px 12px rgba(76,115,0,.25); }
 .hot { color: var(--d-accent-ink); } .hot::before { background: var(--d-accent); }
 .cv-ev.soon .bar i, .cv-ev.soon .bar u { background: var(--d-accent); }
 .cv-ev.soon .r b { color: var(--d-accent-ink); }
@@ -853,20 +853,20 @@ body:not([data-lv="boss"]).not-hank .rail [data-rail="map"] { display: none; }
 
 /* ======================================================================
    2026-12-03 hank Figma 1702-59 規範（統一全部頁面）
-   - 深色改暖深咖啡 #1B1207（選中、首頁大卡、主要按鈕）；咖啡色 #B56400 當「主要動作」實心按鈕（接球）
+   - 深色改暖深咖啡 #1B1207（選中、首頁大卡、主要按鈕）；咖啡色 #24211D 當「主要動作」實心按鈕（接球）
    - 面板、選單實心白；卡片淺灰 #F2F2F2（不再毛玻璃）
    - 期限標籤純黑白字；「＋」發需求只有圖示；任務列左邊改短條；這週期限日期都是白卡（今天不反黑）
    ====================================================================== */
-:root { --ink: #1B1207; --d-ink: #1B1207; --color-base-ink: #1B1207; --d-brand: #B56400; --card: #F2F2F2; --card2: #EAEAE7; --d-fill: #F2F2F2; }
+:root { --ink: #1B1207; --d-ink: #1B1207; --color-base-ink: #1B1207; --d-brand: #24211D; --card: #F2F2F2; --card2: #EAEAE7; --d-fill: #F2F2F2; }
 /* 12-04 hank：卡片維持毛玻璃（面板、選單半透明白＋模糊；面板裡的卡片半透明）——Figma 的顏色照套，材質不改成實心 */
 .dk, .trow, .hero.empty, .cv-mini, .cv-sum div, .cv-ev, .cv-strip button { background: var(--glass-in); box-shadow: inset 0 1px 0 rgba(255,255,255,.85); border-color: var(--glass-edge); }
 .trow:hover, .trow.hl, .cv-ev:hover { background: #fff; box-shadow: 0 0 0 1px var(--line), var(--d-shadow-card); }
 .search-bar, .field, .chip, .btn-s { background: rgba(255,255,255,.72); }
 /* 主要動作：咖啡色實心 */
 .btn-p { background: var(--d-ink); color: #fff; }
-.hero .acts .btn-ink, .hero .acts .btn-p { background: var(--d-brand); color: #fff; } .hero .acts .btn-ink:hover { background: #9E5700; }
+.hero .acts .btn-ink, .hero .acts .btn-p { background: var(--d-brand); color: #fff; } .hero .acts .btn-ink:hover { background: #000000; }
 .hero .acts .btn-s { background: #fff; color: var(--d-ink); }
-[data-act="accept"].btn-p, [data-act="claim"].btn-p { background: var(--d-brand); color: #fff; } [data-act="accept"].btn-p:hover, [data-act="claim"].btn-p:hover { background: #9E5700; }   /* 接球＝咖啡色，全站一致 */
+[data-act="accept"].btn-p, [data-act="claim"].btn-p { background: var(--d-brand); color: #fff; } [data-act="accept"].btn-p:hover, [data-act="claim"].btn-p:hover { background: #000000; }   /* 接球＝主要動作；12-04 改組員網站的黑色膠囊 */
 .hero .due, .deadline { background: #000; color: #fff; box-shadow: none; }
 /* 「＋」發需求：只有圖示 */
 .rail > button.add { background: transparent; box-shadow: none; color: var(--d-ink); } .rail > button.add:hover { background: var(--card); }
@@ -900,18 +900,25 @@ body:not([data-lv="boss"]).not-hank .rail [data-rail="map"] { display: none; }
 .hero .acts .btn-s { background: var(--d-fill); color: var(--d-ink); } .hero .acts .btn-s:hover { background: #E8E8E5; }
 .hero .pager button { background: var(--d-fill); color: var(--d-ink); } .hero .pager button:hover { background: #E6E6E3; }
 /* 12-04 hank：第一次登入的操作教學（3 步，指著真的東西；可略過、做完記住） */
-.tour-ring { position: fixed; z-index: 60; pointer-events: none; border-radius: var(--d-r-card); box-shadow: 0 0 0 3px var(--d-accent), 0 0 0 9999px rgba(36,33,29,.28); transition: left .3s, top .3s, width .3s, height .3s; }
+.tour-ring { position: fixed; z-index: 60; pointer-events: none; border-radius: var(--d-r-card); box-shadow: 0 0 0 3px var(--d-ink), 0 0 0 9999px rgba(36,33,29,.28); transition: left .3s, top .3s, width .3s, height .3s; }
 .tour-tip { position: fixed; z-index: 61; width: 320px; padding: var(--d-sp-5); border-radius: var(--d-r-panel); background: rgba(255,255,255,.86); -webkit-backdrop-filter: var(--d-blur); backdrop-filter: var(--d-blur); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--d-shadow-pop); color: var(--d-ink); transition: left .3s, top .3s; }
 .tour-tip .n { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-accent-ink); font-weight: 700; }
 .tour-tip b { display: block; font-size: var(--d-fs-title-s); line-height: var(--d-lh-title-s); margin-top: var(--d-sp-1); }
 .tour-tip p { font-size: var(--d-fs-body); line-height: var(--d-lh-body); color: var(--t2); margin-top: var(--d-sp-1); }
 .tour-tip .acts { display: flex; gap: var(--d-sp-2); margin-top: var(--d-sp-4); }
 .tour-tip .acts .btn { flex: 1; }
+/* 12-04 hank：輔色也照組員網站——萊姆綠 #C6F45A（填色）、深綠 #4C7300（寫成字）、紫 #7B55E8（鍵盤焦點）；主要按鈕改黑色膠囊 */
+:root { --d-accent: #C6F45A; --d-accent-ink: #4C7300; --d-accent-soft: rgba(198,244,90,.3); --d-glow: rgba(198,244,90,.4); --d-office: #C6F45A; --oacc: #C6F45A; --oacc-ink: #4C7300; --d-brand: #24211D; }
+:focus-visible { outline: 3px solid #7B55E8; outline-offset: 3px; }
+.hero .acts .btn-ink, .hero .acts .btn-p, [data-act="accept"].btn-p, [data-act="claim"].btn-p { border-radius: var(--d-r-pill); }
+/* 萊姆綠只當點綴（hank：組員網站只有小地方搭配）：小圓點、點數膠囊、輪到你的光圈、你的房間框；大面積的標籤和光暈不用 */
+body { background: var(--bg); }
+.blb.lime { background: #fff; color: var(--d-ink); box-shadow: inset 0 0 0 2px var(--d-accent); }
 /* 12-04 第 5 段：街景、白天晚上、天氣 */
 body { transition: background .8s; }
-body.dusk { background: radial-gradient(42% 38% at 96% 104%, rgba(224,160,80,.45), transparent 70%), linear-gradient(#E6D8C8, #EDE6DD); }
-body.rainy:not(.night) { background: radial-gradient(42% 38% at 96% 104%, rgba(224,160,80,.22), transparent 70%), linear-gradient(#D6D9DC, #E3E4E4); }
-body.night { background: radial-gradient(42% 38% at 96% 104%, rgba(224,160,80,.22), transparent 70%), linear-gradient(#181C28, #252A3A); --glass: rgba(255,255,255,.88); --glass-in: rgba(255,255,255,.66); }
+body.dusk { background: radial-gradient(42% 38% at 96% 104%, rgba(198,244,90,.45), transparent 70%), linear-gradient(#E6D8C8, #EDE6DD); }
+body.rainy:not(.night) { background: radial-gradient(42% 38% at 96% 104%, rgba(198,244,90,.22), transparent 70%), linear-gradient(#D6D9DC, #E3E4E4); }
+body.night { background: radial-gradient(42% 38% at 96% 104%, rgba(198,244,90,.22), transparent 70%), linear-gradient(#181C28, #252A3A); --glass: rgba(255,255,255,.88); --glass-in: rgba(255,255,255,.66); }
 body.night .goal3d, body.night .legend { background: rgba(255,255,255,.9); }
 .wx { position: fixed; top: 32px; height: 44px; z-index: 6; display: inline-flex; align-items: center; gap: var(--d-sp-2); padding: 0 var(--d-sp-4); border-radius: var(--d-r-pill); background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 10px 30px rgba(0,0,0,.08); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-ink); white-space: nowrap; }
 .wx:hover { background: #fff; }
@@ -935,7 +942,7 @@ body.login .wx, body.login .wx-menu, body.cine .wx, body.cine .wx-menu { opacity
 </section>
 
 <nav class="rail" aria-label="功能表">
-  <div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="25" r="10" fill="#1B1207"/><path d="M24 14 Q29 6 37 6" fill="none" stroke="#B56400" stroke-width="3.2" stroke-linecap="round"/></svg></div><!-- 12-03 logo 方案 A（03-成品/logo/） -->
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="25" r="10" fill="#1B1207"/><path d="M24 14 Q29 6 37 6" fill="none" stroke="#24211D" stroke-width="3.2" stroke-linecap="round"/></svg></div><!-- 12-03 logo 方案 A（03-成品/logo/） -->
   <button data-rail="home" aria-label="首頁"><svg class="i" data-i="home"></svg><span class="tipr">首頁</span></button>
   <button data-rail="list" aria-label="任務"><svg class="i" data-i="clipboard"></svg><span class="tipr">任務</span></button>
   <button data-rail="new" class="add" aria-label="發需求"><svg class="i" data-i="plus"></svg><span class="tipr">發需求</span></button>
@@ -958,8 +965,8 @@ body.login .wx, body.login .wx-menu, body.cine .wx, body.cine .wx-menu { opacity
   <span><i style="background:#EDE6DA;box-shadow:inset 0 0 0 1.5px #1B1207;width:11px;height:11px;margin:0 1.5px"></i>小幫忙・15 點以下</span>
   <span><i style="background:#B56400;width:13px;height:13px;margin:0 .5px"></i>一般・16–35 點</span>
   <span><i style="background:#E2582B"></i>大需求・36–70 點</span>
-  <span><i style="background:#1B1207;box-shadow:0 0 6px 2px rgba(224,160,80,.8)"></i>重點案・71 點以上或老闆標的</span>
-  <b style="margin-top:var(--d-sp-1)">球周圍</b><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-accent)"></i>呼吸光圈＝輪到你</span><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-accent),0 0 0 4px #fff,0 0 0 5.5px var(--d-accent)"></i>外圈閃咖啡黃＝8 小時內到期</span><span><i style="background:transparent;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--d-red)"></i>外圈紅＝過期</span><span><i style="width:3px;height:16px;border-radius:0;background:var(--color-base-ink);margin:0 6px"></i>小黑旗＝老闆標的重點案</span><span><i style="background:#9A9A96;opacity:.45"></i>半透明＝完成</span>
+  <span><i style="background:#1B1207;box-shadow:0 0 6px 2px rgba(198,244,90,.8)"></i>重點案・71 點以上或老闆標的</span>
+  <b style="margin-top:var(--d-sp-1)">球周圍</b><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-accent)"></i>呼吸光圈＝輪到你</span><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-accent),0 0 0 4px #fff,0 0 0 5.5px var(--d-accent)"></i>外圈閃萊姆綠＝8 小時內到期</span><span><i style="background:transparent;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--d-red)"></i>外圈紅＝過期</span><span><i style="width:3px;height:16px;border-radius:0;background:var(--color-base-ink);margin:0 6px"></i>小黑旗＝老闆標的重點案</span><span><i style="background:#9A9A96;opacity:.45"></i>半透明＝完成</span>
   <details class="lg-ops"><summary>操作說明</summary><span>左鍵拖曳：轉動（繞中間的圓點）</span><span>空白鍵＋拖曳（或右鍵）：移動，圓點跟著移</span><span>滾輪：拉近拉遠</span><span>點房間：拉近，圓點移到那間</span></details>
 </div>
 
@@ -1789,7 +1796,7 @@ const dForgot = () => `${dHead("忘記密碼", "")}<div class="pb"><div class="w
 const DEMO_ACC = "hank", DEMO_PW = "1234";
 function renderLogin() {
   const A = U.auth || (U.auth = {acc: DEMO_ACC, pw: DEMO_PW, show: false, err: {}});
-  $("#loginSide").innerHTML = `<div class="brand"><i><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="25" r="10" fill="#1B1207"/><path d="M24 14 Q29 6 37 6" fill="none" stroke="#B56400" stroke-width="3.2" stroke-linecap="round"/></svg></i>需球・BOUNTY GUILD</div>
+  $("#loginSide").innerHTML = `<div class="brand"><i><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="25" r="10" fill="#1B1207"/><path d="M24 14 Q29 6 37 6" fill="none" stroke="#24211D" stroke-width="3.2" stroke-linecap="round"/></svg></i>需球・BOUNTY GUILD</div>
     <h1>需求來了，<br><em>讓我踢。</em></h1><p class="tl">把每個需求變成一顆好球，<br>接住的人，付出被看見。</p>
     <form id="lf" novalidate>
       <label class="l" for="si-acc">公司帳號</label>
@@ -2470,7 +2477,7 @@ function mapStats() {
 function mapPage() {
   const {st, rank, backRate, busiest, hot} = mapStats(), stuck = S.tasks.filter(t => ["被退回", "已往上送"].includes(t.st));
   const body = `<div class="dk"><div class="dk-h"><h3>需要注意</h3></div>
-      <div class="c-ins">${ic("info", "i-sm")}<span>${E(busiest)}接最多（${st[busiest].took} 件、${st[busiest].pts} 點），是全工作室最常被找的部門。辦公室裡這間亮咖啡黃。</span></div>
+      <div class="c-ins">${ic("info", "i-sm")}<span>${E(busiest)}接最多（${st[busiest].took} 件、${st[busiest].pts} 點），是全工作室最常被找的部門。辦公室裡這間亮萊姆綠。</span></div>
       <div class="c-ins">${ic("info", "i-sm")}<span>${E(hot)}回踢率 ${backRate(hot)}%，多半是人力或設備不夠，可能要補人。</span></div>
       ${(() => { const D = Object.keys(DEPT_X), low = [...D].sort((a, b) => st[a].bud.left - st[b].bud.left)[0]; return `<div class="c-ins">${ic("info", "i-sm")}<span>${E(low)}出題預算只剩 ${st[low].bud.left}（季初 ${st[low].bud.total}），需求出得最多。</span></div>`; })()}
       <div class="c-ins">${ic("info", "i-sm")}<span>現在卡住 ${stuck.length} 件${stuck.length ? "：" + stuck.map(t => `#${t.id} ${E(t.title)}（${E(t.st === "已往上送" ? "往上送" : "回踢：" + t.backReason)}）`).join("、") : ""}。</span></div></div>
@@ -2637,7 +2644,7 @@ const sm=t=>t*t*(3-2*t);
 const damp=(a,b,l,dt)=>a+(b-a)*(1-Math.exp(-l*dt));
 const dampAng=(a,b,l,dt)=>{ let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI; return a+d*(1-Math.exp(-l*dt)); };
 const inR=(p,a,b)=>p>=a&&p<b;
-const C={bg:0xF4EFE7,navy:0x34465C,sage:0x91A58B,terra:0xD9937D,lav:0xA99CC8,lime:0xE0A050,cream:0xEFE6D6,wood:0xD8B07E,woodD:0xB88A5A};
+const C={bg:0xF4EFE7,navy:0x34465C,sage:0x91A58B,terra:0xD9937D,lav:0xA99CC8,lime:0xC6F45A,cream:0xEFE6D6,wood:0xD8B07E,woodD:0xB88A5A};
 const FONT='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
 function cnv(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
 function woodTex(rx,ry){ const t=cnv(512,512,(g,w,h)=>{ const rows=8,rh=h/rows; for(let j=0;j<rows;j++){ let x=-(j%2)*90; while(x<w){ const L=150+Math.random()*120; g.fillStyle=`hsl(34,${42+Math.random()*8}%,${77+Math.random()*6}%)`; g.fillRect(x,j*rh,L,rh); g.fillStyle='rgba(120,80,40,.18)'; g.fillRect(x,j*rh,2,rh); x+=L; } g.fillStyle='rgba(120,80,40,.2)'; g.fillRect(0,j*rh,w,2); } }); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx,ry); return t; }
@@ -2650,7 +2657,7 @@ function screenTex(kind){ return cnv(512,320,(g,w,h)=>{ g.fillStyle='#F7F5F0'; g
     T('完整操作流程',34,88,26,'#62549E'); [0,1,2].forEach(i=>{ g.fillStyle='#A99CC8'; g.fillRect(36+i*68,150,54,70); if(i<2){ g.fillStyle='#62549E'; g.fillRect(92+i*68,182,12,6); } }); T('三個功能都要能點',34,248,20,'#62549E',700);
     T('靜態展示頁',280,88,26,'#A9533B'); g.fillStyle='#D9937D'; g.fillRect(300,150,160,70); T('只放畫面截圖',280,248,20,'#A9533B',700); }
   else if(kind==='tv'){ g.fillStyle='#34465C'; g.fillRect(0,0,w,64); T('客戶 Demo · 下週五',22,14,32,'#fff'); [['核心功能一','✓'],['核心功能二','✓'],['第三個功能','月底補上']].forEach(([a,b],i)=>{ T(a,34,96+i*70,32); T(b,b==='✓'?440:340,96+i*70,32,b==='✓'?'#557218':'#A9533B'); }); }
-  else if(kind==='idle'){ g.fillStyle='#34465C'; g.fillRect(0,0,w,h); g.fillStyle='#E0A050'; g.beginPath(); g.arc(w/2,h/2-20,46,0,7); g.fill(); T('需球 BOUNTY GUILD',w/2-150,h/2+44,30,'#fff'); }
+  else if(kind==='idle'){ g.fillStyle='#34465C'; g.fillRect(0,0,w,h); g.fillStyle='#C6F45A'; g.beginPath(); g.arc(w/2,h/2-20,46,0,7); g.fill(); T('需球 BOUNTY GUILD',w/2-150,h/2+44,30,'#fff'); }
   else { const cols=['#A99CC8','#91A58B','#D9937D','#34465C']; g.fillStyle=cols[Math.floor(Math.random()*4)]; g.fillRect(0,0,w,40); for(let i=0;i<6;i++){ g.fillStyle=`rgba(52,70,92,${.12+Math.random()*.2})`; g.fillRect(24,64+i*38,120+Math.random()*300,16); } } }); }
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,...o});
 const MAT={ wall:M(0xFAFAF8), wall2:M(0xF4F4F2), cap:M(0xFFFFFF), wood:M(C.wood,{roughness:.6}), woodD:M(C.woodD,{roughness:.6}), sage:M(C.sage), sageD:M(0x7E9378), lav:M(C.lav), lavL:M(0xD9D0EA), terra:M(C.terra), navy:M(C.navy),
@@ -2758,7 +2765,7 @@ function setExpr(c,name){ if(c.expr===name) return; c.expr=name; const e=EX[name
 /* ---------- 辦公室自己的小工具（以地面為準） ---------- */
 const box = (w, h, d, m, x, y, z, parent = scene, cast = true) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y + h / 2, z); b.castShadow = cast; b.receiveShadow = true; parent.add(b); return b; };
 const cyl = (rt, rb, h, m, x, y, z, seg = 24, parent = scene) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); c.position.set(x, y + h / 2, z); c.castShadow = true; c.receiveShadow = true; parent.add(c); return c; };
-const BM = { lime: M(0xE0A050, {roughness: .5}), ink: M(0x24211D, {roughness: .4}), g500: M(0xA1A1A1), warn: M(0x7A4510) };   // 球照 guideline 的狀態色
+const BM = { lime: M(0xC6F45A, {roughness: .5}), ink: M(0x24211D, {roughness: .4}), g500: M(0xA1A1A1), warn: M(0x7A4510) };   // 球照 guideline 的狀態色
 renderer.setClearColor(0x000000, 0);
 
 /* ---------- 平面配置：部門 8 間＋公設（位置不變，只換外觀） ---------- */
@@ -2789,7 +2796,7 @@ box(X1 - X0 + 1.2, 1.2, Z1 - Z0 + 1.2, M(0xFBFBFA, {roughness: .95}), 0, -1.2, 0
 { // 12-03 hank：陰影太深 → 改成「底座邊緣一圈淡淡的接觸陰影」＋「很淡的暖色大陰影」，模型還是浮著，但不會一塊黑
   const soft = (inner, mid) => cnv(512, 512, g => { const r = g.createRadialGradient(256, 256, 0, 256, 256, 256); r.addColorStop(0, inner); r.addColorStop(.6, mid); r.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = r; g.fillRect(0, 0, 512, 512); });
   const plane = (w, d, tex, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, toneMapped: false})); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = -1; scene.add(m); };
-  plane(X1 - X0 + 30, Z1 - Z0 + 24, soft("rgba(154,91,18,.14)", "rgba(154,91,18,.07)"), 3, -5, 4);        // 暖色很淡的大陰影
+  plane(X1 - X0 + 30, Z1 - Z0 + 24, soft("rgba(76,115,0,.14)", "rgba(76,115,0,.07)"), 3, -5, 4);        // 暖色很淡的大陰影
   plane(X1 - X0 + 9, Z1 - Z0 + 9, soft("rgba(27,18,7,.22)", "rgba(27,18,7,.16)"), 0.8, -2.5, 1.2); }   // 底座正下方的接觸陰影
 box(X1 - X0, 0.04, Z1 - Z0, new THREE.MeshStandardMaterial({map: woodTex(12, 7), roughness: .75}), 0, -0.02, 0, scene, false);
 /* ======================================================================
@@ -2891,7 +2898,7 @@ const ENV = (() => {
   const cur = {night: 0, dusk: 0, rain: 0, cloud: 0}, tgt = {night: 0, dusk: 0, rain: 0, cloud: 0}, tmp = new THREE.Color(); let last = 0, snap = true;
   function people(dt, t) { const rainy = cur.rain > .3, nightNow = cur.night > .5;
     for (const p of peds) {
-      p.g.visible = !(nightNow && p.night && p.st !== "cross"); p.umb.visible = rainy;
+      p.g.visible = STREET && !(nightNow && p.night && p.st !== "cross"); p.umb.visible = rainy;
       const sp = p.v0 * (rainy ? 1.3 : 1);
       if (p.st === "look") { p.legs.forEach(l => l.rotation.x *= .8); if (t > p.until) { p.st = "walk"; } continue; }
       if (p.st === "cross") { const dz = p.tz - p.z, step = Math.sign(dz) * sp * dt; p.v = sp;
@@ -2967,7 +2974,7 @@ const floors = [], overlays = {};
 ROOMS.forEach(r => {
   // 點房間用的感應面（看不見），選取／推薦時蓋一層顏色
   const f = new THREE.Mesh(new THREE.PlaneGeometry(r.w - .2, r.d - .2), new THREE.MeshBasicMaterial({visible: false})); f.rotation.x = -Math.PI / 2; f.position.set(r.cx, 0.03, r.cz); scene.add(f); f.userData.room = r; floors.push(f);
-  const ov = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.3, r.d - 0.3), new THREE.MeshBasicMaterial({color: 0xE0A050, transparent: true, opacity: 0, depthWrite: false})); ov.rotation.x = -Math.PI / 2; ov.position.set(r.cx, 0.04, r.cz); scene.add(ov); overlays[r.n] = ov;
+  const ov = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.3, r.d - 0.3), new THREE.MeshBasicMaterial({color: 0xC6F45A, transparent: true, opacity: 0, depthWrite: false})); ov.rotation.x = -Math.PI / 2; ov.position.set(r.cx, 0.04, r.cz); scene.add(ov); overlays[r.n] = ov;
   if (r.pub && !r.open) { const rug = new THREE.Mesh(new THREE.PlaneGeometry(r.w - .8, r.d - .8), M(r.pub === "lift" || r.pub === "print" ? 0xEDE3D3 : 0xF1E8DB)); rug.rotation.x = -Math.PI / 2; rug.position.set(r.cx, 0.012, r.cz); rug.receiveShadow = true; scene.add(rug); }
   if (r.me) { const mk = (w, d, x, z) => box(w, 0.012, d, BM.lime, x, 0.02, z, scene, false); mk(r.w - .5, .14, r.cx, r.z[0] + .25); mk(r.w - .5, .14, r.cx, r.z[1] - .25); mk(.14, r.d - .5, r.x[0] + .25, r.cz); mk(.14, r.d - .5, r.x[1] - .25, r.cz); }
 });
@@ -3084,7 +3091,7 @@ ROOMS.filter(r => r.dept).forEach((r, i) => {
   if (r.me) cardbox(r.x[0] + 1.0, r.z[0] + .6);                   // 組員故事裡裝足球的紙箱
   r.px = r.cx + 1.45; r.pz = dz + 1.5;
   const c = makeChar(r.ch); c.g.position.set(r.px, 0, r.pz); c.g.rotation.y = -.2; scene.add(c.g); people.push(c); r.char = c;
-  if (r.me) { const ring = new THREE.Mesh(new THREE.RingGeometry(.5, .62, 40), new THREE.MeshBasicMaterial({color: 0xE0A050})); ring.rotation.x = -Math.PI / 2; ring.position.set(r.px, .03, r.pz); scene.add(ring);
+  if (r.me) { const ring = new THREE.Mesh(new THREE.RingGeometry(.5, .62, 40), new THREE.MeshBasicMaterial({color: 0xC6F45A})); ring.rotation.x = -Math.PI / 2; ring.position.set(r.px, .03, r.pz); scene.add(ring);
     const v = makeChar("vivian"); v.g.position.set(r.cx - 2.2, 0, dz + 1.45); v.g.rotation.y = .25; scene.add(v.g); people.push(v); r.boss = v; }   // Cody 新增的UI/UX 組主管 Vivian
 });
 const CEO = makeChar("ceo"); { const l = ROOMS.find(r => r.n === "電梯・樓梯"); CEO.g.position.set(l.x[0] + 1.6, 0, l.z[0] + 1.0); } CEO.g.visible = false; scene.add(CEO.g); people.push(CEO);   // 工作室老闆：往上送時才從電梯出來
@@ -3240,10 +3247,10 @@ const goalG = new THREE.Group(); goalG.position.set(GOAL.x, 0, GOAL.z); scene.ad
   for (let k = 0; k <= 1.0001; k += .2) { const y = H - (H * .65) * k, z = D * k; pts.push(-W, y, z, W, y, z); }
   [-W, W].forEach(x => { for (let k = 0; k <= 1.0001; k += .2) { pts.push(x, 0, D * k, x, H - H * .65 * k, D * k); } });
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)); const net = new THREE.LineSegments(geo, nm); goalG.add(net); goalG.userData.net = net;
-  const mat = new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w + .6, GOAL.d + .7), new THREE.MeshBasicMaterial({color: 0xE0A050, transparent: true, opacity: .16, depthWrite: false})); mat.rotation.x = -Math.PI / 2; mat.position.set(0, .015, GOAL.d / 2); goalG.add(mat); }
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w + .6, GOAL.d + .7), new THREE.MeshBasicMaterial({color: 0xC6F45A, transparent: true, opacity: .16, depthWrite: false})); mat.rotation.x = -Math.PI / 2; mat.position.set(0, .015, GOAL.d / 2); goalG.add(mat); }
 const goalEl = document.createElement("div"); goalEl.className = "goal3d"; goalEl.innerHTML = '成果球網<b id="goalN">0</b>'; document.body.appendChild(goalEl);
 let netShakeUntil = 0;
-function fxConfetti(p) { const C = [0xE0A050, 0xB56400, 0xE2582B, 0x1B1207, 0xFFFFFF, 0xEDE6DA];
+function fxConfetti(p) { const C = [0xC6F45A, 0x7B55E8, 0xE5484D, 0x24211D, 0xFFFFFF, 0xEDE6DA];
   for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.12, .2), new THREE.MeshBasicMaterial({color: C[i % C.length], side: THREE.DoubleSide, transparent: true}));
     const a = Math.random() * Math.PI * 2, sp = 1.5 + Math.random() * 2.5, vx = Math.cos(a) * sp, vz = Math.sin(a) * sp, vy = 4 + Math.random() * 3.5, sx = Math.random() * 9, sy = Math.random() * 9;
     m.position.set(p.x, 1.2, p.z); fxAdd(m, 1.8 + Math.random() * .6, k => { const tt = k * 2; m.position.set(p.x + vx * tt * .6, Math.max(.03, 1.2 + vy * tt - 4.2 * tt * tt), p.z + vz * tt * .6); m.rotation.set(sx * tt, sy * tt, 0); m.material.opacity = k > .75 ? (1 - k) * 4 : 1; }); }
@@ -3308,9 +3315,9 @@ function makeBall(info, t, pos) {
   if (!pos.y) base(0.44, 0.56, 0xE5E5E3, 0.06);
   if (info.pct) base(0.44, 0.56, 0x84BD00, 0.065, Math.PI * 2 * info.pct);
   if (info.attn) { const a = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 8), BM.warn); a.position.set(0.22, 0.68, 0.1); g.add(a); }
-  const hl = base(0.68, 0.82, 0xE0A050, 0.07); hl.visible = false;
-  let ring = null; if (urg) { ring = base(0.74 * sc, 0.84 * sc, urg === "late" ? 0xE5484D : 0xE0A050, 0.075); }
-  const turnRing = info.kind === "lime" ? base(0.46 * sc, 0.62 * sc, 0xE0A050, 0.07) : null;   // 輪到你：呼吸光圈
+  const hl = base(0.68, 0.82, 0xC6F45A, 0.07); hl.visible = false;
+  let ring = null; if (urg) { ring = base(0.74 * sc, 0.84 * sc, urg === "late" ? 0xE5484D : 0xC6F45A, 0.075); }
+  const turnRing = info.kind === "lime" ? base(0.46 * sc, 0.62 * sc, 0xC6F45A, 0.07) : null;   // 輪到你：呼吸光圈
   if (t.key) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 8), BM.ink); pole.position.set(0, y0 + 0.3 * sc + 0.5, 0); g.add(pole);
     const fs = new THREE.Shape(); fs.moveTo(0, 0); fs.lineTo(0.62, -0.17); fs.lineTo(0, -0.34); fs.lineTo(0, 0);
     const flag = new THREE.Mesh(new THREE.ShapeGeometry(fs), new THREE.MeshBasicMaterial({color: 0x1C1C1C, side: THREE.DoubleSide})); flag.position.set(0.03, y0 + 0.3 * sc + 1.04, 0); flag.rotation.y = -0.6; g.add(flag); }
@@ -3361,7 +3368,7 @@ function route(id) {
   for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], len = Math.hypot(b.x - a.x, b.z - a.z), ang = Math.atan2(b.z - a.z, b.x - a.x);
     for (let d = 0.15; d < len; d += 0.7) { const L = Math.min(0.42, len - d), dash = new THREE.Mesh(new THREE.PlaneGeometry(L, 0.2), dm); dash.rotation.x = -Math.PI / 2; dash.rotation.z = -ang;
       const k = (d + L / 2) / len; dash.position.set(a.x + (b.x - a.x) * k, 0.09, a.z + (b.z - a.z) * k); routeG.add(dash); } }
-  rooms.forEach(x => { const s = spotOf(x.r), d = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), new THREE.MeshBasicMaterial({color: x.st === "done" ? 0x84BD00 : x.st === "now" ? 0xE0A050 : 0xA1A1A1}));
+  rooms.forEach(x => { const s = spotOf(x.r), d = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), new THREE.MeshBasicMaterial({color: x.st === "done" ? 0x84BD00 : x.st === "now" ? 0xC6F45A : 0xA1A1A1}));
     d.rotation.x = -Math.PI / 2; d.position.set(s.x, 0.1, s.z); routeG.add(d); });
   scene.add(routeG);
 }
@@ -3453,7 +3460,7 @@ function fxRing(p, color, R, d, op = .8) { const m = new THREE.Mesh(new THREE.Ri
 function fxFlash(p, y = .4) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: radialTex("rgba(255,240,200,1)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); sp.position.set(p.x, y, p.z); fxAdd(sp, .35, k => { sp.scale.setScalar(.5 + k * 3); sp.material.opacity = 1 - k; }); }
 function fxLand(p, tier) { if (tier === 0) fxRing(p, 0xBDBDB8, 1, .5, .5); if (tier === 1) fxRing(p, 0xB56400, 1.4, .5, .5);
   if (tier === 2) { fxRing(p, 0xE2582B, 2.2, .6, .9); fxRing(p, 0xE2582B, 1.4, .45, .6); }
-  if (tier === 3) { fxRing(p, 0xE0A050, 3.2, .75, 1); fxRing(p, 0xFFB347, 2, .55, .8); fxFlash(p, .5); shakeUntil = clock.getElapsedTime() + .4; } }
+  if (tier === 3) { fxRing(p, 0xC6F45A, 3.2, .75, 1); fxRing(p, 0xFFB347, 2, .55, .8); fxFlash(p, .5); shakeUntil = clock.getElapsedTime() + .4; } }
 window.FX_LAND = fxLand; window.FX_TRAIL = fxTrail;
 async function pass(fromK, toK, tier = 1) {
   const A = spotFor(fromK), B = spotFor(toK); if (!A || !B) return;
