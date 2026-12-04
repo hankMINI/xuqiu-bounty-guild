@@ -890,6 +890,23 @@ body:not([data-lv="boss"]).not-hank .rail [data-rail="map"] { display: none; }
 .dk .rows .row { border-radius: var(--d-r-control); padding: var(--d-sp-3) var(--d-sp-2); }
 .dk .rows .row + .row { border-top: 1px dashed rgba(27,18,7,.16); border-radius: 0; }
 .dk .rows .row:hover { border-radius: var(--d-r-control); }
+/* 12-04 hank：底色和字色對齊組員網站（暖米底、暖深棕字）；首頁大卡從深咖啡改白卡 */
+:root { --bg: #F4EFE7; --bg2: #ECE4D8; --d-bg: #F4EFE7; --ink: #24211D; --d-ink: #24211D; --color-base-ink: #24211D; }
+.hero { background: rgba(255,255,255,.72); -webkit-backdrop-filter: var(--d-blur); backdrop-filter: var(--d-blur); color: var(--d-ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px var(--glass-edge), var(--d-shadow-card); }   /* 毛玻璃，比面板裡其他卡亮一階 */
+.hero::before { background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1px var(--glass-edge); } .hero::after { background: rgba(255,255,255,.32); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.hero .meta { color: var(--t2); opacity: 1; }
+.hero .av { border-color: #fff; }
+.hero .est { display: grid; gap: 2px; } .hero .est .note { font-weight: 400; color: var(--t2); }
+.hero .acts .btn-s { background: var(--d-fill); color: var(--d-ink); } .hero .acts .btn-s:hover { background: #E8E8E5; }
+.hero .pager button { background: var(--d-fill); color: var(--d-ink); } .hero .pager button:hover { background: #E6E6E3; }
+/* 12-04 hank：第一次登入的操作教學（3 步，指著真的東西；可略過、做完記住） */
+.tour-ring { position: fixed; z-index: 60; pointer-events: none; border-radius: var(--d-r-card); box-shadow: 0 0 0 3px var(--d-accent), 0 0 0 9999px rgba(36,33,29,.28); transition: left .3s, top .3s, width .3s, height .3s; }
+.tour-tip { position: fixed; z-index: 61; width: 320px; padding: var(--d-sp-5); border-radius: var(--d-r-panel); background: rgba(255,255,255,.86); -webkit-backdrop-filter: var(--d-blur); backdrop-filter: var(--d-blur); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--d-shadow-pop); color: var(--d-ink); transition: left .3s, top .3s; }
+.tour-tip .n { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-accent-ink); font-weight: 700; }
+.tour-tip b { display: block; font-size: var(--d-fs-title-s); line-height: var(--d-lh-title-s); margin-top: var(--d-sp-1); }
+.tour-tip p { font-size: var(--d-fs-body); line-height: var(--d-lh-body); color: var(--t2); margin-top: var(--d-sp-1); }
+.tour-tip .acts { display: flex; gap: var(--d-sp-2); margin-top: var(--d-sp-4); }
+.tour-tip .acts .btn { flex: 1; }
 /* 12-04 第 5 段：街景、白天晚上、天氣 */
 body { transition: background .8s; }
 body.dusk { background: radial-gradient(42% 38% at 96% 104%, rgba(224,160,80,.45), transparent 70%), linear-gradient(#E6D8C8, #EDE6DD); }
@@ -1460,7 +1477,7 @@ function pHome() {
       ${n > 1 ? `<div class="pager"><button data-hero="-1" aria-label="上一件">${ic("chevron-left", "i-sm")}</button>${U.heroIdx + 1}/${n}<button data-hero="1" aria-label="下一件">${ic("chevron-right", "i-sm")}</button></div>` : ""}
       <div class="meta">#${t.id}・${t.cat}・待接受</div><h3>${t.title}</h3>
       <div class="who">${avs(t.people)}${t.whoLine}</div>
-      <div class="est">懸賞 +${bounty(t)}・${deptName(t.from)}出題<span style="font-weight:400;opacity:.7">照驗收標準通過才入帳</span></div>
+      <div class="est">懸賞 +${bounty(t)}・${deptName(t.from)}出題<span class="note">照驗收標準通過才入帳</span></div>
       <div class="acts"><button class="btn btn-s btn-wide" data-dlg="reject" data-id="${t.id}">回踢</button><button class="btn btn-ink btn-wide" data-dlg="new" data-id="${t.id}">看內容、接球</button></div></div>`
       : `<div class="hero empty"><div class="meta">待接受的任務 0</div><h3>沒有新任務</h3><p class="muted" style="margin-top:var(--d-sp-2)">新任務來了，球會從玻璃大門滾進來</p></div>`}
     <div class="sec-h"><h3>個人化助手</h3><button data-go="cards">編輯</button></div>
@@ -1764,7 +1781,7 @@ function dAdd() { const left = Object.keys(CANDIDATES).filter(n => !S.depts.some
 const dMe = () => `${dHead("我的帳號", "")}<div class="pb"><div class="whohears" style="color:var(--t1)">${accAv(ME, "av-xl")}<span><b style="font-size:var(--d-fs-title-s)">${accName(ME)}</b><div class="muted">${accLine(ME)}・${meA().title}</div></span></div>
     <p class="fine">用公司帳號登入，系統自動判斷職種和職級，帶到對應的首頁。</p>
     <div class="lbl">切換示範身分（不用登出）</div>${["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${Object.keys(ACCT).filter(k => ACCT[k].lv === lv).map(k => `<button type="button" class="qa ${k === ME ? "cur" : ""}" data-as="${k}">${accAv(k, "av-lg")}<b>${accName(k)}</b><small>${accLine(k)}</small></button>`).join("")}</div></div>`).join("")}</div>
-  <div class="pf"><button class="btn btn-s" data-act="reset">重設示範資料</button><span style="flex:1"></span><button class="btn btn-p" data-act="logout">登出</button></div>`;
+  <div class="pf"><button class="btn btn-s" data-act="reset">重設示範資料</button><button class="btn btn-s" data-act="tour">再看一次教學</button><span style="flex:1"></span><button class="btn btn-p" data-act="logout">登出</button></div>`;
 const dForgot = () => `${dHead("忘記密碼", "")}<div class="pb"><div class="whohears">${ic("lock")}<span style="line-height:1.7">需球用公司帳號登入，密碼由公司統一管理。請到公司的帳號網站重設密碼，或找 IT 協助；重設好再回來登入。</span></div>
     <p class="fine">示範畫面，不會真的寄信或重設。想看登入失敗的樣子：把密碼改成 0000 再按登入。</p></div><div class="pf"><button class="btn btn-p btn-wide" data-act="dlgclose">知道了</button></div>`;
 
@@ -1802,6 +1819,7 @@ function signIn(btn) {
     if (ACCT[A.acc]) ME = A.acc; applyRole();
     W3() && W3().intro(meA().room);                         // 鏡頭先看全景，再推進到登入那個人的房間（老闆停在全景）
     setTimeout(() => show("home"), 900);
+    setTimeout(() => tour(), 5200);                        // 鏡頭推近完，第一次登入才跳操作教學
   });
 }
 /* ======================================================================
@@ -1958,9 +1976,61 @@ function doBoss(act, id) {
   if (act !== "out") Object.assign(t, {st: "等人接", action: null}); else t.st = "已完成";
   save(); renderPanel();
 }
-function logout() { closeDlg(true); closeCal(); hidePanel(); VH = []; U.heroIdx = 0; document.body.classList.add("login"); $("#pins").classList.add("hide"); renderLogin(); W3() && W3().loginView(); }
+function logout() { tourEnd(false); closeDlg(true); closeCal(); hidePanel(); VH = []; U.heroIdx = 0; document.body.classList.add("login"); $("#pins").classList.add("hide"); renderLogin(); W3() && W3().loginView(); }
 
 /* ---------- 回饋 ---------- */
+/* 12-04 hank：第一次登入的操作教學——3 步，框住畫面上真的東西；「略過」或做完就記住，「我的帳號」可以再看一次 */
+const TOUR_KEY = "xuqiu-office-tour";
+const TOUR = [
+  {sel: ".hero:not(.empty)", t: "新的球在這裡", d: "看完內容就「接球」；接不住就「回踢」，把原因說清楚。"},
+  {sel: "#pins .pin.me .card", t: "這是你的位置", d: "你手上的球都在這間。點名牌或球，就看得到進度。"},
+  {sel: "#overview", t: "轉轉看整間辦公室", d: "拖曳可以轉角度，滾輪可以拉近拉遠；按「看全景」回到全部。"}
+];
+let TOURX = null;
+function tour(force) {
+  if (!force) { try { if (localStorage.getItem(TOUR_KEY)) return; } catch (x) {} }
+  if (document.body.classList.contains("login")) return;
+  const steps = TOUR.filter(s => { const e = $(s.sel); return e && e.getClientRects().length; });
+  if (!steps.length) return;
+  tourEnd(false);
+  const ring = document.createElement("div"), tip = document.createElement("div");
+  ring.className = "tour-ring"; tip.className = "tour-tip"; tip.setAttribute("role", "dialog"); tip.setAttribute("aria-live", "polite");
+  document.body.append(ring, tip);
+  TOURX = {i: 0, steps, ring, tip, raf: 0};
+  const place = () => {
+    if (!TOURX) return; const st = TOURX.steps[TOURX.i], e = $(st.sel);
+    if (e && e.getClientRects().length) {
+      const r = e.getBoundingClientRect(), pad = 6, W = innerWidth, H = innerHeight, tw = 320, th = tip.offsetHeight;
+      Object.assign(ring.style, {left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px"});
+      let x = r.right + 20; if (x + tw > W - 16) x = r.left - 20 - tw; if (x < 16) x = Math.min(Math.max(16, r.left), W - tw - 16);
+      let y = (x === r.right + 20 || x === r.left - 20 - tw) ? r.top : r.bottom + 20; if (y + th > H - 16) y = Math.max(16, r.top - 20 - th);
+      Object.assign(tip.style, {left: x + "px", top: Math.max(16, Math.min(y, H - th - 16)) + "px"});
+    }
+    TOURX.raf = requestAnimationFrame(place);   // 名牌會跟著鏡頭動，框也跟著走
+  };
+  const draw = () => {
+    const st = TOURX.steps[TOURX.i], n = TOURX.steps.length, last = TOURX.i === n - 1;
+    tip.innerHTML = `<div class="n">操作教學 ${TOURX.i + 1}/${n}</div><b>${st.t}</b><p>${st.d}</p>
+      <div class="acts"><button type="button" class="btn btn-s" data-tour="skip">${last ? "上一步" : "略過"}</button><button type="button" class="btn btn-p" data-tour="next">${last ? "開始用" : "下一步"}</button></div>`;
+    if (last && n === 1) tip.querySelector('[data-tour="skip"]').textContent = "略過";
+    tip.querySelector('[data-tour="next"]').focus();
+  };
+  tip.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-tour]"); if (!b) return;
+    const last = TOURX.i === TOURX.steps.length - 1;
+    if (b.dataset.tour === "next") { if (last) return tourEnd(true); TOURX.i++; draw(); }
+    else if (last && TOURX.steps.length > 1) { TOURX.i--; draw(); }
+    else tourEnd(true);
+  });
+  TOURX.key = ev => { if (ev.key === "Escape") tourEnd(true); };
+  document.addEventListener("keydown", TOURX.key);
+  draw(); place();
+}
+function tourEnd(done) {
+  if (!TOURX) return; cancelAnimationFrame(TOURX.raf); document.removeEventListener("keydown", TOURX.key);
+  TOURX.ring.remove(); TOURX.tip.remove(); TOURX = null;
+  if (done) { try { localStorage.setItem(TOUR_KEY, "1"); } catch (x) {} }
+}
 function toast(msg, opt = {}) {
   const el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status");
   el.innerHTML = `${ic(opt.icon || "check")}<span style="flex:1">${msg}</span>${opt.undo ? '<button class="undo">復原</button>' : ""}`;
@@ -2000,7 +2070,8 @@ document.addEventListener("click", e => {
   if (d.act === "wizclose") { show("home"); return toast("先不發了，剛剛寫的還留著", {icon: "info"}); }
   if (d.act === "pwshow") { const A = U.auth; A.show = !A.show; renderLogin(); return $("#si-pw").focus(); }
   if (d.act === "logout") return logout();
-  if (d.act === "reset") { try { localStorage.removeItem(KEY); } catch (x) {} S = seed(); installBooks(); U.newId = null; U.sheetFields = null; U.draft.att = []; save(); toast("示範資料重設好了"); return logout(); }
+  if (d.act === "tour") { closeDlg(); setTimeout(() => tour(true), 350); return; }
+  if (d.act === "reset") { try { localStorage.removeItem(KEY); localStorage.removeItem(TOUR_KEY); } catch (x) {} S = seed(); installBooks(); U.newId = null; U.sheetFields = null; U.draft.att = []; save(); toast("示範資料重設好了"); return logout(); }
   if (d.act === "locate") { W3() && W3().focus(d.id, 22); return W3() && W3().highlight([d.id]); }
   if (d.fav) { e.stopPropagation(); const t = T(d.fav); t.fav = !t.fav; save(); refresh(); return toast(t.fav ? "已收藏，在任務清單「收藏」分頁" : "已取消收藏", t.fav ? {} : {icon: "bookmark", undo: () => { t.fav = true; save(); refresh(); }}); }
   if (d.taskact) { e.stopPropagation(); const t = T(d.taskact);
@@ -2730,12 +2801,14 @@ box(X1 - X0, 0.04, Z1 - Z0, new THREE.MeshStandardMaterial({map: woodTex(12, 7),
    - 車子左進右出（雙向），有人過斑馬線就停下來等
    - 白天黑線、晚上淺線，店面櫥窗和樓上窗戶亮燈、路燈亮、車開大燈、房間亮暖燈
    ====================================================================== */
+const STREET = false;   /* 12-04 hank：街景先關掉（程式留著，改 true 就回來） */
+const ENV_N0 = scene.children.length;
 const ENV = (() => {
   const G = 0, rr = (a, b) => a + Math.random() * (b - a), XE = 72;
   const NS = Z1 + 3.9, NS2 = Z1 + 4.6, CURB = Z1 + 5.4, MID = Z1 + 10.4, FAR = Z1 + 15.4, FS = Z1 + 16.6, FS2 = Z1 + 17.6, BACK = Z1 + 19.4;   // 人行道、路緣、中線、對街
   const lineM = new THREE.LineBasicMaterial({color: 0x1B1207, transparent: true, opacity: .42, toneMapped: false});
   const farM = new THREE.LineBasicMaterial({color: 0x1B1207, transparent: true, opacity: .14, toneMapped: false});
-  const fillM = new THREE.MeshBasicMaterial({color: 0xECECEA, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide});
+  const fillM = new THREE.MeshBasicMaterial({color: 0xF4EFE7, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide});
   const inkM = new THREE.MeshBasicMaterial({color: 0x1B1207, toneMapped: false});
   const winOn = new THREE.MeshBasicMaterial({color: 0xFFD27A, transparent: true, opacity: 0, toneMapped: false, side: THREE.DoubleSide, depthWrite: false});
   const L = [], LF = [], WQ = [];
@@ -2812,7 +2885,7 @@ const ENV = (() => {
   const rainM = new THREE.LineBasicMaterial({color: 0x4E5A6A, transparent: true, opacity: 0, toneMapped: false, depthWrite: false}); const rain = new THREE.LineSegments(rg, rainM); rain.frustumCulled = false; rain.visible = false; scene.add(rain);
   // 晚上房間亮暖燈
   const roomLights = [[-13.5, -8], [13.5, -8], [-20, 7.5], [-13.5, 7.5], [13.5, 7.5], [20.5, 7.5], [0, 3], [-20, -2], [17, -1]].map(([x, z]) => { const l = new THREE.PointLight(0xFFC88A, 0, 16, 1.4); l.position.set(x, 2.4, z); scene.add(l); return l; });
-  const DAY = {hs: new THREE.Color(0xffffff), hg: new THREE.Color(0xd8c6ae), sun: new THREE.Color(0xfff1de), line: new THREE.Color(0x1B1207), fill: new THREE.Color(0xECECEA)};
+  const DAY = {hs: new THREE.Color(0xffffff), hg: new THREE.Color(0xd8c6ae), sun: new THREE.Color(0xfff1de), line: new THREE.Color(0x1B1207), fill: new THREE.Color(0xF4EFE7)};
   const NIGHT = {hs: new THREE.Color(0x8E9AC8), hg: new THREE.Color(0x3A3346), sun: new THREE.Color(0x9FB2FF), line: new THREE.Color(0xC9CEDD), fill: new THREE.Color(0x222736)};
   const DUSK = {hs: new THREE.Color(0xFFD9B8), hg: new THREE.Color(0xC9A88A), sun: new THREE.Color(0xFFB070)};
   const cur = {night: 0, dusk: 0, rain: 0, cloud: 0}, tgt = {night: 0, dusk: 0, rain: 0, cloud: 0}, tmp = new THREE.Color(); let last = 0, snap = true;
@@ -2841,7 +2914,7 @@ const ENV = (() => {
     lineM.color.copy(DAY.line).lerp(NIGHT.line, n); lineM.opacity = .42 + .1 * n; farM.color.copy(lineM.color); farM.opacity = .14 + .06 * n; fillM.color.copy(DAY.fill).lerp(NIGHT.fill, n); carLines.color.copy(lineM.color); inkM.color.copy(DAY.line).lerp(NIGHT.line, n * .6);
     signMats.forEach(m => m.color.copy(DAY.line).lerp(new THREE.Color(0xFFD9A0), n));
     winOn.opacity = .88 * n; glows.forEach(g => g.material.opacity = .9 * n); cars.forEach(c => c.hl.material.opacity = .95 * n); roomLights.forEach(l => l.intensity = 9 * n);
-    rainM.opacity = .75 * cur.rain; rainM.color.set(n > .5 ? 0xC6D2EA : 0x4E5A6A); rain.visible = cur.rain > .02;
+    rainM.opacity = .75 * cur.rain; rainM.color.set(n > .5 ? 0xC6D2EA : 0x4E5A6A); rain.visible = STREET && cur.rain > .02;
     if (rain.visible) { const a = rg.attributes.position.array; for (let i = 0; i < RN; i++) { const o = i * 6; let y = a[o + 1] - dt * 30; if (y < -5) y += 39; a[o + 1] = y; a[o + 4] = y - 1.4; } rg.attributes.position.needsUpdate = true; }
     const cr = crossing();
     cars.forEach(c => { const front = c.x + c.dir * 1.3, toCross = (c.dir > 0 ? -4.6 - front : front - 4.6);   // 車頭離斑馬線多遠
@@ -2852,6 +2925,7 @@ const ENV = (() => {
   return {tick, set(o, now) { Object.assign(tgt, o); if (now) snap = true; }, cur, peds};
 })();
 window.ENV = ENV;
+if (!STREET) scene.children.slice(ENV_N0).forEach(o => { if (!o.isLight) o.visible = false; });   // 店面、路人、車、雨都藏起來；房間燈和日夜光線照留
 /* 右上「台北 18°・小雨・晚上 8:12」：點開可切示範（白天、傍晚、晚上、下雨），回到「即時」就照真的 */
 const WX = (() => {
   const chip = document.createElement("button"); chip.className = "wx"; chip.setAttribute("aria-haspopup", "true"); chip.setAttribute("aria-label", "現在的時間和天氣，點開可切換示範");
@@ -3308,12 +3382,12 @@ const CV = {x: 0, z: 0.5, dist: 120, elev: 0.82, azim: 0};              // 現�
 let fly = null, panelPx = 0, offX = 0, loginMode = true;
 const PV = {x: 0, z: 0.5};   // 軸心：轉動時繞這一點（預設是辦公室中心；空白鍵／右鍵拖曳、點房間會移動它）
 let spaceDown = false;
-const FULL = () => panelPx ? 132 : 104;   // 12-04：全景把門前大街也框進來
+const FULL = () => STREET ? (panelPx ? 132 : 104) : (panelPx ? 120 : 92);   // 12-04：全景把門前大街也框進來
 const ISO = -0.62;   // 2026-12-03：全景改成斜 45 度看整層（像模型屋），不再正面平視
 const easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 function flyTo(to, dur = 1.5) { fly = {from: {...CV}, to: {...CV, ...to}, t0: clock.getElapsedTime(), dur}; }
 const closeUp = (x, z, d = 26) => { PV.x = x; PV.z = z; flyTo({x, z, dist: d, elev: 1.08, azim: Math.abs(CV.azim) < .05 ? -0.42 : CV.azim}); };       // 拉近：轉個斜角、往下看（使用者轉過角度就保留他的角度）
-const OVZ = 6;   // 12-04：全景中心往街那邊移，辦公室和大街一起看得到
+const OVZ = STREET ? 6 : 0.5;   // 12-04：全景中心往街那邊移，辦公室和大街一起看得到
 const overview = (d = 1.5) => { PV.x = 0; PV.z = OVZ; flyTo({x: 0, z: OVZ, dist: FULL(), elev: 0.9, azim: ISO}, d); };
 const isOverview = () => Math.abs(CV.azim - ISO) < .02 && Math.hypot(CV.x, CV.z - OVZ) < 1 && !fly;
 function size() { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }
@@ -3535,7 +3609,7 @@ window.Scene = {
   where(n) { const r = R(n), c = r && r.char; if (!c) return null; return {x: +c.g.position.x.toFixed(1), z: +c.g.position.z.toFixed(1), home: c.home, walking: !!c.walking, busy: !!c.busy}; },
   setMe(room) { ROOMS.forEach(r => r.pin && r.pin.classList.toggle("me", r.n === room)); },   // 12-03 多角色：名牌標出登入的人在哪組
   intro(roomName = "UI/UX 組") { loginMode = false; const me = roomName ? R(roomName) : null; fly = null; flyTo({x: -1, z: 2.5, dist: 120, elev: 0.92, azim: ISO}, 1.6);   // 12-03 hank：登入後先轉成斜 45 度看全景
-    const f0 = fly; if (me) setTimeout(() => { if (fly !== null && fly !== f0) return; PV.x = me.cx; PV.z = me.cz; flyTo({x: me.cx, z: me.cz - 0.4, dist: 34, elev: 1.0, azim: ISO}, 3.6); }, 6000);   // 球落地後停一下，再慢慢推近到你的房間（中途使用者自己點了別的就不搶鏡頭）
+    const f0 = fly; if (me) setTimeout(() => { if (fly !== null && fly !== f0) return; PV.x = me.cx; PV.z = me.cz; flyTo({x: me.cx, z: me.cz - 0.4, dist: 34, elev: 1.0, azim: ISO}, 2.6); }, 2200);   // 12-04 hank：等待從 6 秒縮到 2 秒；球落地後停一下，再慢慢推近到你的房間（中途使用者自己點了別的就不搶鏡頭）
     // 12-03 hank：開場的新任務球改成「出題的人從自己房間踢過來」——人轉身、抬腳踢，球畫弧線飛過牆，地上留一條虛線，球上掛著誰踢的
     const st = balls.find(b => b.userData.ids.length > 1 || (window.UI.data().tasks.find(t => t.id === b.userData.id) || {}).role === "pending");
     if (!st) return;
