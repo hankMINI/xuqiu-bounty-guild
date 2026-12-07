@@ -2509,7 +2509,7 @@ window.UI = {
   onCafe() { openDlg("order"); },
   roomStatus(n) { return bookStatus(n); },
   onRoom(n) { if (V && V.key === "s4") { if (CANDIDATES[n]) return addDept(n); return toast(`${n}不在這次能找的部門裡`, {icon: "info"}); } },
-  onDept(n, dot) { openDept(n, dot); }, closeDept() { closeDept(); }, deptOpen: () => !!DEPT_ON,
+  onDept(n, dot) { openDept(n, dot); }, openPool() { closeCal(); closeDept(); show("list", {tab: "open"}); }, closeDept() { closeDept(); }, deptOpen: () => !!DEPT_ON,
   data: () => S
 };
 /* 12-07 hank：點部門才出現那一組的資訊（部門卡）：有誰、每人手上幾顆、忙不忙、跟我有關的球、發需求給這組
@@ -3589,21 +3589,40 @@ function makeBall(info, t, pos) {
   g.userData = {sphere: s, hl, info, ids: info.ids || [t.id], id: t.id, hop: info.kind === "lime", el, tip, y0, ring, key: !!t.key, turnRing, glow, tier, lift: 0}; balls.push(g); return g;
 }
 let firstBuild = true;
+/* 12-07 hank：球不要疊在桌子、椅子、櫃子、電話亭上——每間房先找出地上真的空著的位置（從上往下照，第一個碰到的是地板才算空），
+   球照順序放進離房間中心最近的空位，球跟球之間至少隔 1.1 公尺 */
+const freeCache = {};
+let freeMeshes = null;
+function solidMeshes() { if (freeMeshes) return freeMeshes; const out = [], skip = new Set();
+  balls.forEach(b => b.traverse(o => skip.add(o))); Object.values(veils).forEach(v => skip.add(v)); people.forEach(c => c.g.traverse(o => skip.add(o)));   // 變淡用的那層、會走動的人不算障礙（人另外用座位擋）
+  scene.traverse(o => { if (!o.isMesh || skip.has(o)) return; if (skip.has(o.parent)) return; let v = true, q = o; while (q) { if (!q.visible) { v = false; break; } q = q.parent; } if (!v) return;
+    const m = o.material; if (!m || m.visible === false || (m.transparent && m.opacity < .05)) return; out.push(o); });
+  return (freeMeshes = out); }
+const downRay = new THREE.Raycaster();
+function isFree(x, z) { for (const [dx, dz] of [[0, 0], [.6, 0], [-.6, 0], [0, .6], [0, -.6], [.42, .42], [-.42, .42], [.42, -.42], [-.42, -.42]]) { downRay.set(new THREE.Vector3(x + dx, 6, z + dz), new THREE.Vector3(0, -1, 0));
+    const h = downRay.intersectObjects(solidMeshes(), false)[0]; if (h && h.point.y > .1) return false; } return true; }
+function freeSpots(r) { if (loginMode) return [];   // 登入畫面時外面還包著大樓外殼，照不到地板；登入後才算
+  if (freeCache[r.n]) return freeCache[r.n]; const pts = [], m = 1, step = .5, ax = r.cx, az = r.cz;   /* 擺在房間中間空曠的地方，離走道和座位遠一點 */
+  for (let x = r.x[0] + m; x <= r.x[1] - m; x += step) for (let z = r.z[0] + m; z <= r.z[1] - m; z += step) if (isFree(x, z) && Math.hypot(x - r.cx, z - r.cz) > 1.6 && people.every(c => !c.home || Math.hypot(x - c.home.x, z - c.home.z) > 1.3)) pts.push({x, z, d: Math.hypot(x - ax, z - az)});   /* 避開房間名牌正下方、每個人的座位 */
+  if (pts.length) { const cx = pts.reduce((t, q) => t + q.x, 0) / pts.length, cz = pts.reduce((t, q) => t + q.z, 0) / pts.length; pts.forEach(q => q.d = Math.hypot(q.x - cx, q.z - cz)); }   /* 中心改成「空地的中心」：球集中在最空的那一塊，不擠到桌邊、也不壓到房間名牌 */
+  pts.sort((a, b) => a.d - b.d); return (freeCache[r.n] = pts); }
+function pickSpot(r, used) { const pts = freeSpots(r); const p = pts.find(q => used.every(u => Math.hypot(u.x - q.x, u.z - q.z) >= 1.25)); if (!p) return null; used.push(p); return {x: p.x, z: p.z}; }
 function buildBalls() {
   const S = window.UI.data(), old = {};
   balls.forEach(b => { b.userData.ids.forEach(i => old[i] = (b.userData.move ? b.userData.move.to : b.position).clone()); scene.remove(b); b.userData.el.remove(); b.userData.tip && b.userData.tip.remove(); }); balls.length = 0;
   const list = (window.WORLD ? WORLD() : []).filter(seeC).map(c => ({t: c.t, info: ballOfC(c)})).filter(x => x.info && x.info.room), groups = {};   // 12-06 hank：球只出現你看得到的（員工看自己、主管看組裡、老闆看各組主管底下）
   const pend = list.filter(x => x.info.pend); if (pend.length) { pend[0].info.label = `待接受 ${pend.length}`; pend[0].info.ids = pend.map(x => x.t.id); }
-  list.forEach(x => { if (x.info.pend && x !== pend[0]) return; (groups[x.info.room] = groups[x.info.room] || []).push(x); });
-  Object.entries(groups).forEach(([n, arr]) => { const r = R(n);
+  /* 12-07 hank：沒有關於我的球不要出現——公池裡別人發的不一顆顆擺，收成一顆「公池 N」，點了打開任務清單的公池分頁；我發到公池的照樣單獨一顆 */
+  const meK = window.CUR ? CUR() : "hank", pool = list.filter(x => x.info.room === "中央大廳" && x.t.from !== meK && x.t.role !== "sent");
+  if (pool.length) { pool[0].info.ids = pool.map(x => x.t.id); pool[0].info.poolAgg = true; }
+  list.forEach(x => { if (x.info.pend && x !== pend[0]) return; if (pool.length && pool.includes(x) && x !== pool[0]) return; (groups[x.info.room] = groups[x.info.room] || []).push(x); });
+  Object.entries(groups).forEach(([n, arr]) => { const r = R(n), used = [];
     arr.forEach((x, i) => { let pos;
       if (n === "成果球網") { const W = GOAL.w / 2 - .3, per = 5, c = i % per, row = Math.floor(i / per) % 3, lay = Math.floor(i / (per * 3));
         pos = {x: GOAL.x - W + c * (W * 2 / (per - 1)) + (row % 2) * .2, z: GOAL.z + .25 + row * .28, y: lay * .35}; }
       else if (n === "中央大廳") { const a = Math.PI * (1.02 + i * 0.22); pos = {x: Math.cos(a) * 2.2, z: LOBBY_Z - Math.sin(a) * 2.2 * 1.0, y: 1.25}; }
-      else if (!r.px) pos = {x: r.cx - 1 + i * 1.2, z: r.cz + .6};
-      else if (n === "會議室") pos = {x: r.cx - 1.3 + (i % 3) * 1.3, z: r.cz - 0.2, y: 0.78};
-      else if (r.me) { const c = i % 3, rr = Math.floor(i / 3); pos = {x: r.x[0] + 1.3 + c * 2.1, z: r.pz + 1.4 + rr * 1.6}; }
-      else pos = {x: r.px + (i - (arr.length - 1) / 2) * 1.4, z: r.pz + 1.3};
+      else if (n === "會議室") pos = {x: r.cx - 1.3 + (i % 3) * 1.3, z: r.cz - 0.2, y: 0.78};   // 等開工會議的球放在會議桌上（刻意的）
+      else pos = (r && !r.open && pickSpot(r, used)) || (!r.px ? {x: r.cx - 1 + i * 1.2, z: r.cz + .6} : {x: r.px + (i - (arr.length - 1) / 2) * 1.4, z: r.pz + 1.3});
       const b = makeBall(x.info, x.t, pos); if (x.info.net) { b.scale.setScalar(.7); b.userData.el.style.display = "none"; b.userData.net = true; } }); });
   { const gn = document.getElementById("goalN"); if (gn) gn.textContent = (groups["成果球網"] || []).length + " 顆"; }
   const me = R("UI/UX 組"), t0 = clock.getElapsedTime();
@@ -3632,9 +3651,10 @@ function markRelevance(list) {
       let bz = r.pin.querySelector(".busy"); if (!bz) { bz = document.createElement("span"); bz.className = "busy"; r.pin.querySelector(".card").appendChild(bz); }
       bz.textContent = `這週 ${n} 件進行中・${n >= 5 ? "偏忙" : n >= 3 ? "普通" : "有空"}`; } });
   // 球上的字：員工只留要你動手的（萊姆綠的球、待接受），公池收成一個「公池 N」
-  const pool = balls.filter(b => (b.userData.el.textContent === "認領" || b.userData.el.textContent === "等人接"));
-  const poolPts = pool.map(b => { const t = (window.WORLD ? WORLD() : []).find(c => b.userData.ids.includes(c.id)); return t && window.PTS_OF ? PTS_OF(t.t) : 0; });
-  balls.forEach(b => b.userData.el.classList.remove("poolb")); pool.forEach((b, i) => { b.userData.el.textContent = i ? "" : `公池 ${pool.length}・最高 +${Math.max(0, ...poolPts)}`; if (!i) b.userData.el.classList.add("poolb"); });   // 12-06 hank：公池直接顯示懸賞
+  const pool = balls.filter(b => b.userData.info.poolAgg), W0 = window.WORLD ? WORLD() : [];
+  const poolIds = pool.flatMap(b => b.userData.ids), poolPts = poolIds.map(id => { const t = W0.find(c => c.id === id); return t && window.PTS_OF ? PTS_OF(t.t) : 0; });
+  balls.forEach(b => b.userData.el.classList.remove("poolb")); pool.forEach((b, i) => { b.userData.el.textContent = i ? "" : `公池 ${poolIds.length}・最高 +${Math.max(0, ...poolPts)}`; if (!i) b.userData.el.classList.add("poolb");
+    if (b.userData.tip) b.userData.tip.innerHTML = `<b>公池 ${poolIds.length} 件</b>大家都能接，先搶先贏<br><span>最高 +${Math.max(0, ...poolPts)}</span>・點了看清單`; });   // 12-06 hank：公池直接顯示懸賞
   balls.forEach(b => { const el = b.userData.el, loud = !emp || el.classList.contains("lime") || /^待接受|^公池/.test(el.textContent);
     el.classList.toggle("quiet", !loud); if (!el.textContent) el.classList.add("empty"); });
 }
@@ -3717,7 +3737,7 @@ renderer.domElement.addEventListener("pointermove", e => {
   renderer.domElement.style.cursor = b || r ? "pointer" : "grab";
 });
 addEventListener("pointerup", e => { const was = drag; drag = null; pivotEl.classList.remove("on"); renderer.domElement.style.cursor = spaceDown ? "grab" : ""; if (!was || moved || loginMode || cine || e.target !== renderer.domElement) return;
-  const b = pickBall(e); if (b) return window.UI.onBall(b.userData.id);
+  const b = pickBall(e); if (b) { if (b.userData.info.poolAgg && window.UI.openPool) return UI.openPool(); return window.UI.onBall(b.userData.id); }
   const r = pickFloor(e);
   if (!r) { if (window.UI.deptOpen && UI.deptOpen()) { UI.closeDept(); overview(); } return; }   // 12-07：點空白處關掉部門卡、退回全景
   if (recNames.length && r.dept) return window.UI.onRoom(r.n);
@@ -3938,6 +3958,7 @@ function flyIn(done) {
 /* ---------- 給介面用的接口 ---------- */
 window.Scene = {
   setData: () => buildBalls(),
+  ballSpots: () => balls.map(b => ({id: b.userData.id, x: +b.position.x.toFixed(2), z: +b.position.z.toFixed(2), free: isFree(b.position.x, b.position.z), n: solidMeshes().length})),   // 測試用
   highlight,
   focus(id, d = 26) { const b = balls.find(x => x.userData.ids.includes(id)); if (!b) return; const p = b.userData.move ? b.userData.move.to : b.position; closeUp(p.x, p.z, d); },
   route, recommend,
@@ -3948,7 +3969,7 @@ window.Scene = {
   where(n) { const r = R(n), c = r && r.char; if (!c) return null; return {x: +c.g.position.x.toFixed(1), z: +c.g.position.z.toFixed(1), home: c.home, walking: !!c.walking, busy: !!c.busy}; },
   setMe(room) { ROOMS.forEach(r => r.pin && r.pin.classList.toggle("me", r.n === room)); placeMe(room); },   // 12-07：「你在這」改成地板邊框亮起來，跟著登入的人換
   selDept(n) { ROOMS.forEach(r => r.pin && r.pin.classList.toggle("sel", r.n === n)); }, overview: () => overview(),   // 12-03 多角色：名牌標出登入的人在哪組
-  intro(roomName = "UI/UX 組") { if (XINYI && CITY.on) { flyIn(() => this.intro(roomName)); return FLY_MS; } loginMode = false; const me = roomName ? R(roomName) : null; fly = null; flyTo({x: -1, z: 2, y: 0, dist: 172, elev: 0.92, azim: ISO}, 2.2);   // 12-03 hank：登入後先轉成斜 45 度看全景（12-06：從窗邊平平飛進來，再慢慢拉高轉成全景）
+  intro(roomName = "UI/UX 組") { if (XINYI && CITY.on) { flyIn(() => this.intro(roomName)); return FLY_MS; } loginMode = false; freeMeshes = null; Object.keys(freeCache).forEach(k => delete freeCache[k]); buildBalls(); /* 12-07：登入後重新找空位擺球 */ const me = roomName ? R(roomName) : null; fly = null; flyTo({x: -1, z: 2, y: 0, dist: 172, elev: 0.92, azim: ISO}, 2.2);   // 12-03 hank：登入後先轉成斜 45 度看全景（12-06：從窗邊平平飛進來，再慢慢拉高轉成全景）
     const f0 = fly; if (me) setTimeout(() => { if (fly !== null && fly !== f0) return; PV.x = me.cx; PV.z = me.cz; flyTo({x: me.cx, z: me.cz - 0.4, dist: 34, elev: 1.0, azim: ISO}, 2.6); }, 2200);   // 12-04 hank：等待從 6 秒縮到 2 秒；球落地後停一下，再慢慢推近到你的房間（中途使用者自己點了別的就不搶鏡頭）
     // 12-03 hank：開場的新任務球改成「出題的人從自己房間踢過來」——人轉身、抬腳踢，球畫弧線飛過牆，地上留一條虛線，球上掛著誰踢的
     const st = balls.find(b => b.userData.ids.length > 1 || (window.UI.data().tasks.find(t => t.id === b.userData.id) || {}).role === "pending");
