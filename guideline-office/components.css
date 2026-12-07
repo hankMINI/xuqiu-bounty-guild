@@ -1,0 +1,418 @@
+/* ======================================================================
+   需球・辦公室版 元件庫 components.css（2026-12-06 建）
+   - 這份是元件長相的唯一正本：改這裡，元件庫頁（components.html）跟著變；
+     之後網站接上這份，網站也跟著變（還沒接，接之前 hank 先確認）。
+   - 數值只用 tokens.css 的變數，不寫死顏色、字級、間距。
+   - class 一律 ui- 開頭，不跟網站現有的 class 打架。
+   - 參考：hank 12-06 給的 3D 工具介面參考圖（學結構，不學灰色配色和小字）。
+   ====================================================================== */
+
+/* ---------- 0. 元件的留白和字級（hank 12-06 在 Figma 調的「首頁大卡」「任務清單」兩張為準，全面同步）
+   先放在這裡；確定後搬進 tokens.css，網站才會跟著變 ---------- */
+:root {
+  --ui-pad: 24px;          /* 卡片、段落內距（12-06 Figma：28 → 24） */
+  --ui-gap: 20px;          /* 段落裡一組和一組之間 */
+  /* 字級三層（12-06 Figma）：14＝灰色副標、狀態行、標籤；16＝內文、日期、署名、分段按鈕；18＝標題、列標題、按鈕 */
+  --ui-fs-caption: 14px;   /* 小字（12-06：16 → 14；比 12-04 定的最小 15 再小一號，hank 在 Figma 定的） */
+  --ui-fs-body: 16px;      /* 內文（12-06：18 → 16） */
+  --ui-fs-title: 18px;     --ui-lh-title: 32px;     /* 區塊標題、列標題、按鈕（12-06 新增這一層） */
+  --ui-fs-title-s: 20px;   /* 區塊標題（原 19） */
+  --ui-fs-title-m: 24px;   /* 頁面標題（原 22） */
+  --ui-fs-title-l: 30px;   --ui-lh-title-l: 40px;   /* 大標題（原 28） */
+  --ui-lh-body: 32px;      /* 內文行高（照 Figma 數值） */
+  --ui-lh-caption: 26px;   /* 小字行高（照 Figma 數值） */
+  --ui-row-h: 64px;        /* 清單一列的高度（原 52） */
+}
+
+/* ---------- 1. 分段面板：白卡，段落用細線分開，標題左、動作右 ---------- */
+.ui-panel { background:var(--d-surface);   /* 12-06 hank：卡片一律實心白，沒有透明度 */
+  border:1px solid var(--d-line); border-radius:var(--d-r-panel); box-shadow:var(--d-shadow-panel); overflow:hidden; }
+.ui-panel.solid { background:var(--d-surface); }
+/* 大面板（網站左邊整片：選單＋面板）用毛玻璃；放在裡面的卡片用 .ui-panel（實心白）。hank 12-06 */
+.ui-glass { background:var(--ui-glass-thick); -webkit-backdrop-filter:var(--ui-glass-blur); backdrop-filter:var(--ui-glass-blur); border:0; border-radius:var(--d-r-panel); box-shadow:var(--ui-glass-edge), 0 12px 40px rgba(20,16,10,.14); }
+/* 12-06 hank：毛玻璃照 iOS 材質——模糊 30、顏色飽和 1.8、白色淡；邊緣細白線＋上緣反光；分厚（大面板、登入卡）／中（選單、膠囊）／薄（小膠囊） */
+:root { --ui-glass-blur: blur(30px) saturate(1.8); --ui-glass-thick: rgba(255,255,255,.58); --ui-glass-reg: rgba(255,255,255,.46); --ui-glass-thin: rgba(255,255,255,.34);
+  --ui-glass-edge: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.22), inset 0 0 0 .5px rgba(255,255,255,.6); }
+.ui-glass.reg { background:var(--ui-glass-reg); } .ui-glass.thin { background:var(--ui-glass-thin); }
+.ui-sec { padding:var(--ui-pad); }
+.ui-sec + .ui-sec { border-top:1px solid var(--d-line); padding-top:16px; }
+.ui-sec:has(+ .ui-sec) { padding-bottom:16px; }   /* 12-06 Figma：分隔線上下各 16，最上、最下維持 24 */
+.ui-sec-h { display:flex; align-items:center; justify-content:space-between; gap:var(--d-sp-2); margin-bottom:var(--ui-gap); min-height:var(--d-h-btn-sm); }
+.ui-sec-h:last-child { margin-bottom:0; }
+.ui-sec-t { margin:0; font:var(--d-fw-bold) 20px/32px var(--d-font-sans);   /* 12-06 Figma 參考卡：段落標題 20 */ color:var(--d-ink); }
+.ui-sec-sub { margin:var(--d-sp-1) 0 0; font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); }
+
+/* 小圖示按鈕（段落右上的 +、收合、關閉） */
+.ui-icon-btn { width:var(--d-h-btn-sm); height:var(--d-h-btn-sm); flex:none; display:inline-grid; place-items:center; border:0; border-radius:var(--d-r-control);
+  background:transparent; color:var(--d-text-2); cursor:pointer; }
+.ui-icon-btn:hover { background:var(--d-fill); color:var(--d-ink); }
+.ui-icon-btn.round { border-radius:var(--d-r-pill); background:var(--d-ink); color:#fff; width:28px; height:28px; }
+.ui-icon-btn svg, .ui-ic svg { width:24px; height:24px; }   /* 12-06：圖示統一 Feather，24px、線寬 2 */
+
+/* 焦點（鍵盤選到）：全部元件共用紫色外框 */
+.ui-panel :focus-visible, .ui-toolbar :focus-visible, .ui-menu :focus-visible { outline:2px solid #7B55E8; outline-offset:2px; }
+
+/* ---------- 2. 分段按鈕：灰底條，選中那格變白 ---------- */
+.ui-seg { display:flex; gap:var(--d-sp-1); padding:var(--d-sp-1); background:var(--d-fill); border-radius:var(--d-r-control); }
+.ui-seg button { flex:1; min-height:var(--d-h-btn-sm); border:0; border-radius:calc(var(--d-r-control) - 4px); background:transparent; cursor:pointer;
+  font:var(--d-fw-medium) var(--ui-fs-body)/1 var(--d-font-sans); color:var(--d-text-2); display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; padding:0 var(--d-sp-2); }
+.ui-seg button:hover { color:var(--d-ink); }
+.ui-seg button[aria-pressed="true"] { background:var(--d-surface); color:var(--d-ink); font-weight:var(--d-fw-bold); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+.ui-seg .n { font:var(--d-fw-semibold) var(--ui-fs-body)/1 var(--d-font-display); color:var(--d-text-3); }
+.ui-seg button[aria-pressed="true"] .n { color:var(--d-ink); }
+
+/* ---------- 3. 清單列：一列一張淺灰小卡（12-06 Figma：圓角 12、內距 12/16、列距 12）；滑過或鍵盤選到才出現動作 ---------- */
+.ui-list { display:grid; gap:var(--d-sp-3); }
+.ui-row { position:relative; display:flex; align-items:center; gap:var(--d-sp-3); min-height:var(--ui-row-h); padding:var(--d-sp-3) var(--d-sp-4); border-radius:var(--d-r-control); background:var(--d-fill); cursor:pointer; color:var(--d-ink); text-decoration:none; }
+.ui-row:hover, .ui-row:focus-within { background:#EBEBE9; }
+.ui-row.on { background:var(--d-surface); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.ui-ic { width:var(--d-h-btn-sm); height:var(--d-h-btn-sm); flex:none; display:grid; place-items:center; border-radius:10px; background:var(--d-fill); color:var(--d-ink); position:relative; }
+.ui-ic .dot { position:absolute; top:-2px; right:-2px; width:10px; height:10px; border-radius:50%; background:var(--d-accent); box-shadow:0 0 0 2px var(--d-surface); }
+.ui-ic.red .dot { background:var(--d-red); }
+.ui-row-main { flex:1; min-width:0; }
+.ui-row-t { display:block; font:var(--d-fw-medium) var(--ui-fs-title)/var(--ui-lh-title) var(--d-font-sans); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ui-row-s { display:block; margin-top:2px; font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ui-row-meta { flex:none; font-size:var(--ui-fs-caption); color:var(--d-text-3); }
+.ui-row-act { flex:none; display:none; gap:2px; }
+.ui-row:hover .ui-row-act, .ui-row:focus-within .ui-row-act { display:flex; }
+.ui-row:hover .ui-row-meta, .ui-row:focus-within .ui-row-meta { display:none; }
+@media (hover:none) { .ui-row-act { display:flex; } .ui-row-meta { display:none; } }   /* 觸控螢幕沒有滑過：動作直接顯示 */
+
+/* ---------- 4. 標籤（狀態） ---------- */
+.ui-tag { display:inline-flex; align-items:center; gap:6px; padding:8px 10px; line-height:16px; border-radius:var(--d-r-pill); background:var(--d-fill);
+  font:var(--d-fw-regular) var(--ui-fs-caption)/1 var(--d-font-sans); color:var(--d-text-2); white-space:nowrap; }
+.ui-tag::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.5; }
+.ui-tag.turn::before { background:var(--d-accent); opacity:1; box-shadow:0 0 0 2px rgba(198,244,90,.35); }
+.ui-tag.turn { color:var(--d-ink); }
+.ui-tag.bad { color:var(--d-red); background:rgba(229,72,77,.08); } .ui-tag.bad::before { opacity:1; }
+.ui-tag.pts { background:var(--d-accent-soft); color:var(--d-accent-ink); }   /* 12-06 Figma：點數標籤改一般字重 */
+.ui-tag.pts::before, .ui-tag.plain::before { display:none; }
+
+/* ---------- 5. 按鈕：主要＝深色（一頁一顆）；次要＝純文字（12-06 Figma：淺灰立體不用了） ---------- */
+.ui-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--d-sp-2); min-height:var(--d-h-btn); padding:0 var(--d-sp-5); border-radius:var(--d-r-pill);
+  font:var(--d-fw-bold) var(--ui-fs-title)/1 var(--d-font-sans); cursor:pointer; border:0; white-space:nowrap; }
+.ui-btn.primary { background:var(--d-brand); color:#fff; }
+.ui-btn.primary:hover { background:#3A3631; }
+/* .soft 是 12-06 以前的次要按鈕，元件庫已不用，留著給還沒換的地方 */
+.ui-btn.soft { background:linear-gradient(#FBFBFA,#ECECEA); color:var(--d-ink); box-shadow:inset 0 1px 0 #fff, 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.06); }
+.ui-btn.soft:hover { background:linear-gradient(#fff,#F2F2F0); }
+.ui-btn.ghost { background:transparent; color:var(--d-ink); }
+.ui-btn.ghost:hover { background:var(--d-fill); color:var(--d-ink); }
+.ui-btn.sm { min-height:var(--d-h-btn-sm); padding:0 var(--d-sp-4); font-size:var(--ui-fs-caption); }
+.ui-btn.outline { background:var(--d-surface); color:var(--d-ink); box-shadow:inset 0 0 0 1px var(--d-line); }   /* 清單列右邊的「查看」 */
+.ui-btn.outline:hover { box-shadow:inset 0 0 0 1px rgba(0,0,0,.2); }
+.ui-btn.block { width:100%; }
+.ui-btn:disabled { opacity:.4; cursor:not-allowed; }
+.ui-btns { display:flex; gap:var(--d-sp-3); }
+.ui-btns > * { flex:1; }
+
+/* ---------- 6. 輸入框：灰底；可以分兩段（數字｜單位） ---------- */
+.ui-label { display:block; margin:0 0 var(--d-sp-2); font:var(--d-fw-medium) var(--ui-fs-caption)/var(--ui-lh-caption) var(--d-font-sans); color:var(--d-text-2); }
+.ui-field { display:flex; align-items:stretch; min-height:var(--d-h-btn); background:var(--d-fill); border-radius:var(--d-r-control); border:1px solid transparent; overflow:hidden; }
+.ui-field:focus-within { border-color:var(--d-ink); background:var(--d-surface); }
+.ui-field input { flex:1; min-width:0; width:100%; border:0; background:transparent; padding:0 var(--d-sp-3); font:var(--ui-fs-title) var(--d-font-sans); color:var(--d-ink); outline:none; }
+.ui-field input.num { font-family:var(--d-font-display); font-weight:var(--d-fw-semibold); }
+.ui-field .pre, .ui-field .unit { display:flex; align-items:center; padding:0 var(--d-sp-3); font-size:var(--ui-fs-caption); color:var(--d-text-3); }
+.ui-field .pre { padding-right:0; }
+.ui-field .unit { border-left:1px solid var(--d-line); }
+.ui-fields { display:grid; grid-template-columns:1fr 1fr; gap:var(--d-sp-4); }
+.ui-fields > * { min-width:0; }
+
+/* 下拉選單：主字＋淡色副字 */
+.ui-select { display:flex; align-items:center; gap:var(--d-sp-2); width:100%; min-height:var(--d-h-btn); padding:0 var(--d-sp-3); border:1px solid var(--d-line); border-radius:var(--d-r-control);
+  background:var(--d-surface); cursor:pointer; font:var(--ui-fs-title) var(--d-font-sans); color:var(--d-ink); text-align:left; }
+.ui-select .sub { color:var(--d-text-3); font-size:var(--ui-fs-caption); }
+.ui-select .chev { margin-left:auto; color:var(--d-text-3); display:flex; }
+.ui-select:hover { border-color:rgba(0,0,0,.2); }
+
+/* 搜尋框：右邊快捷鍵小標 */
+.ui-search { display:flex; align-items:center; gap:var(--d-sp-2); min-height:var(--d-h-btn); padding:0 var(--d-sp-3); border-radius:var(--d-r-control); background:var(--d-fill); color:var(--d-text-3); }
+.ui-search input { flex:1; min-width:0; border:0; background:transparent; font:var(--ui-fs-body) var(--d-font-sans); color:var(--d-ink); outline:none; }
+.ui-search:focus-within { background:var(--d-surface); box-shadow:0 0 0 1px var(--d-ink); }
+.ui-kbd { font:var(--d-fw-semibold) 14px/1 var(--d-font-display); color:var(--d-text-3); background:var(--d-surface); border:1px solid var(--d-line); border-radius:6px; padding:4px 6px; }
+
+/* ---------- 7. 彈出選單：圖示＋文字，滑過那列變灰 ---------- */
+.ui-menu { display:grid; gap:var(--d-sp-1); padding:var(--d-sp-3); min-width:240px; background:var(--d-surface); border-radius:var(--d-r-card); box-shadow:var(--d-shadow-pop); border:1px solid var(--d-line); }
+.ui-menu-item { display:flex; align-items:center; gap:var(--d-sp-3); min-height:48px; padding:0 var(--d-sp-3); border:0; border-radius:12px; background:transparent; cursor:pointer;
+  font:var(--ui-fs-body) var(--d-font-sans); color:var(--d-ink); text-align:left; }
+.ui-menu-item svg { width:24px; height:24px; color:var(--d-text-2); flex:none; }
+.ui-menu-item:hover { background:var(--d-fill); }
+.ui-menu-item .sub { margin-left:auto; font-size:var(--ui-fs-caption); color:var(--d-text-3); }
+.ui-menu hr { border:0; border-top:1px solid var(--d-line); margin:var(--d-sp-1) 0; }
+
+/* ---------- 8. 頭像、頭像疊 ---------- */
+.ui-av { width:32px; height:32px; flex:none; border-radius:50%; display:inline-grid; place-items:center; font:var(--d-fw-bold) 15px/1 var(--d-font-sans); color:#fff; background:var(--d-ink); box-shadow:0 0 0 2px var(--d-surface); overflow:hidden; }
+.ui-av img { width:100%; height:100%; object-fit:cover; }
+.ui-av.lg { width:44px; height:44px; font-size:var(--ui-fs-body); }
+.ui-avs { display:inline-flex; } .ui-avs .ui-av + .ui-av { margin-left:-8px; }
+
+/* ---------- 9. 留言卡：頭像、名字、時間，右上關閉 ---------- */
+.ui-comment { position:relative; display:flex; gap:var(--d-sp-4); }
+.ui-comment-h { display:flex; align-items:baseline; gap:var(--d-sp-2); flex-wrap:wrap; }
+.ui-comment-h b { font:var(--d-fw-bold) var(--ui-fs-title)/var(--ui-lh-title) var(--d-font-sans); }
+.ui-comment-h span { font-size:var(--ui-fs-caption); color:var(--d-text-3); }
+.ui-comment p { margin:var(--d-sp-3) 0 0; font-size:var(--ui-fs-body); line-height:var(--ui-lh-body); color:var(--d-ink); }
+.ui-comment .ui-icon-btn.round { position:absolute; top:0; right:0; }
+
+/* ---------- 10. 輸入列：輸入框＋下排工具（附檔、@、送出） ---------- */
+.ui-composer { background:var(--d-surface); border:1px solid var(--d-line); border-radius:var(--d-r-card); padding:var(--d-sp-4) var(--d-sp-5); box-shadow:var(--d-shadow-card); }
+.ui-composer textarea { width:100%; min-height:56px; border:0; resize:none; background:transparent; font:var(--ui-fs-body)/var(--ui-lh-body) var(--d-font-sans); color:var(--d-ink); outline:none; padding:var(--d-sp-1); }
+.ui-composer textarea::placeholder { color:var(--d-text-3); }
+.ui-composer-bar { display:flex; align-items:center; gap:var(--d-sp-2); margin-top:var(--d-sp-3); }
+.ui-composer-bar .send { margin-left:auto; width:var(--d-h-btn-sm); height:var(--d-h-btn-sm); border-radius:50%; border:0; background:var(--d-ink); color:#fff; display:grid; place-items:center; cursor:pointer; }
+.ui-composer-bar .send svg { width:24px; height:24px; }
+.ui-chip { display:inline-flex; align-items:center; gap:6px; min-height:var(--d-h-btn-sm); padding:0 var(--d-sp-3); border-radius:var(--d-r-pill); border:1px solid var(--d-line); background:var(--d-surface);
+  font:var(--d-fw-medium) var(--ui-fs-caption)/1 var(--d-font-sans); color:var(--d-ink); cursor:pointer; }
+.ui-chip svg { width:20px; height:20px; color:var(--d-accent-ink); }
+
+/* ---------- 11. 浮動工具列：一條圖示按鈕，可以夾一顆文字按鈕 ---------- */
+.ui-toolbar { display:inline-flex; flex-wrap:wrap; max-width:100%; align-items:center; gap:var(--d-sp-1); padding:var(--d-sp-2); background:var(--d-glass); -webkit-backdrop-filter:var(--d-blur); backdrop-filter:var(--d-blur);
+  border:1px solid var(--d-glass-edge); border-radius:var(--d-r-card); box-shadow:var(--d-shadow-panel); }
+.ui-toolbar .ui-icon-btn[aria-pressed="true"] { background:var(--d-surface); color:var(--d-ink); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+.ui-toolbar .sep { width:1px; height:22px; background:var(--d-line); margin:0 var(--d-sp-1); }
+.ui-toolbar .txt { font:var(--d-fw-semibold) var(--ui-fs-caption)/1 var(--d-font-sans); color:var(--d-ink); padding:0 var(--d-sp-2); white-space:nowrap; }
+
+/* ---------- 12. 頭像格：2 欄，點了就選（推薦名單） ---------- */
+.ui-tiles { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ui-tile { position:relative; display:flex; flex-direction:column; align-items:center; gap:var(--d-sp-3); padding:20px 12px 16px; border:0; border-radius:12px;
+  background:var(--d-fill); cursor:pointer; font:var(--ui-fs-caption)/var(--ui-lh-caption) var(--d-font-sans); color:var(--d-text-2); text-align:center; }
+.ui-tile b { display:block; margin-bottom:2px; font-size:var(--ui-fs-title); color:var(--d-ink); }
+.ui-tile:hover { background:#EAEAE8; }
+.ui-tile[aria-pressed="true"] { background:var(--d-accent-soft); }   /* 12-06 Figma：選中＝萊姆綠淡底、頭像變打勾 */
+.ui-tile[aria-pressed="true"] .ui-av { font-size:0; background:#5B7F5A; }
+.ui-tile[aria-pressed="true"] .ui-av::after { content:""; width:14px; height:7px; border:solid #fff; border-width:0 0 2.5px 2.5px; transform:translate(1px,-6px) rotate(-45deg); }
+.ui-tile[aria-pressed="true"] b, .ui-tile[aria-pressed="true"] { color:var(--d-accent-ink); }
+
+/* ---------- 13. 開關 ---------- */
+.ui-switch { position:relative; width:48px; height:28px; flex:none; border:0; border-radius:var(--d-r-pill); background:#D6D6D3; cursor:pointer; transition:background .2s; }
+.ui-switch::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:transform .2s; }
+.ui-switch[aria-checked="true"] { background:var(--d-ink); }
+.ui-switch[aria-checked="true"]::after { transform:translateX(20px); }
+@media (prefers-reduced-motion:reduce) { .ui-switch, .ui-switch::after { transition:none; } }
+
+/* ======================================================================
+   12-06 補：網站上有、元件庫原本沒有的 11 種
+   ====================================================================== */
+
+/* ---------- 14. 圖示導覽列（左上：首頁、任務清單、發需求、行事曆、成果、協作地圖） ---------- */
+.ui-nav { display:flex; align-items:center; gap:var(--d-sp-2); }   /* 12-06 Figma：發需求獨立成深色膠囊，其他四格在灰底條裡；協作地圖改到 3D 工具列 */
+.ui-nav-add { flex:none; gap:6px; padding:0 18px 0 16px; font-size:var(--ui-fs-body); }
+.ui-nav-add svg { width:24px; height:24px; }
+.ui-nav-tabs { flex:1; display:flex; gap:4px; padding:4px; background:var(--d-fill); border-radius:var(--d-r-control); }
+.ui-nav-tabs button { flex:1; width:auto; height:36px; border:0; border-radius:8px; background:transparent; color:var(--d-text-2); display:grid; place-items:center; cursor:pointer; position:relative; }
+.ui-nav-tabs button svg { width:24px; height:24px; }
+.ui-nav-tabs button:hover { color:var(--d-ink); }
+.ui-nav-tabs button[aria-current="page"], .ui-nav-tabs button.on { background:var(--d-surface); color:var(--d-ink); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+.ui-nav-tabs button .dot { position:absolute; top:4px; right:calc(50% - 16px); width:8px; height:8px; border-radius:50%; background:var(--d-accent); box-shadow:0 0 0 2px var(--d-surface); }
+
+/* ---------- 15. 頂部個人列（Logo、名字職務、本季點數、鈴鐺、頭像） ---------- */
+.ui-topbar { display:flex; align-items:center; gap:var(--d-sp-3); }
+.ui-topbar .logo { width:var(--d-h-btn); height:var(--d-h-btn); flex:none; display:grid; place-items:center; }
+.ui-topbar .who { flex:1; min-width:0; }
+.ui-topbar .who b { display:block; font:var(--d-fw-bold) var(--ui-fs-title)/var(--ui-lh-title) var(--d-font-sans); }
+.ui-topbar .who span { display:block; font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); }
+.ui-topbar .bell { position:relative; width:var(--d-h-btn); height:var(--d-h-btn); border-radius:50%; border:0; background:var(--d-fill); color:var(--d-ink); display:grid; place-items:center; cursor:pointer; flex:none; }
+.ui-topbar .bell svg { width:24px; height:24px; }
+.ui-topbar .bell .dot { position:absolute; top:9px; right:10px; width:9px; height:9px; border-radius:50%; background:var(--d-accent); box-shadow:0 0 0 2px var(--d-surface); }
+.ui-pts { display:inline-flex; align-items:baseline; gap:4px; height:var(--d-h-btn-sm); padding:0 var(--d-sp-3); border-radius:var(--d-r-pill); background:var(--d-accent-soft); color:var(--d-accent-ink); font:var(--d-fw-bold) var(--ui-fs-caption)/var(--d-h-btn-sm) var(--d-font-sans); white-space:nowrap; flex:none; }
+.ui-pts b { font:var(--d-fw-bold) var(--ui-fs-title-s)/var(--d-h-btn-sm) var(--d-font-display); }
+.ui-pts { border:0; cursor:pointer; align-items:center; }
+.ui-pts svg { width:16px; height:16px; align-self:center; }
+
+/* ---------- 16. 跳出視窗（新任務、回踢原因） ---------- */
+.ui-dialog { background:var(--d-surface); border-radius:var(--d-r-panel); box-shadow:var(--d-shadow-pop); overflow:hidden; }
+.ui-dialog-h { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--d-sp-3); padding:var(--ui-pad) var(--ui-pad) 0; }
+.ui-dialog-h h3 { margin:0; font:var(--d-fw-bold) var(--ui-fs-title-m)/1.35 var(--d-font-sans); }
+.ui-dialog-b { padding:12px var(--ui-pad) var(--ui-pad); font-size:var(--ui-fs-body); line-height:var(--ui-lh-body); color:var(--d-text-2); }
+.ui-dialog-f { display:flex; gap:var(--d-sp-3); padding:16px var(--ui-pad); border-top:1px solid var(--d-line); background:rgba(0,0,0,.015); }
+.ui-dialog-f > * { flex:1; }
+.ui-scrim { background:rgba(36,33,29,.28); border-radius:var(--d-r-panel); padding:var(--d-sp-6); }
+
+/* ---------- 17. 小提示泡泡（第一次操作教學） ---------- */
+.ui-tip { position:relative; background:var(--d-surface); border-radius:var(--d-r-card); box-shadow:var(--d-shadow-pop); padding:var(--d-sp-5) var(--d-sp-5) var(--d-sp-4); }
+.ui-tip::before { content:""; position:absolute; left:-8px; top:28px; width:16px; height:16px; background:var(--d-surface); transform:rotate(45deg); border-radius:3px; }
+.ui-tip.top::before { left:32px; top:-8px; }
+.ui-tip-step { font:var(--d-fw-bold) var(--ui-fs-caption)/var(--ui-lh-caption) var(--d-font-sans); color:var(--d-accent-ink); }
+.ui-tip h4 { margin:var(--d-sp-1) 0 12px; font:var(--d-fw-bold) var(--ui-fs-title-s)/1.4 var(--d-font-sans); }
+.ui-tip p { margin:0 0 var(--d-sp-4); font-size:var(--ui-fs-body); line-height:var(--ui-lh-body); color:var(--d-text-2); }
+.ui-tip-f { display:flex; align-items:center; gap:var(--d-sp-2); }
+.ui-tip-dots { display:flex; gap:6px; margin-right:auto; }
+.ui-tip-dots i { width:6px; height:6px; border-radius:50%; background:#D6D6D3; }
+.ui-tip-dots i.on { width:18px; border-radius:3px; background:var(--d-ink); }
+
+/* ---------- 18. 右上通知條（系統訊息、新任務） ---------- */
+.ui-toast { display:flex; align-items:center; gap:var(--d-sp-3); padding:var(--d-sp-4) var(--d-sp-5); border-radius:var(--d-r-card); background:var(--d-ink); color:#fff; box-shadow:var(--d-shadow-pop); font-size:var(--ui-fs-body); line-height:var(--ui-lh-body); }
+.ui-toast svg { width:20px; height:20px; flex:none; color:var(--d-accent); }
+.ui-toast.rich { align-items:flex-start; }
+.ui-toast .app { width:var(--d-h-btn); height:var(--d-h-btn); flex:none; border-radius:var(--d-r-control); background:#fff; color:var(--d-ink); display:grid; place-items:center; font:var(--d-fw-bold) var(--ui-fs-body)/1 var(--d-font-sans); }
+.ui-toast .t { display:flex; gap:var(--d-sp-2); align-items:baseline; }
+.ui-toast .t b { font-weight:var(--d-fw-bold); }
+.ui-toast .t span, .ui-toast p { color:rgba(255,255,255,.72); font-size:var(--ui-fs-caption); }
+.ui-toast p { margin:2px 0 0; line-height:var(--ui-lh-caption); color:rgba(255,255,255,.86); font-size:var(--ui-fs-body); }
+
+/* ---------- 19. 步驟條（發需求 5 步） ---------- */
+.ui-steps { display:flex; list-style:none; margin:0; padding:0; counter-reset:st; }
+.ui-steps li { flex:1; position:relative; display:flex; flex-direction:column; align-items:center; gap:var(--d-sp-2); counter-increment:st; text-align:center;
+  font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); }
+.ui-steps li::before { content:counter(st); position:relative; z-index:1; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--d-fill); color:var(--d-text-3);
+  font:var(--d-fw-bold) var(--ui-fs-caption)/1 var(--d-font-display); box-shadow:0 0 0 4px var(--d-surface); }
+.ui-steps li + li::after { content:""; position:absolute; top:16px; right:50%; width:100%; height:2px; background:var(--d-fill); }
+.ui-steps li.done::before { content:"✓"; background:var(--d-ink); color:#fff; }
+.ui-steps li.done + li::after, .ui-steps li.done + li.done::after, .ui-steps li.now::after { background:var(--d-ink); }
+.ui-steps li.now { color:var(--d-ink); font-weight:var(--d-fw-bold); }
+.ui-steps li.now::before { background:var(--d-surface); color:var(--d-ink); box-shadow:0 0 0 2px var(--d-ink), 0 0 0 6px var(--d-accent-soft); }
+
+/* ---------- 20. 打勾清單（C2 交件、C3 驗收） ---------- */
+.ui-checks { display:grid; gap:12px; margin-top:12px; }   /* 12-06 Figma：每項是淺灰小卡 */
+.ui-check { display:flex; align-items:flex-start; gap:var(--d-sp-3); padding:12px 16px; border-radius:12px; background:var(--d-fill); cursor:pointer; }
+.ui-check:hover { background:#EBEBE9; }
+.ui-check input { appearance:none; -webkit-appearance:none; width:24px; height:24px; flex:none; margin:3px 0 0; border:2px solid #C9C9C6; border-radius:7px; background:var(--d-surface); cursor:pointer; display:grid; place-items:center; }
+.ui-check input:checked { background:var(--d-ink); border-color:var(--d-ink); }
+.ui-check input:checked::after { content:""; width:6px; height:11px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:translateY(-1px) rotate(45deg); }
+.ui-check input:focus-visible { outline:2px solid #7B55E8; outline-offset:2px; }
+.ui-check-t { flex:1; font-size:var(--ui-fs-title); line-height:var(--ui-lh-title); color:var(--d-ink); }
+.ui-check-t small { display:block; font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); }
+.ui-check input:checked + .ui-check-t { color:var(--d-text-3); }
+.ui-check .link { flex:none; align-self:center; font-size:var(--ui-fs-caption); color:var(--d-ink); text-decoration:underline; text-underline-offset:3px; }
+
+/* ---------- 21. 進度條（交件進度、預算剩多少） ---------- */
+.ui-progress-h { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:var(--d-sp-2); font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-2); }
+.ui-progress-h b { font:var(--d-fw-bold) var(--ui-fs-body)/1 var(--d-font-display); color:var(--d-ink); }
+.ui-progress { height:10px; border-radius:var(--d-r-pill); background:var(--d-fill); overflow:hidden; }
+.ui-progress i { display:block; height:100%; border-radius:inherit; background:var(--d-ink); }
+.ui-progress.low i { background:var(--d-accent); }   /* 快用完：萊姆綠＝要注意（還沒出問題） */
+
+/* ---------- 22. 表格（C7 各部門） ---------- */
+.ui-table-wrap { overflow-x:auto; margin:0 calc(var(--ui-pad) * -1); padding:0 var(--ui-pad); }
+.ui-table { width:100%; border-collapse:collapse; font-size:var(--ui-fs-body); line-height:var(--ui-lh-body); }
+.ui-table th { text-align:left; font:var(--d-fw-medium) var(--ui-fs-caption)/var(--ui-lh-caption) var(--d-font-sans); color:var(--d-text-3); padding:0 var(--d-sp-3) var(--d-sp-2); border-bottom:1px solid var(--d-line); white-space:nowrap; }
+.ui-table td { padding:var(--d-sp-3); border-bottom:1px solid var(--d-line); white-space:nowrap; }
+.ui-table th:first-child, .ui-table td:first-child { padding-left:0; }
+.ui-table .num { text-align:right; font-family:var(--d-font-display); font-variant-numeric:tabular-nums; }
+.ui-table tr:last-child td { border-bottom:0; }
+.ui-table tbody tr:hover td { background:rgba(0,0,0,.025); }
+.ui-table tr.hi td:first-child { font-weight:var(--d-fw-bold); }
+.ui-table tr.hi td:first-child::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--d-accent); margin-right:8px; vertical-align:middle; }
+
+/* ---------- 23. 圖例卡（球的顏色、球周圍） ---------- */
+:root { --ui-ball-1:#EDE6DA; --ui-ball-2:#B56400; --ui-ball-3:#E2582B; --ui-ball-4:#1B1207; }   /* 跟 3D 球同一組顏色 */
+.ui-legend { display:grid; gap:var(--d-sp-2); font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-2); }
+.ui-legend h5 { margin:var(--d-sp-2) 0 0; font:var(--d-fw-bold) var(--ui-fs-caption)/var(--ui-lh-caption) var(--d-font-sans); color:var(--d-ink); }
+.ui-legend h5:first-child { margin-top:0; }
+.ui-legend span { display:flex; align-items:center; gap:var(--d-sp-2); }
+.ui-legend i { width:14px; height:14px; flex:none; border-radius:50%; }
+.ui-legend i.b1 { background:var(--ui-ball-1); box-shadow:inset 0 0 0 1.5px var(--ui-ball-4); }
+.ui-legend i.b2 { background:var(--ui-ball-2); } .ui-legend i.b3 { background:var(--ui-ball-3); } .ui-legend i.b4 { background:var(--ui-ball-4); box-shadow:0 0 0 2px var(--d-accent-soft); }
+.ui-legend i.ring { background:transparent; box-shadow:inset 0 0 0 2px var(--d-accent); }
+.ui-legend i.ring2 { background:transparent; box-shadow:inset 0 0 0 2px var(--d-accent), 0 0 0 2px var(--d-accent-soft); }
+.ui-legend i.late { background:transparent; box-shadow:inset 0 0 0 2px var(--d-red); }
+.ui-legend i.flag { width:3px; border-radius:2px; background:var(--d-ink); margin:0 5px; }
+.ui-legend i.done { background:#C9C9C6; opacity:.7; }
+
+/* ---------- 24. 空狀態、載入中、錯誤 ---------- */
+.ui-empty { display:flex; flex-direction:column; align-items:center; text-align:center; gap:var(--d-sp-2); padding:var(--d-sp-6) var(--d-sp-4); }
+.ui-empty .art { width:64px; height:64px; border-radius:50%; background:var(--d-fill); display:grid; place-items:center; color:var(--d-text-3); margin-bottom:var(--d-sp-2); }
+.ui-empty .art svg { width:32px; height:32px; }
+.ui-empty b { font:var(--d-fw-bold) var(--ui-fs-title)/var(--ui-lh-title) var(--d-font-sans); }
+.ui-empty p { margin:0 0 var(--d-sp-3); font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); max-width:260px; }
+.ui-empty.err .art { background:rgba(229,72,77,.1); color:var(--d-red); }
+.ui-skel { display:grid; gap:var(--d-sp-3); }
+.ui-skel i { display:block; height:16px; border-radius:8px; background:linear-gradient(90deg,var(--d-fill) 0%,#E6E6E3 50%,var(--d-fill) 100%); background-size:200% 100%; animation:ui-shimmer 1.4s linear infinite; }
+.ui-skel i.h { height:24px; width:60%; } .ui-skel i.s { width:40%; }
+@keyframes ui-shimmer { from { background-position:100% 0; } to { background-position:-100% 0; } }
+@media (prefers-reduced-motion:reduce) { .ui-skel i { animation:none; } }
+
+/* ---------- 25. 任務列（任務清單；hank 12-06 Figma 定）
+   左邊色條＝現在輪到誰：紅＝被回踢（出問題）、萊姆綠＝輪到你（待接受、等你驗收）、灰＝等別人（進行中、等上一棒、待開工、等人接、已交件）、已完成＝沒有色條、整列變淡
+   第一行＝期限＋要做的事（今天、明天寫字，超過兩天寫日期）；第二行＝任務名稱；第三行＝補充資訊
+   右邊一律同一顆「查看」；收藏在它左邊，滑過才出現 ---------- */
+.ui-task { position:relative; display:flex; align-items:center; gap:var(--d-sp-3); padding:var(--d-sp-3) var(--d-sp-4); border-radius:var(--d-r-control); background:var(--d-fill); color:var(--d-ink); text-decoration:none; }
+.ui-task::before { content:""; position:absolute; left:-4px; top:50%; width:8px; height:20px; margin-top:-10px; border-radius:4px; background:#8A8A87; }
+.ui-task.bad::before { background:var(--d-red); }
+.ui-task.turn::before { background:var(--d-accent); }
+.ui-task.done::before { display:none; }
+.ui-task.done .ui-task-main, .ui-task.done .ui-btn { opacity:.5; }
+.ui-task-main { flex:1; min-width:0; }
+.ui-task-due { display:block; font:var(--d-fw-bold) var(--ui-fs-caption)/22px var(--d-font-sans); color:var(--d-text-3); }
+.ui-task.bad .ui-task-due, .ui-task.turn .ui-task-due { color:var(--d-ink); }
+.ui-task-due.soon::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--d-accent); margin-right:6px; vertical-align:middle; }   /* 8 小時內到期 */
+.ui-task-t { display:block; font:var(--d-fw-medium) var(--ui-fs-title)/var(--ui-lh-title) var(--d-font-sans); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ui-task-s { display:block; font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ui-task-fav { display:none; }
+.ui-task:hover .ui-task-fav, .ui-task:focus-within .ui-task-fav, .ui-task-fav[aria-pressed="true"] { display:inline-grid; }
+@media (hover:none) { .ui-task-fav { display:inline-grid; } }
+
+/* ---------- 26. 3D 工具列的開關（12-06：協作地圖不放導覽列，做成右上角開關，只有老闆、董事長看得到）---------- */
+.ui-toolbar .toggle { display:inline-flex; align-items:center; gap:6px; height:var(--d-h-btn-sm); padding:0 12px 0 10px; border:0; border-radius:var(--d-r-control); background:transparent; cursor:pointer;
+  font:var(--d-fw-bold) var(--ui-fs-caption)/1 var(--d-font-sans); color:var(--d-ink); white-space:nowrap; }
+.ui-toolbar .toggle svg { width:20px; height:20px; }
+.ui-toolbar .toggle:hover { background:var(--d-fill); }
+.ui-toolbar .toggle[aria-pressed="true"] { background:var(--d-surface); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+
+/* ---------- 27. 首頁小工具卡（個人化助手：輪到你、我發出的、我接的、這週期限）hank 12-06
+   標題左邊不放圖示；標題＋一行說明＋右邊箭頭；下面接數字格、一週日期或任務列 ---------- */
+.ui-widget { display:grid; gap:16px; padding:24px; border-radius:var(--d-r-panel); background:var(--d-surface); box-shadow:0 0 0 1px var(--d-line); color:var(--d-ink); }
+.ui-widget-h { display:flex; align-items:center; gap:12px; width:100%; padding:0; border:0; background:none; text-align:left; cursor:pointer; color:inherit; font:inherit; }
+.ui-widget-h .m { flex:1; min-width:0; }
+.ui-widget-t { display:block; font:var(--d-fw-bold) var(--ui-fs-title)/var(--ui-lh-title) var(--d-font-sans); }
+.ui-widget-s { display:block; font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); }
+.ui-widget-h svg { width:24px; height:24px; flex:none; color:var(--d-text-2); }
+.ui-widget-h:hover .ui-widget-t { text-decoration:underline; text-underline-offset:3px; }
+.ui-stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+.ui-stats > * { display:grid; justify-items:center; gap:2px; padding:12px 4px; border:0; border-radius:12px; background:var(--d-fill); cursor:pointer; color:var(--d-ink); font:inherit; }
+.ui-stats > *:hover { background:#EBEBE9; }
+.ui-stat-n { font:var(--d-fw-bold) var(--d-fs-num)/1.2 var(--d-font-display); }
+.ui-stat-n.alert { color:var(--d-accent-ink); }
+.ui-stat-l { font-size:var(--ui-fs-caption); line-height:22px; color:var(--d-text-3); }
+.ui-week { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
+.ui-week > * { display:grid; justify-items:center; gap:2px; padding:10px 0; border:0; border-radius:12px; background:var(--d-fill); cursor:pointer; color:var(--d-ink); font:inherit; }
+.ui-week > *:hover { background:#EBEBE9; }
+.ui-week .wd { font-size:var(--ui-fs-caption); color:var(--d-text-3); }
+.ui-week .dd { font:var(--d-fw-bold) var(--ui-fs-body)/1.3 var(--d-font-display); }
+.ui-week .dots { display:flex; gap:3px; height:6px; }
+.ui-week .dots i { width:5px; height:5px; border-radius:50%; background:var(--d-ink); }
+.ui-week .today { background:var(--d-accent-soft); }
+.ui-week .today .wd { color:var(--d-accent-ink); }
+.ui-widget .ui-list { gap:12px; }
+.ui-widget .ui-task { width:100%; border:0; text-align:left; cursor:pointer; font:inherit; }
+.ui-widget .ui-task .ui-avs { flex:none; }
+.ui-widget .empty { font-size:var(--ui-fs-caption); color:var(--d-text-3); }
+
+/* ---------- 28. 行事曆（12-06 hank：放左邊面板，像 Google 日曆一次看一週）
+   上面：年月＋今天＋上一週／下一週；一排七天（今天萊姆綠淡底、選中墨黑底、有事小黑點）
+   下面：選中那天的標題＋任務列（.ui-task，右邊統一「查看」）---------- */
+.ui-cal { display:grid; gap:20px; }
+.ui-cal-h { display:flex; align-items:center; gap:8px; }
+.ui-cal-t { flex:1; min-width:0; font:var(--d-fw-bold) var(--ui-fs-title-s)/var(--ui-lh-title) var(--d-font-sans); color:var(--d-ink); }
+.ui-week.d7 { grid-template-columns:repeat(7, 1fr); gap:6px; }
+.ui-week.d7 .dd { font-size:var(--ui-fs-title); }
+.ui-week .sel, .ui-week .sel:hover { background:var(--d-ink); color:#fff; }
+.ui-week .sel .wd { color:rgba(255,255,255,.72); }
+.ui-week .sel.today .wd { color:var(--d-accent); }
+.ui-week .sel .dots i { background:#fff; }
+.ui-cal-day { display:flex; align-items:baseline; gap:8px; }
+.ui-cal-day b { font:var(--d-fw-bold) var(--ui-fs-title)/var(--ui-lh-title) var(--d-font-sans); color:var(--d-ink); }
+.ui-cal-day span { font-size:var(--ui-fs-caption); color:var(--d-text-3); }
+.ui-cal .ui-task { width:100%; border:0; text-align:left; cursor:pointer; font:inherit; }
+.ui-cal .ui-task .ui-btn { flex:none; }
+.ui-cal-later { font-size:var(--ui-fs-caption); line-height:var(--ui-lh-caption); color:var(--d-text-3); }
+.ui-cal-later button { border:0; padding:0; background:none; font:inherit; color:var(--d-ink); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+
+/* ---------- 29. 辦公室的標籤（12-07 hank：標籤少一點，點了才出現）
+   平常：部門名小膠囊（色點＋組名），你那組墨黑底；滑過球：墨黑提示卡（任務名、懸賞、在哪）；點部門：部門卡 ---------- */
+.ui-roomtag { display:inline-flex; align-items:center; gap:6px; padding:2px 10px 2px 2px; border-radius:999px; background:rgba(255,255,255,.9); box-shadow:0 0 0 1px var(--d-line, rgba(0,0,0,.08)), 0 6px 16px rgba(60,48,34,.12); font:var(--d-fw-bold) 13px/22px var(--d-font-sans); color:var(--d-ink); white-space:nowrap; }
+.ui-roomtag i { width:10px; height:10px; margin-left:6px; border-radius:50%; flex:none; box-shadow:0 0 0 2px rgba(255,255,255,.9); }
+.ui-roomtag.me { background:var(--d-ink); color:#fff; } .ui-roomtag.me i { box-shadow:0 0 0 2px var(--d-accent); }
+.ui-roomtag.sel { box-shadow:0 0 0 2px var(--d-ink), 0 6px 20px rgba(20,16,10,.14); }
+.ui-roomtag.dim { opacity:.72; }
+.ui-balltip { display:inline-block; max-width:260px; padding:8px 12px; border-radius:12px; background:var(--d-ink); color:#fff; font-size:var(--ui-fs-caption); line-height:20px; }
+.ui-balltip b { display:block; font-size:14px; } .ui-balltip span { color:var(--d-accent); font-weight:var(--d-fw-bold); }
+.ui-deptcard { width:320px; display:grid; gap:16px; padding:20px; border-radius:24px; }
+.ui-deptcard .h { display:flex; align-items:flex-start; gap:10px; } .ui-deptcard .h > i { width:12px; height:12px; border-radius:50%; margin-top:8px; flex:none; }
+.ui-deptcard .h > div { flex:1; } .ui-deptcard h3 { margin:0; font:var(--d-fw-bold) var(--ui-fs-title)/28px var(--d-font-sans); color:var(--d-ink); } .ui-deptcard .h small { font-size:var(--ui-fs-caption); color:var(--d-text-3); }
+.ui-deptcard .st { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; } .ui-deptcard .st div { padding:10px; border-radius:12px; background:var(--d-fill); display:grid; }
+.ui-deptcard .st small { font-size:12px; color:var(--d-text-3); } .ui-deptcard .st b { font:800 20px/1.2 var(--d-font-display); color:var(--d-ink); }
+.ui-deptcard .l { font-size:var(--ui-fs-caption); font-weight:var(--d-fw-bold); color:var(--d-text-3); }
+.ui-deptcard .m { display:flex; align-items:center; gap:10px; font-size:14px; } .ui-deptcard .m span { flex:1; } .ui-deptcard .m small { color:var(--d-text-3); }
+.ui-deptcard .t { display:flex; gap:8px; padding:10px 12px; border-radius:12px; background:var(--d-fill); font-size:14px; } .ui-deptcard .t span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .ui-deptcard .t small { color:var(--d-text-3); flex:none; }
+
