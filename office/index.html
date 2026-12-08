@@ -1417,7 +1417,7 @@ const P = {
   hank:{n:"Hank", dept:"UI/UX 組", role:"產品設計師", letter:"H"},
   none:{n:"還沒人負責", empty:true}
 };
-const full = k => `${P[k].n}（${P[k].dept}・${P[k].role}）`;
+const full = k => `${P[k].n}（${P[k].role}）`;   // 12-09 hank：一律寫「人名（角色）」，角色照 landing page：CEO、PM、設計、研發、業務
 const short = k => `${P[k].n}（${P[k].role}）`;
 const tlName = k => `${P[k].dept}・${P[k].n}（${P[k].role}）`;
 const av = (k, cls = "") => {
@@ -1641,12 +1641,12 @@ window.WORLD = () => worldTasks(); window.CUR = () => ME; window.MY_ROOM = () =>
 
 /* ---------- 狀態：讀檔、存檔、重設 ---------- */
 const DEMO_SEED = (() => { try { return /[?&]seed=1/.test(location.search) || localStorage.getItem("xuqiu-seed") === "1"; } catch (e) { return false; } })();   // 12-08 hank：預設是空的（沒有任何案子）；要看示範案子，在「我的帳號」按「載入示範案子」
-const KEY = DEMO_SEED ? "xuqiu-office-v6-demo" : "xuqiu-office-v6";   // 12-08 示範資料改過（拿掉職涯博覽會、指定的球不進公池），換新位置讓大家打開就是新資料 //   // 12-04 每個人自己的案件簿，換新位置   // 12-03 換成設計工作室，換新位置讓舊進度不會對不上
+const KEY = DEMO_SEED ? "xuqiu-office-v7-demo" : "xuqiu-office-v7";   // 12-08 示範資料改過（拿掉職涯博覽會、指定的球不進公池），換新位置讓大家打開就是新資料 //   // 12-04 每個人自己的案件簿，換新位置   // 12-03 換成設計工作室，換新位置讓舊進度不會對不上
 // // 辦公室版自己一份資料，不影響正本 App // 11-29 示範資料改過（輪到你期限、推薦阿哲），換新位置讓大家打開就是新資料
 const clone = o => JSON.parse(JSON.stringify(o));
 function seed() {
   return { tasks: DEMO_SEED ? clone(SEED_TASKS) : [], notifs: DEMO_SEED ? clone(SEED_NOTIFS) : [], widgets: Object.keys(WIDGETS).map(k => ({k, on: k === "turn" || k === "due"})), // 辦公室版：發出／接的數字看球就知道，預設收起
-    pendingTotal: 3, nextId: 1208, depts: clone(SEED_DEPTS), bannerShown: false };
+    pendingTotal: DEMO_SEED ? 3 : 0, nextId: DEMO_SEED ? 1208 : 1201, depts: clone(SEED_DEPTS), bannerShown: false };
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch (e) { S = seed(); }
@@ -1859,7 +1859,7 @@ function sendNeed() {   // 12-08 hank：指定部門＝每個部門一顆球，�
 }
 /* 12-08 hank：公池只收兩種球——沒指定的、被回踢後發的人決定丟到公池的。這裡是發的人那顆「丟到公池」（之後請 Cody 收進處理回踢頁，收了就拿掉這顆） */
 function toPool(id) { const t = T(id); if (!t) return;
-  Object.assign(t, {st: "等人接", pool: true, to: undefined, toText: "公池（所有部門）", people: ["none"], action: null}); delete t.turn; delete t.backReason;
+  Object.assign(t, {st: "等人接", pool: true, to: undefined, toText: "公池（所有部門）", people: ["none"], action: null, lab: ""});   // 進公池就不屬於原本那個部門了 delete t.turn; delete t.backReason;
   Object.keys(S.books || {}).forEach(k => { if (k === ME) return; const b = S.books[k], i = b.findIndex(y => y.id === id); if (i >= 0) b.splice(i, 1); });
   broadcastNew(t); save(); }
 /* 12-07 hank：新發的需求要出現在別人的簿子裡（原本只有 Hank 一開始那批會發給別人），公池的大家都能接 */
@@ -2270,7 +2270,7 @@ function renderDlg() {
 }
 const dHead = (title, sub, left = "") => `<div class="ph"><div class="tt">${left}<h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div><button class="ibtn" data-act="dlgclose" aria-label="關閉">${ic("x")}</button></div>`;
 /* 12-08 hank：組長收到球，可以交給組員——球換到組員手上（待接受），組員和發的人都收到通知；懸賞跟著球走，不另外扣組的預算 */
-function dHand({id}) { const t = T(id), room = meA().room, live = worldTasks().filter(c => ["待開工", "進行中"].includes(c.st)), mem = Object.keys(ACCT).filter(k => ACCT[k].room === room && k !== ME);
+function dHand({id}) { const t = T(id), room = meA().room, live = worldTasks().filter(c => ["待開工", "進行中"].includes(c.st)), mem = castOf(room).filter(k => k !== ME);
   return `${dHead("踢給隊友", `「${esc(t.title)}」・懸賞 +${t.points || ""}。選同組的一個人，他會收到通知，一樣可以接球或再踢。`)}<div class="pb"><div class="optlist">${mem.map(k => { const n = live.filter(c => c.hold === k).length;
     return `<button class="opt" data-act="handto" data-id="${t.id}" data-p="${k}">${av(k, "av-lg")}<span class="m"><b>${short(k)}</b><small>手上 ${n} 顆${n >= 3 ? "・偏忙" : n ? "" : "・有空"}</small></span>${ic("arrow-right")}</button>`; }).join("")}</div></div>
   <div class="pf"><button class="btn btn-s btn-wide" data-dlg="new" data-id="${t.id}">回上一步</button></div>`; }
@@ -2305,12 +2305,12 @@ function dAsk({id}) {
 }
 function dReject({id, r = 0}) {
   const t = T(id);
-  U.rejAsk = (t.points || 20) + 10;
+  U.rejAsk = t.points || 0;   // 12-09：預設不加點（跟現在一樣＝沒有提加點），要加自己按 ＋
   return `${dHead("踢回發起人", `${t.title}・踢回不扣分，是重新議價：說清楚理由，和加到幾點你才接`)}
   <div class="pb"><div class="optlist">${REASONS.map(([i, a, b], k) => `<button class="opt ${k === r ? "sel" : ""}" data-reason="${k}" aria-pressed="${k === r}"><span class="ico">${ic(i)}</span><span class="m"><b>${a}</b><small>${b}</small></span><span class="radio">${ic("check")}</span></button>`).join("")}</div>
-    <div><div class="lbl">理由（一句說明）</div><label class="field"><textarea id="rej-txt" maxlength="60" rows="2" aria-label="限制">這週已經排滿，12/8 之後可以開始</textarea></label><p class="fine" id="rej-cnt" style="text-align:right;margin-top:var(--d-sp-1)">16 / 60</p></div>
-    <div><div class="lbl">加到幾點才接（現在 +${t.points || 0}）</div><div class="nf-pts big" style="margin:0"><button type="button" data-act="rejask" data-v="-5" aria-label="少 5 點">−</button><b id="rej-ask">+${U.rejAsk}</b><button type="button" data-act="rejask" data-v="5" aria-label="多 5 點">＋</button></div></div>
-    <div><div class="lbl">你的建議</div><label class="field"><textarea id="rej-sug" maxlength="60" rows="2" aria-label="你的建議">期限延到 12/12，或先拆成手機版一頁</textarea></label></div>
+    <div><div class="lbl">理由（一句說明）</div><label class="field"><textarea id="rej-txt" maxlength="60" rows="2" aria-label="理由">手上已經卡了 5 個需求，每個 deadline 都很趕，其中一個還是 CEO 指派的</textarea></label><p class="fine" id="rej-cnt" style="text-align:right;margin-top:var(--d-sp-1)">16 / 60</p></div>
+    <div><div class="lbl">要加點才接嗎？（現在 +${t.points || 0}，不用加就不要動）</div><div class="nf-pts big" style="margin:0"><button type="button" data-act="rejask" data-v="-5" aria-label="少 5 點">−</button><b id="rej-ask">+${U.rejAsk}</b><button type="button" data-act="rejask" data-v="5" aria-label="多 5 點">＋</button></div></div>
+    <div><div class="lbl">你的建議</div><label class="field"><textarea id="rej-sug" maxlength="60" rows="2" aria-label="你的建議">時程可以延後一點嗎？</textarea></label></div>
     <div class="whohears">${ic("user")}<span id="rej-who">${REASONS[r][3](t)}</span></div></div>
   <div class="pf"><button class="btn btn-s btn-wide" data-dlg="new" data-id="${t.id}">取消</button><button class="btn btn-p btn-wide" data-act="reject" data-id="${t.id}">踢回去</button></div>`;
 }
@@ -2329,11 +2329,11 @@ function dSwap({i}) { const d = S.depts[i], list = CANDIDATES[d.n] || [];
   <div class="pf"><button class="btn btn-p btn-wide" data-act="dlgclose">好了</button></div>`; }
 function dAdd() { const left = Object.keys(CANDIDATES).filter(n => !S.depts.some(d => d.n === n));
   return `${dHead("加部門", "選一個部門，AI 會帶建議人選；也可以直接點辦公室裡的部門房間")}<div class="pb"><div class="optlist">${left.length ? left.map(n => { const c = recOf(n); return `<button class="opt" data-adddept="${n}"><span class="ico">${ic("users")}</span><span class="m"><b>${n}</b><small>負責：${DEPT_DUTY[n]}・建議 ${short(c.p)}</small></span>${ic("plus")}</button>`; }).join("") : '<p class="muted">所有部門都加進來了</p>'}</div></div>`; }
-const dMe = () => `${dHead("我的帳號", "")}<div class="pb"><div class="whohears" style="color:var(--t1)">${accAv(ME, "av-xl")}<span><b style="font-size:var(--d-fs-title-s)">${accName(ME)}</b><div class="muted">${accLine(ME)}・${meA().title}</div></span></div>
+const dMe = () => `${dHead("我的帳號", "")}<div class="pb"><div class="whohears" style="color:var(--t1)">${accAv(ME, "av-xl")}<span><b style="font-size:var(--d-fs-title-s)">${accName(ME)}</b><div class="muted">${accLine(ME)}</div></span></div>
     <p class="fine">用公司帳號登入，系統自動判斷職種和職級，帶到對應的首頁。</p>
-    <div class="lbl">切換示範身分（不用登出）</div>${["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${Object.keys(ACCT).filter(k => ACCT[k].lv === lv).map(k => `<button type="button" class="qa ${k === ME ? "cur" : ""}" data-as="${k}">${accAv(k, "av-lg")}<b>${accName(k)}</b><small>${accLine(k)}</small></button>`).join("")}</div></div>`).join("")}</div>
+    <div class="lbl">切換示範身分（不用登出）</div>${["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${CAST.filter(k => ACCT[k].lv === lv).map(k => `<button type="button" class="qa ${k === ME ? "cur" : ""}" data-as="${k}">${accAv(k, "av-lg")}<b>${accName(k)}</b><small>${accLine(k)}</small></button>`).join("")}</div></div>`).join("")}</div>
   <div class="pf"><button class="btn btn-s" data-act="reset">全部重來</button><button class="btn btn-s" data-act="seedtog">${DEMO_SEED ? "清空案子" : "載入示範案子"}</button><button class="btn btn-s" data-act="tour">再看一次教學</button><span style="flex:1"></span><button class="btn btn-p" data-act="logout">登出</button></div>`;
-const dAccts = () => `${dHead("示範帳號", "點一個人直接用他的身分登入")}<div class="pb">${["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${Object.keys(ACCT).filter(k => ACCT[k].lv === lv).map(k => `<button type="button" class="qa" data-as="${k}" aria-label="用${accName(k)}登入">${accAv(k, "av-lg")}<b>${accName(k)}</b><small>${accLine(k)}</small></button>`).join("")}</div></div>`).join("")}</div>`;   // 12-06 登入頁「看全部帳號」
+const dAccts = () => `${dHead("示範帳號", "點一個人直接用他的身分登入")}<div class="pb">${["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${CAST.filter(k => ACCT[k].lv === lv).map(k => `<button type="button" class="qa" data-as="${k}" aria-label="用${accName(k)}（${accLine(k)}）登入">${accAv(k, "av-lg")}<b>${accName(k)}</b><small>${accLine(k)}</small></button>`).join("")}</div></div>`).join("")}</div>`;   // 12-06 登入頁「看全部帳號」
 /* ---------- 12-06 hank：會議室預約 ---------- */
 const NOW_T = "12:00";   // 示範的「現在」（跟行事曆一樣）
 const SEED_BOOK = [{room: "大會議室", from: "11:00", to: "13:00", who: "陳總", title: "全員月會"}, {room: "中會議室 B", from: "12:00", to: "12:30", who: "Grace", title: "面試"},
@@ -2372,7 +2372,7 @@ const dForgot = () => `${dHead("忘記密碼", "")}<div class="pb"><div class="w
     <p class="fine">示範畫面，不會真的寄信或重設。想看登入失敗的樣子：把密碼改成 0000 再按登入。</p></div><div class="pf"><button class="btn btn-p btn-wide" data-act="dlgclose">知道了</button></div>`;
 
 /* ---------- 登入（桌機版） ---------- */
-const DEMO_ACC = "hank", DEMO_PW = "1234";
+const DEMO_ACC = "xiaowen", DEMO_PW = "1234";   // 12-09：照 landing page，示範從產品（PM）開始
 function renderLogin() {
   const A = U.auth || (U.auth = {acc: DEMO_ACC, pw: DEMO_PW, show: false, err: {}});
   $("#loginSide").innerHTML = `<div class="brand"><i><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="25" r="10" fill="#1B1207"/><path d="M24 14 Q29 6 37 6" fill="none" stroke="#24211D" stroke-width="3.2" stroke-linecap="round"/></svg></i>需球・BOUNTY GUILD</div>
@@ -2421,7 +2421,7 @@ Object.assign(P, {
   nana: {n: "Nana", dept: "行政財務組", role: "會計", letter: "N"}
 });
 const ACCT = {   // k：帳號；lv：emp 員工／mgr 主管／boss 老闆；room：辦公室裡哪一間
-  chen: {p: "boss", lv: "boss", room: null, title: "總經理"},
+  chen: {p: "boss", lv: "boss", room: null, title: "CEO"},
   vivian: {p: "vivian", lv: "mgr", room: "UI/UX 組", title: "設計組長"}, grace: {p: "grace", lv: "mgr", room: "專案管理組", title: "專案組長"},
   leo: {p: "leo", lv: "mgr", room: "業務組", title: "業務組長"}, akai: {p: "akai", lv: "mgr", room: "前端開發組", title: "開發組長"},
   amy: {p: "amy", lv: "mgr", room: "文案企劃組", title: "企劃組長"}, ray: {p: "ray", lv: "mgr", room: "動態影像組", title: "動態組長"},
@@ -2432,7 +2432,7 @@ const ACCT = {   // k：帳號；lv：emp 員工／mgr 主管／boss 老闆；ro
   mia: {p: "mia", lv: "emp", room: "文案企劃組", title: "社群企劃"}, an: {p: "an", lv: "emp", room: "動態影像組", title: "動態設計師"},
   yu: {p: "yu", lv: "emp", room: "品牌設計組", title: "品牌設計師"}, nana: {p: "nana", lv: "emp", room: "行政財務組", title: "會計"}
 };
-const LV_N = {emp: "員工", mgr: "組長", boss: "總經理"};
+const LV_N = {emp: "員工", mgr: "組長", boss: "CEO"};
 /* 12-08 hank：組長、總經理也能發需求、收通知、接球。每一組的人選名單補齊（含組長）；總經理發的球預設送組長 */
 Object.defineProperty(P, "chen", {get: () => P.boss, enumerable: false});   // 陳總的帳號是 chen、人物資料是 boss，兩個名字都找得到
 const leadOf = n => Object.keys(ACCT).find(k => ACCT[k].room === n && ACCT[k].lv === "mgr");
@@ -2448,11 +2448,17 @@ const EVENT_DUTY = {"文案企劃組": "活動流程和場次規劃", "行政財
 const EVENT_LABEL = {"文案企劃組": "企劃", "行政財務組": "財務", "業務組": "行銷", "UI/UX 組": "設計", "前端開發組": "工程"};
 const isEv = () => !!evInfo(U.draft.text), dutyOf = n => (isEv() && EVENT_DUTY[n]) || DEPT_DUTY[n] || "相關工作", labOf = n => (isEv() && EVENT_LABEL[n]) || n.replace(/\s*組$/, "");
 function anaDepts(t) { t = t || ""; const hit = ALL_DEPTS.filter(n => (DEPT_KW[n] || []).some(w => t.includes(w))); return EVENT_RE.test(t) ? [...EVENT_DEPTS, ...hit.filter(n => !EVENT_DEPTS.includes(n))] : hit; }
-let ME = "hank";
+/* 12-09 hank：照 landing page 的故事，能登入、能被找的只有這幾個角色（CEO、產品、設計、研發、業務，每個角色兩位）。其他部門的房間和小人都留著，看起來還是大公司，只是不出現在名單裡 */
+const CAST = ["chen", "xiaowen", "grace", "azhe", "hank", "akai", "jie", "leo", "kiki"];
+const CAST_DEPTS = ["專案管理組", "UI/UX 組", "前端開發組", "業務組"], CAST_LEAD = {"專案管理組": "xiaowen", "UI/UX 組": "azhe", "前端開發組": "akai", "業務組": "leo"};
+const inCast = k => CAST.includes(k), castOf = n => CAST.filter(k => ACCT[k] && ACCT[k].room === n).sort((a, b) => (CAST_LEAD[n] === a ? 0 : 1) - (CAST_LEAD[n] === b ? 0 : 1));
+const ROLE_OF = {chen: "CEO", xiaowen: "PM", grace: "PM", azhe: "設計", hank: "設計", akai: "研發", jie: "研發", leo: "業務", kiki: "業務"};
+CAST.forEach(k => { ACCT[k].title = ROLE_OF[k]; const pk = ACCT[k].p; if (P[pk]) P[pk].role = ROLE_OF[k]; });   // 顯示成「人名（角色）」
+let ME = "xiaowen";
 installBooks();
 const meA = () => ACCT[ME] || ACCT.hank;
 const accName = k => (P[ACCT[k].p] || {n: k}).n;
-const accLine = k => { const a = ACCT[k]; return a.lv === "boss" ? "總經理" : `${LV_N[a.lv]}・${a.room}`; };
+const accLine = k => ACCT[k].title;   // 12-09：帳號旁邊只寫角色
 const accAv = (k, cls = "") => av(ACCT[k].p, cls);
 const holderOf = t => ((handoffOf(t).find(r => r.st === "now") || {}).p || "").replace("*", "");
 const isDone = t => ["已完成", "已交件", "gone"].includes(t.st) || t.role === "gone";
@@ -2463,11 +2469,11 @@ const escalList = () => (S.cody && S.cody.escal) || [];
 
 /* 登入頁：點頭像直接登入 */
 function quickLogin() {
-  const big = ["hank", "vivian", "chen"], all = U.allAcc;
-  const btn = k => `<button type="button" class="qa-chip" data-as="${k}" aria-label="用${accName(k)}（${accLine(k)}）登入" title="${accLine(k)}">${accAv(k, "av-sm")}<b>${accName(k)}</b></button>`;   // 12-06：卡片要矮，示範帳號改一排小膠囊
-  const rows = ["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${Object.keys(ACCT).filter(k => ACCT[k].lv === lv).map(k => btn(k)).join("")}</div></div>`).join("");
+  const big = ["chen", "xiaowen", "azhe", "akai", "leo"], all = U.allAcc;
+  const btn = k => `<button type="button" class="qa-chip" data-as="${k}" aria-label="用${accName(k)}（${accLine(k)}）登入" title="${accLine(k)}">${accAv(k, "av-sm")}<b>${accName(k)}（${accLine(k)}）</b></button>`;   // 12-06：卡片要矮，示範帳號改一排小膠囊
+  const rows = ["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${CAST.filter(k => ACCT[k].lv === lv).map(k => btn(k)).join("")}</div></div>`).join("");
   return `<div class="qa-box"><p class="qa-h">示範帳號已填好，直接按登入；或點頭像換人</p><div class="qa-chips">${big.map(btn).join("")}</div>
-    <button type="button" class="qa-more" data-dlg="accts">看全部 ${Object.keys(ACCT).length} 個帳號${ic("chevron-right", "i-sm")}</button></div>`;   // 12-06 hank：全部帳號開另一個彈窗，不在卡片裡展開
+    <button type="button" class="qa-more" data-dlg="accts">看全部 ${CAST.length} 個帳號${ic("chevron-right", "i-sm")}</button></div>`;   // 12-06 hank：全部帳號開另一個彈窗，不在卡片裡展開
 }
 function loginAs(k) { if (!ACCT[k]) return; closeDlg(true); ME = k; U.auth.acc = k; U.auth.pw = DEMO_PW; signIn($("#lf .go")); }
 function switchTo(k) {   // 登入後換人，不用登出
@@ -2597,7 +2603,7 @@ function pBoss() {   // 12-04：資料改看全工作室；只看各組，不看
   const keys = W.filter(c => c.t.key && c.st !== "已完成");
   const busy = D.map(d => ({d, n: live.filter(c => roomOfK(c.hold) === d).length, b: window.BUDGET_OF ? BUDGET_OF(d) : {total: 0, left: 0}}));
   const maxN = Math.max(3, ...busy.map(x => x.n)), low = [...busy].sort((a, b) => a.b.left - b.b.left)[0];
-  return `${head("早安，陳總", `總經理・今天有<b>${ups.length}</b>件等你決定`)}
+  return `${head("早安，陳總", `CEO・今天有<b>${ups.length}</b>件等你決定`)}
   <div class="pb">${homeCore()}
     <div class="dk"><div class="dk-h"><h3>等你決定 ${ups.length}</h3><span class="r muted">組長也排不出來的</span></div>
       <div class="rows">${ups.map(e => { const t = T(e.id); return `<div class="mg-up"><span class="m"><b>${t.title}</b><small>#${t.id}・${roomOfK(t.from)}出題・原因：${e.reason || "—"}</small></span>
@@ -2746,7 +2752,7 @@ document.addEventListener("click", e => {
   if (d.act === "logout") return logout();
   if (d.act === "tour") { closeDlg(); setTimeout(() => tour(true), 350); return; }
   if (d.act === "seedtog") { try { DEMO_SEED ? localStorage.removeItem("xuqiu-seed") : localStorage.setItem("xuqiu-seed", "1"); } catch (x) {} return location.reload(); }
-  if (d.act === "reset") { try { localStorage.removeItem(KEY); localStorage.removeItem(TOUR_KEY); } catch (x) {} S = seed(); installBooks(); U.newId = null; U.sheetFields = null; U.draft.att = []; save(); toast("示範資料重設好了"); return logout(); }
+  if (d.act === "reset") { try { localStorage.removeItem(KEY); localStorage.removeItem(TOUR_KEY); } catch (x) {} S = seed(); installBooks(); try { storySeed(); } catch (e) {} U.newId = null; U.sheetFields = null; U.draft.att = []; save(); toast("示範資料重設好了"); return logout(); }
   if (d.act === "locate") { W3() && W3().focus(d.id, 22); return W3() && W3().highlight([d.id]); }
   if (d.fav) { e.stopPropagation(); const t = T(d.fav); t.fav = !t.fav; save(); refresh(); return toast(t.fav ? "已收藏，在任務清單「收藏」分頁" : "已取消收藏", t.fav ? {} : {icon: "bookmark", undo: () => { t.fav = true; save(); refresh(); }}); }
   if (d.taskact) { e.stopPropagation(); const t = T(d.taskact);
@@ -2807,26 +2813,26 @@ document.addEventListener("click", e => {
    → 送出 → 會議室過場（被找的人走進來坐下，AI 一行一行檢查）→ 結果（AI 補的可以留或拿掉）→ 確認送出 → 踢球（之後由 Cody 接：window.NEED_KICK）
    規則不變：指定的球不進公池、多部門一張需求單、球送組長、通知
    ====================================================================== */
-const NF_LAB = {"前端開發組": "工程", "UI/UX 組": "設計", "業務組": "行銷", "文案企劃組": "企劃", "行政財務組": "財務", "品牌設計組": "品牌", "動態影像組": "動態", "專案管理組": "專案"};
+const NF_LAB = {"前端開發組": "研發", "UI/UX 組": "設計", "業務組": "業務", "文案企劃組": "企劃", "行政財務組": "財務", "品牌設計組": "品牌", "動態影像組": "動態", "專案管理組": "產品"};   // 12-09：照 landing page 的叫法
 const NF_JOBS = {   // 每一組「要他做什麼」的預設選項：[做什麼, 做到哪（驗收條件）]
-  "前端開發組": [["報名系統", "報名表能送出，資料存得到"], ["確認信", "送出後自動寄確認信"], ["後台名單", "後台看得到名單，可以匯出"], ["活動頁切版", "手機和桌機都正常顯示"]],
-  "UI/UX 組": [["活動頁設計", "交出手機和桌機兩版設計稿"], ["主視覺", "主視覺定稿，附原始檔"], ["現場物料", "物料清單和完稿檔"], ["Banner", "各尺寸 Banner 一套"]],
-  "業務組": [["社群宣傳", "排出社群貼文時程並發出"], ["媒體合作", "談定合作媒體名單"], ["招商", "招商名單和回覆狀況"], ["EDM", "EDM 發出並回報開信率"]],
+  "前端開發組": [["Demo 首頁製作", "讓客戶 3 秒看懂產品價值"], ["報名系統", "報名表能送出，資料存得到"], ["確認信", "送出後自動寄確認信"], ["後台名單", "後台看得到名單，可以匯出"], ["活動頁切版", "手機和桌機都正常顯示"]],
+  "UI/UX 組": [["Demo 首頁設計", "讓客戶 3 秒看懂產品價值"], ["活動頁設計", "交出手機和桌機兩版設計稿"], ["主視覺", "主視覺定稿，附原始檔"], ["現場物料", "物料清單和完稿檔"], ["Banner", "各尺寸 Banner 一套"]],
+  "業務組": [["跟客戶確認需求", "客戶要看的重點列成清單"], ["社群宣傳", "排出社群貼文時程並發出"], ["媒體合作", "談定合作媒體名單"], ["招商", "招商名單和回覆狀況"], ["EDM", "EDM 發出並回報開信率"]],
   "文案企劃組": [["活動流程", "活動流程表定稿"], ["場次規劃", "場次和講者名單定稿"], ["報名文案", "報名頁文案定稿"], ["新聞稿", "新聞稿一篇"]],
   "行政財務組": [["活動預算", "預算表送審通過"], ["廠商付款", "廠商報價和付款時程"], ["個資同意條款", "個資同意條款審過"], ["場地合約", "場地合約簽完"]],
   "品牌設計組": [["品牌規範檢查", "所有素材通過品牌規範"], ["活動 Logo", "活動 Logo 定稿"], ["紀念品", "紀念品設計完稿"]],
   "動態影像組": [["宣傳短片", "15 秒宣傳短片一支"], ["開場影片", "現場開場影片一支"], ["報名數據追蹤", "報名數據看板"]],
-  "專案管理組": [["時程規劃", "專案時程表"], ["跨組協調", "每週同步會議記錄"], ["風險清單", "風險清單和備案"]]};
+  "專案管理組": [["需求整理", "需求單寫清楚：要什麼、做到哪、期限"], ["時程規劃", "專案時程表"], ["跨組協調", "每週同步會議記錄"], ["風險清單", "風險清單和備案"]]};
 const NF_WHY = ["辦活動要用", "客戶或主管要求", "修正現有問題", "提高報名或轉換", "內部流程改善", "法規或資安需要"];
 const NF_SPEC = ["手機和桌機都能用", "要能匯出名單", "要寄通知信", "要追蹤數據", "符合品牌規範", "要有個資同意"];
-const NF_DUE = [["1w", "一週內", 7], ["2w", "兩週內", 14], ["1m", "一個月內", 30], ["date", "指定日期", 0]];
-const NF_PTS = [20, 40, 60, 100];
+const NF_DUE = [["fri", "下週五", 11], ["1w", "一週內", 7], ["2w", "兩週內", 14], ["1m", "一個月內", 30], ["date", "指定日期", 0]];
+const NF_PTS = [20, 50, 80, 100];
 const NF_TYPE = {"新增": "做新的", "更改": "改現有的", "刪除": "拿掉舊的"};   // 12-08 hank 看不懂「新增／更改／刪除」，畫面改白話；存的值不變
 let NF = null;
-const nfBlank = () => ({step: "form", f: {title: "", type: "新增", owner: ME, why: [], whyX: "", desc: "", spec: [], due: "2w", dueDate: addD(TODAY, 14), pts: 40, pool: false, mode: "seq", depts: []}, ai: [], warn: []});
+const nfBlank = () => ({step: "form", f: {title: "", type: "新增", owner: ME, why: [], whyX: "", desc: "", spec: [], due: "fri", dueDate: addD(TODAY, 11), pts: 50, pool: false, mode: "seq", depts: []}, ai: [], warn: []});
 const nfDueD = f => f.due === "date" ? (f.dueDate || addD(TODAY, 14)) : addD(TODAY, (NF_DUE.find(x => x[0] === f.due) || NF_DUE[1])[2]);
-const outOf = k => (ACCT[k] && ACCT[k].lv === "boss") || k === "boss" ? "公司專案" : deptName(k);   // 總經理發的單，出題單位寫公司專案（他沒有部門預算）
-const nfP = d => d.p || leadOf(d.n);
+const outOf = k => (ACCT[k] && ACCT[k].lv === "boss") || k === "boss" ? "公司專案" : NF_LAB[deptName(k)] ? NF_LAB[deptName(k)] + "部" : deptName(k);   // 總經理發的單，出題單位寫公司專案（他沒有部門預算）
+const nfP = d => d.p || CAST_LEAD[d.n] || leadOf(d.n);
 const nfJobTxt = d => [...d.jobs, d.jobX.trim()].filter(Boolean).join("、");
 const nfSplit = () => { const f = NF.f, n = f.depts.length; if (!n) return; const unit = Math.max(5, Math.floor(f.pts / n / 5) * 5); f.depts.forEach((d, i) => { d.pts = unit + (i === 0 ? Math.max(0, f.pts - unit * n) : 0); }); };
 function nfMissing() { const f = NF.f, m = [], b = myBudget();
@@ -2841,7 +2847,7 @@ function nfClose() { W3() && W3().meetEnd && W3().meetEnd(); document.body.class
 function nfAddDept(n, quiet) { const f = NF.f; if (f.depts.some(d => d.n === n)) return; f.depts.push({n, jobs: [], jobX: "", crit: [], pts: 0}); nfSplit(); if (!quiet) nfRender(); }
 const nfChip = (on, attrs, txt) => `<button type="button" class="nf-chip ${on ? "on" : ""}" aria-pressed="${!!on}" ${attrs}>${txt}</button>`;
 function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people = Object.keys(ACCT).filter(k => ACCT[k].room === meA().room || k === ME);
-  const deptCard = (d, i) => `<div class="nf-dept"><div class="nf-dh">${av(nfP(d), "av-lg")}<span class="m"><b>${f.depts.length > 1 && f.mode === "seq" ? `<i class="nf-ord">第 ${i + 1} 棒</i>` : ""}${NF_LAB[d.n]}</b><small>${d.n}・送給 <select class="nf-who" data-nfi="dp" data-i="${i}" aria-label="${NF_LAB[d.n]}送給誰">${Object.keys(ACCT).filter(k => ACCT[k].room === d.n).sort((a, b2) => (ACCT[a].lv === "mgr" ? 0 : 1) - (ACCT[b2].lv === "mgr" ? 0 : 1)).map(k => `<option value="${k}" ${nfP(d) === k ? "selected" : ""}>${esc(P[k].n)}（${ACCT[k].lv === "mgr" ? "組長" : ACCT[k].title}）</option>`).join("")}</select></small></span>
+  const deptCard = (d, i) => `<div class="nf-dept"><div class="nf-dh">${av(nfP(d), "av-lg")}<span class="m"><b>${f.depts.length > 1 && f.mode === "seq" ? `<i class="nf-ord">第 ${i + 1} 棒</i>` : ""}${NF_LAB[d.n]}</b><small>${d.n}・送給 <select class="nf-who" data-nfi="dp" data-i="${i}" aria-label="${NF_LAB[d.n]}送給誰">${castOf(d.n).map(k => `<option value="${k}" ${nfP(d) === k ? "selected" : ""}>${esc(P[k].n)}（${ACCT[k].title}）</option>`).join("")}</select></small></span>
         ${f.depts.length > 1 && f.mode === "seq" ? `<span class="nf-mv"><button type="button" data-nf="mv" data-i="${i}" data-v="-1" ${i ? "" : "disabled"} aria-label="${NF_LAB[d.n]}往前一棒">${ic("chevron-left", "i-sm")}</button><button type="button" data-nf="mv" data-i="${i}" data-v="1" ${i < f.depts.length - 1 ? "" : "disabled"} aria-label="${NF_LAB[d.n]}往後一棒">${ic("chevron-right", "i-sm")}</button></span>` : ""}
         <span class="nf-pts"><button type="button" data-nf="dpts" data-i="${i}" data-v="-5" aria-label="少 5 點">−</button><b>${d.pts}</b><button type="button" data-nf="dpts" data-i="${i}" data-v="5" aria-label="多 5 點">＋</button><small>點</small></span>
         <button type="button" class="ibtn" data-nf="rmdept" data-i="${i}" aria-label="拿掉${NF_LAB[d.n]}">${ic("x", "i-sm")}</button></div>
@@ -2853,19 +2859,19 @@ function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people =
   return `<div class="nf-win" role="dialog" aria-modal="true" aria-label="發需求"><div class="nf-h"><div><h2>發需求</h2><p>選項用點的就好；要打字的格子是空的時候，按 <kbd>→</kbd> 可以直接帶入灰色的字</p></div><span class="nf-prog">已填 ${nfFilled()} / 8</span><button type="button" class="ibtn" data-nf="close" aria-label="關閉">${ic("x")}</button></div>
   <div class="nf-b">
     <section><h3><i>1</i>這是什麼</h3>
-      <label class="nf-lb" for="nf-title">功能名稱<em>必填</em></label><input id="nf-title" class="nf-in nf-big" data-nfi="title" value="${esc(f.title)}" placeholder="職涯博覽會" data-ph maxlength="30">
+      <label class="nf-lb" for="nf-title">功能名稱<em>必填</em></label><input id="nf-title" class="nf-in nf-big" data-nfi="title" value="${esc(f.title)}" placeholder="大客戶 Demo 首頁" data-ph maxlength="30">
       <div class="nf-row"><div><div class="nf-lb">這次是要<em>公司需求單的「申請類別」</em></div><div class="nf-seg" role="radiogroup" aria-label="這次是要做新的、改現有的，還是拿掉舊的">${["新增", "更改", "刪除"].map(t => `<button type="button" role="radio" aria-checked="${f.type === t}" class="${f.type === t ? "on" : ""}" data-nf="type" data-v="${t}">${NF_TYPE[t]}</button>`).join("")}</div></div>
         <div><label class="nf-lb" for="nf-owner">負責人</label><select id="nf-owner" class="nf-in" data-nfi="owner">${people.map(k => `<option value="${k}" ${f.owner === k ? "selected" : ""}>${accName(k)}（${ACCT[k].title}）</option>`).join("")}</select></div></div></section>
     <section><h3><i>2</i>為什麼、做什麼</h3>
       <div class="nf-lb">需求目的<em>必填，可複選</em></div><div class="nf-chips">${NF_WHY.map(w => nfChip(f.why.includes(w), `data-nf="why" data-v="${w}"`, w)).join("")}</div>
-      <input class="nf-in" data-nfi="whyX" value="${esc(f.whyX)}" placeholder="3 月在台北世貿，預估 300 人" data-ph aria-label="需求目的補充（可以不填）" maxlength="80">
-      <label class="nf-lb" for="nf-desc">功能說明<em>可以不填，AI 會幫你補</em></label><textarea id="nf-desc" class="nf-in" data-nfi="desc" rows="2" maxlength="200" data-ph placeholder="做活動報名頁，手機和桌機都能報名，送出後寄確認信">${esc(f.desc)}</textarea>
+      <input class="nf-in" data-nfi="whyX" value="${esc(f.whyX)}" placeholder="這單決定本季業績，客戶下週要看" data-ph aria-label="需求目的補充（可以不填）" maxlength="80">
+      <label class="nf-lb" for="nf-desc">功能說明<em>可以不填，AI 會幫你補</em></label><textarea id="nf-desc" class="nf-in" data-nfi="desc" rows="2" maxlength="200" data-ph placeholder="做大客戶 Demo 用的新首頁，讓客戶 3 秒看懂產品價值">${esc(f.desc)}</textarea>
       <div class="nf-lb">產品規格<em>整張單共用</em></div><div class="nf-chips">${[...NF_SPEC, ...f.spec.filter(x => !NF_SPEC.includes(x))].map(x => nfChip(f.spec.includes(x), `data-nf="spec" data-v="${esc(x)}"`, esc(x))).join("")}</div>
       <div class="nf-add"><input class="nf-in" data-nfadd="spec" placeholder="自己加一條規格，按 Enter" aria-label="加一條產品規格" maxlength="60"><button type="button" class="btn btn-s btn-sm" data-nf="addspec">加</button></div></section>
     <section><h3><i>3</i>找誰做<span class="nf-sw"><button type="button" class="ui-switch" role="switch" aria-checked="${!!f.pool}" aria-label="不指定，發到公池" data-nf="pool"></button>不指定，發到公池</span></h3>
       ${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}不指定部門，球會放在大廳的公池，誰先認領就是誰的。</p>` : `${f.depts.length > 1 ? `<div class="nf-mode"><div class="nf-seg" role="radiogroup" aria-label="怎麼進行">${[["seq", "照順序接力"], ["par", "同時進行"]].map(([k, n2]) => `<button type="button" role="radio" aria-checked="${f.mode === k}" class="${f.mode === k ? "on" : ""}" data-nf="mode" data-v="${k}">${n2}</button>`).join("")}</div><span>${f.mode === "seq" ? "每個人都先拿到球；第 1 棒先做，做完交回你，你檢查通過再踢給下一棒" : "每一組同時收到球，各做各的"}</span></div>` : ""}${f.depts.map(deptCard).join("")}
       <div class="nf-lb">${f.depts.length ? "再加一組" : "點一個部門"}<em>球會送給那一組的組長</em></div>
-      <div class="nf-heads">${ALL_DEPTS.filter(n => n !== meA().room && !f.depts.some(d => d.n === n)).map(n => `<button type="button" class="nf-head" data-nf="adddept" data-v="${n}">${av(leadOf(n), "av-lg")}<b>${NF_LAB[n]}</b><small>${esc(P[leadOf(n)].n)}</small></button>`).join("") || '<span class="muted">所有部門都加了</span>'}</div>`}</section>
+      <div class="nf-heads">${CAST_DEPTS.filter(n => n !== meA().room && !f.depts.some(d => d.n === n)).map(n => `<button type="button" class="nf-head" data-nf="adddept" data-v="${n}">${av(CAST_LEAD[n], "av-lg")}<b>${NF_LAB[n]}</b><small>${esc(P[CAST_LEAD[n]].n)}</small></button>`).join("") || '<span class="muted">所有部門都加了</span>'}</div>`}</section>
     <section><h3><i>4</i>什麼時候、多少</h3>
       <div class="nf-lb">希望完成時間</div><div class="nf-chips">${NF_DUE.map(([k, n]) => nfChip(f.due === k, `data-nf="due" data-v="${k}"`, n)).join("")}${f.due === "date" ? `<input type="date" class="nf-in nf-date" data-nfi="dueDate" value="${f.dueDate}" min="${TODAY}" aria-label="指定完成日期">` : `<span class="nf-hint">${mdw(nfDueD(f))}</span>`}</div>
       <div class="nf-lb">懸賞點數<em>${esc(budName())}預算剩 ${b.left}</em></div><div class="nf-chips">${NF_PTS.map(p => nfChip(f.pts === p, `data-nf="pts" data-v="${p}"`, "+" + p)).join("")}
@@ -2948,6 +2954,18 @@ function sendOut() { const from = (meA().room || "負責人室"), pts = (U.sheet
     : (U.pool ? [() => playPass([[from, "desk"]], {id: ids[0], points: pts})] : (S.depts.length > 1 && W3() && W3().split ? [() => W3().split(from, S.depts.map(x => x.n), 1, i => ballLand([[from, S.depts[i].n]], {id: ids[i], points: po(i)}))] : S.depts.map((x, i) => () => playPass([[from, x.n]], {id: ids[i], points: po(i)})))).reduce((p, f) => p.then(f), Promise.resolve());
   return run.then(() => { sendNeed(); }); }
 nfInit();
+/* 12-09 hank：照 landing page 的故事放示範資料——設計部手上已經卡了 5 個需求，每個期限都很趕，其中一個是 CEO 指派的。下一張單就是 #1201 */
+function storySeed() { if (DEMO_SEED || S.story) return; S.story = 1;
+  const mk = (id, from, to, title, pts, days, crit, done, key) => { const d = addD(TODAY, days), b = S.books[from] = S.books[from] || [];
+    const t = {id: String(id), cat: "設計", title, role: "sent", st: "進行中", from, to, people: [to], diff: 0, points: pts, skills: ["設計"], due: {d, t: "", label: `${md(d)} 前完成`}, sent: "11/27", reply: {d: TODAY, t: "18:00"},
+      what: title, crit: crit.map((c, i) => [i < done ? 1 : 0, c]), why: key ? "CEO 指派，客戶提案要用" : "這一季的例行需求", lab: "設計"}; if (key) t.key = true;
+    b.unshift(t); const rb = S.books[to] = S.books[to] || []; if (!rb.some(y => y.id === t.id)) broadcastNew(t, from); };
+  mk(1196, "chen", "azhe", "年度提案簡報視覺", 60, 1, ["封面和章節頁定稿", "圖表樣式統一", "附原始檔"], 1, true);
+  mk(1197, "leo", "azhe", "業務簡報模板", 30, 2, ["模板 10 頁", "附使用說明"], 1);
+  mk(1198, "xiaowen", "azhe", "後台設定頁線稿", 40, 2, ["三個主要頁面的線稿", "標出互動狀態"], 0);
+  mk(1199, "leo", "hank", "客戶案例頁 Banner", 20, 1, ["三款尺寸", "文案用定稿版"], 1);
+  mk(1200, "xiaowen", "hank", "註冊流程優化", 40, 3, ["流程圖", "三個畫面的高保真稿"], 1);
+  S.nextId = 1201; save(); }
 /* 12-08 晚 hank：右下角的圖例改成右上角的「說明」按鈕，點了才出現 */
 hydrate(document.getElementById("legendBtn")); hydrate(document.getElementById("overview"));
 (() => { const btn = $("#legendBtn"), set = on => { document.body.classList.toggle("lg-open", on); btn.setAttribute("aria-expanded", on); btn.classList.toggle("on", on); };
@@ -3043,7 +3061,7 @@ function pDept(o) {
   const pctOf = c => { if (c.st === "已完成" || c.st === "已交件") return 100; let m = 0; Object.values(S.books || {}).forEach(b => b.forEach(t => { if (t.id === c.id && t.crit && t.crit.length) m = Math.max(m, t.crit.filter(x => x[0]).length / t.crit.length); })); return Math.round(m * 100); };
   const DT = [["all", "全部"], ["wait", "等接球"], ["doing", "進行中"], ["rev", "等驗收"], ["stuck", "卡住"], ["done", "完成"]], ST_N = {wait: "等接球", doing: "進行中", rev: "等驗收", stuck: "卡住", done: "完成"};
   const dtab = DT.some(x => x[0] === U.dtab) ? U.dtab : "all", shown = scope.filter(c => dtab === "all" ? true : catOf(c) === dtab).sort((x, y) => ["stuck", "wait", "rev", "doing", "done"].indexOf(catOf(x)) - ["stuck", "wait", "rev", "doing", "done"].indexOf(catOf(y)));
-  const nmK = k => (P[K(k)] || {}).n || "", ballRow = c => { const k = catOf(c), pc = pctOf(c), who = lv === "boss" ? `${roomOfK(c.from) === "負責人室" ? "總經理" : roomOfK(c.from) || ""}出題` : `${nmK(c.from)} 發的・${c.st === "等人接" ? "在公池" : "在 " + (nmK(c.hold) || nmK(c.to) || "還沒人") + " 手上"}`;
+  const nmK = k => (P[K(k)] || {}).n || "", ballRow = c => { const k = catOf(c), pc = pctOf(c), who = lv === "boss" ? `${roomOfK(c.from) === "負責人室" ? "CEO" : roomOfK(c.from) || ""}出題` : `${nmK(c.from)} 發的・${c.st === "等人接" ? "在公池" : "在 " + (nmK(c.hold) || nmK(c.to) || "還沒人") + " 手上"}`;
     return `<button class="dp-ball ${k}" data-detail="${c.id}"><span class="t"><b>${esc(c.t.title)}</b><em>${c.st === "被退回" ? "被回踢" : k === "stuck" && c.st !== "已往上送" ? "過期" : c.st === "已往上送" ? "往上送" : ST_N[k]}</em></span><small>#${c.id}・${who}${c.t.due ? "・" + mdw(c.t.due.d) : ""}</small><span class="pg"><i style="width:${pc}%"></i></span><span class="pc">${pc}%</span></button>`; };
   const ballsCard = h => `<div class="dk"><div class="dk-h"><h3>${h} ${scope.length}</h3><span class="r muted">點一顆看詳情</span></div>
       <div class="tabs dp-tabs" role="tablist">${DT.map(([k, n2]) => `<button class="${dtab === k ? "on" : ""}" data-dtab="${k}" role="tab" aria-selected="${dtab === k}">${n2}<span class="n">${k === "all" ? scope.length : scope.filter(c => catOf(c) === k).length}</span></button>`).join("")}</div>
@@ -3055,7 +3073,7 @@ function pDept(o) {
       ${ballsCard("這組所有的球")}
       <div class="dk"><div class="dk-h"><h3>這組的重點案 ${keys.length}</h3></div><div class="rows">${keys.map(row).join("") || '<p class="muted">這組目前沒有重點案</p>'}</div></div>
       <div class="dk"><div class="dk-h"><h3>出題預算</h3><span class="r muted">本季</span></div>${(() => { const b = window.BUDGET_OF ? BUDGET_OF(n) : {total: 0, left: 0}; return `<div class="c-hbar"><span>剩下</span><span class="tr"><i style="width:${b.total ? b.left / b.total * 100 : 0}%"></i></span><span class="v">${b.left}</span></div>`; })()}</div>
-      <p class="fine">總經理看得到這組每顆球和進度，但不列是誰在做；誰手上幾顆、怎麼排人，是組長的事。</p></div>`;
+      <p class="fine">CEO 看得到這組每顆球和進度，但不列是誰在做；誰手上幾顆、怎麼排人，是組長的事。</p></div>`;
   }
   const rel = W.filter(c => c.st !== "已完成" && whoInC(c).some(inD) && (lv === "mgr" ? (own ? true : whoInC(c).some(k => myTeam.includes(k))) : whoInC(c).includes(ME)));
   const relH = lv === "mgr" ? (own ? "組裡所有的球" : "跟我們組往來的球") : "跟你有關的球";
@@ -3097,7 +3115,8 @@ const _save = save; save = function () { _save(); W3() && W3().setData(S); markR
 
 /* ---------- 開始 ---------- */
 S.widgets = S.widgets || seed().widgets;
-if (P.boss) P.boss.role = "總經理";   // 12-08 hank：陳總是總經理（Cody 那邊的人物資料寫創意總監，這裡只改顯示的職稱，沒動他的檔案）
+if (P.boss) P.boss.role = "CEO";
+try { storySeed(); } catch (e) { console.warn("storySeed", e); }   // 要等 Cody 的檔載入（陳總的人物資料在那邊）才放示範資料   // 12-08 hank：陳總是總經理（Cody 那邊的人物資料寫創意總監，這裡只改顯示的職稱，沒動他的檔案）
 renderLogin(); hydrate(document.querySelector(".rail")); $("#railMe").insertAdjacentHTML("afterbegin", av("hank", "av-lg"));
 /* 12-03 直接開某一頁（截圖、送 Figma 用）：網址加 ?as=vivian&view=home，或 ?view=cody&kind=room&id=1190。沒加參數時完全照常 */
 (() => { const q = new URLSearchParams(location.search), view = q.get("view"); if (!view) return;
