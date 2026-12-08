@@ -1159,6 +1159,57 @@ body[data-lv="boss"] .pin:not(.pub) .bcnt { display: inline !important; }
 .duty-in textarea { width: 100%; min-height: 56px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(0,0,0,.14); background: #fff; font: inherit; font-size: 15px; line-height: 22px; color: var(--d-ink); resize: vertical; }
 .duty-in textarea:focus-visible { outline: 2px solid #7B55E8; outline-offset: 1px; border-color: transparent; }
 .grp-kid span small { display: block; font-size: 12px; color: var(--d-text-3); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 12-08 hank：新的發需求——中央按鈕、需求單、會議室過場、AI 結果 */
+.rail > button.ui-nav-add { display: none !important; }
+#needFab { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 18; height: 60px; padding: 0 28px 0 22px; border-radius: 999px; background: var(--d-ink); color: #fff; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 28px rgba(20,16,10,.28); transition: transform .2s, left .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+#needFab .i { width: 24px; height: 24px; } #needFab:hover { transform: translateX(-50%) translateY(-2px); } #needFab:focus-visible { outline: 3px solid #7B55E8; outline-offset: 3px; }
+body:has(#panel:not(.closed)) #needFab { left: calc(50% + (var(--pw) + 124px) / 2); }
+body.nf-on .panel { opacity: 0 !important; pointer-events: none !important; }   /* 需求單開著時，左邊面板先讓開 */
+body.login #needFab, body.entering #needFab, body.cine #needFab, body.nf-on #needFab { opacity: 0; pointer-events: none; }
+#nf { display: none; } body.nf-on #nf { display: grid; position: fixed; inset: 0; z-index: 60; place-items: center; padding: 24px; background: rgba(20,16,10,.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: rwIn .2s ease-out; }
+body.nf-on.nf-side #nf { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; place-items: center start; pointer-events: none; padding-left: 124px; }
+.nf-win { width: min(760px, 100%); max-height: calc(100vh - 48px); display: flex; flex-direction: column; background: #FBF8F3; color: var(--d-ink); border-radius: 28px; box-shadow: 0 30px 80px rgba(20,16,10,.35); overflow: hidden; animation: rwPop .35s cubic-bezier(.3,1.3,.5,1); pointer-events: auto; }
+.nf-win.nf-load { width: 380px; }
+.nf-h { display: flex; align-items: center; gap: 12px; padding: 22px 24px 14px; } .nf-h > div { flex: 1; } .nf-h h2 { font-size: 24px; line-height: 32px; } .nf-h p { font-size: 14px; color: var(--d-text-2); }
+.nf-prog { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.06); white-space: nowrap; }
+.nf-b { flex: 1; overflow-y: auto; padding: 0 24px 8px; display: grid; gap: 16px; align-content: start; }
+.nf-b section { background: #fff; border-radius: 20px; padding: 18px 20px 20px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.nf-b h3 { display: flex; align-items: center; gap: 10px; font-size: 17px; line-height: 26px; margin-bottom: 4px; } .nf-b h3 > i { width: 26px; height: 26px; border-radius: 50%; background: var(--d-ink); color: #fff; font-style: normal; font-size: 14px; display: grid; place-items: center; }
+.nf-sw { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--d-text-2); }
+.nf-lb { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; margin: 14px 0 8px; } .nf-lb em { font-style: normal; font-weight: 400; font-size: 12px; color: var(--d-text-3); }
+.nf-in { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(0,0,0,.16); background: #fff; font: inherit; font-size: 15px; line-height: 22px; color: var(--d-ink); }
+.nf-in.nf-big { font-size: 22px; line-height: 30px; font-weight: 700; min-height: 56px; } textarea.nf-in { resize: vertical; } .nf-in:focus-visible, .nf-chip:focus-visible, .nf-head:focus-visible, .nf-seg button:focus-visible { outline: 2px solid #7B55E8; outline-offset: 2px; }
+.nf-in.nf-date { width: auto; min-height: 40px; } .nf-hint { align-self: center; font-size: 13px; color: var(--d-text-2); }
+.nf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.nf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.nf-chip { min-height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 14px; font-weight: 500; color: var(--d-ink); } .nf-chip:hover { background: rgba(0,0,0,.04); }
+.nf-chip.on { background: var(--d-ink); color: #fff; box-shadow: none; }
+.nf-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.06); } .nf-seg button { min-height: 36px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--d-text-2); } .nf-seg button.on { background: #fff; color: var(--d-ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.nf-add { display: flex; gap: 8px; } .nf-add .nf-in { flex: 1; }
+.nf-heads { display: flex; flex-wrap: wrap; gap: 10px; } .nf-head { width: 84px; padding: 10px 4px 8px; border-radius: 16px; display: grid; justify-items: center; gap: 2px; background: rgba(0,0,0,.04); color: var(--d-ink); } .nf-head:hover { background: rgba(0,0,0,.09); } .nf-head b { font-size: 14px; } .nf-head small { font-size: 12px; color: var(--d-text-3); }
+.nf-dept { border-radius: 16px; background: #F6F2EA; padding: 14px 16px 16px; margin-top: 10px; } .nf-dept.res { background: #F6F2EA; } .nf-dept ul, .nf-res ul { margin: 6px 0 0; padding-left: 20px; font-size: 14px; line-height: 24px; }
+.nf-dh { display: flex; align-items: center; gap: 12px; } .nf-dh .m { flex: 1; min-width: 0; } .nf-dh .m b { display: block; font-size: 16px; } .nf-dh .m small { font-size: 12px; color: var(--d-text-3); }
+.nf-pts { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; } .nf-pts button { width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 18px; line-height: 1; } .nf-pts b { min-width: 30px; text-align: center; font-size: 16px; } .nf-pts small { font-size: 12px; color: var(--d-text-3); }
+.nf-pts.big { margin-left: auto; } .nf-pts.big b { min-width: 56px; font-size: 20px; }
+.nf-crit { display: grid; gap: 6px; margin-bottom: 8px; font-size: 14px; } .nf-ci { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 10px; background: #fff; } .nf-ci > span { flex: 1; } .nf-ci button { width: 28px; height: 28px; border-radius: 50%; color: var(--d-text-3); display: grid; place-items: center; } .nf-ci button:hover { background: rgba(0,0,0,.07); color: var(--d-ink); }
+.nf-note { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--d-text-2); padding: 12px 0 0; }
+.nf-f { display: flex; align-items: center; gap: 10px; padding: 14px 24px 20px; } .nf-miss { flex: 1; font-size: 13px; color: var(--d-text-2); } .nf-miss.bad { color: #B42318; font-weight: 600; }
+.nf-res .nf-r { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 8px 0; font-size: 15px; line-height: 24px; border-bottom: 1px solid rgba(0,0,0,.06); } .nf-res .nf-r:last-child { border: 0; } .nf-res .nf-r > span { color: var(--d-text-3); font-size: 13px; }
+.nf-ai { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; cursor: pointer; } .nf-ai input { width: 18px; height: 18px; accent-color: #24211D; } .nf-ai mark { background: #DDF59A; color: var(--d-ink); padding: 2px 8px; border-radius: 6px; } .nf-ai > span { font-size: 12px; color: var(--d-text-3); white-space: nowrap; } .nf-ai.off mark { background: rgba(0,0,0,.06); text-decoration: line-through; color: var(--d-text-3); }
+.nf-warn { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 12px; background: #FFF1D6; color: #7A3B00; font-size: 14px; }
+.mr { padding: 0 24px; } .mr-room { position: relative; height: 210px; border-radius: 18px; background: #EFE8DC; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); overflow: hidden; }
+.mr-door { position: absolute; left: 0; bottom: 18px; width: 6px; height: 46px; border-radius: 0 4px 4px 0; background: #B88A5A; }
+.mr-table { position: absolute; left: 50%; top: 52%; width: 46%; height: 34%; transform: translate(-50%, -50%); border-radius: 50%; background: #C9A77C; box-shadow: 0 4px 0 #A8885F; display: grid; place-items: center; } .mr-table i { font-style: normal; font-size: 12px; font-weight: 700; background: #fff; padding: 3px 8px; border-radius: 4px; opacity: 0; animation: mrPaper .5s 2.6s forwards; }
+.mr-p { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; } .mr-p small { font-size: 11px; font-weight: 600; background: rgba(255,255,255,.9); padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+.mr-p.in { left: 2%; top: 80%; opacity: 0; animation: mrWalk 1s var(--d) cubic-bezier(.4,0,.2,1) forwards; }
+.mr-pool { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 700; background: #fff; padding: 6px 12px; border-radius: 999px; opacity: 0; animation: mrPaper .5s var(--d) forwards; }
+@keyframes mrWalk { 0% { left: 2%; top: 80%; opacity: 0; } 15% { opacity: 1; } 100% { left: var(--x); top: var(--y); opacity: 1; } }
+@keyframes mrPaper { to { opacity: 1; } }
+.nf-checks { list-style: none; margin: 0; padding: 16px 24px 24px; display: grid; gap: 10px; font-size: 14px; }
+.nf-checks li { display: flex; align-items: center; gap: 10px; opacity: .35; animation: mrCk .4s var(--d) forwards; } .nf-checks .ck { width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.12); color: transparent; display: grid; place-items: center; animation: mrCkOn .3s var(--d) forwards; } .nf-checks em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--d-text-3); opacity: 0; animation: mrPaper .3s var(--d) forwards; }
+@keyframes mrCk { to { opacity: 1; } } @keyframes mrCkOn { to { background: #24211D; color: #fff; } }
+@media (prefers-reduced-motion: reduce) { .mr-p.in { animation: none; left: var(--x); top: var(--y); opacity: 1; } .mr-table i, .mr-pool, .nf-checks li, .nf-checks .ck, .nf-checks em { animation-duration: .01s; animation-delay: 0s; } .nf-win { animation: none; } }
+@media (max-width: 720px) { .nf-row { grid-template-columns: 1fr; } }
 /* 12-08 hank：一張需求單底下的各部門 */
 .trow.grp { display: block !important; cursor: default; }
 .grp-kids { display: grid; gap: 6px; margin-top: 12px; }
@@ -1708,14 +1759,14 @@ function sendNeed() {   // 12-08 hank：指定部門＝每個部門一顆球，�
   const F = U.sheetFields || sheetDefaults();
   const base = F.title || (F.what.split(/[，,]/)[0] || "新的需求").slice(0, 18);
   const dm = F.what.match(/(\d{1,2})\/(\d{1,2})/);
-  const d = dm ? `2026-${dm[1].padStart(2, "0")}-${dm[2].padStart(2, "0")}` : addD(TODAY, 14);
+  const d = F.dueD || (dm ? `2026-${dm[1].padStart(2, "0")}-${dm[2].padStart(2, "0")}` : addD(TODAY, 14));
   const mk = extra => { while (T(String(S.nextId))) S.nextId++; const id = String(S.nextId++);
     const t = Object.assign({id, cat: /活動|博覽會/.test(F.what) ? "活動" : "設計", title: base, role: "sent", st: "等人接", from: ME, diff: 0, skills: ["活動頁","表單"].slice(0, 2),
       due: {d, t: "", label: `${md(d)} 上線`}, sent: "11/30", reply: {d: addD(TODAY, 1), t: "18:00"}, what: F.what, crit: F.done.map(x => [0, x]), why: F.why}, F.need ? {need: F.need} : {}, extra);
-    if (!extra.noLaunch) t.launch = [{d, title: base + (isEv() ? "回覆期限" : "上線"), sub: "我發的・" + (t.pool ? "公池" : S.depts.map(x => labOf(x.n)).join("、"))}]; delete t.noLaunch; S.tasks.unshift(t); return t; };
+    if (!extra.noLaunch) t.launch = [{d, title: base + (isEv() ? "回覆期限" : "上線"), sub: "我發的・" + (t.pool ? "公池" : S.depts.map(x => x.lab || labOf(x.n)).join("、"))}]; delete t.noLaunch; S.tasks.unshift(t); return t; };
   if (U.pool) { const t = mk({toText: "公池（所有部門）", pool: true, people: ["none"], points: F.pts || 40}); U.newIds = [t.id]; broadcastNew(t); }
   else { const sp = deptSplit();
-    U.newIds = S.depts.map((x, i) => { const t = mk({title: S.depts.length > 1 ? `${base}・${labOf(x.n)}` : base, to: x.p, people: [x.p], points: sp[i], dept: x.n, lab: labOf(x.n), grpBase: base, grpN: S.depts.length, noLaunch: i > 0, duty: dutyTxt(x), what: (S.depts.length > 1 || x.duty != null) ? `要你做：${dutyTxt(x)}。整張單：${F.what}` : F.what});
+    U.newIds = S.depts.map((x, i) => { const lab = x.lab || labOf(x.n), t = mk({title: S.depts.length > 1 ? `${base}・${lab}` : base, to: x.p, people: [x.p], points: x.pts != null ? x.pts : sp[i], dept: x.n, lab, ...(x.crit && x.crit.length ? {crit: x.crit.map(c => [0, c])} : {}), grpBase: base, grpN: S.depts.length, noLaunch: i > 0, duty: dutyTxt(x), what: (S.depts.length > 1 || x.duty != null) ? `要你做：${dutyTxt(x)}。整張單：${F.what}` : F.what});
       broadcastNew(t); (S.notifBooks[x.p] = S.notifBooks[x.p] || []).unshift({id: "n" + Date.now() + i, icon: "inbox", kind: "新任務", text: `${full(ME)}發了「${t.title}」給你`, time: "剛剛", unread: true, task: t.id});
       return t.id; });
     U.newIds.forEach(id => { const t = S.tasks.find(y => y.id === id); if (t) t.grp = U.newIds[0]; }); }   // 12-08 hank：同一次發的是「一張需求單」，發的人那邊收成一張
@@ -1742,7 +1793,7 @@ function replayHandoff(id) {   // D：照交接順序一棒一棒踢（延伸，
   closeDlg(true); playPass(rooms.slice(1).map((r, i) => [rooms[i], r])).then(() => { W3() && W3().focus(id); W3() && W3().highlight([id]); });
 }
 
-const RAIL_GO_X = {pts: () => show("pts"), home: () => show("home"), list: () => show("list", {tab: "all"}), new: () => show("s1"), cal: () => openCal(TODAY), mine: () => show("cody", {kind: "mine"}), notif: () => show("notif"), me: () => openDlg("me"), team: () => { const n = meA().room; if (!n) return; openDept(n); W3() && W3().look && W3().look(n); }};   // 12-08 hank：主管的「組」＝自己組的總覽
+const RAIL_GO_X = {pts: () => show("pts"), home: () => show("home"), list: () => show("list", {tab: "all"}), new: () => openNF(), cal: () => openCal(TODAY), mine: () => show("cody", {kind: "mine"}), notif: () => show("notif"), me: () => openDlg("me"), team: () => { const n = meA().room; if (!n) return; openDept(n); W3() && W3().look && W3().look(n); }};   // 12-08 hank：主管的「組」＝自己組的總覽
 /* ---------- 換頁：面板一次一個，對話框蓋在上面 ---------- */
 let V = null, VH = [], DLG = null;      // 目前面板、上一頁、對話框
 const WIDTH = {dept: 440, pts: 480, cal: 520, home: 440, notif: 440, cards: 440, list: 600, detail: 780, cody: 520, s1: 640, s2: 640, s3: 640, s4: 640, s5: 640};
@@ -2652,11 +2703,146 @@ document.addEventListener("click", e => {
   if (d.act === "pool") { U.pool = !U.pool; save(); return renderPanel(); }   // 12-06 發到公池
   if (d.act === "reana") { U.anaDone = false; return renderPanel(); }
   if (d.ptsset) { (U.sheetFields || (U.sheetFields = sheetDefaults())).pts = +d.ptsset; return renderPanel(); }
-  if (d.act === "send") { const from = meA().room || "UI/UX 組", pts = (U.sheetFields || {}).pts || 40, sp = U.pool ? [] : deptSplit();   // 12-08：指定的一顆一顆踢到各部門，公池的踢到大廳櫃台
-    const ids = peekIds(U.pool ? 1 : S.depts.length), kicks = U.pool ? [() => playPass([[from, "desk"]], {id: ids[0], points: pts})] : S.depts.map((x, i) => () => playPass([[from, x.n]], {id: ids[i], points: sp[i]}));
-    return kicks.reduce((p, f) => p.then(f), Promise.resolve()).then(() => { sendNeed(); show("s5"); W3() && W3().focus(U.newId, 40); }); }
+  if (d.act === "send") return sendOut().then(() => { show("s5"); W3() && W3().focus(U.newId, 40); });   // 舊的五步畫面（已經沒有入口，留著等 hank 說刪）
   if (d.act === "topool") { const t = T(d.id); if (!t) return; return playPass([[meA().room || "UI/UX 組", "desk"]], t).then(() => { toPool(d.id); toast(`「${t.title}」丟到公池了，所有部門都能接`, {icon: "inbox"}); renderPanel(); W3() && W3().setData && W3().setData(); }); }
 });
+/* ======================================================================
+   12-08 hank：新的發需求——點畫面中央的「＋ 發需求」→ 一張需求單（有預設選項，找誰做也在單子裡，每一組寫清楚要做什麼、做到哪）
+   → 送出 → 會議室過場（被找的人走進來坐下，AI 一行一行檢查）→ 結果（AI 補的可以留或拿掉）→ 確認送出 → 踢球（之後由 Cody 接：window.NEED_KICK）
+   規則不變：指定的球不進公池、多部門一張需求單、球送組長、通知
+   ====================================================================== */
+const NF_LAB = {"前端開發組": "工程", "UI/UX 組": "設計", "業務組": "行銷", "文案企劃組": "企劃", "行政財務組": "財務", "品牌設計組": "品牌", "動態影像組": "動態", "專案管理組": "專案"};
+const NF_JOBS = {   // 每一組「要他做什麼」的預設選項：[做什麼, 做到哪（驗收條件）]
+  "前端開發組": [["報名系統", "報名表能送出，資料存得到"], ["確認信", "送出後自動寄確認信"], ["後台名單", "後台看得到名單，可以匯出"], ["活動頁切版", "手機和桌機都正常顯示"]],
+  "UI/UX 組": [["活動頁設計", "交出手機和桌機兩版設計稿"], ["主視覺", "主視覺定稿，附原始檔"], ["現場物料", "物料清單和完稿檔"], ["Banner", "各尺寸 Banner 一套"]],
+  "業務組": [["社群宣傳", "排出社群貼文時程並發出"], ["媒體合作", "談定合作媒體名單"], ["招商", "招商名單和回覆狀況"], ["EDM", "EDM 發出並回報開信率"]],
+  "文案企劃組": [["活動流程", "活動流程表定稿"], ["場次規劃", "場次和講者名單定稿"], ["報名文案", "報名頁文案定稿"], ["新聞稿", "新聞稿一篇"]],
+  "行政財務組": [["活動預算", "預算表送審通過"], ["廠商付款", "廠商報價和付款時程"], ["個資同意條款", "個資同意條款審過"], ["場地合約", "場地合約簽完"]],
+  "品牌設計組": [["品牌規範檢查", "所有素材通過品牌規範"], ["活動 Logo", "活動 Logo 定稿"], ["紀念品", "紀念品設計完稿"]],
+  "動態影像組": [["宣傳短片", "15 秒宣傳短片一支"], ["開場影片", "現場開場影片一支"], ["報名數據追蹤", "報名數據看板"]],
+  "專案管理組": [["時程規劃", "專案時程表"], ["跨組協調", "每週同步會議記錄"], ["風險清單", "風險清單和備案"]]};
+const NF_WHY = ["辦活動要用", "客戶或主管要求", "修正現有問題", "提高報名或轉換", "內部流程改善", "法規或資安需要"];
+const NF_SPEC = ["手機和桌機都能用", "要能匯出名單", "要寄通知信", "要追蹤數據", "符合品牌規範", "要有個資同意"];
+const NF_DUE = [["1w", "一週內", 7], ["2w", "兩週內", 14], ["1m", "一個月內", 30], ["date", "指定日期", 0]];
+const NF_PTS = [20, 40, 60, 100];
+let NF = null;
+const nfBlank = () => ({step: "form", f: {title: "", type: "新增", owner: ME, why: [], whyX: "", desc: "", spec: [], due: "2w", dueDate: addD(TODAY, 14), pts: 40, pool: false, depts: []}, ai: [], warn: []});
+const nfDueD = f => f.due === "date" ? (f.dueDate || addD(TODAY, 14)) : addD(TODAY, (NF_DUE.find(x => x[0] === f.due) || NF_DUE[1])[2]);
+const nfJobTxt = d => [...d.jobs, d.jobX.trim()].filter(Boolean).join("、");
+const nfSplit = () => { const f = NF.f, n = f.depts.length; if (!n) return; const unit = Math.max(5, Math.floor(f.pts / n / 5) * 5); f.depts.forEach((d, i) => { d.pts = unit + (i === 0 ? Math.max(0, f.pts - unit * n) : 0); }); };
+function nfMissing() { const f = NF.f, m = [], b = myBudget();
+  if (f.title.trim().length < 2) m.push("功能名稱");
+  if (!f.why.length && f.whyX.trim().length < 2) m.push("需求目的");
+  if (!f.pool) { if (!f.depts.length) m.push("找誰做（至少一組，或改成發到公池）"); f.depts.forEach(d => { if (!nfJobTxt(d)) m.push(`${NF_LAB[d.n]}要做什麼`); else if (!d.crit.length) m.push(`${NF_LAB[d.n]}做到哪`); }); }
+  if (f.pts > b.left) m.push(`懸賞超過${budName()}預算（剩 ${b.left}）`);
+  return m; }
+function nfFilled() { const f = NF.f; return [f.title.trim().length >= 2, true, true, f.why.length || f.whyX.trim().length >= 2, !!f.desc.trim(), f.spec.length > 0, f.pool || (f.depts.length && f.depts.every(d => nfJobTxt(d) && d.crit.length)), true].filter(Boolean).length; }
+function openNF(o = {}) { if (document.body.classList.contains("login")) return; closeDlg(true); NF = nfBlank(); NF.f.owner = ME; if (o.dept && NF_JOBS[o.dept]) nfAddDept(o.dept, true); document.body.classList.add("nf-on"); nfRender(); setTimeout(() => { const t = $("#nf [data-nfi='title']"); t && t.focus(); }, 80); }
+function nfClose() { document.body.classList.remove("nf-on", "nf-side"); const el = $("#nf"); if (el) el.innerHTML = ""; }
+function nfAddDept(n, quiet) { const f = NF.f; if (f.depts.some(d => d.n === n)) return; f.depts.push({n, jobs: [], jobX: "", crit: [], pts: 0}); nfSplit(); if (!quiet) nfRender(); }
+const nfChip = (on, attrs, txt) => `<button type="button" class="nf-chip ${on ? "on" : ""}" aria-pressed="${!!on}" ${attrs}>${txt}</button>`;
+function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people = Object.keys(ACCT).filter(k => ACCT[k].room === meA().room || k === ME);
+  const deptCard = (d, i) => `<div class="nf-dept"><div class="nf-dh">${av(leadOf(d.n), "av-lg")}<span class="m"><b>${NF_LAB[d.n]}</b><small>${d.n}・送給 ${esc(P[leadOf(d.n)].n)}（組長）</small></span>
+        <span class="nf-pts"><button type="button" data-nf="dpts" data-i="${i}" data-v="-5" aria-label="少 5 點">−</button><b>${d.pts}</b><button type="button" data-nf="dpts" data-i="${i}" data-v="5" aria-label="多 5 點">＋</button><small>點</small></span>
+        <button type="button" class="ibtn" data-nf="rmdept" data-i="${i}" aria-label="拿掉${NF_LAB[d.n]}">${ic("x", "i-sm")}</button></div>
+      <div class="nf-lb">要他做什麼<em>點選，可複選</em></div><div class="nf-chips">${NF_JOBS[d.n].map(([j]) => nfChip(d.jobs.includes(j), `data-nf="job" data-i="${i}" data-v="${j}"`, j)).join("")}</div>
+      <input class="nf-in" data-nfi="jobX" data-i="${i}" value="${esc(d.jobX)}" placeholder="其他要他做的事（可以不填）" aria-label="${NF_LAB[d.n]}其他要做的事" maxlength="60">
+      <div class="nf-lb">這組做到哪<em>驗收時照這幾條看</em></div>
+      <div class="nf-crit">${d.crit.map((c, j) => `<span class="nf-ci">${ic("check", "i-sm")}<span>${esc(c)}</span><button type="button" data-nf="rmcrit" data-i="${i}" data-j="${j}" aria-label="拿掉這一條">${ic("x", "i-sm")}</button></span>`).join("") || '<span class="muted">點上面的選項會自動帶出，也可以自己加</span>'}</div>
+      <div class="nf-add"><input class="nf-in" data-nfadd="crit" data-i="${i}" placeholder="自己加一條，按 Enter" aria-label="${NF_LAB[d.n]}加一條驗收條件" maxlength="60"><button type="button" class="btn btn-s btn-sm" data-nf="addcrit" data-i="${i}">加</button></div></div>`;
+  return `<div class="nf-win" role="dialog" aria-modal="true" aria-label="發需求"><div class="nf-h"><div><h2>發需求</h2><p>填好這張需求單，選項用點的就好</p></div><span class="nf-prog">已填 ${nfFilled()} / 8</span><button type="button" class="ibtn" data-nf="close" aria-label="關閉">${ic("x")}</button></div>
+  <div class="nf-b">
+    <section><h3><i>1</i>這是什麼</h3>
+      <label class="nf-lb" for="nf-title">功能名稱<em>必填</em></label><input id="nf-title" class="nf-in nf-big" data-nfi="title" value="${esc(f.title)}" placeholder="例：職涯博覽會" maxlength="30">
+      <div class="nf-row"><div><div class="nf-lb">申請類別</div><div class="nf-seg" role="radiogroup" aria-label="申請類別">${["新增", "更改", "刪除"].map(t => `<button type="button" role="radio" aria-checked="${f.type === t}" class="${f.type === t ? "on" : ""}" data-nf="type" data-v="${t}">${t}</button>`).join("")}</div></div>
+        <div><label class="nf-lb" for="nf-owner">負責人</label><select id="nf-owner" class="nf-in" data-nfi="owner">${people.map(k => `<option value="${k}" ${f.owner === k ? "selected" : ""}>${accName(k)}（${ACCT[k].title}）</option>`).join("")}</select></div></div></section>
+    <section><h3><i>2</i>為什麼、做什麼</h3>
+      <div class="nf-lb">需求目的<em>必填，可複選</em></div><div class="nf-chips">${NF_WHY.map(w => nfChip(f.why.includes(w), `data-nf="why" data-v="${w}"`, w)).join("")}</div>
+      <input class="nf-in" data-nfi="whyX" value="${esc(f.whyX)}" placeholder="補一句（可以不填）：例：3 月在台北世貿，預估 300 人" aria-label="需求目的補充" maxlength="80">
+      <label class="nf-lb" for="nf-desc">功能說明<em>可以不填，AI 會幫你補</em></label><textarea id="nf-desc" class="nf-in" data-nfi="desc" rows="2" maxlength="200" placeholder="想到什麼先寫什麼">${esc(f.desc)}</textarea>
+      <div class="nf-lb">產品規格<em>整張單共用</em></div><div class="nf-chips">${[...NF_SPEC, ...f.spec.filter(x => !NF_SPEC.includes(x))].map(x => nfChip(f.spec.includes(x), `data-nf="spec" data-v="${esc(x)}"`, esc(x))).join("")}</div>
+      <div class="nf-add"><input class="nf-in" data-nfadd="spec" placeholder="自己加一條規格，按 Enter" aria-label="加一條產品規格" maxlength="60"><button type="button" class="btn btn-s btn-sm" data-nf="addspec">加</button></div></section>
+    <section><h3><i>3</i>找誰做<span class="nf-sw"><button type="button" class="ui-switch" role="switch" aria-checked="${!!f.pool}" aria-label="不指定，發到公池" data-nf="pool"></button>不指定，發到公池</span></h3>
+      ${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}不指定部門，球會放在大廳的公池，誰先認領就是誰的。</p>` : `${f.depts.map(deptCard).join("")}
+      <div class="nf-lb">${f.depts.length ? "再加一組" : "點一個部門"}<em>球會送給那一組的組長</em></div>
+      <div class="nf-heads">${ALL_DEPTS.filter(n => n !== meA().room && !f.depts.some(d => d.n === n)).map(n => `<button type="button" class="nf-head" data-nf="adddept" data-v="${n}">${av(leadOf(n), "av-lg")}<b>${NF_LAB[n]}</b><small>${esc(P[leadOf(n)].n)}</small></button>`).join("") || '<span class="muted">所有部門都加了</span>'}</div>`}</section>
+    <section><h3><i>4</i>什麼時候、多少</h3>
+      <div class="nf-lb">希望完成時間</div><div class="nf-chips">${NF_DUE.map(([k, n]) => nfChip(f.due === k, `data-nf="due" data-v="${k}"`, n)).join("")}${f.due === "date" ? `<input type="date" class="nf-in nf-date" data-nfi="dueDate" value="${f.dueDate}" min="${TODAY}" aria-label="指定完成日期">` : `<span class="nf-hint">${mdw(nfDueD(f))}</span>`}</div>
+      <div class="nf-lb">懸賞點數<em>${esc(budName())}預算剩 ${b.left}</em></div><div class="nf-chips">${NF_PTS.map(p => nfChip(f.pts === p, `data-nf="pts" data-v="${p}"`, "+" + p)).join("")}
+        <span class="nf-pts big"><button type="button" data-nf="ptsd" data-v="-10" aria-label="少 10 點">−</button><b>+${f.pts}</b><button type="button" data-nf="ptsd" data-v="10" aria-label="多 10 點">＋</button></span></div></section>
+  </div>
+  <div class="nf-f"><span class="nf-miss ${miss.length ? "bad" : ""}">${miss.length ? "還缺：" + miss.slice(0, 3).join("、") + (miss.length > 3 ? "…" : "") : "都填好了，送出後 AI 會再幫你檢查一次"}</span><button type="button" class="btn btn-s" data-nf="close">取消</button><button type="button" class="btn btn-p ${miss.length ? "dis" : ""}" data-nf="submit" ${miss.length ? 'aria-disabled="true"' : ""}>送出${ic("send")}</button></div></div>`; }
+/* 過場：會議室，被找的人一個個走進來坐下；下面 AI 一行一行檢查 */
+function nfLoading() { const f = NF.f, ppl = f.pool ? [] : f.depts.map(d => leadOf(d.n)), n = ppl.length, seat = i => { const a = Math.PI * (0.18 + 0.64 * (n === 1 ? .5 : i / (n - 1))); return [50 - Math.cos(a) * 34, 56 + Math.sin(a) * 26]; };
+  const checks = [["目的寫清楚了嗎", "why"], ["規格能不能驗收", "spec"], ["期限合不合理", "due"], [f.pool ? "公池的人看得懂嗎" : "每一組知道要做什麼嗎", "crit"]];
+  return `<div class="nf-win nf-load" role="status" aria-live="polite"><div class="nf-h"><div><h2>${f.pool ? "準備放進公池" : "找大家進會議室"}</h2><p>AI 正在檢查這張需求單</p></div></div>
+    <div class="mr"><div class="mr-room"><span class="mr-door"></span><span class="mr-table"><i>${esc(f.title.trim().slice(0, 8))}</i></span>
+      <span class="mr-p me" style="left:50%;top:22%">${accAv(ME, "av-lg")}<small>${accName(ME)}</small></span>
+      ${ppl.map((k, i) => { const [x, y] = seat(i); return `<span class="mr-p in" style="--x:${x}%;--y:${y}%;--d:${(.5 + i * .9).toFixed(1)}s">${av(k, "av-lg")}<small>${NF_LAB[f.depts[i].n]}・${esc(P[k].n)}</small></span>`; }).join("")}
+      ${f.pool ? `<span class="mr-pool" style="--d:.6s">${ic("inbox")}公池</span>` : ""}</div></div>
+    <ul class="nf-checks">${checks.map(([t, k], i) => { const add = NF.ai.filter(a => a.k === k).length, w = NF.warn.some(x => x.k === k); return `<li style="--d:${(.9 + i * .85).toFixed(2)}s"><span class="ck">${ic("check", "i-sm")}</span>${t}<em>${add ? `補了 ${add} 條` : w ? "有一個提醒" : "沒問題"}</em></li>`; }).join("")}</ul></div>`; }
+function nfAI() { const f = NF.f, ai = [], warn = [];   // 假的 AI：照規則補，不是真的分析
+  const whyT = [...f.why, f.whyX.trim()].filter(Boolean).join("；");
+  if (f.desc.trim().length < 8) ai.push({k: "why", at: "desc", label: "功能說明", text: `${f.type}「${f.title.trim()}」：${whyT}。${f.pool ? "誰有空誰接" : "由" + f.depts.map(d => NF_LAB[d.n]).join("、") + "一起完成"}，各組照下面的範圍分工。`});
+  ["手機和桌機都能用", "上線前給測試網址"].filter(x => !f.spec.includes(x)).slice(0, f.spec.length ? 1 : 2).forEach(x => ai.push({k: "spec", at: "spec", label: "產品規格", text: x}));
+  f.depts.forEach((d, i) => { if (d.crit.length < 2) ai.push({k: "crit", at: "crit", i, label: `${NF_LAB[d.n]}做到哪`, text: "交件時附上檔案或連結"}); });
+  const days = Math.round((dP(nfDueD(f)) - dP(TODAY)) / 864e5); if (days <= 7) warn.push({k: "due", text: `期限只有 ${days} 天，偏趕；對方可能會回踢「時間不夠」`});
+  if (!f.pool && f.depts.some(d => d.pts < 10)) warn.push({k: "crit", text: "有一組懸賞不到 10 點，可能排不進去"});
+  if (f.depts.length >= 4) warn.push({k: "crit", text: `找了 ${f.depts.length} 組，建議送出後先開一次會對時程`});
+  ai.forEach(a => a.on = true); NF.ai = ai; NF.warn = warn; }
+function nfResult() { const f = NF.f, A = k => NF.ai.map((a, j) => ({...a, j})).filter(a => a.at === k), mark = a => `<label class="nf-ai ${a.on ? "" : "off"}"><input type="checkbox" data-nf="aitog" data-j="${a.j}" ${a.on ? "checked" : ""}><mark>${esc(a.text)}</mark><span>AI 補的・${a.on ? "留著" : "不要"}</span></label>`;
+  const whyT = [...f.why, f.whyX.trim()].filter(Boolean).join("；"), nAdd = NF.ai.length;
+  const row = (k, v) => `<div class="nf-r"><span>${k}</span><div>${v}</div></div>`;
+  return `<div class="nf-win" role="dialog" aria-modal="true" aria-label="AI 檢查結果"><div class="nf-h"><div><h2>AI 檢查完了</h2><p>${nAdd ? `幫你補了 ${nAdd} 處（綠底），不要的取消打勾` : "都寫得很清楚，沒有要補的"}${NF.warn.length ? `；有 ${NF.warn.length} 個提醒` : ""}</p></div><button type="button" class="ibtn" data-nf="close" aria-label="關閉">${ic("x")}</button></div>
+  <div class="nf-b nf-res">${NF.warn.map(w => `<p class="nf-warn">${ic("info", "i-sm")}${esc(w.text)}</p>`).join("")}
+    <section>${row("功能名稱", `<b>${esc(f.title.trim())}</b>`)}${row("申請類別", f.type)}${row("負責人", `${accName(f.owner)}（${ACCT[f.owner].title}）`)}
+      ${row("需求目的", esc(whyT))}${row("功能說明", (f.desc.trim() ? esc(f.desc.trim()) : "") + A("desc").map(mark).join(""))}
+      ${row("產品規格", `<ul>${f.spec.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${A("spec").map(mark).join("")}`)}
+      ${row("希望完成時間", mdw(nfDueD(f)))}${row("懸賞點數", `+${f.pts}・從${esc(budName())}預算扣`)}</section>
+    <section><h3>找誰做</h3>${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}發到公池，誰先認領就是誰的。</p>` : f.depts.map((d, i) => `<div class="nf-dept res"><div class="nf-dh">${av(leadOf(d.n), "av-lg")}<span class="m"><b>${NF_LAB[d.n]}・${esc(P[leadOf(d.n)].n)}</b><small>要他做：${esc(nfJobTxt(d))}</small></span><span class="tag acc">+${d.pts}</span></div>
+        <ul>${d.crit.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${NF.ai.map((a, j) => ({...a, j})).filter(a => a.at === "crit" && a.i === i).map(mark).join("")}</div>`).join("")}</section></div>
+  <div class="nf-f"><button type="button" class="btn btn-s" data-nf="back">${ic("chevron-left", "i-sm")}回去改</button><span style="flex:1"></span><button type="button" class="btn btn-p" data-nf="confirm">確認送出${ic("send")}</button></div></div>`; }
+function nfRender() { const el = $("#nf"); if (!el || !NF) return; const sc = el.querySelector(".nf-b"), top = sc ? sc.scrollTop : 0; document.body.classList.toggle("nf-side", NF.step === "loading");
+  el.innerHTML = NF.step === "form" ? nfForm() : NF.step === "loading" ? nfLoading() : nfResult(); const s2 = el.querySelector(".nf-b"); if (s2) s2.scrollTop = NF.step === "form" ? top : 0; }
+function nfSubmit() { const miss = nfMissing(); if (miss.length) return toast(`還缺：${miss[0]}`, {icon: "info"}); nfAI(); NF.step = "loading"; nfRender();
+  const n = NF.f.pool ? 0 : NF.f.depts.length, ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : Math.max(4600, 1400 + n * 900 + 1200);
+  clearTimeout(NF.tm); NF.tm = setTimeout(() => { if (NF && NF.step === "loading") { NF.step = "result"; nfRender(); const b = $("#nf [data-nf='confirm']"); b && b.focus(); } }, ms); }
+function nfConfirm() { const f = NF.f, on = k => NF.ai.filter(a => a.on && a.at === k), desc = [f.desc.trim(), ...on("desc").map(a => a.text)].filter(Boolean).join(" "), spec = [...f.spec, ...on("spec").map(a => a.text)], whyT = [...f.why, f.whyX.trim()].filter(Boolean).join("；"), dd = nfDueD(f);
+  S.depts = f.pool ? [] : f.depts.map((d, i) => ({n: d.n, p: leadOf(d.n), duty: nfJobTxt(d), lab: NF_LAB[d.n], pts: d.pts, crit: [...d.crit, ...NF.ai.filter(a => a.on && a.at === "crit" && a.i === i).map(a => a.text)]}));
+  U.pool = !!f.pool; U.keepDepts = true;
+  U.sheetFields = {title: f.title.trim(), what: desc || f.title.trim(), done: spec.length ? spec : ["照需求單的內容完成"], why: whyT, due: mdw(dd), dueD: dd, pts: f.pts, ptsSet: true,
+    need: {owner: f.owner, type: f.type, due: dd, why: whyT, spec: spec.join("\n"), title: f.title.trim(), desc}};
+  const n = S.depts.length, ttl = f.title.trim(), pool = !!f.pool; nfClose(); hidePanel && hidePanel();
+  return sendOut().then(() => { show("home"); W3() && W3().setData && W3().setData(); toast(pool ? `「${ttl}」放進公池了` : `「${ttl}」送出了：一張需求單，${n} 個部門都收到通知`, {icon: "send"}); }); }
+function nfInit() { if ($("#nf")) return;
+  document.body.insertAdjacentHTML("beforeend", `<button type="button" id="needFab" aria-label="發需求">${ic("plus")}<span>發需求</span></button><div id="nf"></div>`);
+  $("#needFab").addEventListener("click", () => openNF());
+  const el = $("#nf");
+  el.addEventListener("click", e => { if (!NF) return; if (e.target === el && NF.step !== "loading") return; const b = e.target.closest("[data-nf]"); if (!b) return; const d = b.dataset, f = NF.f, k = d.nf, tog = (arr, v) => { const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); };
+    if (k === "close") return nfClose(); if (k === "submit") return nfSubmit(); if (k === "back") { NF.step = "form"; return nfRender(); } if (k === "confirm") return nfConfirm();
+    if (k === "aitog") { NF.ai[+d.j].on = b.checked; return nfRender(); }
+    if (k === "type") f.type = d.v; if (k === "why") tog(f.why, d.v); if (k === "spec") tog(f.spec, d.v); if (k === "due") f.due = d.v;
+    if (k === "pts") { f.pts = +d.v; nfSplit(); } if (k === "ptsd") { f.pts = Math.max(10, f.pts + +d.v); nfSplit(); }
+    if (k === "pool") f.pool = !f.pool; if (k === "adddept") return nfAddDept(d.v); if (k === "rmdept") { f.depts.splice(+d.i, 1); nfSplit(); }
+    if (k === "dpts") { const x = f.depts[+d.i]; x.pts = Math.max(5, x.pts + +d.v); f.pts = f.depts.reduce((a, y) => a + y.pts, 0); }
+    if (k === "job") { const x = f.depts[+d.i], c = (NF_JOBS[x.n].find(j => j[0] === d.v) || [])[1], on = x.jobs.includes(d.v); tog(x.jobs, d.v); if (c) { const ci = x.crit.indexOf(c); if (on && ci >= 0) x.crit.splice(ci, 1); if (!on && ci < 0) x.crit.push(c); } }
+    if (k === "rmcrit") f.depts[+d.i].crit.splice(+d.j, 1);
+    if (k === "addcrit" || k === "addspec") { const inp = b.parentElement.querySelector("input"), v = inp.value.trim(); if (!v) return inp.focus(); k === "addspec" ? (f.spec.includes(v) || f.spec.push(v)) : f.depts[+d.i].crit.push(v); }
+    nfRender(); });
+  el.addEventListener("input", e => { if (!NF) return; const t = e.target, f = NF.f; if (!t.dataset.nfi) return; const k = t.dataset.nfi;
+    if (k === "jobX") f.depts[+t.dataset.i].jobX = t.value; else f[k] = t.value;
+    if (k === "owner" || k === "dueDate") return nfRender();
+    const miss = nfMissing(), m = $("#nf .nf-miss"), s = $("#nf [data-nf='submit']"), pr = $("#nf .nf-prog");   // 打字時不整個重畫，只更新底下那一行
+    if (m) { m.classList.toggle("bad", !!miss.length); m.textContent = miss.length ? "還缺：" + miss.slice(0, 3).join("、") + (miss.length > 3 ? "…" : "") : "都填好了，送出後 AI 會再幫你檢查一次"; } if (s) s.classList.toggle("dis", !!miss.length); if (pr) pr.textContent = `已填 ${nfFilled()} / 8`; });
+  el.addEventListener("keydown", e => { if (!NF) return; if (e.key === "Escape" && NF.step !== "loading") return nfClose(); if (e.key === "Enter" && e.target.dataset.nfadd) { e.preventDefault(); const b = e.target.parentElement.querySelector("button"); b && b.click(); setTimeout(() => { const again = $(`#nf [data-nfadd="${e.target.dataset.nfadd}"]${e.target.dataset.i ? `[data-i="${e.target.dataset.i}"]` : ""}`); again && again.focus(); }, 0); } });
+}
+/* 送出：播踢球，再照規則建立需求。Cody 的踢球做好後設 window.NEED_KICK = ({from, pool, pts, depts:[{n,id,pts}]}) => Promise，就會改用他的 */
+function sendOut() { const from = meA().room || "UI/UX 組", pts = (U.sheetFields || {}).pts || 40, sp = U.pool ? [] : deptSplit(), ids = peekIds(U.pool ? 1 : S.depts.length), po = i => S.depts[i].pts != null ? S.depts[i].pts : sp[i];
+  const run = window.NEED_KICK ? Promise.resolve(window.NEED_KICK({from, pool: !!U.pool, pts, depts: S.depts.map((x, i) => ({n: x.n, id: ids[i], pts: po(i)}))}))
+    : (U.pool ? [() => playPass([[from, "desk"]], {id: ids[0], points: pts})] : S.depts.map((x, i) => () => playPass([[from, x.n]], {id: ids[i], points: po(i)}))).reduce((p, f) => p.then(f), Promise.resolve());
+  return run.then(() => { sendNeed(); }); }
+nfInit();
+
 /* 12-08 給 Cody：他的發需求畫面用這一包，規則（指定不進公池、一張需求單、每組要做什麼）都沿用這裡的 */
 window.NEED = {
   depts: () => S.depts.map(d => ({n: d.n, p: d.p, duty: dutyTxt(d)})),
@@ -2774,14 +2960,14 @@ const ROOM_DOT = {};
 document.addEventListener("input", e => { const el = e.target.closest && e.target.closest("[data-duty]"); if (!el) return; const d = S.depts[+el.dataset.duty]; if (d) { d.duty = el.value; save(); } });   // 12-08 hank：第 4 步每個部門可以輸入要他做什麼
 document.addEventListener("click", e => { const b = e.target.closest("[data-dtab]"); if (!b) return; U.dtab = b.dataset.dtab; renderPanel(); });   // 12-08：部門總覽的分頁
 document.addEventListener("click", e => { const b = e.target.closest("[data-dsend]"); if (!b) return; const n = b.dataset.dsend, c = (CANDIDATES[n] || []).find(x => x.ai), lead = Object.keys(ACCT).find(x => ACCT[x].room === n && ACCT[x].lv === "mgr");
-  U.keepDepts = true; S.depts = [{n, p: c ? c.p : lead}]; save(); DEPT_ON = null; W3() && W3().selDept && W3().selDept(null); RAIL_GO_X.new(); });
+  DEPT_ON = null; W3() && W3().selDept && W3().selDept(null); openNF({dept: n}); });
 function openDept(n, dot) { if (DEPT_ON !== n) U.dtab = "all"; DEPT_ON = n; DEPT_DOT = dot || DEPT_DOT; if (dot) ROOM_DOT[n] = dot; closeCal(); document.body.classList.add("dept-on"); show("dept", {n}); W3() && W3().selDept && W3().selDept(n); }   // 12-08 hank：部門資訊改放左邊面板（浮動卡片不用了）
 function closeDept() { if (!DEPT_ON) return; DEPT_ON = null; document.body.classList.remove("dept-on"); W3() && W3().selDept && W3().selDept(null); if (V && V.key === "dept") back(); }   // 點空白處：面板回到原本那一頁
 deptEl.addEventListener("click", e => { const b = e.target.closest("[data-dc]"); if (!b) return; const k = b.dataset.dc;
   if (k === "x") { closeDept(); W3() && W3().overview && W3().overview(); return; }
   if (k === "t") { const t = T(b.dataset.id); closeDept(); if (t && (t.role === "pending" || t.role === "open")) return openDlg("new", {id: t.id}); return show("detail", {id: b.dataset.id}); }
   if (k === "send") { const n = b.dataset.n, c = (CANDIDATES[n] || []).find(x => x.ai), lead = Object.keys(ACCT).find(x => ACCT[x].room === n && ACCT[x].lv === "mgr");
-    U.keepDepts = true; S.depts = [{n, p: c ? c.p : lead}]; save(); closeDept(); return RAIL_GO_X.new(); } });
+    closeDept(); return openNF({dept: n}); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && DEPT_ON) closeDept(); });
 // 資料變了就通知場景重排球
 const _save = save; save = function () { _save(); W3() && W3().setData(S); markRail(); };
