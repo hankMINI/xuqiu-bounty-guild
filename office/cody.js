@@ -121,10 +121,8 @@ function room(t) {
   if (!started && m && !(U.cSplit && U.cSplitId === t.id)) { U.cSplit = defSplit(t); U.cSplitId = t.id; }
   const sum = U.cSplit ? U.cSplit.reduce((a, x) => a + x[1], 0) : 0, okSplit = m && U.cSplit && U.cSplitId === t.id && sum === ptsOf(t);
   const left = `${hdr(t)}
-    <div class="dk"><div class="dk-h"><h3>主任務單</h3><span class="r"><span class="tag">${E(P[t.from].n)}已定稿</span></span></div>
-      <div class="lbl">要什麼</div><p class="ptext">${E(t.what)}</p>
-      <div class="lbl">做到哪</div>${t.crit.map(([d, x]) => `<div class="chk">${d ? CHK_ON : CHK_OFF}<span>${E(x)}</span></div>`).join("")}
-      <div class="lbl">各部門的子任務</div>${subs.map(s => `<div class="c-sub-task">${ic("users", "i-sm")}<b>${E(s.who)}</b><span class="muted">${E(s.what)}</span></div>`).join("")}</div>
+    <div class="dk"><div class="dk-h"><h3>各部門的子任務</h3><span class="r"><button class="btn btn-s btn-sm" data-detail="${t.id}">看需求單</button></span></div>
+      ${subs.map(s => `<div class="c-sub-task">${ic("users", "i-sm")}<b>${E(s.who)}</b><span class="muted">${E(s.what)}</span></div>`).join("")}</div>
     <div class="dk"><div class="dk-h"><h3>開工會議</h3>${m ? '<span class="r"><span class="tag">已開過</span></span>' : ""}</div>
       ${m ? `<div class="ai-box"><span class="ai-ic">${ic("zap")}</span><span><b>AI 會議記錄・${E(m.when)}・${m.min} 分鐘</b><br>${m.notes.map(x => "・" + E(x)).join("<br>")}</span></div>`
         : `<p class="muted">用公司原本的視訊工具開。開始前會告知大家要錄音，結束後 AI 整理會議記錄和子任務草稿。</p><button class="btn btn-s" style="margin-top:var(--d-sp-3)" data-c="meet" data-id="${t.id}">${ic("message-square", "i-sm")}開會</button>`}</div>
@@ -281,18 +279,13 @@ const DEMO_MD = t => [`# #${t.id} ${t.title}`, "", "## 修改項目", ...(t.revs
 
 /* ---------- C6 我的成果 ---------- */
 function mine() {
-  const X = C(), q = HIST.filter(h => h.d >= "2026-10-01"), pts = seasonPts(me);
-  const bud = budgetOf(deptOf(me));
+  const X = C(), q = HIST.filter(h => h.d >= "2026-10-01");
   const onTime = Math.round(q.filter(h => h.onTime).length / q.length * 100), first = Math.round(q.filter(h => h.first).length / q.length * 100);
   const months = [["9 月", "2026-09"], ["10 月", "2026-10"], ["11 月", "2026-11"], ["12 月", "2026-12"]].map(([l, k]) => ({l, n: HIST.filter(h => h.d.startsWith(k)).length, on: k >= "2026-10"})), mx = Math.max(...months.map(m => m.n), 1);
   const byDept = {}; q.forEach(h => { const d = P[h.by].dept; byDept[d] = byDept[d] || {n: 0, pts: 0}; byDept[d].n++; byDept[d].pts += h.pts; });
   const depts = Object.entries(byDept).sort((a, b) => b[1].pts - a[1].pts), dmx = Math.max(...depts.map(d => d[1].pts)), ppl = [...new Set(q.map(h => h.by))], sel = U.cPeer || (U.cPeer = []), cmts = q.filter(h => h.cmt);
   const body = `<div class="c-dash">
-    <div class="c-hero"><div class="lb">本季點數</div><div class="big">${pts}<small>點</small></div>
-      <div class="c-kpis"><div><b>${q.length}</b><span>完成件數</span></div><div><b>${onTime}%</b><span>準時</span></div><div><b>${first}%</b><span>一次通過</span></div></div></div>
-    <div class="dk"><div class="dk-h"><h3>${E(deptOf(me))}出題預算</h3><span class="r muted">本季</span></div>
-      <div class="c-hbar"><span>已付出</span><span class="tr"><i style="width:${Math.min(100, bud.used / bud.total * 100)}%"></i></span><span class="v">${bud.used}</span></div>
-      <p class="fine">季初 ${bud.total} 點，剩 ${bud.left}。我們部門出題，懸賞從這裡扣；回踢後加點也從這裡扣。</p></div>
+    <div class="c-hero"><div class="c-kpis"><div><b>${q.length}</b><span>完成件數</span></div><div><b>${onTime}%</b><span>準時</span></div><div><b>${first}%</b><span>一次通過</span></div></div></div>
     <div class="dk"><div class="dk-h"><h3>每月完成</h3><span class="r muted">件數</span></div>
       <div class="c-bars">${months.map(m => `<div class="col"><b>${m.n}</b><div class="bar ${m.on ? "on" : ""}" style="height:${m.n / mx * 80}%"></div><span>${m.l}</span></div>`).join("")}</div><p class="fine">深色是本季。12 月還在進行中。</p></div>
     <div class="dk"><div class="dk-h"><h3>幫過的單位</h3><span class="r muted">點數</span></div>
@@ -303,7 +296,7 @@ function mine() {
       <button class="btn btn-p ${sel.length >= 3 ? "" : "dis"}" style="margin-top:var(--d-sp-3);width:100%" data-why="再選 ${3 - sel.length} 位" data-c="copy">${ic("clipboard", "i-sm")}複製名單</button></div>
     ${X.given.length ? `<div class="dk"><div class="dk-h"><h3>你驗收通過、付出去的點數</h3></div>${X.given.map(g => `<div class="c-cmt"><div class="w">${avs((g.list || []).map(x => x[0]))}${(g.list || []).map(([k, n]) => E(short(k)) + " +" + n).join("、")}・${E(g.when)}</div><p>${E(g.title)}${g.cmt ? `・「${E(g.cmt)}」` : ""}</p></div>`).join("")}</div>` : ""}
     <div class="dk c-row" style="align-items:flex-start">${ic("info", "i-sm")}<span class="muted">防灌水三道防線：點數來自部門季預算，總量有限；照驗收標準通過才入帳；看的是「幫了誰」，點數不直接換薪水。</span></div></div>`;
-  return page("我的成果", "2026 Q4・點數是出題部門付的懸賞，照驗收標準通過才入帳", "", body, "");
+  return page("我的成果", "2026 Q4・幫了誰、做得怎樣；點數餘額看上方「點數紀錄」", "", body, "");
 }
 
 /* ---------- C7 協作地圖（老闆看的）：辦公室上空畫出部門之間的弧線 ---------- */
@@ -318,16 +311,14 @@ function mapStats() {
   return {flows, st, rank, backRate, busiest: rank[0], hot: [...D].sort((a, b) => backRate(b) - backRate(a))[0]};
 }
 function mapPage() {
-  const {st, rank, backRate, busiest, hot} = mapStats(), stuck = S.tasks.filter(t => ["被退回", "已往上送"].includes(t.st));
+  const {st, rank, backRate, busiest, hot} = mapStats();
   const body = `<div class="dk"><div class="dk-h"><h3>需要注意</h3></div>
       <div class="c-ins">${ic("info", "i-sm")}<span>${E(busiest)}接最多（${st[busiest].took} 件、${st[busiest].pts} 點），是全工作室最常被找的部門。辦公室裡這間亮萊姆綠。</span></div>
-      <div class="c-ins">${ic("info", "i-sm")}<span>${E(hot)}回踢率 ${backRate(hot)}%，多半是人力或設備不夠，可能要補人。</span></div>
-      ${(() => { const D = Object.keys(DEPT_X), low = [...D].sort((a, b) => st[a].bud.left - st[b].bud.left)[0]; return `<div class="c-ins">${ic("info", "i-sm")}<span>${E(low)}出題預算只剩 ${st[low].bud.left}（季初 ${st[low].bud.total}），需求出得最多。</span></div>`; })()}
-      <div class="c-ins">${ic("info", "i-sm")}<span>現在卡住 ${stuck.length} 件${stuck.length ? "：" + stuck.map(t => `#${t.id} ${E(t.title)}（${E(t.st === "已往上送" ? "往上送" : "回踢：" + t.backReason)}）`).join("、") : ""}。</span></div></div>
+      <div class="c-ins">${ic("info", "i-sm")}<span>${E(hot)}回踢率 ${backRate(hot)}%，多半是人力或設備不夠，可能要補人。</span></div></div>
     <div class="dk"><div class="dk-h"><h3>誰幫誰</h3></div><p class="muted">看右邊辦公室：弧線從接球的部門拉到出題的部門，線越粗點數越多。滑過下面的部門，只看它的線。</p></div>
     <div class="dk"><div class="dk-h"><h3>各部門</h3></div>
-      <table class="c-tbl"><thead><tr><th>部門</th><th>接球</th><th>出題</th><th>回踢率</th><th>準時</th><th>預算剩</th><th>點數</th></tr></thead>
-      <tbody>${rank.map(d => `<tr data-mapdept="${d}"><td><b>${E(d)}</b></td><td>${st[d].took}</td><td>${st[d].sent}</td><td class="${backRate(d) >= 20 ? "hot" : ""}">${backRate(d)}%</td><td>${DEPT_X[d].onTime}%</td><td>${st[d].bud.left}</td><td>${st[d].pts}</td></tr>`).join("")}</tbody></table>
+      <table class="c-tbl"><thead><tr><th>部門</th><th>接球</th><th>出題</th><th>回踢率</th><th>準時</th><th>點數</th></tr></thead>
+      <tbody>${rank.map(d => `<tr data-mapdept="${d}"><td><b>${E(d)}</b></td><td>${st[d].took}</td><td>${st[d].sent}</td><td class="${backRate(d) >= 20 ? "hot" : ""}">${backRate(d)}%</td><td>${DEPT_X[d].onTime}%</td><td>${st[d].pts}</td></tr>`).join("")}</tbody></table>
       <p class="fine" style="margin-top:var(--d-sp-2)">回踢多不一定是壞事：代表限制在開工前就被說出來了。回踢不扣分。老闆只看部門總數，看不到個人點數。</p></div>`;
   return page("協作地圖", "老闆看的：點數往哪流，就知道需求卡在哪、誰在扛", "", body, "");
 }
