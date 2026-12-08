@@ -70,3 +70,7 @@
 .nfx-end-c { --x: 0; } .nfx-end-c { animation-name: nfxPop2; } @keyframes nfxPop2 { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
 @keyframes nfxBob { 50% { transform: translateY(-4px) rotate(-8deg); } }
 .nfx-say.free { position: fixed; bottom: auto; top: 42%; }
+
+/* 12-08：發需求單裡只有按到的按鈕有回饋 */
+#nf button, #nf [data-nf] { transition: transform .12s ease, background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+#nf button:active, #nf [data-nf]:active { transform: scale(.94); }

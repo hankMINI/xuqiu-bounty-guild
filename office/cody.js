@@ -520,3 +520,15 @@ C(); migrate();
     } catch (e) { console.warn("NEED_KICK", e); [...L.querySelectorAll(".nfx-card,.nfx-ball")].forEach(x => x.remove()); }
   };
 })();
+
+/* 12-08 Cody：發需求的單子每點一下都整張重畫，.nf-win 的彈出動畫會重播（整張一直放大）。
+   同一步裡重畫時關掉那個動畫，只有換步驟（填單→檢查→結果）才播；按鈕自己有按下的回饋 */
+(() => { if (typeof nfRender !== "function") return;
+  const _nf = nfRender; let last = null;
+  nfRender = function () { const was = last, r = _nf.apply(this, arguments), w = document.querySelector("#nf .nf-win");
+    last = (typeof NF !== "undefined" && NF) ? NF.step : null;
+    if (w && was && was === last) w.style.animation = "none";
+    return r; };
+  const _close = typeof nfClose === "function" ? nfClose : null;
+  if (_close) nfClose = function () { last = null; return _close.apply(this, arguments); };
+})();
