@@ -23,7 +23,7 @@ html.cap .toasts, html.cap .rv-fab, html.cap .rv-ui { display: none !important; 
 .rail > button.ptschip.bump { animation: ptsbump .6s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 0 0 4px rgba(198,244,90,.35); }
 @keyframes ptsbump { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 100% { transform: scale(1); } }
 .ptsfly { position: fixed; z-index: 90; left: 0; top: 0; pointer-events: none; font: 900 var(--d-fs-title-l) var(--display); color: var(--d-ink); background: var(--d-accent); padding: var(--d-sp-1) var(--d-sp-4); border-radius: var(--d-r-pill); box-shadow: 0 10px 30px rgba(181,100,0,.35); white-space: nowrap; transition: transform .9s cubic-bezier(.55,0,.35,1), opacity .25s; }
-.goal3d { position: fixed; transform: translate(-50%, -100%); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); font-weight: 600; color: var(--d-ink); background: rgba(255,255,255,.85); padding: 2px var(--d-sp-3); border-radius: var(--d-r-pill); pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.goal3d { position: fixed; transform: translate(-50%, -100%); font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); font-weight: 600; color: var(--d-ink); background: rgba(255,255,255,.85); padding: 8px var(--d-sp-3); border-radius: var(--d-r-pill); pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
 .goal3d b { color: var(--d-accent-ink); margin-left: var(--d-sp-1); }
 body.login .goal3d { opacity: 0; }
 </style><!-- 12-03 桌機規範：字級、間距、圓角都從這裡拿 -->
@@ -52,7 +52,7 @@ input, textarea { font: inherit; color: inherit; }
 .pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
 .pin .card { background: #fff; border-radius: var(--d-r-pill); padding: var(--d-sp-1) var(--d-sp-3) var(--d-sp-1) var(--d-sp-1); display: flex; align-items: center; gap: var(--d-sp-2); box-shadow: 0 4px 14px rgba(36,33,29,.16); font-size: var(--d-fs-caption); }
 .pin .no { width: 22px; height: 22px; border-radius: 50%; background: var(--color-surface-sunken); font: 700 var(--d-fs-caption) Roboto, sans-serif; display: grid; place-items: center; color: var(--color-text-secondary); }
-.pin b { font-weight: 700; }
+.pin b, .pin .pn { font-weight: 700; }
 .pin span.p { font-size: var(--d-fs-caption); color: var(--color-text-secondary); }
 .pin.me .card { background: var(--lime); } .pin.me .no { background: var(--ink); color: var(--lime); } .pin.me span.p { color: var(--ink); }
 .pin.pub .card { background: rgba(36,33,29,.8); color: #fff; padding: var(--d-sp-1) var(--d-sp-3); box-shadow: none; font-size: var(--d-fs-caption); }
@@ -61,7 +61,7 @@ input, textarea { font: inherit; color: inherit; }
 .pin.rec span.p { color: var(--ink); }
 .pin .stem { width: 2px; height: 8px; background: #fff; } .pin.me .stem, .pin.rec .stem { background: var(--lime); } .pin.pub .stem { display: none; }
 #pins.far .pin span.p { display: none; } #pins.far .pin .card { padding-right: var(--d-sp-3); }
-.blb { position: absolute; transform: translate(-50%, -100%); font: 700 var(--d-fs-caption) Roboto, "Noto Sans TC", sans-serif; background: #fff; border-radius: var(--d-r-pill); padding: 1px var(--d-sp-2); white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.14); }
+.blb { position: absolute; transform: translate(-50%, -100%); font: 700 var(--d-fs-caption) Roboto, "Noto Sans TC", sans-serif; background: #fff; border-radius: var(--d-r-pill); padding: 8px var(--d-sp-2); white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.14); }
 .blb.lime { background: var(--lime); }
 .blb.hl { background: var(--ink); color: var(--lime); box-shadow: 0 0 0 2px var(--lime); z-index: 2; }
 #pins.far .blb:not(.hl) { display: none; }
@@ -99,7 +99,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .ph .tt { flex: 1; min-width: 0; }
 .ph h2 { font-size: var(--d-fs-title-m); font-weight: 700; line-height: 1.3; }
 .ph .sub { font-size: var(--d-fs-caption); color: var(--t2); margin-top: var(--d-sp-1); }
-.ph .sub b { color: var(--lime); font: 700 var(--d-fs-title-m) Roboto, sans-serif; margin: 0 2px; }
+.ph .sub b { color: var(--lime); font: 700 var(--d-fs-title-m) Roboto, sans-serif; margin: 0 8px; }
 .crumb { display: flex; align-items: center; gap: var(--d-sp-2); font-size: var(--d-fs-caption); color: var(--t2); margin-bottom: var(--d-sp-2); }
 .crumb button { color: var(--t2); } .crumb button:hover { color: #fff; text-decoration: underline; }
 .crumb .i { width: 14px; height: 14px; }
@@ -142,7 +142,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .av-lg { width: 40px; height: 40px; font-size: var(--d-fs-caption); } .av-xl { width: 56px; height: 56px; font-size: var(--d-fs-title-m); }
 .av-empty { background: var(--card2); color: var(--t2); }
 .avs .more { font-size: var(--d-fs-caption); color: var(--t2); margin-left: var(--d-sp-1); }
-.stars { display: inline-flex; gap: 2px; vertical-align: -2px; } .stars svg { width: 14px; height: 14px; fill: var(--warn); } .stars svg.off { fill: rgba(255,255,255,.2); }
+.stars { display: inline-flex; gap: 8px; vertical-align: -2px; } .stars svg { width: 14px; height: 14px; fill: var(--warn); } .stars svg.off { fill: rgba(255,255,255,.2); }
 .hot { color: var(--warn); font-weight: 700; display: inline-flex; align-items: center; gap: var(--d-sp-1); } .hot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
 .muted { font-size: var(--d-fs-caption); color: var(--t3); }
 .fine { font-size: var(--d-fs-caption); color: var(--t3); line-height: 1.6; }
@@ -150,7 +150,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .lbl:first-child { margin-top: 0; }
 .ptext { font-size: var(--d-fs-caption); line-height: 1.7; }
 .chk { display: flex; gap: var(--d-sp-3); align-items: flex-start; font-size: var(--d-fs-caption); line-height: 1.6; padding: var(--d-sp-1) 0; }
-.chk svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.chk svg { width: 20px; height: 20px; flex: none; margin-top: 8px; }
 .chk small { display: block; font-size: var(--d-fs-caption); color: var(--warn); }
 .empty { padding: var(--d-sp-8); text-align: center; color: var(--t2); font-size: var(--d-fs-caption); line-height: 1.7; }
 .field { background: var(--card); border: 1px solid var(--line); border-radius: var(--d-r-card); display: flex; align-items: center; gap: var(--d-sp-3); padding: 0 var(--d-sp-4); transition: border-color .15s; }
@@ -192,21 +192,21 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .sec-h { display: flex; align-items: center; justify-content: space-between; margin-top: var(--d-sp-2); }
 .sec-h h3 { font-size: var(--d-fs-title-s); font-weight: 700; }
 .sec-h button { font-size: var(--d-fs-caption); font-weight: 700; color: var(--t2); } .sec-h button:hover { color: #fff; }
-.w-top { display: flex; align-items: center; gap: var(--d-sp-3); width: 100%; text-align: left; padding: 2px; border-radius: var(--d-r-card); }
-.w-top .t { flex: 1; } .w-top .t1 { font-size: var(--d-fs-body); font-weight: 700; display: block; } .w-top .t2 { font-size: var(--d-fs-caption); color: var(--t2); display: block; margin-top: 2px; }
+.w-top { display: flex; align-items: center; gap: var(--d-sp-3); width: 100%; text-align: left; padding: 8px; border-radius: var(--d-r-card); }
+.w-top .t { flex: 1; } .w-top .t1 { font-size: var(--d-fs-body); font-weight: 700; display: block; } .w-top .t2 { font-size: var(--d-fs-caption); color: var(--t2); display: block; margin-top: 8px; }
 .w-top:hover .t1 { text-decoration: underline; }
-.rows { display: grid; gap: 2px; margin-top: var(--d-sp-3); }
+.rows { display: grid; gap: 8px; margin-top: var(--d-sp-3); }
 .row { display: flex; align-items: center; gap: var(--d-sp-3); padding: var(--d-sp-3); border-radius: var(--d-r-card); width: 100%; text-align: left; transition: background .15s; }
 .row:hover, .row.hl { background: var(--card2); }
 .row .bar { width: 4px; align-self: stretch; border-radius: 2px; background: var(--lime); flex: none; }
 .row .m { flex: 1; min-width: 0; } .row .m1 { font-size: var(--d-fs-caption); font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row .m2 { font-size: var(--d-fs-caption); color: var(--t2); display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .m2 { font-size: var(--d-fs-caption); color: var(--t2); display: block; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row .r { font-size: var(--d-fs-caption); flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--d-sp-1); }
 .cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--d-sp-2); margin-top: var(--d-sp-3); }
 .cells button { background: var(--card); border-radius: var(--d-r-card); padding: var(--d-sp-3) var(--d-sp-2); transition: background .15s; }
 .cells button:hover { background: var(--card2); }
 .cells .num { font: 700 var(--d-fs-num) Roboto, sans-serif; display: block; } .cells .num.alert { color: var(--lime); }
-.cells .lb { font-size: var(--d-fs-caption); color: var(--t2); margin-top: 2px; }
+.cells .lb { font-size: var(--d-fs-caption); color: var(--t2); margin-top: 8px; }
 .wk5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--d-sp-2); margin-top: var(--d-sp-3); }
 .wk5 button { border-radius: var(--d-r-card); padding: var(--d-sp-3) 0; background: var(--card); display: flex; flex-direction: column; align-items: center; gap: var(--d-sp-1); transition: background .15s; }
 .wk5 button:hover { background: var(--card2); }
@@ -222,13 +222,13 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .tabs button { height: 36px; padding: 0 var(--d-sp-4); border-radius: var(--d-r-pill); font-size: var(--d-fs-caption); font-weight: 500; color: var(--t2); display: inline-flex; align-items: center; gap: var(--d-sp-2); white-space: nowrap; transition: background .15s; }
 .tabs button:hover { background: var(--card); color: #fff; }
 .tabs button.on { background: #fff; color: var(--ink); }
-.tabs .n { font: 700 var(--d-fs-caption) Roboto, sans-serif; background: var(--card2); border-radius: var(--d-r-pill); padding: 1px var(--d-sp-2); } .tabs .on .n { background: var(--ink); color: var(--lime); }
+.tabs .n { font: 700 var(--d-fs-caption) Roboto, sans-serif; background: var(--card2); border-radius: var(--d-r-pill); padding: 8px var(--d-sp-2); } .tabs .on .n { background: var(--ink); color: var(--lime); }
 .fchips { display: flex; gap: var(--d-sp-2); flex-wrap: wrap; }
 .trow { display: grid; grid-template-columns: 1fr auto; gap: var(--d-sp-2) var(--d-sp-4); padding: var(--d-sp-4) var(--d-sp-4); border-radius: var(--d-r-card); background: var(--card); border: 1px solid var(--line); text-align: left; width: 100%; transition: background .15s, border-color .15s; cursor: pointer; }
 .trow:hover, .trow.hl { background: var(--card2); border-color: rgba(255,255,255,.2); }
 .trow.new { border-color: var(--lime); }
 .trow .meta { font-size: var(--d-fs-caption); color: var(--t2); }
-.trow .tt { font-size: var(--d-fs-body); font-weight: 700; margin-top: 2px; }
+.trow .tt { font-size: var(--d-fs-body); font-weight: 700; margin-top: 8px; }
 .trow .tags { margin-top: var(--d-sp-2); }
 .trow .side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: var(--d-sp-2); }
 .trow .foot { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--d-sp-3); font-size: var(--d-fs-caption); color: var(--t2); margin-top: var(--d-sp-1); }
@@ -252,9 +252,9 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .tl-row.done .tl-dot { background: var(--lime); border-color: var(--lime); color: var(--ink); } .tl-row.done .tl-dot .i { width: 13px; height: 13px; stroke-width: 3; }
 .tl-row.now .tl-dot { border-color: var(--lime); box-shadow: 0 0 0 4px rgba(198,244,90,.2); } .tl-row.now .tl-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
 .tl-row.back .tl-dot { border-color: var(--danger); background: var(--danger); }
-.tl-row .who { font-size: var(--d-fs-caption); font-weight: 700; } .tl-row .what { font-size: var(--d-fs-caption); color: var(--t2); margin-top: 2px; }
+.tl-row .who { font-size: var(--d-fs-caption); font-weight: 700; } .tl-row .what { font-size: var(--d-fs-caption); color: var(--t2); margin-top: 8px; }
 .tl-row.back .what { color: #FF8A8E; } .tl-row.now .who { color: var(--lime); }
-.tl-row .when { font-size: var(--d-fs-caption); color: var(--t3); margin-top: 2px; }
+.tl-row .when { font-size: var(--d-fs-caption); color: var(--t3); margin-top: 8px; }
 .rev { padding: var(--d-sp-3); border-radius: var(--d-r-card); background: var(--card); margin-top: var(--d-sp-2); }
 .rev .rt { display: flex; justify-content: space-between; gap: var(--d-sp-3); font-size: var(--d-fs-caption); }
 .rev .ref { font-size: var(--d-fs-caption); color: var(--t2); margin-top: var(--d-sp-1); }
@@ -273,10 +273,10 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .nrow .nic { width: 38px; height: 38px; border-radius: 50%; background: var(--card2); display: grid; place-items: center; flex: none; }
 .nrow.un .nic { background: var(--lime); color: var(--ink); }
 .nrow.un::after { content: ""; position: absolute; left: 6px; top: 30px; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
-.nrow .m { flex: 1; } .nrow .k { font-size: var(--d-fs-caption); color: var(--t2); } .nrow .tx { font-size: var(--d-fs-caption); line-height: 1.5; margin-top: 2px; } .nrow.un .tx { font-weight: 700; }
+.nrow .m { flex: 1; } .nrow .k { font-size: var(--d-fs-caption); color: var(--t2); } .nrow .tx { font-size: var(--d-fs-caption); line-height: 1.5; margin-top: 8px; } .nrow.un .tx { font-weight: 700; }
 .nrow .time { font-size: var(--d-fs-caption); color: var(--t3); white-space: nowrap; }
 .wrow { display: flex; align-items: center; gap: var(--d-sp-3); padding: var(--d-sp-3); border-radius: var(--d-r-card); background: var(--card); }
-.wrow.off { opacity: .55; } .wrow .m { flex: 1; font-size: var(--d-fs-body); font-weight: 700; } .wrow small { display: block; font-size: var(--d-fs-caption); color: var(--t2); font-weight: 400; margin-top: 2px; }
+.wrow.off { opacity: .55; } .wrow .m { flex: 1; font-size: var(--d-fs-body); font-weight: 700; } .wrow small { display: block; font-size: var(--d-fs-caption); color: var(--t2); font-weight: 400; margin-top: 8px; }
 .mv { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); } .mv:hover { background: rgba(255,255,255,.18); } .mv.dis { opacity: .3; cursor: not-allowed; }
 .cody ul { margin: var(--d-sp-3) 0 0 var(--d-sp-5); display: grid; gap: var(--d-sp-2); font-size: var(--d-fs-caption); line-height: 1.6; } .cody h2 { font-size: var(--d-fs-num); margin-top: var(--d-sp-3); }
 
@@ -303,7 +303,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .sheetcard .ed[contenteditable=true] { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1.5px var(--lime); }
 .sheetcard .lbl button { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); margin-left: auto; }
 .okline { display: flex; gap: var(--d-sp-2); align-items: center; font-size: var(--d-fs-caption); color: var(--lime); } .okline.bad { color: #FF8A8E; }
-.dept .dh { display: flex; gap: var(--d-sp-3); align-items: center; } .dept .dh .m { flex: 1; } .dept b { font-size: var(--d-fs-body); } .dept small { display: block; font-size: var(--d-fs-caption); color: var(--t2); margin-top: 2px; }
+.dept .dh { display: flex; gap: var(--d-sp-3); align-items: center; } .dept .dh .m { flex: 1; } .dept b { font-size: var(--d-fs-body); } .dept small { display: block; font-size: var(--d-fs-caption); color: var(--t2); margin-top: 8px; }
 .dept .person { display: flex; gap: var(--d-sp-3); align-items: center; margin-top: var(--d-sp-3); padding: var(--d-sp-3); border-radius: var(--d-r-card); background: var(--card); }
 .dept .person .m { flex: 1; font-size: var(--d-fs-caption); color: var(--t2); line-height: 1.5; } .dept .person b { font-size: var(--d-fs-caption); color: #fff; display: block; }
 .adddept { width: 100%; height: 52px; border-radius: var(--d-r-card); border: 1.5px dashed rgba(255,255,255,.25); color: var(--t2); display: flex; align-items: center; justify-content: center; gap: var(--d-sp-2); font-weight: 500; transition: border-color .15s, color .15s; }
@@ -327,7 +327,7 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .opt { display: flex; align-items: center; gap: var(--d-sp-3); padding: var(--d-sp-3) var(--d-sp-4); border-radius: var(--d-r-card); background: var(--card); border: 1.5px solid transparent; width: 100%; text-align: left; transition: border-color .15s, background .15s; }
 .opt:hover { background: var(--card2); }
 .opt.sel { border-color: var(--lime); }
-.opt .m { flex: 1; } .opt b { font-size: var(--d-fs-body); display: block; } .opt small { display: block; font-size: var(--d-fs-caption); color: var(--t2); margin-top: 2px; line-height: 1.5; }
+.opt .m { flex: 1; } .opt b { font-size: var(--d-fs-body); display: block; } .opt small { display: block; font-size: var(--d-fs-caption); color: var(--t2); margin-top: 8px; line-height: 1.5; }
 .opt .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--t3); display: grid; place-items: center; flex: none; }
 .opt.sel .radio { background: var(--lime); border-color: var(--lime); color: var(--ink); } .opt:not(.sel) .radio .i { display: none; } .opt .radio .i { width: 13px; height: 13px; stroke-width: 3; }
 .optlist { display: grid; gap: var(--d-sp-2); }
@@ -338,10 +338,10 @@ body.login .fab, body.login .legend, body.login .rail { opacity: 0; pointer-even
 .wgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--d-sp-2); flex: 1; min-height: 0; }
 .wcol { background: var(--card); border-radius: var(--d-r-card); padding: var(--d-sp-3); display: flex; flex-direction: column; gap: var(--d-sp-2); min-height: 0; overflow-y: auto; border: 1.5px solid transparent; }
 .wcol.today { border-color: var(--lime); } .wcol.sel { background: var(--card2); }
-.wcol .dh { display: flex; align-items: baseline; gap: var(--d-sp-2); padding: 2px var(--d-sp-1) var(--d-sp-2); cursor: pointer; } .wcol .dh .w { font-size: var(--d-fs-caption); color: var(--t2); } .wcol .dh .d { font: 700 var(--d-fs-title-m) Roboto, sans-serif; }
+.wcol .dh { display: flex; align-items: baseline; gap: var(--d-sp-2); padding: 8px var(--d-sp-1) var(--d-sp-2); cursor: pointer; } .wcol .dh .w { font-size: var(--d-fs-caption); color: var(--t2); } .wcol .dh .d { font: 700 var(--d-fs-title-m) Roboto, sans-serif; }
 .wcol.today .dh .d { color: var(--lime); }
 .ev { text-align: left; padding: var(--d-sp-2) var(--d-sp-3); border-radius: var(--d-r-control); background: rgba(255,255,255,.08); font-size: var(--d-fs-caption); line-height: 1.4; transition: background .15s; width: 100%; }
-.ev:hover { background: rgba(255,255,255,.16); } .ev b { display: block; font-size: var(--d-fs-caption); } .ev small { color: var(--t2); display: block; margin-top: 2px; }
+.ev:hover { background: rgba(255,255,255,.16); } .ev b { display: block; font-size: var(--d-fs-caption); } .ev small { color: var(--t2); display: block; margin-top: 8px; }
 .ev.k-lime { background: var(--lime); color: var(--ink); } .ev.k-lime small { color: rgba(36,33,29,.65); }
 .ev.k-hot { box-shadow: inset 3px 0 0 var(--warn); }
 .ev .lb { font-weight: 700; font-size: var(--d-fs-caption); margin-top: var(--d-sp-1); display: block; } .ev.k-hot .lb { color: var(--warn); }
@@ -381,7 +381,7 @@ body:not(.login) .login { opacity: 0; } body:not(.login) .login .side { transfor
 @keyframes tin { from { transform: translateX(20px); opacity: 0; } }
 .toast.banner { cursor: pointer; align-items: flex-start; padding: var(--d-sp-4) var(--d-sp-4); }
 .toast.banner .app { width: 34px; height: 34px; border-radius: var(--d-r-control); background: var(--lime); flex: none; display: grid; place-items: center; color: var(--ink); font-weight: 900; }
-.toast.banner b { display: block; } .toast.banner small { color: var(--t3); margin-left: var(--d-sp-2); } .toast.banner p { margin-top: 2px; line-height: 1.5; color: var(--t2); }
+.toast.banner b { display: block; } .toast.banner small { color: var(--t3); margin-left: var(--d-sp-2); } .toast.banner p { margin-top: 8px; line-height: 1.5; color: var(--t2); }
 
 /* ======================================================================
    介面配色：照組員的「需球_劇本修訂版」（2026-12-01 hank 定）
@@ -594,8 +594,8 @@ body:has(#panel:not(.closed)) .rail { border-radius: var(--d-r-panel) var(--d-r-
 .kicktag i { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(198,244,90,.35); }
 .kicktag span { font-weight: 500; color: var(--lime); }
 .kicktag.land { opacity: 0; transition-delay: 1.6s; }
-.act3d { position: absolute; transform: translate(-50%, -100%); background: rgba(255,255,255,.92); color: var(--t2); font-size: var(--d-fs-caption); line-height: 1; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.12); pointer-events: none; }
-.act3d.bang { background: var(--d-accent); color: var(--d-ink); font-weight: 900; font-size: 18px; padding: 4px 11px; }
+.act3d { position: absolute; transform: translate(-50%, -100%); background: rgba(255,255,255,.92); color: var(--t2); font-size: var(--d-fs-caption); line-height: 1; padding: 8px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.12); pointer-events: none; }
+.act3d.bang { background: var(--d-accent); color: var(--d-ink); font-weight: 900; font-size: 20px; padding: 8px 11px; }
 #pins.far .act3d:not(.bang) { display: none !important; }
 
 /* ======================================================================
@@ -700,7 +700,7 @@ body.noglass .dk, body.noglass .trow { background: var(--card); }
 .cv-mh b { font: var(--d-fw-semibold) var(--d-fs-title-s)/var(--d-lh-title-s) var(--d-font-display); } .cv-mh .sp { flex: 1; }
 .cv-mh .ibtn { width: var(--d-h-btn-sm); height: var(--d-h-btn-sm); background: transparent; }
 .cv-mh .ibtn:hover { background: rgba(0,0,0,.06); }
-.cv-mg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cv-mg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
 .cv-mg .w { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-3); padding-bottom: var(--d-sp-2); }
 .cv-mg .d { position: relative; height: 36px; border-radius: var(--d-r-pill); font: var(--d-fw-medium) var(--d-fs-caption)/1 var(--d-font-display); color: var(--d-ink); }
 .cv-mg .d:hover { background: rgba(0,0,0,.06); }
@@ -724,7 +724,7 @@ body.noglass .dk, body.noglass .trow { background: var(--card); }
 .cv-strip button:hover { background: #E2E2DF; }
 .cv-strip small { display: block; font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-3); }
 .cv-strip b { display: block; font: var(--d-fw-semibold) var(--d-fs-title-s)/var(--d-lh-title-s) var(--d-font-display); }
-.cv-strip i { display: block; width: 4px; height: 4px; margin: 2px auto 0; border-radius: 50%; }
+.cv-strip i { display: block; width: 4px; height: 4px; margin: 8px auto 0; border-radius: 50%; }
 .cv-strip .has i { background: var(--d-ink); }
 .cv-strip .today:not(.sel) { box-shadow: inset 0 0 0 1.5px var(--d-ink); }
 .cv-strip .sel { background: var(--d-ink); color: #fff; } .cv-strip .sel small { color: rgba(255,255,255,.7); } .cv-strip .sel i { background: #fff; }
@@ -807,7 +807,7 @@ body.not-hank .rail [data-rail="mine"] { display: none; }
 body:not([data-lv="boss"]).not-hank .rail [data-rail="map"] { display: none; }
 .mg-row, .mg-up { display: flex; align-items: center; gap: var(--d-sp-3); padding: var(--d-sp-3) 0; border-top: 1px solid var(--line); }
 .mg-row:first-child, .mg-up:first-child { border-top: 0; }
-.mg-row .m, .mg-up .m { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.mg-row .m, .mg-up .m { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .mg-row small, .mg-up small { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--t2); }
 .pin.me .card b::after { content: "・你在這"; font-weight: 500; color: var(--d-accent); }
 .mg-up { flex-wrap: wrap; } .mg-up .m { flex: 1 1 100%; } .mg-up .acts { display: flex; gap: var(--d-sp-2); flex-wrap: wrap; }
@@ -859,7 +859,7 @@ body:not([data-lv="boss"]).not-hank .rail [data-rail="map"] { display: none; }
 .hero::before { background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1px var(--glass-edge); } .hero::after { background: rgba(255,255,255,.32); box-shadow: inset 0 0 0 1px var(--glass-edge); }
 .hero .meta { color: var(--t2); opacity: 1; }
 .hero .av { border-color: #fff; }
-.hero .est { display: grid; gap: 2px; } .hero .est .note { font-weight: 400; color: var(--t2); }
+.hero .est { display: grid; gap: 8px; } .hero .est .note { font-weight: 400; color: var(--t2); }
 .hero .acts .btn-s { background: var(--d-fill); color: var(--d-ink); } .hero .acts .btn-s:hover { background: #E8E8E5; }
 .hero .pager button { background: var(--d-fill); color: var(--d-ink); } .hero .pager button:hover { background: #E6E6E3; }
 /* 12-04 hank：第一次登入的操作教學（3 步，指著真的東西；可略過、做完記住） */
@@ -887,7 +887,7 @@ body.night .goal3d, body.night .legend { background: rgba(255,255,255,.9); }
 .wx:hover { background: #fff; }
 .wx svg { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .wx b { font-weight: 700; } .wx .demo { color: var(--d-accent-ink); font-weight: 600; }
-.wx-menu { position: fixed; top: 84px; z-index: 7; min-width: 220px; padding: var(--d-sp-2); border-radius: var(--d-r-card); background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: var(--d-shadow-panel); display: grid; gap: 2px; }
+.wx-menu { position: fixed; top: 84px; z-index: 7; min-width: 220px; padding: var(--d-sp-2); border-radius: var(--d-r-card); background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: var(--d-shadow-panel); display: grid; gap: 8px; }
 .wx-menu[hidden] { display: none; }
 .wx-menu .h { font-size: var(--d-fs-caption); line-height: var(--d-lh-caption); color: var(--d-text-3); padding: var(--d-sp-1) var(--d-sp-3); }
 .wx-menu button { text-align: left; min-height: 40px; padding: 0 var(--d-sp-3); border-radius: var(--d-r-control); font-size: var(--d-fs-caption); color: var(--d-ink); }
@@ -901,7 +901,7 @@ body.login .wx, body.login .wx-menu, body.cine .wx, body.cine .wx-menu { opacity
 .rail .who { margin-left: 0; }
 .rail .who b { font-size: var(--ui-fs-title); line-height: var(--ui-lh-title); font-weight: 700; }
 .rail .who span { font-size: var(--ui-fs-caption); color: var(--d-text-3); }
-.rail > button.ui-nav-add, .rail > button.ui-nav-add.on { order: 5; flex: none; max-width: none; width: auto; height: 44px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--d-brand) !important; color: #fff; display: inline-flex; gap: 6px; font: 700 var(--ui-fs-body)/1 var(--d-font-sans); box-shadow: none; }
+.rail > button.ui-nav-add, .rail > button.ui-nav-add.on { order: 5; flex: none; max-width: none; width: auto; height: 44px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--d-brand) !important; color: #fff; display: inline-flex; gap: 8px; font: 700 var(--ui-fs-body)/1 var(--d-font-sans); box-shadow: none; }
 .rail > button.ui-nav-add .i { width: 24px; height: 24px; }
 .rail .rail-tabs { order: 6; flex: 1; min-width: 0; }
 .rail .rail-tabs button { width: auto; max-width: none; height: 36px; border-radius: 8px; background: transparent; color: var(--d-text-2); display: grid; place-items: center; position: relative; }
@@ -909,7 +909,7 @@ body.login .wx, body.login .wx-menu, body.cine .wx, body.cine .wx-menu { opacity
 .rail .rail-tabs button .i { width: 24px; height: 24px; }
 .rail .rail-tabs button.on { background: #fff; color: var(--d-ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
 .rail .rail-tabs [data-rail="map"] { display: none !important; }
-.rail > button.ptschip svg { width: 16px; height: 16px; margin-left: 2px; }
+.rail > button.ptschip svg { width: 16px; height: 16px; margin-left: 8px; }
 .maptog { display: none; gap: var(--d-sp-2); align-items: center; }
 body[data-lv="boss"] .maptog { display: inline-flex; }
 .maptog.on, .maptog.on:hover { background: var(--d-ink) !important; color: #fff !important; }
@@ -919,8 +919,8 @@ body.not-hank .rail [data-rail="mine"] { display: none !important; }   /* 12-08 
 body.login .maptog, body.cine .maptog { opacity: 0; pointer-events: none; }
 .uhero { position: relative; margin-top: var(--d-sp-4); padding: 24px; border-radius: var(--d-r-panel); background: #fff; color: var(--d-ink); box-shadow: 0 0 0 1px var(--d-line), var(--d-shadow-card); }
 .uhero-top { display: flex; align-items: center; justify-content: space-between; gap: var(--d-sp-2); min-height: 36px; }
-.uhero .deadline { display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 999px; background: var(--d-ink); color: #fff; font: 300 14px/16px var(--d-font-sans); white-space: nowrap; box-shadow: none; }
-.uhero .pager { display: flex; align-items: center; gap: 2px; font: 600 var(--ui-fs-body)/1 var(--d-font-display); color: var(--d-text-2); }
+.uhero .deadline { display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 999px; background: var(--d-ink); color: #fff; font: 300 14px/22px var(--d-font-sans); white-space: nowrap; box-shadow: none; }
+.uhero .pager { display: flex; align-items: center; gap: 8px; font: 600 var(--ui-fs-body)/1 var(--d-font-display); color: var(--d-text-2); }
 .uhero .pager button { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--d-r-control); color: var(--d-text-2); background: transparent; }
 .uhero .pager button:hover { background: var(--d-fill); color: var(--d-ink); }
 .uhero .pager .i { width: 20px; height: 20px; }
@@ -946,12 +946,12 @@ body.login .maptog, body.cine .maptog { opacity: 0; pointer-events: none; }
 .ana-bar i { display: block; width: 30%; height: 100%; border-radius: 2px; background: var(--d-ink); animation: anaScan 1.1s ease-in-out infinite; }
 @keyframes anaScan { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
 .ana-depts { display: flex; flex-wrap: wrap; gap: var(--d-sp-2); }
-.ana-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--d-line); font-weight: 600; font-size: var(--ui-fs-body); opacity: 0; transform: translateY(8px); animation: anaIn .4s ease-out forwards; }
+.ana-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--d-line); font-weight: 600; font-size: var(--ui-fs-body); opacity: 0; transform: translateY(8px); animation: anaIn .4s ease-out forwards; }
 @keyframes anaIn { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ana-txt mark { animation: none; background-size: 100% 100%; } .ana-bar i { animation: none; width: 100%; } .ana-chip { animation: none; opacity: 1; transform: none; } }
 .ana-list { display: grid; gap: var(--d-sp-3); } .ana-list.off { opacity: .4; pointer-events: none; }
 .pool-row { display: flex; align-items: center; gap: var(--d-sp-3); margin-top: var(--d-sp-4); background: #fff; }
-.pool-row .m, .pool-card .m { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.pool-row .m, .pool-card .m { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .pool-row small, .pool-card small { font-size: var(--ui-fs-caption); line-height: var(--ui-lh-caption); color: var(--d-text-3); }
 .pool-card { display: flex; align-items: center; gap: var(--d-sp-3); background: #fff; }
 .budget-why { margin-top: var(--d-sp-2); }
@@ -970,15 +970,15 @@ body:not(.login) .login .lcard { opacity: 0; transform: translateX(-24px); point
 .login .lcard .brand { justify-content: center; gap: 10px; color: var(--d-ink); font-size: 14px; }
 .login .lcard .brand i, .login .lcard .brand i svg { width: 32px !important; height: 32px !important; }
 .login .lcard h1 { margin-top: 20px; font-size: 30px; line-height: 40px; text-align: center; color: var(--d-ink); }
-.login .lcard .tl { margin-top: 4px; font-size: 14px; line-height: 24px; text-align: center; color: var(--d-text-3); }
-.login .lcard form { margin-top: 20px; max-width: none; gap: 6px; }
+.login .lcard .tl { margin-top: 8px; font-size: 14px; line-height: 24px; text-align: center; color: var(--d-text-3); }
+.login .lcard form { margin-top: 20px; max-width: none; gap: 8px; }
 .login .lcard label.l { margin-top: 8px; color: var(--d-text-2); }
 .login .lcard .field { background: #fff; }
 .login .lcard .go { height: 52px; margin-top: 16px; }
 .login .lcard .qa-box { margin-top: 20px; max-width: none; padding-top: 16px; border-top: 1px solid rgba(0,0,0,.08); }
 .login .lcard .qa-h { text-align: center; font-weight: 400; color: var(--d-text-3); margin-bottom: 12px; }
 .login .lcard .qa-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.login .lcard .qa-chip { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 6px; border-radius: 999px; background: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); font-size: 14px; color: var(--d-ink); }
+.login .lcard .qa-chip { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 8px; border-radius: 999px; background: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); font-size: 14px; color: var(--d-ink); }
 .login .lcard .qa-chip:hover { background: #fff; }
 .login .lcard .qa-chip .av { width: 32px; height: 32px; }
 .login .lcard .qa-more { display: flex; justify-content: center; width: 100%; margin-top: 12px; text-decoration: none; color: var(--d-ink); font-weight: 700; }
@@ -1039,16 +1039,16 @@ body.noglass .panel, body.noglass .login .lcard, body.noglass .rail, body.noglas
 }
 /* 12-06 會議室預約、點飲料 */
 .bk-lb { font-size: var(--ui-fs-caption); font-weight: 700; color: var(--d-text-2); margin: 12px 0 8px; }
-.bk-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.bk-slot { display: grid; place-items: center; min-height: 48px; padding: 4px; border-radius: 10px; background: var(--d-fill); font: 700 14px/1.2 var(--d-font-sans); color: var(--d-ink); }
-.bk-slot small { font-size: 11px; font-weight: 400; color: var(--d-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.bk-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.bk-slot { display: grid; place-items: center; min-height: 48px; padding: 8px; border-radius: 10px; background: var(--d-fill); font: 700 14px/1.2 var(--d-font-sans); color: var(--d-ink); }
+.bk-slot small { font-size: 14px; font-weight: 400; color: var(--d-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .bk-slot.tk { background: #EFE7E1; color: var(--d-text-3); cursor: not-allowed; } .bk-slot.past { opacity: .4; cursor: not-allowed; }
 .bk-slot.sel { background: var(--d-ink); color: #fff; } .bk-slot:not([disabled]):not(.sel):hover { background: #E6E6E3; }
 .bk-durs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .od-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-.od-item { display: grid; gap: 2px; padding: 12px; border-radius: 12px; background: var(--d-fill); text-align: left; color: var(--d-ink); } .od-item b { font-size: 16px; } .od-item small { font-size: 13px; color: var(--d-text-3); }
+.od-item { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--d-fill); text-align: left; color: var(--d-ink); } .od-item b { font-size: 16px; } .od-item small { font-size: 14px; color: var(--d-text-3); }
 .od-item.sel { background: var(--d-ink); color: #fff; } .od-item.sel small { color: rgba(255,255,255,.7); }
-.pin .mst { font-size: 12px; color: #4C7300; } .pin .mst.busy { color: #B5462F; }
+.pin .mst { font-size: 14px; color: #4C7300; } .pin .mst.busy { color: #B5462F; }
 /* 12-07 hank 在開發者工具調好貼來的，原封不動（寫在主檔蓋過，不改 Cody 的 cody.css） */
 .c-hbar {
     display: grid;
@@ -1059,25 +1059,25 @@ body.noglass .panel, body.noglass .login .lcard, body.noglass .rail, body.noglas
     padding: var(--d-sp-2) 0;
 }
 /* 12-07 hank：點數膠囊變長把頭像擠到第二行、蓋到面板 → 膠囊縮小、拿掉箭頭，選單維持一行 */
-.rail > button.ptschip { padding: 0 10px; font-size: 13px; gap: 3px; white-space: nowrap; } .rail > button.ptschip b { font-size: 16px; } .rail > button.ptschip svg { display: none; }
+.rail > button.ptschip { padding: 0 10px; font-size: 14px; gap: 8px; white-space: nowrap; } .rail > button.ptschip b { font-size: 16px; } .rail > button.ptschip svg { display: none; }
 /* 12-07 點數紀錄 */
 .pl-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pl-sum > div { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--d-fill); text-align: left; color: var(--d-ink); }
-.pl-sum > div small { font-size: 13px; color: var(--d-text-3); } .pl-sum > div b { font: 800 26px/1.2 var(--d-font-display); } .pl-sum > div span { font-size: 12px; color: var(--d-text-3); }
+.pl-sum > div { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--d-fill); text-align: left; color: var(--d-ink); }
+.pl-sum > div small { font-size: 14px; color: var(--d-text-3); } .pl-sum > div b { font: 800 26px/1.2 var(--d-font-display); } .pl-sum > div span { font-size: 14px; color: var(--d-text-3); }
 .pl-sum > div.on { box-shadow: inset 0 0 0 2px var(--d-ink); }
 .pl-tabs { display: flex; } .pl-tabs button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-.pl-list { display: grid; gap: 6px; } .pl-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--d-fill); }
-.pl-row .m { flex: 1; min-width: 0; display: grid; } .pl-row b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pl-row small { font-size: 12px; color: var(--d-text-3); }
-.pl-n { font: 800 18px var(--d-font-display); color: #4C7300; } .pl-n.neg { color: #B5462F; }
+.pl-list { display: grid; gap: 8px; } .pl-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--d-fill); }
+.pl-row .m { flex: 1; min-width: 0; display: grid; } .pl-row b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pl-row small { font-size: 14px; color: var(--d-text-3); }
+.pl-n { font: 800 20px var(--d-font-display); color: #4C7300; } .pl-n.neg { color: #B5462F; }
 .ro-note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #F1ECE4; font-size: 14px; line-height: 22px; color: var(--d-text-2); }
-.ro-note svg { flex: none; margin-top: 3px; }
+.ro-note svg { flex: none; margin-top: 8px; }
 body.entering .rail, body.entering .panel, body.entering #pins, body.entering .fab, body.entering .legend, body.entering .wx, body.entering .maptog, body.entering .goal3d, body.entering .toast, body.entering .stitle { opacity: 0 !important; pointer-events: none !important; }
 @media (max-height: 760px) { .login .lcard { padding: 24px; } .login .lcard h1 { margin-top: 12px; font-size: 24px; line-height: 32px; } .login .stage { display: none; } }
 /* 12-07 hank：標籤精簡——平常只留 8 個部門名（小膠囊）＋公池數字；公共空間、球的細節滑過才出現；部門資訊點了才出現（部門卡） */
 .pin.pub:not(.peek) { display: none !important; }
 .pin.mute:not(.pub) { display: flex !important; }
 .pin:not(.pub) span.p, .pin:not(.pub):not(.peek) .busy { display: none !important; }
-.pin:not(.pub) .card { padding: 2px 10px 2px 2px; gap: 6px; font-size: 13px; }
+.pin:not(.pub) .card { padding: 2px 10px 2px 2px; gap: 6px; font-size: 14px; }
 .pin.dim:not(.peek) { opacity: .72; }
 .pin.me .card b::after { content: none; }
 .pin.me .card, body.noglass .pin.me .card { background: var(--d-ink) !important; color: #fff !important; }
@@ -1085,17 +1085,17 @@ body.entering .rail, body.entering .panel, body.entering #pins, body.entering .f
 .pin.sel .card { box-shadow: 0 0 0 2px var(--d-ink), 0 6px 20px rgba(20,16,10,.14) !important; }
 #pins.far .blb.poolb { display: block !important; }   /* 全景也看得到公池數字 */
 .blb:not(.poolb):not(.hl) { display: none !important; }   /* 12-07：球平常只看顏色和外圈，字收進滑過的提示卡；被選中（hl）的球照樣標 */
-.btip { position: absolute; transform: translate(-50%, calc(-100% - 30px)); max-width: 260px; padding: 8px 12px; border-radius: 12px; background: var(--d-ink); color: #fff; font-size: 13px; line-height: 20px; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 3; white-space: normal; }
+.btip { position: absolute; transform: translate(-50%, calc(-100% - 30px)); max-width: 260px; padding: 8px 12px; border-radius: 12px; background: var(--d-ink); color: #fff; font-size: 14px; line-height: 22px; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 3; white-space: normal; }
 .btip b { display: block; font-size: 14px; } .btip span { color: #C6F45A; font-weight: 700; } .btip.on { opacity: 1; }
 #deptCard { position: fixed; right: 16px; top: 96px; width: 320px; max-height: calc(100vh - 120px); overflow: auto; z-index: 30; padding: 20px; border-radius: 24px; background: var(--ios-reg, rgba(255,255,255,.9)); -webkit-backdrop-filter: var(--ios-blur, blur(20px)); backdrop-filter: var(--ios-blur, blur(20px)); box-shadow: var(--ios-edge, 0 0 0 1px rgba(0,0,0,.06)), 0 12px 32px rgba(20,16,10,.14); display: none; gap: 16px; }
 #deptCard.on { display: grid; } body.dept-on .legend { display: none !important; } body.noglass #deptCard { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 #deptCard .dc-h { display: flex; align-items: flex-start; gap: 10px; } #deptCard .dc-h .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 8px; flex: none; }
-#deptCard .dc-h div { flex: 1; } #deptCard h3 { font-size: 20px; line-height: 28px; } #deptCard .dc-h small { font-size: 13px; color: var(--d-text-3); }
+#deptCard .dc-h div { flex: 1; } #deptCard h3 { font-size: 20px; line-height: 28px; } #deptCard .dc-h small { font-size: 14px; color: var(--d-text-3); }
 #deptCard .dc-x { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--d-fill); flex: none; }
 #deptCard .dc-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } #deptCard .dc-st div { padding: 10px; border-radius: 12px; background: var(--d-fill); display: grid; }
-#deptCard .dc-st b { font: 800 20px/1.2 var(--d-font-display); } #deptCard .dc-st small { font-size: 12px; color: var(--d-text-3); }
-#deptCard .dc-l { font-size: 13px; color: var(--d-text-3); font-weight: 700; }
-#deptCard .dc-m { display: grid; gap: 6px; } #deptCard .dc-m > div { display: flex; align-items: center; gap: 10px; font-size: 14px; } #deptCard .dc-m .n { flex: 1; } #deptCard .dc-m small { color: var(--d-text-3); }
+#deptCard .dc-st b { font: 800 20px/1.2 var(--d-font-display); } #deptCard .dc-st small { font-size: 14px; color: var(--d-text-3); }
+#deptCard .dc-l { font-size: 14px; color: var(--d-text-3); font-weight: 700; }
+#deptCard .dc-m { display: grid; gap: 8px; } #deptCard .dc-m > div { display: flex; align-items: center; gap: 10px; font-size: 14px; } #deptCard .dc-m .n { flex: 1; } #deptCard .dc-m small { color: var(--d-text-3); }
 #deptCard .dc-t { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px; background: var(--d-fill); font-size: 14px; }
 #deptCard .dc-t span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #deptCard .dc-t small { color: var(--d-text-3); flex: none; }
 #deptCard .dc-e { font-size: 14px; color: var(--d-text-3); }
@@ -1109,41 +1109,48 @@ body[data-lv="mgr"] .rail .rail-tabs button.rl-mgr, body[data-lv="boss"] .rail .
 .maptog { display: none !important; }
 body[data-lv="boss"] .rail > button.ptschip { display: none !important; }   /* 總經理不接案，沒有成績和錢包 */
 /* 12-08 hank：點辦公室某一區，左邊面板換成那一區的總覽 */
-.dp-back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--d-text-2); padding: 4px 8px 4px 2px; border-radius: 8px; margin-bottom: 4px; }
+.dp-back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--d-text-2); padding: 8px 8px 8px 8px; border-radius: 8px; margin-bottom: 8px; }
 .dp-back:hover { color: var(--d-ink); background: rgba(0,0,0,.05); }
 .dp-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.dp-st div { padding: 12px; border-radius: 14px; background: rgba(0,0,0,.04); display: grid; gap: 2px; }
-.dp-st small { font-size: 12px; color: var(--d-text-3); } .dp-st b { font: 800 22px/1.2 var(--d-font-display); }
-.dp-m { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px; } .dp-m .n { flex: 1; } .dp-m .n small { display: block; color: var(--d-text-3); font-size: 12px; }
-.dp-m .lv { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.05); color: var(--d-text-2); } .dp-m .lv.hot { background: #FDE8E8; color: #B42318; } .dp-m .lv.ok { background: #EEF7DC; color: #3F5F0A; }
+.dp-st div { padding: 12px; border-radius: 14px; background: rgba(0,0,0,.04); display: grid; gap: 8px; }
+.dp-st small { font-size: 14px; color: var(--d-text-3); } .dp-st b { font: 800 24px/1.2 var(--d-font-display); }
+.dp-m { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px; } .dp-m .n { flex: 1; } .dp-m .n small { display: block; color: var(--d-text-3); font-size: 14px; }
+.dp-m .lv { font-size: 14px; padding: 8px 8px; border-radius: 999px; background: rgba(0,0,0,.05); color: var(--d-text-2); } .dp-m .lv.hot { background: #FDE8E8; color: #B42318; } .dp-m .lv.ok { background: #EEF7DC; color: #3F5F0A; }
 .dp-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 8px; vertical-align: 1px; }
 /* 老闆：每組名牌旁一個總數 */
-.pin .bcnt { display: none; font-size: 12px; font-weight: 600; color: var(--d-text-2); padding-right: 4px; white-space: nowrap; }
+.pin .bcnt { display: none; font-size: 14px; font-weight: 600; color: var(--d-text-2); padding-right: 4px; white-space: nowrap; }
 body[data-lv="boss"] .pin:not(.pub) .bcnt { display: inline !important; }
 /* 12-08 hank：部門總覽的球——分頁＋進度條 */
-.dp-tabs { flex-wrap: wrap; gap: 8px !important; margin: 4px 0 12px; overflow: visible !important; }
+.dp-tabs { flex-wrap: wrap; gap: 8px !important; margin: 8px 0 12px; overflow: visible !important; }
 .dp-tabs button { height: 32px !important; padding: 0 12px !important; font-size: 14px !important; background: rgba(0,0,0,.05); color: var(--d-text-2) !important; }
-.dp-tabs button.on { background: var(--d-ink) !important; color: #fff !important; } .dp-tabs button .n { opacity: .7; margin-left: 4px; }
+.dp-tabs button.on { background: var(--d-ink) !important; color: #fff !important; } .dp-tabs button .n { opacity: .7; margin-left: 8px; }
 .dp-balls { display: grid; gap: 8px; }
-.dp-ball { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; width: 100%; text-align: left; padding: 12px 16px; border-radius: 14px; background: rgba(0,0,0,.04); color: var(--d-ink); }
+.dp-ball { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; width: 100%; text-align: left; padding: 12px 16px; border-radius: 14px; background: rgba(0,0,0,.04); color: var(--d-ink); }
 .dp-ball:hover { background: rgba(0,0,0,.075); }
-.dp-ball .t { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; } .dp-ball .t b { flex: 1; font-size: 14px; line-height: 22px; } .dp-ball .t em { font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.07); color: var(--d-text-2); white-space: nowrap; }
-.dp-ball small { grid-column: 1 / -1; font-size: 12px; color: var(--d-text-3); }
+.dp-ball .t { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; } .dp-ball .t b { flex: 1; font-size: 14px; line-height: 22px; } .dp-ball .t em { font-style: normal; font-size: 14px; font-weight: 600; padding: 8px 8px; border-radius: 999px; background: rgba(0,0,0,.07); color: var(--d-text-2); white-space: nowrap; }
+.dp-ball small { grid-column: 1 / -1; font-size: 14px; color: var(--d-text-3); }
 .dp-ball .pg { height: 6px; border-radius: 3px; background: rgba(0,0,0,.1); overflow: hidden; } .dp-ball .pg i { display: block; height: 100%; border-radius: 3px; background: var(--d-ink); }
-.dp-ball .pc { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+.dp-ball .pc { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
 .dp-ball.stuck .t em { background: #FDE8E8; color: #B42318; } .dp-ball.stuck .pg i { background: #E5484D; }
 .dp-ball.rev .t em, .dp-ball.done .t em { background: #EEF7DC; color: #3F5F0A; } .dp-ball.done { opacity: .7; } .dp-ball.done .pg i, .dp-ball.rev .pg i { background: #7BA60F; }
 /* 12-08 hank：第 4 步每個部門「要他做什麼」的輸入格 */
 .duty-in { display: grid; gap: 8px; margin-top: 12px; } .duty-in span { font-size: 14px; font-weight: 600; color: var(--d-text-2); }
 .duty-in textarea { width: 100%; min-height: 56px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(0,0,0,.14); background: #fff; font: inherit; font-size: 14px; line-height: 22px; color: var(--d-ink); resize: vertical; }
 .duty-in textarea:focus-visible { outline: 2px solid #7B55E8; outline-offset: 1px; border-color: transparent; }
-.grp-kid span small { display: block; font-size: 12px; color: var(--d-text-3); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grp-kid span small { display: block; font-size: 14px; color: var(--d-text-3); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 12-08 hank：新的發需求——中央按鈕、需求單、會議室過場、AI 結果 */
 .rail > button.ui-nav-add { display: none !important; }
-#needFab { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 18; height: 60px; padding: 0 28px 0 24px; border-radius: 999px; background: var(--d-ink); color: #fff; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 10px 28px rgba(20,16,10,.28); transition: transform .2s, left .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
-#needFab .i { width: 24px; height: 24px; } #needFab:hover { transform: translateX(-50%) translateY(-2px); } #needFab:focus-visible { outline: 3px solid #7B55E8; outline-offset: 3px; }
-body:has(#panel:not(.closed)) #needFab { left: calc(50% + (var(--pw) + 56px) / 2); }
-body.nf-on .panel { opacity: 0 !important; pointer-events: none !important; }   /* 需求單開著時，左邊面板先讓開 */
+/* 12-09 hank：發需求是一顆球——整個螢幕最下面、正中間（不跟著左邊面板移），球上寫「發需求」；點下去圓形背景從球往外擴開，彈窗才出現，關掉時收回球裡 */
+#needFab { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 18; width: 104px; height: 104px; padding: 0; border-radius: 50%; color: #fff; font-size: 16px; line-height: 24px; font-weight: 700; display: grid; place-content: center; justify-items: center; gap: 0;
+  background: radial-gradient(circle at 34% 26%, #5A5148 0%, #2B2722 46%, #14110D 100%); box-shadow: 0 14px 30px rgba(20,16,10,.38), inset 0 -10px 18px rgba(0,0,0,.35), inset 0 6px 10px rgba(255,255,255,.12); transition: transform .25s cubic-bezier(.3,1.4,.5,1), opacity .25s, box-shadow .25s; }
+#needFab .i { width: 24px; height: 24px; } #needFab:hover { transform: translateX(-50%) translateY(-6px) scale(1.04); box-shadow: 0 22px 36px rgba(20,16,10,.4), inset 0 -10px 18px rgba(0,0,0,.35), inset 0 6px 10px rgba(255,255,255,.12); } #needFab:active { transform: translateX(-50%) scale(.94); } #needFab:focus-visible { outline: 3px solid #7B55E8; outline-offset: 4px; }
+body.nf-opening #nf { animation: nfWave .52s cubic-bezier(.3,.7,.2,1) both; } body.nf-opening #nf .nf-win { animation: rwPop .35s cubic-bezier(.3,1.3,.5,1) .3s both; }
+body.nf-closing #nf { animation: nfWaveOut .42s cubic-bezier(.6,0,.7,.3) .12s both; pointer-events: none; } body.nf-closing #nf .nf-win { animation: nfWinOut .2s ease-in both; }
+body.nf-closing #needFab { opacity: 1; transition-delay: .4s; }
+@keyframes nfWave { from { clip-path: circle(52px at 50% calc(100% - 76px)); } to { clip-path: circle(150vmax at 50% calc(100% - 76px)); } }
+@keyframes nfWaveOut { from { clip-path: circle(150vmax at 50% calc(100% - 76px)); } to { clip-path: circle(0px at 50% calc(100% - 76px)); } }
+@keyframes nfWinOut { to { transform: scale(.7) translateY(60px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { body.nf-opening #nf, body.nf-opening #nf .nf-win, body.nf-closing #nf, body.nf-closing #nf .nf-win { animation: none; } }
 body.login #needFab, body.entering #needFab, body.cine #needFab, body.nf-on #needFab { opacity: 0; pointer-events: none; }
 #nf { display: none; } body.nf-on #nf { display: grid; position: fixed; inset: 0; z-index: 60; place-items: center; padding: 24px; background: rgba(20,16,10,.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: rwIn .2s ease-out; }
 body.nf-on.nf-side #nf { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; place-items: end center; pointer-events: none; padding-bottom: 32px; }
@@ -1152,59 +1159,74 @@ body.nf-on.nf-side .rail, body.nf-on.nf-side .wx, body.nf-on.nf-side .fab { opac
 .nf-win { width: min(760px, 100%); max-height: calc(100vh - 48px); display: flex; flex-direction: column; background: #FBF8F3; color: var(--d-ink); border-radius: 28px; box-shadow: 0 30px 80px rgba(20,16,10,.35); overflow: hidden; animation: rwPop .35s cubic-bezier(.3,1.3,.5,1); pointer-events: auto; }
 .nf-win.still { animation: none; }
 .nf-checks .ck .i { width: 14px; height: 14px; }
-.nf-win.nf-load { width: 440px; } .nf-load .nf-h { padding-bottom: 4px; } .nf-load .nf-checks { padding-top: 8px; }
+.nf-win.nf-load { width: min(680px, 100%); }
+.nf-stage { position: relative; height: 300px; margin: 0 24px; border-radius: 20px; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #EFE7DA 0%, #F7F2EA 55%, #FBF8F3 100%); }
+.nf-stage canvas { display: block; width: 100%; height: 100%; }
+.stg-lab, .stg-say { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; font-size: 14px; line-height: 22px; }
+.stg-lab { padding: 0 8px; border-radius: 999px; background: rgba(27,18,7,.78); color: #fff; opacity: 0; transition: opacity .3s; } .stg-lab.on { opacity: 1; }
+.stg-say { padding: 8px 12px; border-radius: 14px; background: #fff; color: var(--d-ink); font-size: 14px; line-height: 22px; box-shadow: 0 6px 18px rgba(20,16,10,.16); opacity: 0; transform: translate(-50%, -100%) scale(.8); transform-origin: 50% 100%; transition: opacity .25s, transform .25s cubic-bezier(.3,1.4,.5,1); }
+.stg-say.on { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+.stg-say::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }
+@media (prefers-reduced-motion: reduce) { .stg-lab, .stg-say { transition: none; } }
+#nfx .nfx-ball.sm ~ .nfx-ball.sm { display: none !important; } #nfx .nfx-ball.sm:has(~ .nfx-ball.sm) > * { visibility: hidden; }   /* 12-09 hank：Cody 平面分成幾顆那一小段只留一顆（球飛回發起人腳邊），接著才是 3D 發光分球，不然會分兩次；沒有改他的檔案 */ .nf-load .nf-h { padding-bottom: 8px; } .nf-load .nf-checks { padding-top: 8px; }
 .nf-h { display: flex; align-items: center; gap: 12px; padding: 24px 24px 16px; } .nf-h > div { flex: 1; } .nf-h h2 { font-size: 24px; line-height: 32px; } .nf-h p { font-size: 14px; color: var(--d-text-2); }
-.nf-prog { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.06); white-space: nowrap; }
+.nf-prog { font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 999px; background: rgba(0,0,0,.06); white-space: nowrap; }
 .nf-b { flex: 1; overflow-y: auto; padding: 0 24px 8px; display: grid; gap: 16px; align-content: start; }
 .nf-b section { background: #fff; border-radius: 20px; padding: 16px 20px 20px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
-.nf-b h3 { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; margin-bottom: 4px; } .nf-b h3 > i { width: 26px; height: 26px; border-radius: 50%; background: var(--d-ink); color: #fff; font-style: normal; font-size: 14px; display: grid; place-items: center; }
+.nf-b h3 { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; margin-bottom: 8px; } .nf-b h3 > i { width: 26px; height: 26px; border-radius: 50%; background: var(--d-ink); color: #fff; font-style: normal; font-size: 14px; display: grid; place-items: center; }
 .nf-sw { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--d-text-2); }
-.nf-lb { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; margin: 16px 0 8px; } .nf-lb em { font-style: normal; font-weight: 400; font-size: 12px; color: var(--d-text-3); }
+.nf-lb { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; margin: 16px 0 8px; } .nf-lb em { font-style: normal; font-weight: 400; font-size: 14px; color: var(--d-text-3); }
 .nf-in { width: 100%; min-height: 44px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(0,0,0,.16); background: #fff; font: inherit; font-size: 14px; line-height: 22px; color: var(--d-ink); }
-.nf-in.nf-big { font-size: 22px; line-height: 30px; font-weight: 700; min-height: 56px; } textarea.nf-in { resize: vertical; } .nf-in:focus-visible, .nf-chip:focus-visible, .nf-head:focus-visible, .nf-seg button:focus-visible { outline: 2px solid #7B55E8; outline-offset: 2px; }
+.nf-in.nf-big { font-size: 24px; line-height: 32px; font-weight: 700; min-height: 56px; } textarea.nf-in { resize: vertical; } .nf-in:focus-visible, .nf-chip:focus-visible, .nf-head:focus-visible, .nf-seg button:focus-visible { outline: 2px solid #7B55E8; outline-offset: 2px; }
 .nf-in.nf-date { width: auto; min-height: 40px; } .nf-hint { align-self: center; font-size: 14px; color: var(--d-text-2); }
 .nf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .nf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .nf-chip { min-height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 14px; font-weight: 500; color: var(--d-ink); } .nf-chip:hover { background: rgba(0,0,0,.04); }
 .nf-chip.on { background: var(--d-ink); color: #fff; box-shadow: none; }
-.nf-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.06); } .nf-seg button { min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--d-text-2); } .nf-seg button.on { background: #fff; color: var(--d-ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.nf-seg { display: inline-flex; padding: 8px; border-radius: 999px; background: rgba(0,0,0,.06); } .nf-seg button { min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--d-text-2); } .nf-seg button.on { background: #fff; color: var(--d-ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
 .nf-add { display: flex; gap: 8px; } .nf-add .nf-in { flex: 1; }
-.nf-heads { display: flex; flex-wrap: wrap; gap: 12px; } .nf-head { width: 84px; padding: 12px 4px 8px; border-radius: 16px; display: grid; justify-items: center; gap: 2px; background: rgba(0,0,0,.04); color: var(--d-ink); } .nf-head:hover { background: rgba(0,0,0,.09); } .nf-head b { font-size: 14px; } .nf-head small { font-size: 12px; color: var(--d-text-3); }
+.nf-heads { display: flex; flex-wrap: wrap; gap: 12px; } .nf-head { width: 84px; padding: 12px 8px 8px; border-radius: 16px; display: grid; justify-items: center; gap: 8px; background: rgba(0,0,0,.04); color: var(--d-ink); } .nf-head:hover { background: rgba(0,0,0,.09); } .nf-head b { font-size: 14px; } .nf-head small { font-size: 14px; color: var(--d-text-3); }
 .nf-dept { border-radius: 16px; background: #F6F2EA; padding: 16px 16px 16px; margin-top: 12px; } .nf-dept.res { background: #F6F2EA; } .nf-dept ul, .nf-res ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 22px; }
-.nf-dh { display: flex; align-items: center; gap: 12px; } .nf-dh .m { flex: 1; min-width: 0; } .nf-dh .m b { display: block; font-size: 16px; } .nf-dh .m small { font-size: 12px; color: var(--d-text-3); }
-.nf-pts { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; } .nf-pts button { width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 18px; line-height: 1; } .nf-pts b { min-width: 30px; text-align: center; font-size: 16px; } .nf-pts small { font-size: 12px; color: var(--d-text-3); }
+.nf-dh { display: flex; align-items: center; gap: 12px; } .nf-dh .m { flex: 1; min-width: 0; } .nf-dh .m b { display: block; font-size: 16px; } .nf-dh .m small { font-size: 14px; color: var(--d-text-3); }
+.nf-pts { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; } .nf-pts button { width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 20px; line-height: 1; } .nf-pts b { min-width: 30px; text-align: center; font-size: 16px; } .nf-pts small { font-size: 14px; color: var(--d-text-3); }
 .nf-pts.big { margin-left: auto; } .nf-pts.big b { min-width: 56px; font-size: 20px; }
 .nf-crit { display: grid; gap: 8px; margin-bottom: 8px; font-size: 14px; } .nf-ci { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 10px; background: #fff; } .nf-ci > span { flex: 1; } .nf-ci button { width: 28px; height: 28px; border-radius: 50%; color: var(--d-text-3); display: grid; place-items: center; } .nf-ci button:hover { background: rgba(0,0,0,.07); color: var(--d-ink); }
 .nf-note { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--d-text-2); padding: 12px 0 0; }
 .nf-f { display: flex; align-items: center; gap: 12px; padding: 16px 24px 20px; } .nf-miss { flex: 1; font-size: 14px; color: var(--d-text-2); } .nf-miss.bad { color: #B42318; font-weight: 600; }
 .nf-res .nf-r { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 8px 0; font-size: 14px; line-height: 22px; border-bottom: 1px solid rgba(0,0,0,.06); } .nf-res .nf-r:last-child { border: 0; } .nf-res .nf-r > span { color: var(--d-text-3); font-size: 14px; }
-.nf-ai { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; cursor: pointer; } .nf-ai input { width: 18px; height: 18px; accent-color: #24211D; } .nf-ai mark { background: #DDF59A; color: var(--d-ink); padding: 2px 8px; border-radius: 6px; } .nf-ai > span { font-size: 12px; color: var(--d-text-3); white-space: nowrap; } .nf-ai.off mark { background: rgba(0,0,0,.06); text-decoration: line-through; color: var(--d-text-3); }
+.nf-ai { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; cursor: pointer; } .nf-ai input { width: 18px; height: 18px; accent-color: #24211D; } .nf-ai mark { background: #DDF59A; color: var(--d-ink); padding: 8px 8px; border-radius: 6px; } .nf-ai > span { font-size: 14px; color: var(--d-text-3); white-space: nowrap; } .nf-ai.off mark { background: rgba(0,0,0,.06); text-decoration: line-through; color: var(--d-text-3); }
 .nf-warn { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-radius: 12px; background: #FFF1D6; color: #7A3B00; font-size: 14px; }
 .mr { padding: 0 24px; } .mr-room { position: relative; height: 210px; border-radius: 18px; background: #EFE8DC; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); overflow: hidden; }
 .mr-door { position: absolute; left: 0; bottom: 18px; width: 6px; height: 46px; border-radius: 0 4px 4px 0; background: #B88A5A; }
-.mr-table { position: absolute; left: 50%; top: 52%; width: 46%; height: 34%; transform: translate(-50%, -50%); border-radius: 50%; background: #C9A77C; box-shadow: 0 4px 0 #A8885F; display: grid; place-items: center; } .mr-table i { font-style: normal; font-size: 12px; font-weight: 700; background: #fff; padding: 3px 8px; border-radius: 4px; opacity: 0; animation: mrPaper .5s 2.6s forwards; }
-.mr-p { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; } .mr-p small { font-size: 12px; font-weight: 600; background: rgba(255,255,255,.9); padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.mr-table { position: absolute; left: 50%; top: 52%; width: 46%; height: 34%; transform: translate(-50%, -50%); border-radius: 50%; background: #C9A77C; box-shadow: 0 4px 0 #A8885F; display: grid; place-items: center; } .mr-table i { font-style: normal; font-size: 14px; font-weight: 700; background: #fff; padding: 8px 8px; border-radius: 4px; opacity: 0; animation: mrPaper .5s 2.6s forwards; }
+.mr-p { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 8px; } .mr-p small { font-size: 14px; font-weight: 600; background: rgba(255,255,255,.9); padding: 8px 8px; border-radius: 999px; white-space: nowrap; }
 .mr-p.in { left: 2%; top: 80%; opacity: 0; animation: mrWalk 1s var(--d) cubic-bezier(.4,0,.2,1) forwards; }
 .mr-pool { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; background: #fff; padding: 8px 12px; border-radius: 999px; opacity: 0; animation: mrPaper .5s var(--d) forwards; }
 @keyframes mrWalk { 0% { left: 2%; top: 80%; opacity: 0; } 15% { opacity: 1; } 100% { left: var(--x); top: var(--y); opacity: 1; } }
 @keyframes mrPaper { to { opacity: 1; } }
 .nf-checks { list-style: none; margin: 0; padding: 16px 24px 24px; display: grid; gap: 12px; font-size: 14px; }
-.nf-checks li { display: flex; align-items: center; gap: 12px; opacity: .35; animation: mrCk .4s var(--d) forwards; } .nf-checks .ck { width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.12); color: transparent; display: grid; place-items: center; animation: mrCkOn .3s var(--d) forwards; } .nf-checks em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--d-text-3); opacity: 0; animation: mrPaper .3s var(--d) forwards; }
+.nf-checks li { display: flex; align-items: center; gap: 12px; opacity: .35; animation: mrCk .4s var(--d) forwards; } .nf-checks .ck { width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.12); color: transparent; display: grid; place-items: center; animation: mrCkOn .3s var(--d) forwards; } .nf-checks em { margin-left: auto; font-style: normal; font-size: 14px; color: var(--d-text-3); opacity: 0; animation: mrPaper .3s var(--d) forwards; }
 @keyframes mrCk { to { opacity: 1; } } @keyframes mrCkOn { to { background: #24211D; color: #fff; } }
 @media (prefers-reduced-motion: reduce) { .mr-p.in { animation: none; left: var(--x); top: var(--y); opacity: 1; } .mr-table i, .mr-pool, .nf-checks li, .nf-checks .ck, .nf-checks em { animation-duration: .01s; animation-delay: 0s; } .nf-win { animation: none; } }
 @media (max-width: 720px) { .nf-row { grid-template-columns: 1fr; } }
 /* 12-08 晚 hank：等誰完成、留言、踢給下一棒；Cody 專案會議室的開會、視訊先藏起來（不改他的檔案） */
 #panel .dk:has([data-c="meet"]), #panel .dk:has([data-c="meetgo"]), #panel .dk:has([data-c="meetend"]) { display: none !important; }
-.waitnote { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 14px; background: rgba(0,0,0,.05); font-size: 14px; line-height: 22px; color: var(--d-text-2); margin: 4px 0 12px; }
-.waitnote b { display: block; color: var(--d-ink); } .waitnote em { display: block; font-style: normal; margin-top: 4px; color: var(--d-ink); } .waitnote .i { flex: none; margin-top: 2px; }
+.waitnote { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 14px; background: rgba(0,0,0,.05); font-size: 14px; line-height: 22px; color: var(--d-text-2); margin: 8px 0 12px; }
+.waitnote b { display: block; color: var(--d-ink); } .waitnote em { display: block; font-style: normal; margin-top: 8px; color: var(--d-ink); } .waitnote .i { flex: none; margin-top: 8px; }
 .dnode { margin-bottom: var(--d-sp-4); } .cm { margin-top: 12px; } .cm .lbl { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
 .cm-l { display: grid; gap: 8px; margin-bottom: 8px; max-height: 180px; overflow-y: auto; } .cm-i { display: flex; gap: 8px; font-size: 14px; } .cm-i span { flex: 1; padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,.05); } .cm-i.me span { background: #EEF7DC; }
-.cm-i b { font-size: 14px; margin-right: 6px; } .cm-i small { font-size: 12px; color: var(--d-text-3); } .cm-i p { margin: 2px 0 0; line-height: 20px; }
-.nl-p { font-size: 12px; line-height: 16px; color: var(--d-text-2); max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nl-x { text-decoration: none; font-size: 12px; line-height: 16px; color: #B42318; font-weight: 600; } .nl-n.rdy .av { filter: none; opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 5px #FFC46B; } .nl-n.rdy em { color: #7A3B00; font-weight: 600; }
-.nf-who { font: inherit; font-size: 12px; padding: 2px 4px; border-radius: 6px; border: 1px solid rgba(0,0,0,.18); background: #fff; color: var(--d-ink); max-width: 160px; }
-#dialog .nl { margin-top: 4px; }
+.cm-i b { font-size: 14px; margin-right: 8px; } .cm-i small { font-size: 14px; color: var(--d-text-3); } .cm-i p { margin: 8px 0 0; line-height: 20px; }
+.nl-p { font-size: 14px; line-height: 22px; color: var(--d-text-2); max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nl-x { text-decoration: none; font-size: 14px; line-height: 22px; color: #B42318; font-weight: 600; } .nl-n.rdy .av { filter: none; opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 5px #FFC46B; } .nl-n.rdy em { color: #7A3B00; font-weight: 600; }
+.nf-who { font: inherit; font-size: 14px; padding: 8px 8px; border-radius: 6px; border: 1px solid rgba(0,0,0,.18); background: #fff; color: var(--d-ink); max-width: 160px; }
+#dialog .nl { margin-top: 8px; }
 /* 12-08 晚：節點在對話框裡不要被壓扁；首頁疊著的卡片要在最上面那張的後面 */
-.nl { min-height: 102px; padding-top: 6px; flex: none; overflow-y: hidden; }
+.nl { min-height: 102px; padding-top: 8px; flex: none; overflow-y: hidden; }
+/* 12-09 hank：節點太多時不要把卡片撐破——時間軸藏在卡片裡（不顯示捲軸），用拖曳或滑動看後面；左右留一樣的距離 */
+.panel .pb, .panel .pb > *, .panel .rows, .panel .rows > *, .trow.tcard, .uhero { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.trow.tcard { overflow: hidden; }
+.nl { max-width: 100%; scrollbar-width: none; -ms-overflow-style: none; cursor: grab; overscroll-behavior-x: contain; touch-action: pan-x; }
+.nl::-webkit-scrollbar { display: none; } .nl.drag { cursor: grabbing; user-select: none; } .nl.drag * { pointer-events: none; }
+.nl-n { flex: 1 0 76px; }
 .hstack .uhero { z-index: 1; }
 /* 12-08 晚 hank：右上角的說明按鈕；圖例平常收起來 */
 #legendBtn { z-index: 6; } #legendBtn.on { background: var(--d-ink) !important; color: #fff !important; }
@@ -1213,7 +1235,7 @@ body.lg-open .legend { display: grid !important; animation: rwIn .15s ease-out; 
 body.login #legendBtn, body.entering #legendBtn { opacity: 0; pointer-events: none; }
 .fab .i { width: 20px; height: 20px; }
 .i.chk-on { color: var(--d-ink); fill: none; } .i.chk-off { color: var(--d-text-3); }
-.nf-h kbd { display: inline-block; min-width: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(0,0,0,.25); border-bottom-width: 2px; font: inherit; font-size: 12px; line-height: 20px; text-align: center; background: #fff; }
+.nf-h kbd { display: inline-block; min-width: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(0,0,0,.25); border-bottom-width: 2px; font: inherit; font-size: 14px; line-height: 22px; text-align: center; background: #fff; }
 /* 12-08 晚 hank：點部門的彈窗 */
 #deptPop { display: none; } body.dept-pop #deptPop { display: grid; position: fixed; inset: 0; z-index: 55; place-items: center; padding: 24px; background: rgba(20,16,10,.3); animation: rwIn .2s ease-out; }
 .dp-win { width: min(600px, 100%); max-height: calc(100vh - 64px); display: flex; flex-direction: column; background: #FBF8F3; color: var(--d-ink); border-radius: 28px; box-shadow: 0 30px 80px rgba(20,16,10,.35); overflow: hidden; animation: rwPop .3s cubic-bezier(.3,1.3,.5,1); }
@@ -1226,21 +1248,21 @@ body.dept-pop #needFab { opacity: 0; pointer-events: none; }
 @keyframes heroIn { from { transform: translateY(10px) scale(.98); opacity: .5; } }
 .uhero .who { display: flex; align-items: center; gap: 12px; } .uhero .who b { font-weight: 700; }
 .hero-none { display: flex; align-items: center; gap: 8px; margin-top: var(--d-sp-4); padding: 16px 16px; border-radius: 14px; background: rgba(0,0,0,.04); color: var(--d-text-2); font-size: 14px; }
-.htabs { flex-wrap: wrap; gap: 8px !important; margin: 4px 0 12px; overflow: visible !important; }
+.htabs { flex-wrap: wrap; gap: 8px !important; margin: 8px 0 12px; overflow: visible !important; }
 .htabs button { height: 36px !important; padding: 0 16px !important; font-size: 14px !important; background: rgba(0,0,0,.05); color: var(--d-text-2) !important; border-radius: 999px; }
-.htabs button.on { background: var(--d-ink) !important; color: #fff !important; } .htabs button .n { opacity: .7; margin-left: 6px; }
+.htabs button.on { background: var(--d-ink) !important; color: #fff !important; } .htabs button .n { opacity: .7; margin-left: 8px; }
 .hlist { display: grid; gap: 12px; }
 .trow.tcard { display: block !important; padding: 16px 16px 16px; }
 .tc-h { display: flex; align-items: flex-start; gap: 12px; } .tc-m { flex: 1; min-width: 0; } .tc-m .tt { font-size: 16px; line-height: 24px; font-weight: 700; }
-.tc-r { display: grid; justify-items: end; gap: 4px; font-size: 12px; white-space: nowrap; } .tc-r .due { display: inline-flex; align-items: center; gap: 4px; color: var(--d-text-3); } .tc-r .hot { color: #B42318; font-weight: 600; }
-.tc-f { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 32px; } .tc-f .sp { flex: 1; }
-.nl { display: flex; align-items: flex-start; margin: 16px 0 8px; overflow-x: auto; padding-bottom: 2px; }
-.nl-n { position: relative; flex: 1 1 0; min-width: 76px; display: grid; justify-items: center; gap: 3px; padding: 0 2px; color: var(--d-ink); text-align: center; background: none; }
+.tc-r { display: grid; justify-items: end; gap: 8px; font-size: 14px; white-space: nowrap; } .tc-r .due { display: inline-flex; align-items: center; gap: 8px; color: var(--d-text-3); } .tc-r .hot { color: #B42318; font-weight: 600; }
+.tc-f { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 32px; } .tc-f .sp { flex: 1; }
+.nl { display: flex; align-items: flex-start; margin: 16px 0 8px; overflow-x: auto; padding-bottom: 8px; }
+.nl-n { position: relative; flex: 1 1 0; min-width: 76px; display: grid; justify-items: center; gap: 8px; padding: 0 8px; color: var(--d-ink); text-align: center; background: none; }
 .nl-n::before { content: ""; position: absolute; top: 15px; right: 50%; width: 100%; height: 2px; background: rgba(0,0,0,.14); z-index: 0; } .nl-n:first-child::before { display: none; }
 .nl-n.done::before, .nl-n.cur::before, .nl-n.sent::before, .nl-n.bad::before { background: var(--d-ink); }
 .nl.par .nl-n::before { background: repeating-linear-gradient(90deg, rgba(0,0,0,.3) 0 4px, transparent 4px 8px); }
 .nl-n .av { position: relative; z-index: 1; width: 32px; height: 32px; box-shadow: 0 0 0 2px #fff; }
-.nl-n b { font-size: 12px; font-weight: 600; line-height: 20px; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nl-n em { font-style: normal; font-size: 12px; line-height: 20px; color: var(--d-text-3); min-height: 14px; white-space: nowrap; }
+.nl-n b { font-size: 14px; font-weight: 600; line-height: 22px; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nl-n em { font-style: normal; font-size: 14px; line-height: 22px; color: var(--d-text-3); min-height: 14px; white-space: nowrap; }
 .nl-n.idle .av { filter: grayscale(1); opacity: .45; } .nl-n.idle b { color: var(--d-text-3); }
 .nl-n.done .av, .nl-n.sent .av { opacity: .6; } .nl-n.done em { color: #3F5F0A; }
 .nl-n.cur .av { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #C6F45A; } .nl-n.cur b { font-weight: 700; } .nl-n.cur em { color: var(--d-ink); font-weight: 600; }
@@ -1248,9 +1270,9 @@ body.dept-pop #needFab { opacity: 0; pointer-events: none; }
 button.nl-n:hover b { text-decoration: underline; } button.nl-n:focus-visible { outline: 2px solid #7B55E8; outline-offset: 2px; border-radius: 8px; }
 .nl-pool, .nl-flag { display: grid; place-items: center; background: #fff; color: var(--d-text-2); } .nl-n.end.done .nl-flag { background: #7BA60F; color: #fff; opacity: 1; }
 .nl-now { font-size: 14px; font-weight: 600; color: var(--d-text-2); } .nl-now.bad { color: #B42318; }
-.nf-ord { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 8px; margin-right: 8px; border-radius: 999px; background: var(--d-ink); color: #fff; vertical-align: 2px; }
-.nf-mv { display: inline-flex; gap: 4px; } .nf-mv button { width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); display: grid; place-items: center; } .nf-mv button:disabled { opacity: .3; }
-.nf-mode { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 2px; font-size: 14px; color: var(--d-text-2); }
+.nf-ord { font-style: normal; font-size: 14px; font-weight: 700; padding: 8px 8px; margin-right: 8px; border-radius: 999px; background: var(--d-ink); color: #fff; vertical-align: 2px; }
+.nf-mv { display: inline-flex; gap: 8px; } .nf-mv button { width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); display: grid; place-items: center; } .nf-mv button:disabled { opacity: .3; }
+.nf-mode { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 8px; font-size: 14px; color: var(--d-text-2); }
 /* 12-08 hank：一張需求單底下的各部門 */
 .trow.grp { display: block !important; cursor: default; }
 .grp-kids { display: grid; gap: 8px; margin-top: 12px; }
@@ -1267,17 +1289,34 @@ button.nl-n:hover b { text-decoration: underline; } button.nl-n:focus-visible { 
 .rw-card { position: relative; width: min(360px, calc(100vw - 32px)); background: #fff; border-radius: 28px; padding: 32px 28px 24px; text-align: center; box-shadow: 0 24px 60px rgba(20,16,10,.3); animation: rwPop .5s cubic-bezier(.3,1.5,.5,1); }
 .rw-big { width: 104px; height: 104px; margin: -84px auto 8px; display: block; animation: rwSpin 1s cubic-bezier(.2,.9,.3,1); filter: drop-shadow(0 10px 18px rgba(20,16,10,.25)); }
 .rw-k { display: block; font-size: 14px; font-weight: 700; color: var(--d-text-2); letter-spacing: .08em; }
-.rw-n { display: block; font: 900 64px/1.1 var(--display, inherit); color: var(--d-ink); margin: 4px 0 8px; font-variant-numeric: tabular-nums; text-shadow: 0 4px 0 #FFC46B; }
+.rw-n { display: block; font: 900 64px/1.1 var(--display, inherit); color: var(--d-ink); margin: 8px 0 8px; font-variant-numeric: tabular-nums; text-shadow: 0 4px 0 #FFC46B; }
 .rw-t { font-size: 14px; line-height: 22px; color: var(--d-text-2); margin: 0 0 16px; }
 .rw-pills { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; }
-.rw-pills span { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #FFF1D6; color: #9A4B00; }
+.rw-pills span { font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 999px; background: #FFF1D6; color: #9A4B00; }
 .rw-cf { position: fixed; left: 0; top: 0; z-index: 97; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; }
-.rw-plus { position: fixed; z-index: 96; pointer-events: none; font: 900 18px/1 var(--display, inherit); color: #7A3B00; background: #FFD27A; padding: 4px 12px; border-radius: 999px; animation: rwPlus 1.4s ease-out forwards; }
+.rw-plus { position: fixed; z-index: 96; pointer-events: none; font: 900 20px/1 var(--display, inherit); color: #7A3B00; background: #FFD27A; padding: 8px 12px; border-radius: 999px; animation: rwPlus 1.4s ease-out forwards; }
 @keyframes rwIn { from { opacity: 0; } }
 @keyframes rwPop { from { transform: scale(.6) translateY(40px); opacity: 0; } }
 @keyframes rwSpin { from { transform: rotateY(720deg) scale(.3); } }
 @keyframes rwPlus { 0% { transform: translateY(8px); opacity: 0; } 20% { transform: none; opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(-24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rw, .rw-card, .rw-big, .rw-plus { animation: none !important; } }
+
+/* ======================================================================
+   12-09 hank：桌機版文字和間距統一（全站只有四級，最小 14；間距最小 8）
+   大標 24/32 粗體｜副標 20/28 正常體｜內文 16/24｜小字（span）14/22
+   ====================================================================== */
+:root { --t-h1: 24px; --t-h1-lh: 32px; --t-h2: 20px; --t-h2-lh: 28px; --t-body: 16px; --t-body-lh: 24px; --t-span: 14px; --t-span-lh: 22px;
+  --d-fs-aid: 14px; --d-lh-aid: 22px; --d-fs-caption: 14px; --d-lh-caption: 22px; --d-fs-body: 16px; --d-lh-body: 24px; --d-fs-title-s: 20px; --d-lh-title-s: 28px; --d-fs-title-m: 24px; --d-lh-title-m: 32px; --d-fs-title-l: 24px; --d-lh-title-l: 32px; --d-fs-num: 24px; --d-lh-num: 32px;
+  --ui-fs-caption: 14px; --ui-lh-caption: 22px; --ui-fs-body: 16px; --ui-lh-body: 24px; --ui-fs-title: 20px; --ui-lh-title: 28px; }
+/* 大標：面板標題、彈窗標題 */
+.ph h2, .nf-h h2, #dialog h2, .dlg h2, .dept-pop h2, #deptPop h2 { font-size: var(--t-h1); line-height: var(--t-h1-lh); font-weight: 700; }
+/* 副標：區塊標題、卡片上的任務名稱（首頁最新的案子、任務清單的卡片用同一級） */
+.dk-h h3, .panel h3, .uhero h3, .tc-m .tt, .nf-b h3, .nf-sec h3, #deptPop h3 { font-size: var(--t-h2); line-height: var(--t-h2-lh); font-weight: 400; font-family: var(--d-font-sans); }
+/* 內文 */
+.ph .sub, .uhero .who, .panel p, .nf-b p, .nl-now { font-size: var(--t-body); line-height: var(--t-body-lh); }
+/* 小字：編號、日期、標籤、節點下面的字 */
+.uhero .meta, .tc-m .meta, .trow .meta, .tc-r, .nl-n b, .nl-n em, .nl-p, .nl-x, .muted, .fine, small, .chips span, .tag, .lbl { font-size: var(--t-span); line-height: var(--t-span-lh); }
+.nl-n { flex: 1 0 96px; min-width: 96px; gap: 8px; padding: 0 8px; } .nl-n b, .nl-p { max-width: 96px; } .nl { min-height: 124px; }
 </style>
 </head>
 <body class="login">
@@ -1828,7 +1867,7 @@ const F_CAT = ["設計","開發","內容文案","活動","資料","其他"], F_S
 const goTurn = t => ({d: t.due.d, k: "交件", note: `交件・${(P[t.from] || {n: ""}).n}`, when: mdw(t.due.d), people: [t.from]});
 function accept(id) { const t = T(id);   // 12-08 hank：接球就是開始（沒有開工會議）；還沒輪到的先接＝等上一棒
   Object.assign(t, t.waitFor ? {role: "recv", st: "等上一棒", diff: 0, action: null} : {role: "recv", st: "進行中", diff: 0, action: "deliver", turn: goTurn(t)}); save(); }
-function claim(id) { const t = T(id); Object.assign(t, {role: "recv", st: "進行中", action: "deliver", turn: goTurn(t)});
+function claim(id) { const t = T(id); Object.assign(t, {role: "recv", st: "進行中", action: "deliver", turn: goTurn(t)}); if (NF_LAB[deptName(ME)]) t.cat = NF_LAB[deptName(ME)];   /* 12-09：誰接了就寫誰的角色 */
   // 12-07：公池先搶先贏——出題的人那本改成「有人接了」，其他人那本的公池卡拿掉，出題的人收到通知
   Object.keys(S.books || {}).forEach(k => { if (k === ME) return; const b = S.books[k], x = b.find(y => y.id === id); if (!x) return;
     if (x.role === "sent") { Object.assign(x, {to: ME, toText: undefined, st: "進行中", people: [ME]}); (S.notifBooks[k] = S.notifBooks[k] || []).unshift({id: "n" + Date.now(), kind: "公池", icon: "inbox", text: `${accName(ME)}（${deptName(ME)}）接走了你發到公池的「${t.title}」`, time: "剛剛", unread: true, task: id}); }
@@ -1842,8 +1881,9 @@ function sendNeed() {   // 12-08 hank：指定部門＝每個部門一顆球，�
   const dm = F.what.match(/(\d{1,2})\/(\d{1,2})/);
   const d = F.dueD || (dm ? `2026-${dm[1].padStart(2, "0")}-${dm[2].padStart(2, "0")}` : addD(TODAY, 14));
   const mk = extra => { while (T(String(S.nextId))) S.nextId++; const id = String(S.nextId++);
-    const t = Object.assign({id, cat: /活動|博覽會/.test(F.what) ? "活動" : "設計", title: base, role: "sent", st: "等人接", from: ME, diff: 0, skills: ["活動頁","表單"].slice(0, 2),
+    const t = Object.assign({id, cat: /活動|博覽會/.test(F.what) ? "活動" : "需求", title: base, role: "sent", st: "等人接", from: ME, diff: 0, skills: ["活動頁","表單"].slice(0, 2),
       due: {d, t: "", label: F.need ? `${md(d)} 前完成` : `${md(d)} 上線`}, sent: "11/30", reply: {d: addD(TODAY, 1), t: "18:00"}, what: F.what, crit: F.done.map(x => [0, x]), why: F.why}, F.need ? {need: F.need} : {}, extra);
+    if (t.lab) t.cat = t.lab;   /* 12-09：卡片中間寫這一棒是哪個角色做的（原本一律寫設計） */
     if (!extra.noLaunch) t.launch = [{d, title: base + (isEv() ? "回覆期限" : "上線"), sub: "我發的・" + (t.pool ? "公池" : S.depts.map(x => x.lab || labOf(x.n)).join("、"))}]; delete t.noLaunch; S.tasks.unshift(t); return t; };
   if (U.pool) { const t = mk({toText: "公池（所有部門）", pool: true, people: ["none"], points: F.pts || 40}); U.newIds = [t.id]; broadcastNew(t); }
   else { const sp = deptSplit();
@@ -1859,7 +1899,8 @@ function sendNeed() {   // 12-08 hank：指定部門＝每個部門一顆球，�
 }
 /* 12-08 hank：公池只收兩種球——沒指定的、被回踢後發的人決定丟到公池的。這裡是發的人那顆「丟到公池」（之後請 Cody 收進處理回踢頁，收了就拿掉這顆） */
 function toPool(id) { const t = T(id); if (!t) return;
-  Object.assign(t, {st: "等人接", pool: true, to: undefined, toText: "公池（所有部門）", people: ["none"], action: null, lab: ""});   // 進公池就不屬於原本那個部門了 delete t.turn; delete t.backReason;
+  Object.assign(t, {st: "等人接", pool: true, to: undefined, toText: "公池（所有部門）", people: ["none"], action: null, lab: "", cat: "需求"});   /* 進公池就不屬於原本那個部門了 */
+  delete t.turn; delete t.backReason; delete t.backNote; delete t.backAsk;
   Object.keys(S.books || {}).forEach(k => { if (k === ME) return; const b = S.books[k], i = b.findIndex(y => y.id === id); if (i >= 0) b.splice(i, 1); });
   broadcastNew(t); save(); }
 /* 12-07 hank：新發的需求要出現在別人的簿子裡（原本只有 Hank 一開始那批會發給別人），公池的大家都能接 */
@@ -1986,7 +2027,7 @@ function taskCard(g) { const t = g.head, grp = !!g.kids, kids = grp ? g.kids : [
         <div class="tc-r">${grp ? `<span class="tag">${grpSum(kids)}</span>` : statusTag(t)}<span class="due">${ic("clock", "i-sm")}<span class="${t.due.d === TODAY && t.role === "recv" ? "hot" : ""}">${t.due.label || mdw(t.due.d) + " 交件"}</span></span></div>
         ${grp ? "" : `<button class="fav ${t.fav ? "on" : ""}" data-fav="${t.id}" aria-label="收藏" aria-pressed="${!!t.fav}">${ic("bookmark")}</button>`}</div>
       ${nodeLine(t)}
-      <div class="tc-f"><span class="c-num" style="font-size:var(--d-fs-caption)">懸賞 +${grp ? kids.reduce((a, x) => a + (x.points || 0), 0) : bounty(t)}</span><span class="sp"></span>${hot ? `<button class="btn btn-p btn-sm" data-taskact="${hot.id}">${ACT[hot.action]}${grp && hot.lab ? "・" + hot.lab : ""}</button>` : rdyK ? `<button class="btn btn-p btn-sm" data-dlg="kick" data-id="${rdyK.id}">踢給下一棒・${esc(rdyK.lab || "")}</button>` : t.role === "pending" ? `<button class="btn btn-p btn-sm" data-dlg="new" data-id="${t.id}">看內容、接球</button>` : ""}</div></div>`; }
+      <div class="tc-f"><span class="c-num" style="font-size:var(--d-fs-caption)">懸賞 +${grp ? kids.reduce((a, x) => a + (x.points || 0), 0) : bounty(t)}</span><span class="sp"></span>${hot && hot.role === "sent" && hot.st === "被退回" ? `<button class="btn btn-s btn-sm" data-act="topool" data-id="${hot.id}">丟到公池</button>` : ""}${hot ? `<button class="btn btn-p btn-sm" data-taskact="${hot.id}">${ACT[hot.action]}${grp && hot.lab ? "・" + hot.lab : ""}</button>` : rdyK ? `<button class="btn btn-p btn-sm" data-dlg="kick" data-id="${rdyK.id}">踢給下一棒・${esc(rdyK.lab || "")}</button>` : t.role === "pending" ? `<button class="btn btn-p btn-sm" data-dlg="new" data-id="${t.id}">看內容、接球</button>` : ""}</div></div>`; }
 function pList(o) {
   if (o.tab) U.tab = o.tab; if (o.st || o.tab) U.filter = {cat: [], st: o.st || [], due: ""}; delete o.st; delete o.tab;
   const f = U.filter, has = f.cat.length || f.st.length || f.due, rows = listRows(U.tab, U.q, f), dueLb = {today: "今天", week: "這週", later: "下週以後"};
@@ -2128,7 +2169,7 @@ function pS3() {
     <div class="dk sheetcard"><div class="lbl">點數（懸賞）</div>
       <div style="display:flex;align-items:center;gap:var(--d-sp-3)"><button class="btn btn-s btn-sm" data-ptsd="-10" aria-label="少 10 點">−</button><b class="c-num" style="font-size:var(--d-fs-title-m);min-width:56px;text-align:center">+${F.pts}</b><button class="btn btn-s btn-sm" data-ptsd="10" aria-label="多 10 點">＋</button>
         <span class="${over ? "hot" : "muted"}" style="margin-left:auto">${esc(budName())}預算剩 ${b.left}${over ? "，超過了" : ""}</span></div>
-      ${isBoss() ? `<p class="fine budget-why">懸賞從公司專案預算出：本季 ${b.total}・已出 ${b.used}，剩 ${b.left}。球會送到各組組長，由組長接球。</p>` : `<p class="fine budget-why">懸賞從${esc(deptName(ME))}的出題點數出：季初 ${b.quota.total}（${b.quota.staff} 人 × 50${b.quota.bonus ? `＋上季貢獻 ${b.quota.bonus}` : ""}${b.quota.repay ? `－還上季借的 ${b.quota.repay}` : ""}）・已出 ${b.used}・賺回 ${b.earned}${b.borrow ? `・先借 ${b.borrow}` : ""}${b.boss ? `・老闆加 ${b.boss}` : ""}，剩 ${b.left}。個人的成績、錢包不能用來發需求。</p>`}
+      ${isBoss() ? `<p class="fine budget-why">懸賞從公司專案預算出：本季 ${b.total}・已出 ${b.used}，剩 ${b.left}。球會送到各部門負責人，由負責人接球。</p>` : `<p class="fine budget-why">懸賞從${esc(deptName(ME))}的出題點數出：季初 ${b.quota.total}（${b.quota.staff} 人 × 50${b.quota.bonus ? `＋上季貢獻 ${b.quota.bonus}` : ""}${b.quota.repay ? `－還上季借的 ${b.quota.repay}` : ""}）・已出 ${b.used}・賺回 ${b.earned}${b.borrow ? `・先借 ${b.borrow}` : ""}${b.boss ? `・老闆加 ${b.boss}` : ""}，剩 ${b.left}。個人的成績、錢包不能用來發需求。</p>`}
       ${over && !isBoss() ? `<div class="remedy"><b>預算不夠，可以這樣補：</b><button class="btn btn-s btn-sm" data-ptsset="${Math.max(10, Math.floor(b.left / 10) * 10)}">調低到 ${Math.max(10, Math.floor(b.left / 10) * 10)} 點</button><button class="btn btn-s btn-sm" data-go="list" data-o='{"tab":"open"}'>${ic("inbox", "i-sm")}去公池接任務賺預算</button>${b.borrow ? "" : `<button class="btn btn-s btn-sm" data-act="borrow">先借下季 ${Math.round(b.quota.total * .3 / 10) * 10} 點</button>`}<button class="btn btn-s btn-sm" data-act="askboss">找老闆追加</button><small>公池的任務驗收通過，懸賞會轉進你部門的預算</small></div>` : ""}</div>
     <div class="okline" id="okline">${ic("check-circle")}<span></span></div></div>
   <div class="pf"><button class="btn btn-s" data-go="s2">${ic("chevron-left", "i-sm")}上一步</button><span style="flex:1"></span><span id="s3go"></span></div>`;
@@ -2290,7 +2331,7 @@ function dNew({id}) {
     <!-- 12-07 hank：「需要的技能」拿掉 -->
     <div class="dk"><div class="dk-h"><h3>懸賞卡</h3><span class="s">AI 整理，${P[t.from].n}確認過</span></div>
       <div class="lbl">要什麼</div><p class="ptext">${t.what}</p><div class="lbl">做到哪（驗收標準）</div>${t.crit.map(c => `<div class="chk">${CHK_ON}${c[1]}</div>`).join("")}<div class="lbl">期限</div><p class="ptext">${mdw(t.due.d)}交件</p><div class="lbl">為什麼</div><p class="ptext">${t.why}</p><div class="lbl">點數</div><p class="ptext">懸賞 +${bounty(t)}，從${outOf(t.from)}預算付</p></div>
-    <p class="fine">照驗收標準通過才入帳；怎麼分給各棒，開工會議上由主管確認。有不清楚的，接球前可以先問。</p></div>
+    <p class="fine">照驗收標準通過才入帳。有不清楚的，接球前可以先在單子上留言問。</p></div>
   <div class="pf">${open ? `<button class="btn btn-s btn-wide" data-act="dlgclose">先不用</button><button class="btn btn-p btn-wide" data-act="claim" data-id="${t.id}">我來接</button>`
     : `<button class="btn btn-s btn-wide" data-dlg="reject" data-id="${t.id}">踢回發起人</button><button class="btn btn-s btn-wide" data-dlg="hand" data-id="${t.id}">${ic("users", "i-sm")}踢給隊友</button><button class="btn btn-p btn-wide" data-act="accept" data-id="${t.id}">${t.waitFor ? "先接球" : "接球"}</button>`}</div>`;
 }
@@ -2337,7 +2378,7 @@ const dAccts = () => `${dHead("示範帳號", "點一個人直接用他的身分
 /* ---------- 12-06 hank：會議室預約 ---------- */
 const NOW_T = "12:00";   // 示範的「現在」（跟行事曆一樣）
 const SEED_BOOK = [{room: "大會議室", from: "11:00", to: "13:00", who: "陳總", title: "全員月會"}, {room: "中會議室 B", from: "12:00", to: "12:30", who: "Grace", title: "面試"},
-  {room: "會議室", from: "14:00", to: "15:00", who: "阿凱", title: "#1190 開工會議"}, {room: "小會議室 A", from: "15:30", to: "16:00", who: "Leo", title: "客戶電話"}, {room: "大會議室", from: "16:00", to: "17:00", who: "Amy", title: "品牌提案"}, {room: "電話亭 1", from: "11:30", to: "12:30", who: "阿凱", title: "跟外包視訊"}, {room: "電話亭 3", from: "13:00", to: "13:30", who: "小芸", title: "客戶電話"}];
+  {room: "會議室", from: "14:00", to: "15:00", who: "阿凱", title: "#1190 專案討論"}, {room: "小會議室 A", from: "15:30", to: "16:00", who: "Leo", title: "客戶電話"}, {room: "大會議室", from: "16:00", to: "17:00", who: "Amy", title: "品牌提案"}, {room: "電話亭 1", from: "11:30", to: "12:30", who: "阿凱", title: "跟外包視訊"}, {room: "電話亭 3", from: "13:00", to: "13:30", who: "小芸", title: "客戶電話"}];
 const BOOKS = () => (S.bookings = S.bookings || SEED_BOOK.map(b => ({...b})));
 const ROOM_CAP = {"大會議室": 12, "會議室": 8, "中會議室 B": 6, "小會議室 A": 4, "小會議室 B": 4, "小會議室 C": 4}; for (let i = 1; i <= 10; i++) ROOM_CAP[`電話亭 ${i}`] = "2–4";
 const tMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; }, tStr = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -2351,7 +2392,7 @@ function dBook(o) { const n = o.room, st = bookStatus(n), B = U.book && U.book.r
     <div class="bk-grid">${slots.map(m => { const tk = taken(m), past = m < tMin(NOW_T), sel = B.start !== null && m >= B.start && m < B.start + B.dur;
       return `<button class="bk-slot ${tk ? "tk" : ""} ${sel ? "sel" : ""} ${past ? "past" : ""}" ${tk || past ? "disabled" : ""} data-act="bkslot" data-m="${m}" title="${tk ? `${tk.who}・${tk.title}` : ""}">${tStr(m)}${tk ? `<small>${tk.title}</small>` : ""}</button>`; }).join("")}</div>
     <div class="bk-lb">開多久</div><div class="bk-durs">${[30, 60, 90, 120].map(d => `<button class="chip ${B.dur === d ? "sel" : ""}" data-act="bkdur" data-d="${d}">${d < 60 ? d + " 分鐘" : d / 60 + " 小時"}</button>`).join("")}</div>
-    <div class="bk-lb">會議主題</div><div class="field"><input id="bk-title" placeholder="例如：#1207 開工會議" value="${esc(B.title)}"></div>
+    <div class="bk-lb">會議主題</div><div class="field"><input id="bk-title" placeholder="例如：#1207 專案討論" value="${esc(B.title)}"></div>
     ${B.start !== null && !ok ? '<p class="ferr">這段時間有人訂了，換一個時間或縮短一點</p>' : ""}
   </div><div class="pf"><button class="btn btn-s" data-act="dlgclose">取消</button><span style="flex:1"></span><button class="btn btn-p ${ok ? "" : "dis"}" data-act="bksend" data-why="先選一個空的開始時間">${B.start !== null ? `預約 ${tStr(B.start)}–${tStr(B.start + B.dur)}` : "預約"}</button></div>`; }
 /* ---------- 12-06 hank：吧檯點飲料、咖啡 ---------- */
@@ -2432,13 +2473,13 @@ const ACCT = {   // k：帳號；lv：emp 員工／mgr 主管／boss 老闆；ro
   mia: {p: "mia", lv: "emp", room: "文案企劃組", title: "社群企劃"}, an: {p: "an", lv: "emp", room: "動態影像組", title: "動態設計師"},
   yu: {p: "yu", lv: "emp", room: "品牌設計組", title: "品牌設計師"}, nana: {p: "nana", lv: "emp", room: "行政財務組", title: "會計"}
 };
-const LV_N = {emp: "員工", mgr: "組長", boss: "CEO"};
+const LV_N = {emp: "成員", mgr: "負責人", boss: "CEO"};
 /* 12-08 hank：組長、總經理也能發需求、收通知、接球。每一組的人選名單補齊（含組長）；總經理發的球預設送組長 */
 Object.defineProperty(P, "chen", {get: () => P.boss, enumerable: false});   // 陳總的帳號是 chen、人物資料是 boss，兩個名字都找得到
 const leadOf = n => Object.keys(ACCT).find(k => ACCT[k].room === n && ACCT[k].lv === "mgr");
 Object.assign(DEPT_DUTY, {"業務組": "宣傳和對外合作", "專案管理組": "時程和協調"});
 ALL_DEPTS.forEach(n => { const L = CANDIDATES[n] = CANDIDATES[n] || [];
-  Object.keys(ACCT).filter(k => ACCT[k].room === n).forEach(k => { if (!L.some(c => c.p === k)) L.push({p: k, why: ACCT[k].lv === "mgr" ? "組長・由他決定誰做" : `${ACCT[k].title}・這組的成員`}); });
+  Object.keys(ACCT).filter(k => ACCT[k].room === n).forEach(k => { if (!L.some(c => c.p === k)) L.push({p: k, why: ACCT[k].lv === "mgr" ? "負責人・由他決定誰做" : `${ACCT[k].title}・這組的成員`}); });
   if (!L.some(c => c.ai)) (L.find(c => ACCT[c.p] && ACCT[c.p].lv === "emp") || L[0]).ai = true; });
 const isBoss = () => meA().lv === "boss", budName = () => isBoss() ? "公司專案" : deptName(ME), CO_BUDGET = 500;   // 待確認：總經理發需求從公司專案預算扣
 const recOf = n => { const L = CANDIDATES[n] || [], lead = leadOf(n); if (isBoss()) return L.find(c => c.p === lead) || L[0]; return L.find(c => c.ai && c.p !== ME) || L.find(c => c.p !== ME) || L[0]; };
@@ -2487,7 +2528,7 @@ function applyRole() {
   document.body.classList.toggle("not-hank", meA().lv !== "emp"); window.CODY_ME && CODY_ME(ME); W3() && W3().setData && W3().setData();   // 12-06：這三件原本被上一行的註解吃掉，沒有執行（主管老闆的導覽列、告訴 Cody 現在是誰、球重算）
   const m = $("#railMe"); if (m) { const img = m.querySelector(".av"); if (img) img.remove(); m.insertAdjacentHTML("afterbegin", accAv(ME, "av-lg")); }
   let w = $(".rail .who"); if (!w) { $(".rail .logo").insertAdjacentHTML("afterend", '<div class="who"></div>'); w = $(".rail .who"); }
-  w.innerHTML = `<b>${accName(ME)}</b><span>${accLine(ME)}</span>`;
+  w.innerHTML = `<b>${accName(ME)}（${accLine(ME)}）</b>`;   /* 12-09 hank：人名（角色）寫成一行 */
   if (!$("#ptsChip")) $(".rail .sp").insertAdjacentHTML("afterend", '<button class="ptschip" id="ptsChip" data-rail="pts" aria-label="點數紀錄：成績和錢包"><span class="pl">成績</span><b id="ptsN">0</b><span class="pl">錢包</span><b id="walN">0</b></button>'); WAL_SYNC(); setTimeout(markRail, 0);
   const inb = (S.cody && S.cody.inbox) || {}, owe = inb[ME] || 0; PTS_SET(owe);
   if (owe) { delete inb[ME]; save(); setTimeout(() => PTS_FLY(owe), 3200); }   // 別人驗收通過、你不在的時候入帳的 → 登入後飛進來
@@ -2561,7 +2602,7 @@ function homeOf() { const a = meA(); return a.lv === "boss" ? pBoss() : a.lv ===
 function pEmpLite() {
   const mine = S.tasks.filter(t => !isDone(t) && holderOf(t) === ACCT[ME].p), sent = S.tasks.filter(t => !isDone(t) && t.from === ACCT[ME].p);
   const row = t => `<button class="row" data-detail="${t.id}"><span class="bar"></span><span class="m"><span class="m1">${t.title}</span><span class="m2">#${t.id}・${stLb(t.st)}</span></span><span class="r">${t.due ? mdw(t.due.d) : ""}</span></button>`;
-  return `${head(`早安，${accName(ME)}`, `${accLine(ME)}・${ACCT[ME].title}`)}
+  return `${head(`早安，${accName(ME)}`, `${accLine(ME)}`)}
   <div class="pb"><div class="dk"><div class="dk-h"><h3>我手上的球 ${mine.length}</h3></div><div class="rows">${mine.map(row).join("") || '<p class="muted">目前沒有輪到你的球</p>'}</div></div>
     <div class="dk"><div class="dk-h"><h3>我出的題 ${sent.length}</h3></div><div class="rows">${sent.map(row).join("") || '<p class="muted">這季還沒出題</p>'}</div></div>
     <p class="fine">示範：員工的完整畫面（接球、回踢、出題、交件）用 Hank 示範；到「我的帳號」可以換成 Hank。</p></div>`;
@@ -2580,7 +2621,7 @@ function pMgr() {   // 12-04：資料改看全工作室（worldTasks），只取
   const card = c => `<button class="row" data-detail="${c.id}"><span class="bar"></span><span class="m"><span class="m1">${c.t.title}</span><span class="m2">#${c.id}・${c.st === "被退回" ? "被回踢" : c.st}・${P[c.hold] ? "現在在 " + P[c.hold].n : "等出題的人處理"}</span></span><span class="r">${c.t.due ? mdw(c.t.due.d) : ""}</span></button>`;
   return `${head(`早安，${accName(ME)}`, `${room}・${a.title}・今天有<b>${toSplit.length + ups.length + pend().length}</b>件要你處理`)}
   <div class="pb">${homeCore()}
-    <div class="dk"><div class="dk-h"><h3>要你分配懸賞 ${toSplit.length}</h3><span class="r muted">開工會議後確認怎麼分</span></div>
+    <div class="dk"><div class="dk-h"><h3>要你分配懸賞 ${toSplit.length}</h3><span class="r muted">接球後確認怎麼分</span></div>
       <div class="rows">${toSplit.map(c => `<div class="mg-row"><span class="m"><b>${c.t.title}</b><small>#${c.id}・懸賞 +${window.PTS_OF ? PTS_OF(c.t) : ""}・${P[c.to].n} 接的</small></span><button class="btn btn-p btn-sm" data-cody="room" data-id="${c.id}">去分配</button></div>`).join("") || '<p class="muted">沒有等你分配的</p>'}</div></div>
     <div class="dk"><div class="dk-h"><h3>往上送給你的 ${ups.length}</h3><span class="r muted">組員排不出來，送到你這層</span></div>
       <div class="rows">${ups.map(e => { const t = T(e.id); return `<div class="mg-up"><span class="m"><b>${t.title}</b><small>#${t.id}・原因：${e.reason || "—"}・${e.when || ""}</small></span>
@@ -2605,9 +2646,9 @@ function pBoss() {   // 12-04：資料改看全工作室；只看各組，不看
   const maxN = Math.max(3, ...busy.map(x => x.n)), low = [...busy].sort((a, b) => a.b.left - b.b.left)[0];
   return `${head("早安，陳總", `CEO・今天有<b>${ups.length}</b>件等你決定`)}
   <div class="pb">${homeCore()}
-    <div class="dk"><div class="dk-h"><h3>等你決定 ${ups.length}</h3><span class="r muted">組長也排不出來的</span></div>
+    <div class="dk"><div class="dk-h"><h3>等你決定 ${ups.length}</h3><span class="r muted">負責人也排不出來的</span></div>
       <div class="rows">${ups.map(e => { const t = T(e.id); return `<div class="mg-up"><span class="m"><b>${t.title}</b><small>#${t.id}・${roomOfK(t.from)}出題・原因：${e.reason || "—"}</small></span>
-        <div class="acts"><button class="btn btn-s btn-sm" data-boss="delay" data-id="${t.id}">延一週</button><button class="btn btn-s btn-sm" data-boss="out" data-id="${t.id}">外包</button><button class="btn btn-p btn-sm" data-boss="add" data-id="${t.id}">加預算 +20</button></div></div>`; }).join("") || '<p class="muted">沒有等你決定的。組長選「送老闆」就會到這裡</p>'}</div></div>
+        <div class="acts"><button class="btn btn-s btn-sm" data-boss="delay" data-id="${t.id}">延一週</button><button class="btn btn-s btn-sm" data-boss="out" data-id="${t.id}">外包</button><button class="btn btn-p btn-sm" data-boss="add" data-id="${t.id}">加預算 +20</button></div></div>`; }).join("") || '<p class="muted">沒有等你決定的。負責人選「送老闆」就會到這裡</p>'}</div></div>
     <div class="dk"><div class="dk-h"><h3>重點案 ${keys.length}</h3><span class="r muted">跨組的大案子</span></div>
       <div class="rows">${keys.map(c => `<button class="row" data-detail="${c.id}"><span class="bar"></span><span class="m"><span class="m1">${c.t.title}</span><span class="m2">#${c.id}・${roomOfK(c.from)} → ${roomOfK(c.hold) || "等人接"}・懸賞 +${window.PTS_OF ? PTS_OF(c.t) : ""}</span></span><span class="r">${c.t.due ? mdw(c.t.due.d) : ""}</span></button>`).join("") || '<p class="muted">還沒有重點案</p>'}</div></div>
     <div class="dk"><div class="dk-h"><h3>各組手上的球</h3><span class="r muted">只看組，不看個人</span></div>
@@ -2842,8 +2883,11 @@ function nfMissing() { const f = NF.f, m = [], b = myBudget();
   if (f.pts > b.left) m.push(`懸賞超過${budName()}預算（剩 ${b.left}）`);
   return m; }
 function nfFilled() { const f = NF.f; return [f.title.trim().length >= 2, true, true, f.why.length || f.whyX.trim().length >= 2, !!f.desc.trim(), f.spec.length > 0, f.pool || (f.depts.length && f.depts.every(d => nfJobTxt(d) && d.crit.length)), true].filter(Boolean).length; }
-function openNF(o = {}) { if (document.body.classList.contains("login")) return; closeDlg(true); NF = nfBlank(); NF.f.owner = ME; if (o.dept && NF_JOBS[o.dept]) nfAddDept(o.dept, true); document.body.classList.add("nf-on"); nfRender(); setTimeout(() => { const t = $("#nf [data-nfi='title']"); t && t.focus(); }, 80); }
-function nfClose() { W3() && W3().meetEnd && W3().meetEnd(); document.body.classList.remove("nf-on", "nf-side"); const el = $("#nf"); if (el) el.innerHTML = ""; }
+function openNF(o = {}) { if (document.body.classList.contains("login")) return; closeDlg(true); clearTimeout(nfClose.t); document.body.classList.remove("nf-closing"); document.body.classList.add("nf-opening"); clearTimeout(openNF.t); openNF.t = setTimeout(() => document.body.classList.remove("nf-opening"), 900); NF = nfBlank(); NF.f.owner = ME; if (o.dept && NF_JOBS[o.dept]) nfAddDept(o.dept, true); document.body.classList.add("nf-on"); nfRender(); setTimeout(() => { const t = $("#nf [data-nfi='title']"); t && t.focus(); }, 80); }
+function nfClose(soft) { const B = document.body; clearTimeout(nfClose.t);
+  const done = () => { W3() && W3().meetEnd && W3().meetEnd(); W3() && W3().stageEnd && W3().stageEnd(); B.classList.remove("nf-on", "nf-side", "nf-opening", "nf-closing"); const el = $("#nf"); if (el) el.innerHTML = ""; };
+  if (soft && B.classList.contains("nf-on") && !matchMedia("(prefers-reduced-motion: reduce)").matches) { B.classList.remove("nf-opening"); B.classList.add("nf-closing"); nfClose.t = setTimeout(done, 560); return; }   /* 12-09 hank：自己關掉時，圓形背景收回球裡 */
+  done(); }
 function nfAddDept(n, quiet) { const f = NF.f; if (f.depts.some(d => d.n === n)) return; f.depts.push({n, jobs: [], jobX: "", crit: [], pts: 0}); nfSplit(); if (!quiet) nfRender(); }
 const nfChip = (on, attrs, txt) => `<button type="button" class="nf-chip ${on ? "on" : ""}" aria-pressed="${!!on}" ${attrs}>${txt}</button>`;
 function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people = Object.keys(ACCT).filter(k => ACCT[k].room === meA().room || k === ME);
@@ -2870,7 +2914,7 @@ function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people =
       <div class="nf-add"><input class="nf-in" data-nfadd="spec" placeholder="自己加一條規格，按 Enter" aria-label="加一條產品規格" maxlength="60"><button type="button" class="btn btn-s btn-sm" data-nf="addspec">加</button></div></section>
     <section><h3><i>3</i>找誰做<span class="nf-sw"><button type="button" class="ui-switch" role="switch" aria-checked="${!!f.pool}" aria-label="不指定，發到公池" data-nf="pool"></button>不指定，發到公池</span></h3>
       ${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}不指定部門，球會放在大廳的公池，誰先認領就是誰的。</p>` : `${f.depts.length > 1 ? `<div class="nf-mode"><div class="nf-seg" role="radiogroup" aria-label="怎麼進行">${[["seq", "照順序接力"], ["par", "同時進行"]].map(([k, n2]) => `<button type="button" role="radio" aria-checked="${f.mode === k}" class="${f.mode === k ? "on" : ""}" data-nf="mode" data-v="${k}">${n2}</button>`).join("")}</div><span>${f.mode === "seq" ? "每個人都先拿到球；第 1 棒先做，做完交回你，你檢查通過再踢給下一棒" : "每一組同時收到球，各做各的"}</span></div>` : ""}${f.depts.map(deptCard).join("")}
-      <div class="nf-lb">${f.depts.length ? "再加一組" : "點一個部門"}<em>球會送給那一組的組長</em></div>
+      <div class="nf-lb">${f.depts.length ? "再加一組" : "點一個部門"}<em>球會送給那個部門的負責人</em></div>
       <div class="nf-heads">${CAST_DEPTS.filter(n => n !== meA().room && !f.depts.some(d => d.n === n)).map(n => `<button type="button" class="nf-head" data-nf="adddept" data-v="${n}">${av(CAST_LEAD[n], "av-lg")}<b>${NF_LAB[n]}</b><small>${esc(P[CAST_LEAD[n]].n)}</small></button>`).join("") || '<span class="muted">所有部門都加了</span>'}</div>`}</section>
     <section><h3><i>4</i>什麼時候、多少</h3>
       <div class="nf-lb">希望完成時間</div><div class="nf-chips">${NF_DUE.map(([k, n]) => nfChip(f.due === k, `data-nf="due" data-v="${k}"`, n)).join("")}${f.due === "date" ? `<input type="date" class="nf-in nf-date" data-nfi="dueDate" value="${f.dueDate}" min="${TODAY}" aria-label="指定完成日期">` : `<span class="nf-hint">${mdw(nfDueD(f))}</span>`}</div>
@@ -2881,7 +2925,8 @@ function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people =
 /* 過場：會議室，被找的人一個個走進來坐下；下面 AI 一行一行檢查 */
 function nfLoading() { const f = NF.f;
   const checks = [["目的寫清楚了嗎", "why"], ["規格能不能驗收", "spec"], ["期限合不合理", "due"], [f.pool ? "公池的人看得懂嗎" : "每一組知道要做什麼嗎", "crit"]];
-  return `<div class="nf-win nf-load" role="status" aria-live="polite"><div class="nf-h"><div><h2>${f.pool ? "準備放進公池" : "大家進會議室了"}</h2><p>AI 正在檢查這張需求單</p></div></div>
+  return `<div class="nf-win nf-load" role="status" aria-live="polite"><div class="nf-h"><div><h2>${f.pool ? "準備放進公池" : "請大家進來看這張單"}</h2><p>AI 正在檢查這張需求單</p></div><button type="button" class="btn btn-s btn-sm" data-nfskip>略過</button></div>
+    <div class="nf-stage" aria-hidden="true"></div>
     <ul class="nf-checks">${checks.map(([t, k], i) => { const add = NF.ai.filter(a => a.k === k).length, w = NF.warn.some(x => x.k === k); return `<li style="--d:${(.9 + i * .85).toFixed(2)}s"><span class="ck">${ic("check", "i-sm")}</span>${t}<em>${add ? `補了 ${add} 條` : w ? "有一個提醒" : "沒問題"}</em></li>`; }).join("")}</ul></div>`; }
 function nfAI() { const f = NF.f, ai = [], warn = [];   // 假的 AI：照規則補，不是真的分析
   const whyT = [...f.why, f.whyX.trim()].filter(Boolean).join("；");
@@ -2904,16 +2949,27 @@ function nfResult() { const f = NF.f, A = k => NF.ai.map((a, j) => ({...a, j})).
     <section><h3>找誰做</h3>${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}發到公池，誰先認領就是誰的。</p>` : f.depts.map((d, i) => `<div class="nf-dept res"><div class="nf-dh">${av(nfP(d), "av-lg")}<span class="m"><b>${f.depts.length > 1 && f.mode === "seq" ? `第 ${i + 1} 棒・` : ""}${NF_LAB[d.n]}・${esc(P[nfP(d)].n)}</b><small>要他做：${esc(nfJobTxt(d))}</small></span><span class="tag acc">+${d.pts}</span></div>
         <ul>${d.crit.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${NF.ai.map((a, j) => ({...a, j})).filter(a => a.at === "crit" && a.i === i).map(mark).join("")}</div>`).join("")}</section></div>
   <div class="nf-f"><button type="button" class="btn btn-s" data-nf="back">${ic("chevron-left", "i-sm")}回去改</button><span style="flex:1"></span><button type="button" class="btn btn-p" data-nf="confirm">確認送出${ic("send")}</button></div></div>`; }
-function nfRender() { const el = $("#nf"); if (!el || !NF) return; const sc = el.querySelector(".nf-b"), top = sc ? sc.scrollTop : 0, same = NF.drawn === NF.step; document.body.classList.toggle("nf-side", NF.step === "loading");
+function nfRender() { const el = $("#nf"); if (!el || !NF) return; const sc = el.querySelector(".nf-b"), top = sc ? sc.scrollTop : 0, same = NF.drawn === NF.step;
+  if (NF.step === "loading" && same && el.querySelector(".nf-stage canvas")) return;   /* 12-09 hank：過場改在彈窗裡演（不去會議室）；演到一半不重畫，不然小舞台會被清掉 */
+  if (NF.step !== "loading" && W3() && W3().stageEnd) W3().stageEnd();
   const ae = document.activeElement, key = ae && el.contains(ae) ? ["nf", "v", "i", "j", "nfi", "nfadd"].filter(k => ae.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(ae.dataset[k])}"]`).join("") : "";   // 12-08 hank：點選項不要整個視窗重新跳一下——同一頁重畫時不播彈出動畫，焦點留在剛點的那一顆
   el.innerHTML = NF.step === "form" ? nfForm() : NF.step === "loading" ? nfLoading() : nfResult(); NF.drawn = NF.step;
   const w = el.querySelector(".nf-win"); if (w && same) w.classList.add("still");
   const s2 = el.querySelector(".nf-b"); if (s2) s2.scrollTop = same ? top : 0;
   if (same && key) { const again = el.querySelector(key); again && again.focus({preventScroll: true}); } }
+document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest("[data-nfskip]") || !NF || NF.step !== "loading") return; NF.run = 0; W3() && W3().stageEnd && W3().stageEnd(); NF.step = "result"; nfRender(); const b = $("#nf [data-nf='confirm']"); b && b.focus(); });   /* 12-09：過場可以略過 */
+/* 12-09 hank：時間軸超出卡片時，按住拖曳就能左右滑 */
+(() => { let el = null, x0 = 0, s0 = 0, moved = false;
+  document.addEventListener("pointerdown", e => { const n = e.target.closest && e.target.closest(".nl"); if (!n || n.scrollWidth <= n.clientWidth + 1 || e.button) return; el = n; x0 = e.clientX; s0 = n.scrollLeft; moved = false; });
+  document.addEventListener("pointermove", e => { if (!el) return; const dx = e.clientX - x0; if (!moved && Math.abs(dx) < 5) return; moved = true; el.classList.add("drag"); el.scrollLeft = s0 - dx; });
+  const end = () => { if (!el) return; const n = el; el = null; setTimeout(() => n.classList.remove("drag"), 0); };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("click", e => { if (moved && e.target.closest && e.target.closest(".nl")) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true); })();
 function nfSubmit() { const miss = nfMissing(); if (miss.length) return toast(`還缺：${miss[0]}`, {icon: "info"}); nfAI(); NF.step = "loading"; nfRender();
   const f = NF.f, still = matchMedia("(prefers-reduced-motion: reduce)").matches, n = f.pool ? 0 : f.depts.length, ms = still ? 1200 : 4600, wait = t => new Promise(r => setTimeout(r, t)), run = NF.run = Date.now();
-  const names = [accName(ME), ...(f.pool ? [] : f.depts.map(d => `${NF_LAB[d.n]}・${P[nfP(d)].n}`))];   // 12-09 hank：過場是 3D 會議室，真的小人走進來
-  const scene = W3() && W3().meet ? W3().meet(f.pool ? [] : f.depts.map(d => d.n), names, still) : Promise.resolve();
+  const names = [accName(ME), ...(f.pool ? [] : f.depts.map(d => `${NF_LAB[d.n]}・${P[nfP(d)].n}`))];
+  const says = f.pool ? [[0, "放進公池，誰有空誰接"]] : [[0, "這張單請大家看一下"], ...f.depts.map((d, i) => [i + 1, ["收到，我看一下範圍", "時程我回去排", "好，有問題我留言", "沒問題"][i % 4]])];   // 12-09 hank：過場是 3D 會議室，真的小人走進來
+  const scene = W3() && W3().stage ? W3().stage($("#nf .nf-stage"), f.pool ? [] : f.depts.map(d => d.n), names, says, still) : Promise.resolve();
   Promise.all([Promise.resolve(scene).catch(() => {}), wait(ms)]).then(() => { if (NF && NF.run === run && NF.step === "loading") { NF.step = "result"; nfRender(); const b = $("#nf [data-nf='confirm']"); b && b.focus(); } }); }
 function nfConfirm() { const f = NF.f, on = k => NF.ai.filter(a => a.on && a.at === k), desc = [f.desc.trim(), ...on("desc").map(a => a.text)].filter(Boolean).join(" "), spec = [...f.spec, ...on("spec").map(a => a.text)], whyT = [...f.why, f.whyX.trim()].filter(Boolean).join("；"), dd = nfDueD(f);
   S.depts = f.pool ? [] : f.depts.map((d, i) => ({n: d.n, p: nfP(d), duty: nfJobTxt(d), lab: NF_LAB[d.n], pts: d.pts, crit: [...d.crit, ...NF.ai.filter(a => a.on && a.at === "crit" && a.i === i).map(a => a.text)]}));
@@ -2927,7 +2983,7 @@ function nfInit() { if ($("#nf")) return;
   $("#needFab").addEventListener("click", () => openNF());
   const el = $("#nf");
   el.addEventListener("click", e => { if (!NF) return; if (e.target === el && NF.step !== "loading") return; const b = e.target.closest("[data-nf]"); if (!b) return; const d = b.dataset, f = NF.f, k = d.nf, tog = (arr, v) => { const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); };
-    if (k === "close") return nfClose(); if (k === "submit") return nfSubmit(); if (k === "back") { W3() && W3().meetEnd && W3().meetEnd(); NF.step = "form"; return nfRender(); } if (k === "confirm") return nfConfirm();
+    if (k === "close") return nfClose(true); if (k === "submit") return nfSubmit(); if (k === "back") { W3() && W3().meetEnd && W3().meetEnd(); NF.step = "form"; return nfRender(); } if (k === "confirm") return nfConfirm();
     if (k === "aitog") { NF.ai[+d.j].on = b.checked; return nfRender(); }
     if (k === "mode") f.mode = d.v; if (k === "mv") { const i = +d.i, j = i + +d.v; if (j >= 0 && j < f.depts.length) { const x = f.depts.splice(i, 1)[0]; f.depts.splice(j, 0, x); } }
     if (k === "type") f.type = d.v; if (k === "why") tog(f.why, d.v); if (k === "spec") tog(f.spec, d.v); if (k === "due") f.due = d.v;
@@ -2943,7 +2999,7 @@ function nfInit() { if ($("#nf")) return;
     if (k === "owner" || k === "dueDate" || k === "dp") return nfRender();
     const miss = nfMissing(), m = $("#nf .nf-miss"), s = $("#nf [data-nf='submit']"), pr = $("#nf .nf-prog");   // 打字時不整個重畫，只更新底下那一行
     if (m) { m.classList.toggle("bad", !!miss.length); m.textContent = miss.length ? "還缺：" + miss.slice(0, 3).join("、") + (miss.length > 3 ? "…" : "") : "都填好了，送出後 AI 會再幫你檢查一次"; } if (s) { s.classList.toggle("dis", !!miss.length); miss.length ? s.setAttribute("aria-disabled", "true") : s.removeAttribute("aria-disabled"); } if (pr) pr.textContent = `已填 ${nfFilled()} / 8`; });
-  el.addEventListener("keydown", e => { if (!NF) return; if (e.key === "Escape" && NF.step !== "loading") return nfClose();
+  el.addEventListener("keydown", e => { if (!NF) return; if (e.key === "Escape" && NF.step !== "loading") return nfClose(true);
     if ((e.key === "ArrowRight" || e.key === "Tab") && !e.shiftKey && e.target.hasAttribute && e.target.hasAttribute("data-ph") && !e.target.value && e.target.placeholder) { if (e.key === "ArrowRight") e.preventDefault(); e.target.value = e.target.placeholder; e.target.dispatchEvent(new Event("input", {bubbles: true})); }   /* 12-08 hank：空格按 → 帶入灰色的範例字 */
     if (e.key === "Enter" && e.target.dataset.nfadd) { e.preventDefault(); const b = e.target.parentElement.querySelector("button"); b && b.click(); setTimeout(() => { const again = $(`#nf [data-nfadd="${e.target.dataset.nfadd}"]${e.target.dataset.i ? `[data-i="${e.target.dataset.i}"]` : ""}`); again && again.focus(); }, 0); } });
 }
@@ -3073,7 +3129,7 @@ function pDept(o) {
       ${ballsCard("這組所有的球")}
       <div class="dk"><div class="dk-h"><h3>這組的重點案 ${keys.length}</h3></div><div class="rows">${keys.map(row).join("") || '<p class="muted">這組目前沒有重點案</p>'}</div></div>
       <div class="dk"><div class="dk-h"><h3>出題預算</h3><span class="r muted">本季</span></div>${(() => { const b = window.BUDGET_OF ? BUDGET_OF(n) : {total: 0, left: 0}; return `<div class="c-hbar"><span>剩下</span><span class="tr"><i style="width:${b.total ? b.left / b.total * 100 : 0}%"></i></span><span class="v">${b.left}</span></div>`; })()}</div>
-      <p class="fine">CEO 看得到這組每顆球和進度，但不列是誰在做；誰手上幾顆、怎麼排人，是組長的事。</p></div>`;
+      <p class="fine">CEO 看得到這組每顆球和進度，但不列是誰在做；誰手上幾顆、怎麼排人，是負責人的事。</p></div>`;
   }
   const rel = W.filter(c => c.st !== "已完成" && whoInC(c).some(inD) && (lv === "mgr" ? (own ? true : whoInC(c).some(k => myTeam.includes(k))) : whoInC(c).includes(ME)));
   const relH = lv === "mgr" ? (own ? "組裡所有的球" : "跟我們組往來的球") : "跟你有關的球";
@@ -3116,6 +3172,12 @@ const _save = save; save = function () { _save(); W3() && W3().setData(S); markR
 /* ---------- 開始 ---------- */
 S.widgets = S.widgets || seed().widgets;
 if (P.boss) P.boss.role = "CEO";
+/* 12-09 hank：Cody 送出動畫的球寫「工程、行銷、專案」，改成跟這邊一樣的「研發、業務、產品」；表情符號拿掉。沒有改他的檔案，是他的東西畫出來之後在這裡換字 */
+(() => { const MAP = {"工程": "研發", "行銷": "業務", "專案": "產品"}, EMO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu;
+  const fix = el => { if (!el || el.nodeType !== 1) return;
+    el.querySelectorAll(".nfx-say .em").forEach(x => x.remove()); if (el.classList.contains("nfx-say")) el.querySelectorAll(".em").forEach(x => x.remove());
+    [el, ...el.querySelectorAll(".nfx-ball b, .nfx-chip, .nfx-end-s")].forEach(n => { n.childNodes.forEach(c => { if (c.nodeType !== 3) return; let v = c.nodeValue.replace(EMO, ""); const k = v.trim(); if (MAP[k]) v = v.replace(k, MAP[k]); if (v !== c.nodeValue) c.nodeValue = v; }); }); };
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && (n.id === "nfx" || (n.className && /nfx-/.test(String(n.className))) || (n.querySelector && n.querySelector("[class*='nfx-']")))) fix(n); }))).observe(document.body, {childList: true, subtree: true}); })();
 try { storySeed(); } catch (e) { console.warn("storySeed", e); }   // 要等 Cody 的檔載入（陳總的人物資料在那邊）才放示範資料   // 12-08 hank：陳總是總經理（Cody 那邊的人物資料寫創意總監，這裡只改顯示的職稱，沒動他的檔案）
 renderLogin(); hydrate(document.querySelector(".rail")); $("#railMe").insertAdjacentHTML("afterbegin", av("hank", "av-lg"));
 /* 12-03 直接開某一頁（截圖、送 Figma 用）：網址加 ?as=vivian&view=home，或 ?view=cody&kind=room&id=1190。沒加參數時完全照常 */
@@ -3289,7 +3351,7 @@ const SX = x => x, SZ = z => z;
 const ROOMS = [
   {n: "前端開發組", p: "阿凱（組長）", x: [-31, -11], z: [-20, -10], dept: true, ch: "eng", staff: 6, ent: "S", in: {x: -21, z: -10.8}, out: {x: -21, z: -8.5}},
   {n: "大會議室", p: "12 人", x: [-8, 1], z: [-20, -10], pub: "meetL", walls: "S", in: {x: -3.5, z: -10.8}, out: {x: -3.5, z: -8.5}},
-  {n: "會議室", p: "開工會議・8 人", x: [1, 8], z: [-20, -13.5], pub: "meeting", walls: "S", in: {x: 4.6, z: -14.3}, out: {x: 4.6, z: -8.5}},
+  {n: "會議室", p: "專案討論・8 人", x: [1, 8], z: [-20, -13.5], pub: "meeting", walls: "S", in: {x: 4.6, z: -14.3}, out: {x: 4.6, z: -8.5}},
   {n: "行政財務組", p: "林經理（主管）", x: [11, 18], z: [-20, -10], dept: true, ch: "pmA", staff: 2, ent: "S", in: {x: 14.5, z: -10.8}, out: {x: 14.5, z: -8.5}},
   {n: "影印區", p: "", x: [18.5, 22.5], z: [-20, -14.5], pub: "print", nowall: true, in: {x: 18.3, z: -13}, out: {x: 18.3, z: -8.5}},
   {n: "文案企劃組", p: "Amy（組長）", x: [23, 31], z: [-20, -10], dept: true, ch: "desB", staff: 4, ent: "S", in: {x: 27, z: -10.8}, out: {x: 27, z: -8.5}},
@@ -4271,8 +4333,9 @@ function paintRooms() { ROOMS.forEach(r => { const o = overlays[r.n]; o.material
 
 /* ---------- 名牌 ---------- */
 let no = 0;
+const PIN_LAB = {"專案管理組": "產品部", "UI/UX 組": "設計部", "前端開發組": "研發部", "業務組": "業務部"};   /* 12-09 hank：名牌照 landing page 的角色叫；原本的組名留著（藏起來）給程式和 Cody 的動畫找房間用 */
 ROOMS.forEach(r => { const el = document.createElement("div"); el.className = "pin" + (r.me ? " me" : "") + (r.pub ? " pub" : "");
-  el.innerHTML = r.pub ? `<div class="card"><b>${r.n}</b>${r.p ? `<span class="p">${r.p}</span>` : ""}</div><div class="stem"></div>` : `<div class="card"><span class="dot" style="background:${r.dot}"></span><b>${r.n}</b><span class="p">${r.p}</span></div><div class="stem"></div>`;
+  el.innerHTML = r.pub ? `<div class="card"><b>${r.n}</b>${r.p ? `<span class="p">${r.p}</span>` : ""}</div><div class="stem"></div>` : `<div class="card"><span class="dot" style="background:${r.dot}"></span><b${PIN_LAB[r.n] ? " hidden" : ""}>${r.n}</b>${PIN_LAB[r.n] ? `<strong class="pn">${PIN_LAB[r.n]}</strong>` : ""}<span class="p">${r.p}</span></div><div class="stem"></div>`;
   pinsEl.appendChild(el); r.pin = el; });
 
 /* ---------- 鏡頭：照 heart-island 的轉法——全景是正面、比較平；點房間或球時平順地飛過去，同時拉近、轉斜角、往下俯視 ---------- */
@@ -4361,7 +4424,7 @@ function fxRing(p, color, R, d, op = .8) { const m = new THREE.Mesh(new THREE.Ri
 function fxFlash(p, y = .4) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: radialTex("rgba(255,240,200,1)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); sp.position.set(p.x, y, p.z); fxAdd(sp, .35, k => { sp.scale.setScalar(.5 + k * 3); sp.material.opacity = 1 - k; }); }
 function fxLand(p, tier) { if (tier === 0) fxRing(p, 0xBDBDB8, 1, .5, .5); if (tier === 1) fxRing(p, 0xB56400, 1.4, .5, .5);
   if (tier === 2) { fxRing(p, 0xE2582B, 2.2, .6, .9); fxRing(p, 0xE2582B, 1.4, .45, .6); }
-  if (tier === 3) { fxRing(p, 0xC6F45A, 3.2, .75, 1); fxRing(p, 0xFFB347, 2, .55, .8); fxFlash(p, .5); shakeUntil = clock.getElapsedTime() + .4; } }
+  if (tier === 3) { fxRing(p, 0xFFD682, 3.2, .75, 1); fxRing(p, 0xFFB347, 2, .55, .8); fxFlash(p, .5); shakeUntil = clock.getElapsedTime() + .4; } }
 window.FX_LAND = fxLand; window.FX_TRAIL = fxTrail;
 async function pass(fromK, toK, tier = 1) {
   const A = spotFor(fromK), B = spotFor(toK); if (!A || !B) return;
@@ -4374,7 +4437,7 @@ async function pass(fromK, toK, tier = 1) {
   const a0 = A.char ? A.char.g.rotation.y : 0;
   await tween(1.0, k => { const e = easeIO(k); for (const key in tgt) CV[key] = key === "azim" ? lerpAng(c0.azim, tgt.azim, e) : c0[key] + (tgt[key] - c0[key]) * e; if (A.char) A.char.g.rotation.y = lerpAng(a0, face, e); });
   // 2. 抬腳踢（組員人物的踢球動作）
-  flyBall.material = BT[tier]; flyBall.scale.setScalar(TIER[tier].sc * 1.15); if (flyBall.children[0]) flyBall.children[0].visible = tier === 0;
+  flyBall.material = FIRE_M; flyBall.scale.setScalar(1.15); if (flyBall.children[0]) flyBall.children[0].visible = false; if (!flyBall.userData.glow) { flyBall.userData.glow = glowOf(0, 1.5); flyBall.add(flyBall.userData.glow); }
   if (A.char && tier >= 2) { const st = A.char.g.position.clone(), bk = tier === 3 ? .9 : .4;   // 大需求退一步、重點案助跑
     await tween(tier === 3 ? .45 : .3, k => A.char.g.position.set(st.x - Math.sin(face) * bk * k, 0, st.z - Math.cos(face) * bk * k));
     await tween(tier === 3 ? .28 : .2, k => A.char.g.position.set(st.x - Math.sin(face) * bk * (1 - k), 0, st.z - Math.cos(face) * bk * (1 - k))); }
@@ -4384,12 +4447,12 @@ async function pass(fromK, toK, tier = 1) {
   const end = B.char ? B.pos.clone().add(new THREE.Vector3(-Math.sin(face) * .4, 0, -Math.cos(face) * .4)) : B.pos.clone();
   const T = (.95 + D * .045) * [1.15, 1, .95, .85][tier], peak = (2.4 + D * .08) * [.55, 1, 1.1, 1.3][tier], b0 = B.char ? B.char.g.rotation.y : 0, c1 = {...CV};
   await tween(T, k => { const x = foot.x + (end.x - foot.x) * k, z = foot.z + (end.z - foot.z) * k, y = .26 + (B.y - .26 + .04) * k + Math.sin(Math.PI * k) * peak;
-    flyBall.position.set(x, y, z); flyBall.rotation.x -= .25; flyBall.rotation.z += .08; fxTrail(x, y, z, tier);
+    flyBall.position.set(x, y, z); flyBall.rotation.x -= .25; flyBall.rotation.z += .08; fxFire(x, y, z, .9);   /* 12-09：球後面拖火焰 */
     CV.x += (x - CV.x) * .14; CV.z += (z - CV.z) * .14; CV.dist = c1.dist + (Math.min(26, 16 + D * .25) - c1.dist) * Math.min(1, k * 2); CV.elev = c1.elev + (.78 - c1.elev) * k;
     if (B.char && k > .35) B.char.g.rotation.y = lerpAng(b0, back, Math.min(1, (k - .35) / .4));
     if (B.char && k > .75) B.char.catching = true; });
   // 4. 接住
-  fxLand(end, tier); if (B.goal) fxConfetti(end);   // 進網：灑彩帶、網子晃
+  fxFireLand(end); if (B.goal) fxConfetti(end);   // 進網：灑彩帶、網子晃
   if (B.char) { setExpr(B.char, "happy"); flyBall.position.set(end.x, .26, end.z); } else flyBall.position.set(end.x, B.y + .02, end.z);
   if (A.char) setExpr(A.char, "calm");
   await tween(.35, k => { flyBall.position.y = (B.char ? .26 : B.y) + Math.sin(Math.PI * k) * .25; });
@@ -4416,24 +4479,87 @@ async function meet(toList, names, still) {
     c.g.position.set(sx, 0, sz); c.g.rotation.y = Math.atan2(cx - sx, cz - sz); setAct(c, nm, clock.getElapsedTime() + 60); setExpr(c, "happy"); }
   await sleep(still ? .05 : .4);
 }
+/* 12-09 hank：送出前的過場改在彈窗裡演——彈窗裡一個小舞台：會議桌、發起人在主位，被找的人一個個慢慢走進來，到齊後冒一兩句話。
+   人是跟辦公室同一批 3D 小人（照同樣的造型另外做一份放在小舞台，辦公室裡的人不動、鏡頭不動） */
+let STG = null;
+function stageEnd() { const g = STG; if (!g) return; STG = null; g.skip = true; g.els.forEach(e => e.remove()); try { g.r.dispose(); g.r.domElement.remove(); } catch (e) {} }
+async function stage(host, toList, names, says, still) {
+  stageEnd(); if (!host) return; const W = host.clientWidth || 632, H = host.clientHeight || 300;
+  const r = new THREE.WebGLRenderer({antialias: true, alpha: true}); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W, H, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; host.prepend(r.domElement);
+  const sc = new THREE.Scene(), cm = new THREE.PerspectiveCamera(30, W / H, .1, 80); cm.position.set(0, 4.3, 8.9); cm.lookAt(0, 1.0, -.1);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xd8c6ae, 1.9)); const sun2 = new THREE.DirectionalLight(0xfff1de, 1.4); sun2.position.set(-5, 10, 7); sun2.castShadow = true; sun2.shadow.mapSize.set(1024, 1024); Object.assign(sun2.shadow.camera, {left: -8, right: 8, top: 8, bottom: -8}); sc.add(sun2);
+  const sm = (c, o = {}) => new THREE.MeshStandardMaterial({color: c, roughness: .8, ...o});
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(7.5, 64), new THREE.ShadowMaterial({opacity: .16})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(3.7, 64), sm(0xE7DCCB)); rug.rotation.x = -Math.PI / 2; rug.position.y = .005; rug.scale.set(1.25, 1, 1); rug.receiveShadow = true; sc.add(rug);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, .1, 48), sm(0xB98B5E, {roughness: .55})); top.scale.set(1.75, 1, 1); top.position.set(0, .8, 0); top.castShadow = true; top.receiveShadow = true; sc.add(top);
+  [[-1.1, 0], [1.1, 0]].forEach(([x, z]) => { const leg = new THREE.Mesh(new THREE.CylinderGeometry(.12, .2, .78, 16), sm(0x3A322B)); leg.position.set(x, .39, z); leg.castShadow = true; sc.add(leg); });
+  const src = meChar() || CEO, pick = n => { const rr = R(n); return rr ? (rr.char === src ? rr.boss : rr.char) : null; };
+  const cast = [[src, names[0] || ""], ...toList.map((n, i) => [pick(n), names[i + 1] || ""])].filter(x => x[0]).map(([c0, nm]) => { const c = makeChar(c0.k); c.g.traverse(o => { if (o.isMesh) o.castShadow = true; }); sc.add(c.g); return {c, nm, walk: false, talk: 0}; });
+  const me = {r, sc, cm, els: [], skip: false}; STG = me;
+  const mk = cls => { const e = document.createElement("div"); e.className = cls; host.appendChild(e); me.els.push(e); return e; };
+  cast.forEach(a => { a.lab = mk("stg-lab"); a.lab.textContent = a.nm; a.say = mk("stg-say"); });
+  const SLOT = [[-2.7, -.7], [2.7, -.7], [-3.5, 1.6], [3.5, 1.6], [-1.5, 2.3], [1.5, 2.3]], v3 = new THREE.Vector3();
+  cast[0].c.g.position.set(0, 0, -1.75); cast[0].c.g.rotation.y = 0; cast[0].lab.classList.add("on");
+  cast.slice(1).forEach((a, i) => { const [sx, sz] = SLOT[i % SLOT.length]; a.to = [sx, sz]; a.from = [sx < 0 ? -8.2 : 8.2, sz + .6]; a.c.g.position.set(a.from[0], 0, a.from[1]); });
+  onFrame(t => { if (STG !== me) return true;
+    cast.forEach(a => { const c = a.c, s = t * 1.4 + c.seed; c.body.position.y = 0; c.head.rotation.x = Math.sin(s * .7) * .05;
+      if (a.walk) { const w = Math.sin(t * 7 + c.seed); c.legs[0].rotation.x = w * .5; c.legs[1].rotation.x = -w * .5; c.arms.forEach((m, k) => m.rotation.x = (k ? -w : w) * .38); c.body.position.y = Math.abs(w) * .035; }
+      else { c.legs[0].rotation.x = 0; c.legs[1].rotation.x = 0; const talk = t < a.talk; c.arms.forEach((m, k) => m.rotation.x = talk ? (k ? -.3 + Math.sin(t * 2.6 + c.seed) * .3 : -.55 + Math.sin(t * 3.2 + c.seed) * .45) : Math.sin(s + k * Math.PI) * .06); c.head.rotation.y = talk ? Math.sin(t * 2) * .12 : 0; }
+      v3.set(c.g.position.x, 2.12, c.g.position.z).project(cm); const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H; a.lab.style.left = x + "px"; a.lab.style.top = y + "px"; a.say.style.left = x + "px"; a.say.style.top = (y - 26) + "px"; });
+    r.render(sc, cm); });
+  const tw = (dur, fn) => new Promise(res => { const t0 = clock.getElapsedTime(); onFrame(t => { const k = me.skip || STG !== me ? 1 : Math.min(1, (t - t0) / dur); fn(k); if (k >= 1) { res(); return true; } }); }), nap = d => tw(d, () => {});
+  await nap(still ? .05 : .5);
+  for (const a of cast.slice(1)) { const [x0, z0] = a.from, [x1, z1] = a.to; a.c.g.rotation.y = Math.atan2(x1 - x0, z1 - z0);
+    if (!still) { a.walk = true; await tw(1.25, k => { const e = easeIO(k); a.c.g.position.set(x0 + (x1 - x0) * e, 0, z0 + (z1 - z0) * e); }); a.walk = false; }
+    a.c.g.position.set(x1, 0, z1); const r0 = a.c.g.rotation.y, r1 = Math.atan2(-x1 * .35, 4 - z1); await tw(still ? .01 : .25, k => { a.c.g.rotation.y = lerpAng(r0, r1, k); }); setExpr(a.c, "happy"); a.lab.classList.add("on"); }
+  for (const [i, text] of (says || [])) { const a = cast[i]; if (!a || STG !== me || me.skip) continue; a.say.textContent = text; a.say.classList.add("on"); a.lab.classList.remove("on"); a.talk = clock.getElapsedTime() + 1.1; setExpr(a.c, i ? "happy" : "probe"); await nap(still ? .4 : 1.15); a.say.classList.remove("on"); a.lab.classList.add("on"); }
+  await nap(still ? .05 : .3);
+}
 /* 12-08 hank：一張單找好幾個人——發的人把球踢到空中，鏡頭拉到遠景，一顆分成幾顆，各自飛到每個人那裡 */
+/* 12-09 hank：踢球重做——鏡頭跟著球；要分開時球發光、抖動，鏡頭往後往上拉開；一顆分成幾顆（找幾組就幾顆），每顆後面拖一條光束。
+   顏色照球原本的點數級距（米白、琥珀、橘紅、深棕帶金光），不用綠色 */
+/* 12-09 hank（再改）：踢球的特效全部統一成紅色火焰——不管點數多少、是發需求、交件還是踢回，球都燒成紅的、後面拖火焰、落地一圈火光 */
+const FIRE_T = [radialTex("rgba(255,238,176,1)"), radialTex("rgba(255,132,38,1)"), radialTex("rgba(228,46,24,1)")];
+const FIRE_M = new THREE.MeshStandardMaterial({color: 0xE2381B, roughness: .4, emissive: 0xFF5A1E, emissiveIntensity: .95});
+const fireSp = (i, sc, op = .9) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: FIRE_T[i], transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: op})); sp.scale.setScalar(sc); return sp; };
+function glowOf(tier, sc) { const g = fireSp(1, sc, .9); g.add(fireSp(0, .45, .9)); return g; }
+function fxFire(x, y, z, sc = 1) { [[2, 1.15, .62, .8], [1, .8, .46, .9], [0, .42, .3, 1]].forEach(([ti, k0, life, op]) => { const sp = fireSp(ti, sc * k0, op), jx = (Math.random() - .5) * .35 * sc, jz = (Math.random() - .5) * .35 * sc, up = (.5 + Math.random() * .7) * sc; sp.position.set(x + jx, y, z + jz);
+    fxAdd(sp, life * (.8 + Math.random() * .4), k => { sp.position.y = y + up * k; sp.scale.setScalar(sc * k0 * (1 - k * .8)); sp.material.opacity = op * (1 - k); }); }); }
+const fxBeam = (x, y, z, tier, sc = 1) => fxFire(x, y, z, sc);
+function fxFireLand(p, big = 1) { fxRing(p, 0xE2381B, 2.4 * big, .6, .95); fxRing(p, 0xFF8A2A, 1.5 * big, .45, .7); fxFlash(p, .5); for (let i = 0; i < 6; i++) fxFire(p.x + (Math.random() - .5) * .9 * big, .2, p.z + (Math.random() - .5) * .9 * big, 1.1 * big); shakeUntil = clock.getElapsedTime() + .25; }
 async function split(fromK, toList, tier = 1, onLand) {
   if (cine) return; cine = true; cineSkip = false; document.body.classList.add("cine"); fly = null;
-  const A = spotFor(fromK) || spotFor("desk"), Bs = toList.map(k => spotFor(k)).filter(Boolean), apex = new THREE.Vector3(-1, 9, 2);
-  const c0 = {...CV}, near = {x: A.pos.x, z: A.pos.z, dist: 16, elev: .6};
+  const A = spotFor(fromK) || spotFor("desk"), Bs = toList.map(k => spotFor(k)).filter(Boolean), apex = new THREE.Vector3(-1, 11, 2);
+  const c0 = {...CV}, dx0 = apex.x - A.pos.x, dz0 = apex.z - A.pos.z, back = Math.atan2(-dx0, -dz0), near = {x: A.pos.x, z: A.pos.z, dist: 15, elev: .58};
   if (A.char) { A.char.busy = true; A.char.path = null; A.char.walking = false; }
-  await tween(.8, k => { const e = easeIO(k); for (const key in near) CV[key] = c0[key] + (near[key] - c0[key]) * e; });
-  if (A.char) { A.char.kick = 1; setExpr(A.char, "serious"); } flyBall.scale.setScalar(1); flyBall.position.set(A.pos.x, .26, A.pos.z); flyBall.visible = true; await sleep(.2);
-  const c1 = {...CV}, far = {x: -1, z: 2, dist: 150, elev: .92};
-  await tween(1.4, k => { const e = easeIO(k); flyBall.position.set(A.pos.x + (apex.x - A.pos.x) * e, .26 + (apex.y - .26) * Math.sin(Math.PI / 2 * k), A.pos.z + (apex.z - A.pos.z) * e); flyBall.rotation.x -= .2; fxTrail(flyBall.position.x, flyBall.position.y, flyBall.position.z, tier); for (const key in far) CV[key] = c1[key] + (far[key] - c1[key]) * e; });
-  fxFlash(apex, apex.y); await tween(.4, k => flyBall.scale.setScalar(1 + Math.sin(Math.PI * k) * .9));
-  flyBall.visible = false; flyBall.scale.setScalar(1);
-  const balls = Bs.map(() => { const m = new THREE.Mesh(flyBall.geometry, flyBall.material); m.castShadow = true; m.position.copy(apex); scene.add(m); return m; });
-  await Promise.all(Bs.map((B, i) => (async () => { await sleep(i * .14); const end = B.pos.clone();
-    await tween(1.25, k => { const x = apex.x + (end.x - apex.x) * k, z = apex.z + (end.z - apex.z) * k, y = apex.y + (B.y + .04 - apex.y) * k * k + Math.sin(Math.PI * k) * 1.2; balls[i].position.set(x, y, z); balls[i].rotation.x -= .25; fxTrail(x, y, z, tier); });
-    fxLand(end, tier); if (B.char) setExpr(B.char, "happy"); try { onLand && onLand(i); } catch (e) {} })()));
-  await sleep(.8); balls.forEach(m => scene.remove(m)); people.forEach(c => { c.kick = 0; setExpr(c, "calm"); }); if (A.char) A.char.busy = false;
-  cineSkip = false; cine = false; document.body.classList.remove("cine");
+  const a0 = A.char ? A.char.g.rotation.y : 0, face = Math.atan2(dx0, dz0);
+  await tween(.9, k => { const e = easeIO(k); for (const key in near) CV[key] = c0[key] + (near[key] - c0[key]) * e; CV.azim = lerpAng(c0.azim, back, e); if (A.char) A.char.g.rotation.y = lerpAng(a0, face, e); });
+  flyBall.material = FIRE_M; if (flyBall.children[0]) flyBall.children[0].visible = false;
+  if (flyBall.userData.glow) flyBall.userData.glow.visible = false; const glow = glowOf(tier, 1.6); glow.material.opacity = 0; flyBall.add(glow);
+  if (A.char) { A.char.kick = 1; setExpr(A.char, "serious"); } flyBall.scale.setScalar(1.1); flyBall.position.set(A.pos.x + Math.sin(face) * .38, .26, A.pos.z + Math.cos(face) * .38); flyBall.visible = true; await sleep(.22);
+  /* 1. 球飛上去，鏡頭跟著球 */
+  const p0 = flyBall.position.clone(), c1 = {...CV};
+  await tween(1.5, k => { const e = easeIO(k), x = p0.x + (apex.x - p0.x) * e, z = p0.z + (apex.z - p0.z) * e, y = .26 + (apex.y - .26) * Math.sin(Math.PI / 2 * k);
+    flyBall.position.set(x, y, z); flyBall.rotation.x -= .22; flyBall.rotation.z += .07; fxBeam(x, y, z, tier, .9); glow.material.opacity = .25 + k * .4;
+    CV.x += (x - CV.x) * .16; CV.z += (z - CV.z) * .16; CV.y = y * .55 * e; CV.dist = c1.dist + (30 - c1.dist) * e; CV.elev = c1.elev + (.5 - c1.elev) * e; });
+  /* 2. 要分開了：球發光、抖動，鏡頭往後往上拉開 */
+  const c2 = {...CV}, far = {x: -1, z: 2, y: 0, dist: 150, elev: .92, azim: 0};
+  await tween(1.25, k => { const e = easeIO(k), sh = .12 + k * .22; flyBall.position.set(apex.x + (Math.random() - .5) * sh, apex.y + (Math.random() - .5) * sh, apex.z + (Math.random() - .5) * sh);
+    flyBall.scale.setScalar(1.1 + k * 2.4 + Math.sin(k * 40) * .12); glow.scale.setScalar(1.6 + k * 4.2 + Math.sin(k * 34) * .5); glow.material.opacity = .65 + .35 * Math.abs(Math.sin(k * 26));
+    for (const key in far) CV[key] = key === "azim" ? lerpAng(c2.azim, far.azim, e) : c2[key] + (far[key] - c2[key]) * e; });
+  /* 3. 一顆分成幾顆，各自拖著光束飛過去 */
+  flyBall.remove(glow); if (flyBall.userData.glow) flyBall.userData.glow.visible = true; flyBall.visible = false; flyBall.scale.setScalar(1); flyBall.position.copy(apex);
+  { const sp = glowOf(tier, 6); sp.position.copy(apex); fxAdd(sp, .5, k => { sp.scale.setScalar(6 + k * 22); sp.material.opacity = 1 - k; }); }
+  const balls = Bs.map(() => { const m = new THREE.Mesh(flyBall.geometry, FIRE_M); m.castShadow = true; m.position.copy(apex); m.scale.setScalar(4.4); const g = glowOf(tier, 3.4); m.add(g); scene.add(m); return m; });
+  await Promise.all(Bs.map((B, i) => (async () => { const end = B.pos.clone(), n = Bs.length, a = (i / Math.max(1, n)) * Math.PI * 2 + .6, burst = new THREE.Vector3(apex.x + Math.cos(a) * 5, apex.y + 1.2, apex.z + Math.sin(a) * 5);
+    await tween(.45, k => { const e = 1 - Math.pow(1 - k, 3); balls[i].position.lerpVectors(apex, burst, e); fxBeam(balls[i].position.x, balls[i].position.y, balls[i].position.z, tier, 4.6); });
+    await sleep(.12 + i * .12);
+    await tween(1.5, k => { const e = k * k * (3 - 2 * k), x = burst.x + (end.x - burst.x) * e, z = burst.z + (end.z - burst.z) * e, y = burst.y + (B.y + .3 - burst.y) * e + Math.sin(Math.PI * k) * 1.4;
+      balls[i].position.set(x, y, z); balls[i].rotation.x -= .3; balls[i].scale.setScalar(4.4 - e * 1.6); fxBeam(x, y, z, tier, 4.8 - e * 1.6); });
+    fxFireLand(end, 1.6); { const sp = glowOf(tier, 4); sp.position.set(end.x, .6, end.z); fxAdd(sp, .6, k => { sp.scale.setScalar(5 + k * 14); sp.material.opacity = .9 * (1 - k); }); }
+    if (B.char) setExpr(B.char, "happy"); try { onLand && onLand(i); } catch (e) {} })()));
+  await sleep(.9); balls.forEach(m => scene.remove(m)); people.forEach(c => { c.kick = 0; setExpr(c, "calm"); }); if (A.char) { A.char.busy = false; const r0 = A.char.g.rotation.y; tween(.8, k => A.char.g.rotation.y = lerpAng(r0, a0, easeIO(k))); }
+  CV.y = 0; cineSkip = false; cine = false; document.body.classList.remove("cine");
 }
 async function play(steps, back = true, tier = 1) {
   if (cine) return; cine = true; cineSkip = false; document.body.classList.add("cine"); const saved = {...CV}; fly = null;
@@ -4590,7 +4716,7 @@ window.Scene = {
   setMe(room) { ROOMS.forEach(r => r.pin && r.pin.classList.toggle("me", r.n === room)); placeMe(room); },   // 12-07：「你在這」改成地板邊框亮起來，跟著登入的人換
   dotOf: n => (R(n) || {}).dot || null,
   split: (from, list, tier, cb) => split(from, list, tier, cb),
-  meet: (list, names, still) => meet(list, names, still), meetEnd: () => meetEnd(),
+  meet: (list, names, still) => meet(list, names, still), meetEnd: () => meetEnd(), stage: (host, list, names, says, still) => stage(host, list, names, says, still), stageEnd: () => stageEnd(),
   roomPos(n) { const r = R(n); if (!r) return null; const [x, y] = toScreen(r.cx, 2.4, r.cz); return {x, y, cx: r.cx, cz: r.cz, w: r.w, d: r.d}; },   // 12-08 給 Cody：房間在螢幕上的位置（x、y 是畫面像素，泡泡浮在房間上方用；鏡頭動了要重新取）
   rooms: () => ROOMS.filter(r => r.dept).map(r => r.n),
   selDept(n) { ROOMS.forEach(r => r.pin && r.pin.classList.toggle("sel", r.n === n)); }, overview: () => overview(),   // 12-03 多角色：名牌標出登入的人在哪組
