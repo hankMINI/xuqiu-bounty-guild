@@ -436,3 +436,87 @@ document.addEventListener("mouseover", e => { const r = e.target.closest("[data-
 const _renderPanel = renderPanel; renderPanel = function () { C(); migrate(); return _renderPanel.apply(this, arguments); };
 C(); migrate();
 })();
+
+/* ======================================================================
+   12-08 Cody：發需求送出的動態（接 hank 的 window.NEED_KICK）
+   需求單收成一顆球 → 分成每個部門一顆 → 掉回你的部門 → 3D 一顆顆踢過去 → 接到的人冒表情和一句話 → 結尾卡
+   ====================================================================== */
+(() => {
+  const TC = ["#EDE6DA", "#B56400", "#E2582B", "#1B1207"];
+  const tierOf = p => (window.TIER_OF ? window.TIER_OF(p) : p >= 71 ? 3 : p >= 36 ? 2 : p >= 16 ? 1 : 0);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const anim = (el, kf, o) => el.animate(kf, Object.assign({fill: "forwards", easing: "cubic-bezier(.2,.8,.2,1)"}, o)).finished.catch(() => {});
+  const calm = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SHORT = {"前端開發組": "工程", "UI/UX 組": "設計", "業務組": "行銷", "文案企劃組": "企劃", "行政財務組": "財務", "品牌設計組": "品牌", "動態影像組": "動態", "專案管理組": "專案"};
+  const SAY = [["😄", "需求很清楚耶！"], ["👍", "驗收標準寫得好明確"], ["🙌", "收到，這週排進來"], ["✨", "+{p} 點，我接了！"]];
+  let snap = null;
+
+  // 按「確認送出」那一刻，先把需求單拍下來（hank 那邊接著就會關掉需求單）
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('#nf [data-nf="confirm"]'); if (!b) return;
+    const nf = document.getElementById("nf"), card = nf && [...nf.children].sort((a, c) => c.offsetWidth * c.offsetHeight - a.offsetWidth * a.offsetHeight)[0];
+    snap = card ? {rect: card.getBoundingClientRect(), node: card.cloneNode(true)} : null; }, true);
+
+  const layer = () => { let L = document.getElementById("nfx"); if (!L) { L = document.createElement("div"); L.id = "nfx"; document.body.appendChild(L); } return L; };
+  const pinOf = n => [...document.querySelectorAll("#pins .pin")].find(p => { const b = p.querySelector("b"); return b && b.textContent.trim() === n; });
+  const ctr = r => ({x: r.left + r.width / 2, y: r.top + r.height / 2});
+
+  // 1. 需求單收成一顆球
+  async function collapse(L, tier, n) {
+    const W = innerWidth, H = innerHeight, r = snap ? snap.rect : {left: W / 2 - 260, top: H / 2 - 220, width: 520, height: 440}, c = ctr(r), S = 84;
+    const card = document.createElement("div"); card.className = "nfx-card"; Object.assign(card.style, {left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px"});
+    if (snap) { const inner = snap.node; inner.removeAttribute("id"); inner.classList.add("nfx-in"); inner.style.width = r.width + "px"; card.appendChild(inner); }
+    L.appendChild(card); snap = null;
+    const inner = card.firstChild;
+    if (inner) anim(inner, [{opacity: 1, filter: "blur(0)"}, {opacity: 0, filter: "blur(6px)"}], {duration: 260});
+    await anim(card, [{}, {left: c.x - S / 2 + "px", top: c.y - S / 2 + "px", width: S + "px", height: S + "px", borderRadius: S + "px", background: TC[tier]}], {duration: 520, delay: 120, easing: "cubic-bezier(.65,0,.35,1)"});
+    card.classList.add("nfx-ball", "t" + tier); card.innerHTML = `<span>${n > 1 ? n + " 顆" : "1 顆"}</span>`;
+    await anim(card, [{transform: "scale(1)"}, {transform: "scale(1.18)", boxShadow: "0 0 0 18px rgba(201,230,82,.25)"}, {transform: "scale(1)"}], {duration: 380});
+    return {card, c, S};
+  }
+  // 2. 分成每個部門一顆，3. 掉回你的部門（3D 從那裡踢）
+  async function split(L, b, list, from) {
+    const R = Math.min(150, 70 + list.length * 18), balls = list.map((d, i) => { const el = document.createElement("div"); el.className = "nfx-ball sm t" + d.tier;
+      el.style.background = TC[d.tier]; el.innerHTML = `<b>${esc(d.lab)}</b><i>+${d.pts}</i>`; el.style.left = b.c.x - 28 + "px"; el.style.top = b.c.y - 28 + "px"; L.appendChild(el); return el; });
+    b.card.remove();
+    await Promise.all(balls.map((el, i) => { const a = -Math.PI / 2 + (i - (list.length - 1) / 2) * (list.length > 1 ? Math.min(.9, 2.6 / (list.length - 1)) : 0);
+      return anim(el, [{transform: "translate(0,0) scale(.4)"}, {transform: `translate(${Math.cos(a) * R}px,${Math.sin(a) * R}px) scale(1)`}], {duration: 460, delay: i * 70, easing: "cubic-bezier(.34,1.56,.64,1)"}); }));
+    await wait(420);
+    const pin = pinOf(from), t = pin ? ctr(pin.getBoundingClientRect()) : {x: innerWidth / 2, y: innerHeight - 80};
+    await Promise.all(balls.map((el, i) => { const a = el.getBoundingClientRect(), dx = t.x - (a.left + a.width / 2), dy = t.y - (a.top + a.height / 2), m = getComputedStyle(el).transform;
+      return anim(el, [{transform: m, opacity: 1}, {transform: `${m} translate(${dx * .5}px,${dy * .5 - 60}px) scale(.7)`, opacity: 1, offset: .5}, {transform: `${m} translate(${dx}px,${dy}px) scale(.15)`, opacity: 0}], {duration: 620, delay: i * 60, easing: "ease-in"}); }));
+    balls.forEach(el => el.remove());
+  }
+  // 4. 接到的人冒表情和一句話
+  function react(n, i, pts, pool) {
+    const pin = pinOf(n), shown = pin && getComputedStyle(pin).display !== "none";
+    const [em, s] = pool ? ["📥", "公池收到了，大家都能接"] : SAY[i % SAY.length], el = document.createElement("div"); el.className = "nfx-say" + (shown ? "" : " free");
+    el.innerHTML = `<span class="em">${em}</span><span>${esc(s.replace("{p}", pts))}</span>`; (shown ? pin : layer()).appendChild(el);
+    setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 400); }, 3600);
+  }
+  // 5. 結尾卡（也可以當簡報的收尾）
+  function ending(L, list, pool) {
+    const el = document.createElement("div"); el.className = "nfx-end";
+    el.innerHTML = `<div class="nfx-end-c"><div class="nfx-end-h">${pool ? "放進公池了" : "需求送出了"}</div>
+      <div class="nfx-end-s">${pool ? "所有部門都看得到這顆球" : `一張需求單・${list.length} 個部門都接到球`}</div>
+      <div class="nfx-end-r">${list.map((d, i) => `<span class="nfx-chip"><span class="dot" style="background:${TC[d.tier]}"></span>${esc(d.lab)} ${pool ? "" : SAY[i % SAY.length][0]}</span>`).join("")}</div></div>`;
+    L.appendChild(el); el.style.pointerEvents = "auto";
+    const close = () => { if (!el.isConnected) return; el.classList.add("out"); setTimeout(() => el.remove(), 350); };
+    el.addEventListener("click", close); setTimeout(close, 4500);
+  }
+
+  window.NEED_KICK = async ({from, pool, pts, depts = []}) => {
+    const L = layer(), list = pool ? [{n: "desk", lab: "公池", pts, tier: tierOf(pts)}] : depts.map(d => ({n: d.n, lab: SHORT[d.n] || d.n, pts: d.pts || 0, id: d.id, tier: tierOf(d.pts || 0)}));
+    if (!list.length) return;
+    const big = Math.max(...list.map(d => d.tier));
+    try {
+      if (calm()) snap = null; else { const b = await collapse(L, big, list.length); await split(L, b, list, from); }
+      const S3 = window.Scene;
+      for (let i = 0; i < list.length; i++) { const d = list[i];
+        if (S3 && S3.play) await S3.play([[from, d.n]], i === list.length - 1, d.tier);
+        if (!pool) window.dispatchEvent(new CustomEvent("ball-land", {detail: {id: d.id || null, dept: d.n, pts: d.pts, kind: "new"}}));
+        react(pool ? "中央大廳" : d.n, i, d.pts, pool); }
+      ending(L, list, pool);
+    } catch (e) { console.warn("NEED_KICK", e); [...L.querySelectorAll(".nfx-card,.nfx-ball")].forEach(x => x.remove()); }
+  };
+})();
