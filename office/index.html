@@ -1101,122 +1101,163 @@ body.entering .rail, body.entering .panel, body.entering #pins, body.entering .f
 #deptCard .dc-e { font-size: 14px; color: var(--d-text-3); }
 @media (max-width: 720px) { #deptCard { left: 16px; right: 16px; width: auto; top: auto; bottom: 16px; max-height: 60vh; } }
 
-/* 12-08 hank：側選單改成左邊直的 icon 欄（icon＋小字），內容面板從欄的右邊展開 */
-.rail { left: 16px !important; top: 16px !important; bottom: 16px !important; width: 96px !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: center !important; padding: 14px 0 !important; gap: 8px !important; row-gap: 8px !important; border-radius: 24px !important; overflow: visible; }
-body:has(#panel:not(.closed)) .rail { border-radius: 24px !important; border-bottom: inherit; }
-.rail::after { display: none !important; }
-.rail .who, .rail .logo { display: none !important; }
-.rail .rail-tabs { order: 2 !important; flex: none !important; display: flex !important; flex-direction: column !important; gap: 8px !important; width: auto !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
-.rail .rail-tabs button, .rail > button[data-rail="notif"] { order: 4 !important; width: 80px !important; height: 68px !important; max-width: none !important; flex: none !important; border-radius: 14px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: transparent !important; color: var(--d-text-2) !important; box-shadow: none !important; }
-.rail .rail-tabs button:hover, .rail > button[data-rail="notif"]:hover { background: rgba(0,0,0,.05) !important; color: var(--d-ink) !important; }
-.rail .rail-tabs button.on, .rail > button[data-rail="notif"].on { background: var(--d-ink) !important; color: #fff !important; }
-.rail .rail-tabs button .i, .rail > button[data-rail="notif"] .i { width: 26px !important; height: 26px !important; }
-.rail .tipr { position: static !important; transform: none !important; opacity: 1 !important; background: none !important; color: inherit !important; padding: 0 !important; font-size: 13px !important; line-height: 18px !important; font-weight: 600 !important; }
-.rail .me .tipr { display: none !important; }
-.rail > button.ui-nav-add, .rail > button.ui-nav-add.on { order: 1 !important; width: 80px !important; height: 72px !important; padding: 0 !important; border-radius: 18px !important; flex-direction: column !important; gap: 4px !important; font-size: 13px !important; line-height: 18px !important; margin-bottom: 8px; }
-.rail > button.ui-nav-add .i { width: 28px !important; height: 28px !important; }
-.rail .sp { order: 3 !important; flex: 1 !important; }
-.rail > button.ptschip { order: 5 !important; width: 80px !important; height: auto !important; padding: 8px 0 !important; border-radius: 14px !important; flex-direction: column !important; gap: 0 !important; font-size: 13px !important; line-height: 18px !important; white-space: normal !important; text-align: center; }
-.rail > button.ptschip b { font-size: 18px !important; line-height: 22px !important; }
-.rail > button.ptschip .pl { color: var(--d-text-3); }
-.rail .me { order: 6 !important; margin-top: 4px; }
-.rail .dot { top: 6px !important; right: 12px !important; }
+/* 12-08 晚 hank：全站文字照既有 App 的文字規範比例——12/20 輔助、14/22 內文和說明、16/24 內文和卡片標題、18/26 區塊標題；行高一律＝字級＋8。只蓋這個檔，guideline 的 tokens.css 不動 */
+:root { --d-fs-aid: 12px; --d-lh-aid: 20px; --d-fs-caption: 14px; --d-lh-caption: 22px; --d-fs-body: 16px; --d-lh-body: 24px; --d-fs-title-s: 18px; --d-lh-title-s: 26px; --d-lh-num: 32px; }
+/* 12-08 晚 hank：選單改回上面橫的切換（同日早上改成左邊直的 icon 欄，取消）。發需求在畫面下方中央 */
 .rail .rail-tabs button.rl-mgr, .rail .rail-tabs button.rl-boss { display: none !important; }
-body[data-lv="mgr"] .rail .rail-tabs button.rl-mgr, body[data-lv="boss"] .rail .rail-tabs button.rl-boss { display: flex !important; }
+body[data-lv="mgr"] .rail .rail-tabs button.rl-mgr, body[data-lv="boss"] .rail .rail-tabs button.rl-boss { display: grid !important; }
 .maptog { display: none !important; }
-body[data-lv="boss"] .rail > button.ptschip { display: none !important; }   /* 老闆不接案，沒有成績和錢包 */
-.panel { left: 124px !important; top: 16px !important; bottom: 16px !important; border-radius: 24px !important; border-top: 1px solid var(--glass-edge, rgba(0,0,0,.06)) !important; }
-.panel.closed { transform: translateX(-16px) !important; }
-.stitle { left: calc(var(--pw) + 156px) !important; }
-body:not(:has(#panel:not(.closed))) .stitle { left: 124px !important; }
+body[data-lv="boss"] .rail > button.ptschip { display: none !important; }   /* 總經理不接案，沒有成績和錢包 */
 /* 12-08 hank：點辦公室某一區，左邊面板換成那一區的總覽 */
 .dp-back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--d-text-2); padding: 4px 8px 4px 2px; border-radius: 8px; margin-bottom: 4px; }
 .dp-back:hover { color: var(--d-ink); background: rgba(0,0,0,.05); }
 .dp-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .dp-st div { padding: 12px; border-radius: 14px; background: rgba(0,0,0,.04); display: grid; gap: 2px; }
 .dp-st small { font-size: 12px; color: var(--d-text-3); } .dp-st b { font: 800 22px/1.2 var(--d-font-display); }
-.dp-m { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; } .dp-m .n { flex: 1; } .dp-m .n small { display: block; color: var(--d-text-3); font-size: 12px; }
+.dp-m { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px; } .dp-m .n { flex: 1; } .dp-m .n small { display: block; color: var(--d-text-3); font-size: 12px; }
 .dp-m .lv { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.05); color: var(--d-text-2); } .dp-m .lv.hot { background: #FDE8E8; color: #B42318; } .dp-m .lv.ok { background: #EEF7DC; color: #3F5F0A; }
 .dp-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 8px; vertical-align: 1px; }
 /* 老闆：每組名牌旁一個總數 */
 .pin .bcnt { display: none; font-size: 12px; font-weight: 600; color: var(--d-text-2); padding-right: 4px; white-space: nowrap; }
 body[data-lv="boss"] .pin:not(.pub) .bcnt { display: inline !important; }
 /* 12-08 hank：部門總覽的球——分頁＋進度條 */
-.dp-tabs { flex-wrap: wrap; gap: 6px !important; margin: 4px 0 12px; overflow: visible !important; }
-.dp-tabs button { height: 32px !important; padding: 0 12px !important; font-size: 13px !important; background: rgba(0,0,0,.05); color: var(--d-text-2) !important; }
+.dp-tabs { flex-wrap: wrap; gap: 8px !important; margin: 4px 0 12px; overflow: visible !important; }
+.dp-tabs button { height: 32px !important; padding: 0 12px !important; font-size: 14px !important; background: rgba(0,0,0,.05); color: var(--d-text-2) !important; }
 .dp-tabs button.on { background: var(--d-ink) !important; color: #fff !important; } .dp-tabs button .n { opacity: .7; margin-left: 4px; }
 .dp-balls { display: grid; gap: 8px; }
-.dp-ball { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.04); color: var(--d-ink); }
+.dp-ball { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; width: 100%; text-align: left; padding: 12px 16px; border-radius: 14px; background: rgba(0,0,0,.04); color: var(--d-ink); }
 .dp-ball:hover { background: rgba(0,0,0,.075); }
-.dp-ball .t { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; } .dp-ball .t b { flex: 1; font-size: 15px; line-height: 22px; } .dp-ball .t em { font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.07); color: var(--d-text-2); white-space: nowrap; }
+.dp-ball .t { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; } .dp-ball .t b { flex: 1; font-size: 14px; line-height: 22px; } .dp-ball .t em { font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.07); color: var(--d-text-2); white-space: nowrap; }
 .dp-ball small { grid-column: 1 / -1; font-size: 12px; color: var(--d-text-3); }
 .dp-ball .pg { height: 6px; border-radius: 3px; background: rgba(0,0,0,.1); overflow: hidden; } .dp-ball .pg i { display: block; height: 100%; border-radius: 3px; background: var(--d-ink); }
 .dp-ball .pc { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
 .dp-ball.stuck .t em { background: #FDE8E8; color: #B42318; } .dp-ball.stuck .pg i { background: #E5484D; }
 .dp-ball.rev .t em, .dp-ball.done .t em { background: #EEF7DC; color: #3F5F0A; } .dp-ball.done { opacity: .7; } .dp-ball.done .pg i, .dp-ball.rev .pg i { background: #7BA60F; }
 /* 12-08 hank：第 4 步每個部門「要他做什麼」的輸入格 */
-.duty-in { display: grid; gap: 6px; margin-top: 12px; } .duty-in span { font-size: 13px; font-weight: 600; color: var(--d-text-2); }
-.duty-in textarea { width: 100%; min-height: 56px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(0,0,0,.14); background: #fff; font: inherit; font-size: 15px; line-height: 22px; color: var(--d-ink); resize: vertical; }
+.duty-in { display: grid; gap: 8px; margin-top: 12px; } .duty-in span { font-size: 14px; font-weight: 600; color: var(--d-text-2); }
+.duty-in textarea { width: 100%; min-height: 56px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(0,0,0,.14); background: #fff; font: inherit; font-size: 14px; line-height: 22px; color: var(--d-ink); resize: vertical; }
 .duty-in textarea:focus-visible { outline: 2px solid #7B55E8; outline-offset: 1px; border-color: transparent; }
 .grp-kid span small { display: block; font-size: 12px; color: var(--d-text-3); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 12-08 hank：新的發需求——中央按鈕、需求單、會議室過場、AI 結果 */
 .rail > button.ui-nav-add { display: none !important; }
-#needFab { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 18; height: 60px; padding: 0 28px 0 22px; border-radius: 999px; background: var(--d-ink); color: #fff; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 28px rgba(20,16,10,.28); transition: transform .2s, left .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+#needFab { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 18; height: 60px; padding: 0 28px 0 24px; border-radius: 999px; background: var(--d-ink); color: #fff; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 10px 28px rgba(20,16,10,.28); transition: transform .2s, left .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
 #needFab .i { width: 24px; height: 24px; } #needFab:hover { transform: translateX(-50%) translateY(-2px); } #needFab:focus-visible { outline: 3px solid #7B55E8; outline-offset: 3px; }
-body:has(#panel:not(.closed)) #needFab { left: calc(50% + (var(--pw) + 124px) / 2); }
+body:has(#panel:not(.closed)) #needFab { left: calc(50% + (var(--pw) + 56px) / 2); }
 body.nf-on .panel { opacity: 0 !important; pointer-events: none !important; }   /* 需求單開著時，左邊面板先讓開 */
 body.login #needFab, body.entering #needFab, body.cine #needFab, body.nf-on #needFab { opacity: 0; pointer-events: none; }
 #nf { display: none; } body.nf-on #nf { display: grid; position: fixed; inset: 0; z-index: 60; place-items: center; padding: 24px; background: rgba(20,16,10,.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: rwIn .2s ease-out; }
-body.nf-on.nf-side #nf { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; place-items: center start; pointer-events: none; padding-left: 124px; }
+body.nf-on.nf-side #nf { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; place-items: end center; pointer-events: none; padding-bottom: 32px; }
+body.nf-on.nf-side #pins .pin { opacity: 0; }   /* 過場時先收起部門名牌，只看會議室裡的人 */
+body.nf-on.nf-side .rail, body.nf-on.nf-side .wx, body.nf-on.nf-side .fab { opacity: 0; pointer-events: none; }
 .nf-win { width: min(760px, 100%); max-height: calc(100vh - 48px); display: flex; flex-direction: column; background: #FBF8F3; color: var(--d-ink); border-radius: 28px; box-shadow: 0 30px 80px rgba(20,16,10,.35); overflow: hidden; animation: rwPop .35s cubic-bezier(.3,1.3,.5,1); pointer-events: auto; }
-.nf-win.nf-load { width: 380px; }
-.nf-h { display: flex; align-items: center; gap: 12px; padding: 22px 24px 14px; } .nf-h > div { flex: 1; } .nf-h h2 { font-size: 24px; line-height: 32px; } .nf-h p { font-size: 14px; color: var(--d-text-2); }
-.nf-prog { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.06); white-space: nowrap; }
+.nf-win.still { animation: none; }
+.nf-checks .ck .i { width: 14px; height: 14px; }
+.nf-win.nf-load { width: 440px; } .nf-load .nf-h { padding-bottom: 4px; } .nf-load .nf-checks { padding-top: 8px; }
+.nf-h { display: flex; align-items: center; gap: 12px; padding: 24px 24px 16px; } .nf-h > div { flex: 1; } .nf-h h2 { font-size: 24px; line-height: 32px; } .nf-h p { font-size: 14px; color: var(--d-text-2); }
+.nf-prog { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.06); white-space: nowrap; }
 .nf-b { flex: 1; overflow-y: auto; padding: 0 24px 8px; display: grid; gap: 16px; align-content: start; }
-.nf-b section { background: #fff; border-radius: 20px; padding: 18px 20px 20px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
-.nf-b h3 { display: flex; align-items: center; gap: 10px; font-size: 17px; line-height: 26px; margin-bottom: 4px; } .nf-b h3 > i { width: 26px; height: 26px; border-radius: 50%; background: var(--d-ink); color: #fff; font-style: normal; font-size: 14px; display: grid; place-items: center; }
-.nf-sw { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--d-text-2); }
-.nf-lb { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; margin: 14px 0 8px; } .nf-lb em { font-style: normal; font-weight: 400; font-size: 12px; color: var(--d-text-3); }
-.nf-in { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(0,0,0,.16); background: #fff; font: inherit; font-size: 15px; line-height: 22px; color: var(--d-ink); }
+.nf-b section { background: #fff; border-radius: 20px; padding: 16px 20px 20px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.nf-b h3 { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; margin-bottom: 4px; } .nf-b h3 > i { width: 26px; height: 26px; border-radius: 50%; background: var(--d-ink); color: #fff; font-style: normal; font-size: 14px; display: grid; place-items: center; }
+.nf-sw { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--d-text-2); }
+.nf-lb { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; margin: 16px 0 8px; } .nf-lb em { font-style: normal; font-weight: 400; font-size: 12px; color: var(--d-text-3); }
+.nf-in { width: 100%; min-height: 44px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(0,0,0,.16); background: #fff; font: inherit; font-size: 14px; line-height: 22px; color: var(--d-ink); }
 .nf-in.nf-big { font-size: 22px; line-height: 30px; font-weight: 700; min-height: 56px; } textarea.nf-in { resize: vertical; } .nf-in:focus-visible, .nf-chip:focus-visible, .nf-head:focus-visible, .nf-seg button:focus-visible { outline: 2px solid #7B55E8; outline-offset: 2px; }
-.nf-in.nf-date { width: auto; min-height: 40px; } .nf-hint { align-self: center; font-size: 13px; color: var(--d-text-2); }
+.nf-in.nf-date { width: auto; min-height: 40px; } .nf-hint { align-self: center; font-size: 14px; color: var(--d-text-2); }
 .nf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .nf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .nf-chip { min-height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 14px; font-weight: 500; color: var(--d-ink); } .nf-chip:hover { background: rgba(0,0,0,.04); }
 .nf-chip.on { background: var(--d-ink); color: #fff; box-shadow: none; }
-.nf-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.06); } .nf-seg button { min-height: 36px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--d-text-2); } .nf-seg button.on { background: #fff; color: var(--d-ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.nf-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.06); } .nf-seg button { min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--d-text-2); } .nf-seg button.on { background: #fff; color: var(--d-ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
 .nf-add { display: flex; gap: 8px; } .nf-add .nf-in { flex: 1; }
-.nf-heads { display: flex; flex-wrap: wrap; gap: 10px; } .nf-head { width: 84px; padding: 10px 4px 8px; border-radius: 16px; display: grid; justify-items: center; gap: 2px; background: rgba(0,0,0,.04); color: var(--d-ink); } .nf-head:hover { background: rgba(0,0,0,.09); } .nf-head b { font-size: 14px; } .nf-head small { font-size: 12px; color: var(--d-text-3); }
-.nf-dept { border-radius: 16px; background: #F6F2EA; padding: 14px 16px 16px; margin-top: 10px; } .nf-dept.res { background: #F6F2EA; } .nf-dept ul, .nf-res ul { margin: 6px 0 0; padding-left: 20px; font-size: 14px; line-height: 24px; }
+.nf-heads { display: flex; flex-wrap: wrap; gap: 12px; } .nf-head { width: 84px; padding: 12px 4px 8px; border-radius: 16px; display: grid; justify-items: center; gap: 2px; background: rgba(0,0,0,.04); color: var(--d-ink); } .nf-head:hover { background: rgba(0,0,0,.09); } .nf-head b { font-size: 14px; } .nf-head small { font-size: 12px; color: var(--d-text-3); }
+.nf-dept { border-radius: 16px; background: #F6F2EA; padding: 16px 16px 16px; margin-top: 12px; } .nf-dept.res { background: #F6F2EA; } .nf-dept ul, .nf-res ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 22px; }
 .nf-dh { display: flex; align-items: center; gap: 12px; } .nf-dh .m { flex: 1; min-width: 0; } .nf-dh .m b { display: block; font-size: 16px; } .nf-dh .m small { font-size: 12px; color: var(--d-text-3); }
-.nf-pts { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; } .nf-pts button { width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 18px; line-height: 1; } .nf-pts b { min-width: 30px; text-align: center; font-size: 16px; } .nf-pts small { font-size: 12px; color: var(--d-text-3); }
+.nf-pts { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; } .nf-pts button { width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 18px; line-height: 1; } .nf-pts b { min-width: 30px; text-align: center; font-size: 16px; } .nf-pts small { font-size: 12px; color: var(--d-text-3); }
 .nf-pts.big { margin-left: auto; } .nf-pts.big b { min-width: 56px; font-size: 20px; }
-.nf-crit { display: grid; gap: 6px; margin-bottom: 8px; font-size: 14px; } .nf-ci { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 10px; background: #fff; } .nf-ci > span { flex: 1; } .nf-ci button { width: 28px; height: 28px; border-radius: 50%; color: var(--d-text-3); display: grid; place-items: center; } .nf-ci button:hover { background: rgba(0,0,0,.07); color: var(--d-ink); }
+.nf-crit { display: grid; gap: 8px; margin-bottom: 8px; font-size: 14px; } .nf-ci { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 10px; background: #fff; } .nf-ci > span { flex: 1; } .nf-ci button { width: 28px; height: 28px; border-radius: 50%; color: var(--d-text-3); display: grid; place-items: center; } .nf-ci button:hover { background: rgba(0,0,0,.07); color: var(--d-ink); }
 .nf-note { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--d-text-2); padding: 12px 0 0; }
-.nf-f { display: flex; align-items: center; gap: 10px; padding: 14px 24px 20px; } .nf-miss { flex: 1; font-size: 13px; color: var(--d-text-2); } .nf-miss.bad { color: #B42318; font-weight: 600; }
-.nf-res .nf-r { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 8px 0; font-size: 15px; line-height: 24px; border-bottom: 1px solid rgba(0,0,0,.06); } .nf-res .nf-r:last-child { border: 0; } .nf-res .nf-r > span { color: var(--d-text-3); font-size: 13px; }
-.nf-ai { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; cursor: pointer; } .nf-ai input { width: 18px; height: 18px; accent-color: #24211D; } .nf-ai mark { background: #DDF59A; color: var(--d-ink); padding: 2px 8px; border-radius: 6px; } .nf-ai > span { font-size: 12px; color: var(--d-text-3); white-space: nowrap; } .nf-ai.off mark { background: rgba(0,0,0,.06); text-decoration: line-through; color: var(--d-text-3); }
-.nf-warn { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 12px; background: #FFF1D6; color: #7A3B00; font-size: 14px; }
+.nf-f { display: flex; align-items: center; gap: 12px; padding: 16px 24px 20px; } .nf-miss { flex: 1; font-size: 14px; color: var(--d-text-2); } .nf-miss.bad { color: #B42318; font-weight: 600; }
+.nf-res .nf-r { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 8px 0; font-size: 14px; line-height: 22px; border-bottom: 1px solid rgba(0,0,0,.06); } .nf-res .nf-r:last-child { border: 0; } .nf-res .nf-r > span { color: var(--d-text-3); font-size: 14px; }
+.nf-ai { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; cursor: pointer; } .nf-ai input { width: 18px; height: 18px; accent-color: #24211D; } .nf-ai mark { background: #DDF59A; color: var(--d-ink); padding: 2px 8px; border-radius: 6px; } .nf-ai > span { font-size: 12px; color: var(--d-text-3); white-space: nowrap; } .nf-ai.off mark { background: rgba(0,0,0,.06); text-decoration: line-through; color: var(--d-text-3); }
+.nf-warn { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-radius: 12px; background: #FFF1D6; color: #7A3B00; font-size: 14px; }
 .mr { padding: 0 24px; } .mr-room { position: relative; height: 210px; border-radius: 18px; background: #EFE8DC; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); overflow: hidden; }
 .mr-door { position: absolute; left: 0; bottom: 18px; width: 6px; height: 46px; border-radius: 0 4px 4px 0; background: #B88A5A; }
 .mr-table { position: absolute; left: 50%; top: 52%; width: 46%; height: 34%; transform: translate(-50%, -50%); border-radius: 50%; background: #C9A77C; box-shadow: 0 4px 0 #A8885F; display: grid; place-items: center; } .mr-table i { font-style: normal; font-size: 12px; font-weight: 700; background: #fff; padding: 3px 8px; border-radius: 4px; opacity: 0; animation: mrPaper .5s 2.6s forwards; }
-.mr-p { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; } .mr-p small { font-size: 11px; font-weight: 600; background: rgba(255,255,255,.9); padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+.mr-p { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; } .mr-p small { font-size: 12px; font-weight: 600; background: rgba(255,255,255,.9); padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
 .mr-p.in { left: 2%; top: 80%; opacity: 0; animation: mrWalk 1s var(--d) cubic-bezier(.4,0,.2,1) forwards; }
-.mr-pool { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 700; background: #fff; padding: 6px 12px; border-radius: 999px; opacity: 0; animation: mrPaper .5s var(--d) forwards; }
+.mr-pool { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; background: #fff; padding: 8px 12px; border-radius: 999px; opacity: 0; animation: mrPaper .5s var(--d) forwards; }
 @keyframes mrWalk { 0% { left: 2%; top: 80%; opacity: 0; } 15% { opacity: 1; } 100% { left: var(--x); top: var(--y); opacity: 1; } }
 @keyframes mrPaper { to { opacity: 1; } }
-.nf-checks { list-style: none; margin: 0; padding: 16px 24px 24px; display: grid; gap: 10px; font-size: 14px; }
-.nf-checks li { display: flex; align-items: center; gap: 10px; opacity: .35; animation: mrCk .4s var(--d) forwards; } .nf-checks .ck { width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.12); color: transparent; display: grid; place-items: center; animation: mrCkOn .3s var(--d) forwards; } .nf-checks em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--d-text-3); opacity: 0; animation: mrPaper .3s var(--d) forwards; }
+.nf-checks { list-style: none; margin: 0; padding: 16px 24px 24px; display: grid; gap: 12px; font-size: 14px; }
+.nf-checks li { display: flex; align-items: center; gap: 12px; opacity: .35; animation: mrCk .4s var(--d) forwards; } .nf-checks .ck { width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.12); color: transparent; display: grid; place-items: center; animation: mrCkOn .3s var(--d) forwards; } .nf-checks em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--d-text-3); opacity: 0; animation: mrPaper .3s var(--d) forwards; }
 @keyframes mrCk { to { opacity: 1; } } @keyframes mrCkOn { to { background: #24211D; color: #fff; } }
 @media (prefers-reduced-motion: reduce) { .mr-p.in { animation: none; left: var(--x); top: var(--y); opacity: 1; } .mr-table i, .mr-pool, .nf-checks li, .nf-checks .ck, .nf-checks em { animation-duration: .01s; animation-delay: 0s; } .nf-win { animation: none; } }
 @media (max-width: 720px) { .nf-row { grid-template-columns: 1fr; } }
+/* 12-08 晚 hank：等誰完成、留言、踢給下一棒；Cody 專案會議室的開會、視訊先藏起來（不改他的檔案） */
+#panel .dk:has([data-c="meet"]), #panel .dk:has([data-c="meetgo"]), #panel .dk:has([data-c="meetend"]) { display: none !important; }
+.waitnote { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 14px; background: rgba(0,0,0,.05); font-size: 14px; line-height: 22px; color: var(--d-text-2); margin: 4px 0 12px; }
+.waitnote b { display: block; color: var(--d-ink); } .waitnote em { display: block; font-style: normal; margin-top: 4px; color: var(--d-ink); } .waitnote .i { flex: none; margin-top: 2px; }
+.dnode { margin-bottom: var(--d-sp-4); } .cm { margin-top: 12px; } .cm .lbl { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.cm-l { display: grid; gap: 8px; margin-bottom: 8px; max-height: 180px; overflow-y: auto; } .cm-i { display: flex; gap: 8px; font-size: 14px; } .cm-i span { flex: 1; padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,.05); } .cm-i.me span { background: #EEF7DC; }
+.cm-i b { font-size: 14px; margin-right: 6px; } .cm-i small { font-size: 12px; color: var(--d-text-3); } .cm-i p { margin: 2px 0 0; line-height: 20px; }
+.nl-p { font-size: 12px; line-height: 16px; color: var(--d-text-2); max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nl-x { text-decoration: none; font-size: 12px; line-height: 16px; color: #B42318; font-weight: 600; } .nl-n.rdy .av { filter: none; opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 5px #FFC46B; } .nl-n.rdy em { color: #7A3B00; font-weight: 600; }
+.nf-who { font: inherit; font-size: 12px; padding: 2px 4px; border-radius: 6px; border: 1px solid rgba(0,0,0,.18); background: #fff; color: var(--d-ink); max-width: 160px; }
+#dialog .nl { margin-top: 4px; }
+/* 12-08 晚：節點在對話框裡不要被壓扁；首頁疊著的卡片要在最上面那張的後面 */
+.nl { min-height: 102px; padding-top: 6px; flex: none; overflow-y: hidden; }
+.hstack .uhero { z-index: 1; }
+/* 12-08 晚 hank：右上角的說明按鈕；圖例平常收起來 */
+#legendBtn { z-index: 6; } #legendBtn.on { background: var(--d-ink) !important; color: #fff !important; }
+.legend { display: none !important; right: 36px !important; bottom: auto !important; top: 88px !important; z-index: 30; max-width: 360px; max-height: calc(100vh - 120px); overflow-y: auto; }
+body.lg-open .legend { display: grid !important; animation: rwIn .15s ease-out; }
+body.login #legendBtn, body.entering #legendBtn { opacity: 0; pointer-events: none; }
+.fab .i { width: 20px; height: 20px; }
+.i.chk-on { color: var(--d-ink); fill: none; } .i.chk-off { color: var(--d-text-3); }
+.nf-h kbd { display: inline-block; min-width: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(0,0,0,.25); border-bottom-width: 2px; font: inherit; font-size: 12px; line-height: 20px; text-align: center; background: #fff; }
+/* 12-08 晚 hank：點部門的彈窗 */
+#deptPop { display: none; } body.dept-pop #deptPop { display: grid; position: fixed; inset: 0; z-index: 55; place-items: center; padding: 24px; background: rgba(20,16,10,.3); animation: rwIn .2s ease-out; }
+.dp-win { width: min(600px, 100%); max-height: calc(100vh - 64px); display: flex; flex-direction: column; background: #FBF8F3; color: var(--d-ink); border-radius: 28px; box-shadow: 0 30px 80px rgba(20,16,10,.35); overflow: hidden; animation: rwPop .3s cubic-bezier(.3,1.3,.5,1); }
+.dp-win .ph { padding: 24px 24px 12px; } .dp-win .pb { flex: 1; overflow-y: auto; padding: 0 24px 24px; display: grid; gap: 12px; align-content: start; } .dp-win .dp-back { display: none; }
+body.dept-pop #needFab { opacity: 0; pointer-events: none; }
+/* 12-08 晚 hank：首頁卡片堆疊、任務卡片的人頭節點、接力 */
+.hstack { position: relative; margin-top: 28px; } .hstack .uhero { margin-top: 0; position: relative; animation: heroIn .28s cubic-bezier(.2,.9,.3,1); }
+.hstack.n2::before, .hstack.n3::before, .hstack.n3::after { content: ""; position: absolute; left: 14px; right: 14px; top: -9px; height: 60px; border-radius: var(--d-r-panel); background: #fff; opacity: .72; box-shadow: 0 0 0 1px var(--d-line); }
+.hstack.n3::after { left: 28px; right: 28px; top: -18px; opacity: .45; }
+@keyframes heroIn { from { transform: translateY(10px) scale(.98); opacity: .5; } }
+.uhero .who { display: flex; align-items: center; gap: 12px; } .uhero .who b { font-weight: 700; }
+.hero-none { display: flex; align-items: center; gap: 8px; margin-top: var(--d-sp-4); padding: 16px 16px; border-radius: 14px; background: rgba(0,0,0,.04); color: var(--d-text-2); font-size: 14px; }
+.htabs { flex-wrap: wrap; gap: 8px !important; margin: 4px 0 12px; overflow: visible !important; }
+.htabs button { height: 36px !important; padding: 0 16px !important; font-size: 14px !important; background: rgba(0,0,0,.05); color: var(--d-text-2) !important; border-radius: 999px; }
+.htabs button.on { background: var(--d-ink) !important; color: #fff !important; } .htabs button .n { opacity: .7; margin-left: 6px; }
+.hlist { display: grid; gap: 12px; }
+.trow.tcard { display: block !important; padding: 16px 16px 16px; }
+.tc-h { display: flex; align-items: flex-start; gap: 12px; } .tc-m { flex: 1; min-width: 0; } .tc-m .tt { font-size: 16px; line-height: 24px; font-weight: 700; }
+.tc-r { display: grid; justify-items: end; gap: 4px; font-size: 12px; white-space: nowrap; } .tc-r .due { display: inline-flex; align-items: center; gap: 4px; color: var(--d-text-3); } .tc-r .hot { color: #B42318; font-weight: 600; }
+.tc-f { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 32px; } .tc-f .sp { flex: 1; }
+.nl { display: flex; align-items: flex-start; margin: 16px 0 8px; overflow-x: auto; padding-bottom: 2px; }
+.nl-n { position: relative; flex: 1 1 0; min-width: 76px; display: grid; justify-items: center; gap: 3px; padding: 0 2px; color: var(--d-ink); text-align: center; background: none; }
+.nl-n::before { content: ""; position: absolute; top: 15px; right: 50%; width: 100%; height: 2px; background: rgba(0,0,0,.14); z-index: 0; } .nl-n:first-child::before { display: none; }
+.nl-n.done::before, .nl-n.cur::before, .nl-n.sent::before, .nl-n.bad::before { background: var(--d-ink); }
+.nl.par .nl-n::before { background: repeating-linear-gradient(90deg, rgba(0,0,0,.3) 0 4px, transparent 4px 8px); }
+.nl-n .av { position: relative; z-index: 1; width: 32px; height: 32px; box-shadow: 0 0 0 2px #fff; }
+.nl-n b { font-size: 12px; font-weight: 600; line-height: 20px; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nl-n em { font-style: normal; font-size: 12px; line-height: 20px; color: var(--d-text-3); min-height: 14px; white-space: nowrap; }
+.nl-n.idle .av { filter: grayscale(1); opacity: .45; } .nl-n.idle b { color: var(--d-text-3); }
+.nl-n.done .av, .nl-n.sent .av { opacity: .6; } .nl-n.done em { color: #3F5F0A; }
+.nl-n.cur .av { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #C6F45A; } .nl-n.cur b { font-weight: 700; } .nl-n.cur em { color: var(--d-ink); font-weight: 600; }
+.nl-n.bad .av { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #E5484D; } .nl-n.bad em { color: #B42318; font-weight: 600; }
+button.nl-n:hover b { text-decoration: underline; } button.nl-n:focus-visible { outline: 2px solid #7B55E8; outline-offset: 2px; border-radius: 8px; }
+.nl-pool, .nl-flag { display: grid; place-items: center; background: #fff; color: var(--d-text-2); } .nl-n.end.done .nl-flag { background: #7BA60F; color: #fff; opacity: 1; }
+.nl-now { font-size: 14px; font-weight: 600; color: var(--d-text-2); } .nl-now.bad { color: #B42318; }
+.nf-ord { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 8px; margin-right: 8px; border-radius: 999px; background: var(--d-ink); color: #fff; vertical-align: 2px; }
+.nf-mv { display: inline-flex; gap: 4px; } .nf-mv button { width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); display: grid; place-items: center; } .nf-mv button:disabled { opacity: .3; }
+.nf-mode { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 2px; font-size: 14px; color: var(--d-text-2); }
 /* 12-08 hank：一張需求單底下的各部門 */
 .trow.grp { display: block !important; cursor: default; }
-.grp-kids { display: grid; gap: 6px; margin-top: 12px; }
-.grp-kid { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 14px; border-radius: 12px; background: rgba(0,0,0,.045); text-align: left; font-size: 14px; color: var(--d-ink); }
-.grp-kid:hover { background: rgba(0,0,0,.08); } .grp-kid b { min-width: 44px; } .grp-kid .st { margin-left: auto; color: var(--d-text-2); font-size: 13px; }
+.grp-kids { display: grid; gap: 8px; margin-top: 12px; }
+.grp-kid { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 16px; border-radius: 12px; background: rgba(0,0,0,.045); text-align: left; font-size: 14px; color: var(--d-ink); }
+.grp-kid:hover { background: rgba(0,0,0,.08); } .grp-kid b { min-width: 44px; } .grp-kid .st { margin-left: auto; color: var(--d-text-2); font-size: 14px; }
 .grp-kid.bad .st { color: #B42318; font-weight: 600; } .grp-kid.turn .st { color: #3F5F0A; font-weight: 600; }
-.mg-grp { padding: 10px 0; } .mg-grp .m b { display: block; } .mg-grp .m small { color: var(--d-text-3); }
+.mg-grp { padding: 12px 0; } .mg-grp .m b { display: block; } .mg-grp .m small { color: var(--d-text-3); }
 /* 12-08 hank demo：懸賞入帳特效——大卡片數字往上跳、彩帶、點數幣一顆顆飛進左下的成績・錢包 */
 :root { --coin: url("data:image/webp;base64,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"); }   /* 12-08 hank 選 F：柔和金幣・星星（codex 產，原檔在 點數logo-候選/F-柔和金幣-星星.png） */
 .rw-coin { display: inline-block; width: 28px; height: 28px; background: var(--coin) center / contain no-repeat; }
@@ -1225,13 +1266,13 @@ body.nf-on.nf-side #nf { background: transparent; -webkit-backdrop-filter: none;
 .rw.out { opacity: 0; transition: opacity .25s; }
 .rw-card { position: relative; width: min(360px, calc(100vw - 32px)); background: #fff; border-radius: 28px; padding: 32px 28px 24px; text-align: center; box-shadow: 0 24px 60px rgba(20,16,10,.3); animation: rwPop .5s cubic-bezier(.3,1.5,.5,1); }
 .rw-big { width: 104px; height: 104px; margin: -84px auto 8px; display: block; animation: rwSpin 1s cubic-bezier(.2,.9,.3,1); filter: drop-shadow(0 10px 18px rgba(20,16,10,.25)); }
-.rw-k { display: block; font-size: 15px; font-weight: 700; color: var(--d-text-2); letter-spacing: .08em; }
+.rw-k { display: block; font-size: 14px; font-weight: 700; color: var(--d-text-2); letter-spacing: .08em; }
 .rw-n { display: block; font: 900 64px/1.1 var(--display, inherit); color: var(--d-ink); margin: 4px 0 8px; font-variant-numeric: tabular-nums; text-shadow: 0 4px 0 #FFC46B; }
-.rw-t { font-size: 15px; line-height: 24px; color: var(--d-text-2); margin: 0 0 14px; }
+.rw-t { font-size: 14px; line-height: 22px; color: var(--d-text-2); margin: 0 0 16px; }
 .rw-pills { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; }
 .rw-pills span { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #FFF1D6; color: #9A4B00; }
 .rw-cf { position: fixed; left: 0; top: 0; z-index: 97; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; }
-.rw-plus { position: fixed; z-index: 96; pointer-events: none; font: 900 18px/1 var(--display, inherit); color: #7A3B00; background: #FFD27A; padding: 4px 10px; border-radius: 999px; animation: rwPlus 1.4s ease-out forwards; }
+.rw-plus { position: fixed; z-index: 96; pointer-events: none; font: 900 18px/1 var(--display, inherit); color: #7A3B00; background: #FFD27A; padding: 4px 12px; border-radius: 999px; animation: rwPlus 1.4s ease-out forwards; }
 @keyframes rwIn { from { opacity: 0; } }
 @keyframes rwPop { from { transform: scale(.6) translateY(40px); opacity: 0; } }
 @keyframes rwSpin { from { transform: rotateY(720deg) scale(.3); } }
@@ -1270,9 +1311,10 @@ body.nf-on.nf-side #nf { background: transparent; -webkit-backdrop-filter: none;
 <div class="toasts" id="toasts"></div>
 
 <button class="skipb" id="skip">略過動畫</button>
-<button class="fab" id="overview"><svg class="i" data-i="eye"></svg>看全景</button>
+<button class="fab" id="legendBtn" aria-expanded="false" aria-controls="legendBox"><svg class="i" data-i="help-circle"></svg>說明</button>
+<button class="fab" id="overview"><svg class="i" data-i="maximize"></svg>看全景</button>
 <button class="fab maptog" data-rail="map" aria-label="協作地圖"><svg class="i" data-i="share-2"></svg>協作地圖</button><!-- 12-06：協作地圖從導覽列移到右上開關，只給老闆 -->
-<div class="legend" aria-label="圖例">
+<div class="legend" id="legendBox" aria-label="說明：球的顏色、大小和操作方式">
   <b>球的顏色＝現在的狀態</b><!-- 12-08 hank：顏色改看狀態、大小看懸賞 -->
   <span><i style="background:#C6F45A"></i>輪到你（待接受、去驗收、回踢要處理）</span>
   <span><i style="background:#5E5A54"></i>進行中、等別人</span>
@@ -1282,7 +1324,7 @@ body.nf-on.nf-side #nf { background: transparent; -webkit-backdrop-filter: none;
   <span><i style="background:#9A9A96;opacity:.45"></i>半透明＝完成</span>
   <b style="margin-top:var(--d-sp-1)">球的大小＝懸賞多少</b><span><i style="background:#8A847B;width:8px;height:8px;margin:0 3px"></i><i style="background:#8A847B;width:11px;height:11px"></i><i style="background:#8A847B;width:15px;height:15px"></i>越大懸賞越多</span>
   <b style="margin-top:var(--d-sp-1)">球周圍</b><span><i style="background:transparent;box-shadow:0 0 0 2px var(--d-accent),0 0 0 4px #fff,0 0 0 5.5px var(--d-accent)"></i>外圈閃萊姆綠＝8 小時內到期</span><span><i style="background:transparent;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--d-red)"></i>外圈紅＝過期</span>
-  <details class="lg-ops"><summary>操作說明</summary><span>左鍵拖曳：轉動（繞中間的圓點）</span><span>空白鍵＋拖曳（或右鍵）：移動，圓點跟著移</span><span>滾輪：拉近拉遠</span><span>點房間：拉近，圓點移到那間</span></details>
+  <details class="lg-ops" open><summary>操作說明</summary><span>左鍵拖曳：轉動（繞中間的圓點）</span><span>空白鍵＋拖曳（或右鍵）：移動，圓點跟著移</span><span>滾輪：拉近拉遠</span><span>點房間：拉近，圓點移到那間</span></details>
 </div>
 
 <script>
@@ -1330,6 +1372,9 @@ const FE = {
   "mail":'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
   "info":'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
   "lock":'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  "maximize":'<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
+  "help-circle":'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  "circle":'<circle cx="12" cy="12" r="10"/>',
   "eye":'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
   "share-2":'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
   "eye-off":'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
@@ -1343,8 +1388,8 @@ const bounty = t => (window.PTS_OF ? PTS_OF(t) : t.points || (t.diff || t.est ||
 const deptName = k => (P[String(k).replace("*", "")] || {}).dept || "";
 const stLb = s => ({被退回: "被回踢"})[s] || s;
 const stars = n =>`<span class="stars" aria-label="難易度 ${n}">${[1,2,3,4,5].map(i => `<svg viewBox="0 0 24 24" class="${i > n ? "off" : ""}">${STAR}</svg>`).join("")}</span>`;
-const CHK_ON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--color-surface-dark)"/><polyline points="7 12.5 10.5 16 17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const CHK_OFF = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="var(--color-text-tertiary)" stroke-width="1.6"/></svg>';
+const CHK_ON = '<svg class="i chk-on" viewBox="0 0 24 24" aria-hidden="true">' + FE["check-circle"] + '</svg>';   // 12-08 晚 hank：全站圖示統一用 Feather
+const CHK_OFF = '<svg class="i chk-off" viewBox="0 0 24 24" aria-hidden="true">' + FE["circle"] + '</svg>';
 
 /* 首頁小工具的實心圖示：hank 的「圖示/卡片（實心）」，從 Figma 匯出 */
 const DISC = '<path d="M0 17C0 7.6 7.6 0 17 0s17 7.6 17 17-7.6 17-17 17S0 26.4 0 17z" fill="var(--color-base-green-50)"/>';
@@ -1575,7 +1620,7 @@ function viewTask(c, me) {   // 世界的一件 → me 看到的樣子（跟 Han
   if (c.st === "等人接" && !c.to && ALL_DEPTS.includes(myRoom)) return Object.assign(t, {role: "open", st: "等人接", action: "claim", people: [c.from]});
   return null;
 }
-function genBook(me) { const specs = [...SEED_TASKS.map(specFromHank).filter(Boolean), ...NEW_SPECS];
+function genBook(me) { const specs = DEMO_SEED ? [...SEED_TASKS.map(specFromHank).filter(Boolean), ...NEW_SPECS] : [];
   return specs.map(c => viewTask(c, me)).filter(Boolean); }
 function genNotifs(book) { const out = [];
   book.forEach(t => { if (t.role === "pending") out.push({id: "g" + t.id, icon: "inbox", kind: "新任務", text: `${full(t.from)}發了「${t.title}」給你`, time: "今天", unread: true, task: t.id});
@@ -1595,11 +1640,12 @@ function worldTasks() { const out = new Map();   // 全工作室：目前登入�
 window.WORLD = () => worldTasks(); window.CUR = () => ME; window.MY_ROOM = () => (ACCT[ME] || {}).room || "UI/UX 組"; window.MY_LV = () => (ACCT[ME] || {}).lv || "emp";
 
 /* ---------- 狀態：讀檔、存檔、重設 ---------- */
-const KEY = "xuqiu-office-v5";   // 12-08 示範資料改過（拿掉職涯博覽會、指定的球不進公池），換新位置讓大家打開就是新資料 //   // 12-04 每個人自己的案件簿，換新位置   // 12-03 換成設計工作室，換新位置讓舊進度不會對不上
+const DEMO_SEED = (() => { try { return /[?&]seed=1/.test(location.search) || localStorage.getItem("xuqiu-seed") === "1"; } catch (e) { return false; } })();   // 12-08 hank：預設是空的（沒有任何案子）；要看示範案子，在「我的帳號」按「載入示範案子」
+const KEY = DEMO_SEED ? "xuqiu-office-v6-demo" : "xuqiu-office-v6";   // 12-08 示範資料改過（拿掉職涯博覽會、指定的球不進公池），換新位置讓大家打開就是新資料 //   // 12-04 每個人自己的案件簿，換新位置   // 12-03 換成設計工作室，換新位置讓舊進度不會對不上
 // // 辦公室版自己一份資料，不影響正本 App // 11-29 示範資料改過（輪到你期限、推薦阿哲），換新位置讓大家打開就是新資料
 const clone = o => JSON.parse(JSON.stringify(o));
 function seed() {
-  return { tasks: clone(SEED_TASKS), notifs: clone(SEED_NOTIFS), widgets: Object.keys(WIDGETS).map(k => ({k, on: k === "turn" || k === "due"})), // 辦公室版：發出／接的數字看球就知道，預設收起
+  return { tasks: DEMO_SEED ? clone(SEED_TASKS) : [], notifs: DEMO_SEED ? clone(SEED_NOTIFS) : [], widgets: Object.keys(WIDGETS).map(k => ({k, on: k === "turn" || k === "due"})), // 辦公室版：發出／接的數字看球就知道，預設收起
     pendingTotal: 3, nextId: 1208, depts: clone(SEED_DEPTS), bannerShown: false };
 }
 let S;
@@ -1611,20 +1657,49 @@ function syncAcross() { if (!S.books || !S.books[ME]) return; const nm = k => { 
   S.books[ME].forEach(t => { if (!["recv", "gone", "sent"].includes(t.role)) return;
     Object.keys(S.books).forEach(k => { if (k === ME) return; const x = (S.books[k] || []).find(y => y.id === t.id); if (!x) return;
       if ((t.role === "recv" || t.role === "gone") && x.role === "sent") {
+        if (x.st === "排隊中" && t.role === "recv") { x.acc = true; return; }   // 還沒輪到就先接了：記下來，狀態不變
         const st = t.role === "gone" ? "被退回" : ({待開工: "進行中", 進行中: "進行中", 等上一棒: "進行中", 已交件: "等你驗收", 已完成: "已完成"})[t.st];
         const nowP = (t.handoff || []).find(h => h.st === "now"); const st2 = st === "等你驗收" && nowP && nowP.p && nowP.p.replace("*", "") !== k ? "進行中" : st;   // 交給下一棒（不是最後一棒）時，出題的人看到的還是進行中
         if (st2 && x.st !== st2) { const st = st2, was = x.st; x.st = st;
-          { const N = (S.notifBooks[k] = S.notifBooks[k] || []), msg = st === "被退回" ? ["corner-up-left", "被回踢", `${nm(ME)}回踢「${x.title}」，原因：${t.backReason || "時間不夠"}`] : st === "等你驗收" ? ["check-circle", "待你驗收", `${nm(ME)}交件「${x.title}」，等你驗收`] : st === "進行中" && was === "等人接" ? ["check-circle", "接球", `${nm(ME)}接了「${x.title}」`] : null;
+          { const N = (S.notifBooks[k] = S.notifBooks[k] || []), msg = st === "被退回" ? ["corner-up-left", "被回踢", `${nm(ME)}把「${x.title}」踢回給你，原因：${t.backReason || "時間不夠"}${t.backNote ? "（" + t.backNote + "）" : ""}${t.backAsk ? `；加到 ${t.backAsk} 點可以接` : ""}`] : st === "等你驗收" ? ["check-circle", "待你驗收", `${nm(ME)}交件「${x.title}」，等你驗收`] : st === "進行中" && was === "等人接" ? ["check-circle", "接球", `${nm(ME)}接了「${x.title}」`] : null;
             if (msg) N.unshift({id: "n" + Date.now() + x.id, icon: msg[0], kind: msg[1], text: msg[2], time: "剛剛", unread: true, task: x.id}); }   // 12-08 hank：每個角色都收得到通知 x.to = x.to || ME; x.toText = undefined; x.people = [x.to];
           if (st === "等你驗收") Object.assign(x, {action: "review", turn: {d: TODAY, k: "去驗收", note: `去驗收・${nm(ME)}交件了`, when: "今天", people: [ME]}});
-          else if (st === "被退回") Object.assign(x, {action: "backresp", backReason: t.backReason || x.backReason || "時間不夠", turn: {d: TODAY, k: "處理回踢", note: `處理回踢・${nm(ME)}`, when: "回踢", people: [ME]}, due: {d: TODAY, t: "", label: "回踢，等你議價"}});
+          else if (st === "被退回") Object.assign(x, {action: "backresp", backNote: t.backNote, backAsk: t.backAsk, backReason: t.backReason || x.backReason || "時間不夠", turn: {d: TODAY, k: "處理回踢", note: `處理回踢・${nm(ME)}`, when: "回踢", people: [ME]}, due: {d: TODAY, t: "", label: "回踢，等你議價"}});
           else { delete x.action; delete x.turn; } } }
       if (t.role === "sent" && x.role === "recv" && (t.to === k || !t.to)) { if (t.st === "已完成" && x.st !== "已完成") { x.st = "已完成"; delete x.action; delete x.turn; } }
       if (t.role === "sent" && x.role === "gone" && t.st === "等人接" && t.to === k) { x.role = "pending"; x.st = "待接受"; x.reply = x.reply || {d: addD(TODAY, 1), t: "18:00"};   // 12-08：重新踢回去的球補上回覆期限（沒有會打不開），對方也收到通知
         if (t.due) x.due = Object.assign({}, x.due, {d: t.due.d, label: mdw(t.due.d) + " 交件"});
         (S.notifBooks[k] = S.notifBooks[k] || []).unshift({id: "n" + Date.now() + x.id, icon: "inbox", kind: "重新踢給你", text: `${nm(ME)}議價後，把「${x.title}」重新踢給你`, time: "剛剛", unread: true, task: x.id}); }   // 出題的人議價後重新踢給同一個人
     }); }); }
-const _save0 = save; save = () => { try { syncAcross(); } catch (e) { console.warn("sync", e); } _save0(); };
+/* 12-08 hank：接力——發起人驗收通過某一棒，下一棒才拿到球（自動踢過去、通知他） */
+function giveCopy(x, owner) {   // 把發起人那一本的這顆，放一份到被找的人那一本（待接受）；還沒輪到的帶著「等誰完成」
+  const keep = x.st; x.st = "等人接"; const b = S.books[x.to] = S.books[x.to] || [], i = b.findIndex(y => y.id === x.id); if (i >= 0) b.splice(i, 1);
+  broadcastNew(x, owner); x.st = keep; const c = b.find(y => y.id === x.id); if (c) { if (x.waitFor) c.waitFor = x.waitFor; c.seq = x.seq; c.lab = x.lab; c.duty = x.duty; } return c; }
+function relayAdvance() { const mine = (S.books && S.books[ME]) || [];
+  mine.filter(t => t.role === "sent" && t.grpMode === "seq" && t.st === "已完成" && !t.relayed).forEach(t => { t.relayed = true;
+    const nx = mine.find(y => y.grp === t.grp && y.seq === t.seq + 1 && y.st === "排隊中"); if (!nx) return; nx.ready = true;
+    setTimeout(() => { const go = () => { if (document.body.classList.contains("cine") || document.querySelector(".c-pay")) return setTimeout(go, 700); if (S.tasks.some(y => y.id === nx.id && y.ready)) openDlg("kick", {id: nx.id}); }; go(); }, 3200); }); }
+function kickNext(id, note) { const nx = S.tasks.find(y => y.id === id); if (!nx || !nx.ready) return Promise.resolve();
+  return playPass([[(meA().room || "負責人室"), roomOf(nx.to)]], nx).then(() => { delete nx.ready; const pv = nx.waitFor; delete nx.waitFor; nx.st = nx.acc ? "進行中" : "等人接"; nx.reply = nx.reply || {d: addD(TODAY, 1), t: "18:00"};
+    const c = (S.books[nx.to] || []).find(y => y.id === id); if (c) { delete c.waitFor; if (c.role === "recv") Object.assign(c, {st: "進行中", action: "deliver", turn: {d: c.due.d, k: "交件", note: `交件・${(P[ME] || {n: ""}).n}`, when: mdw(c.due.d), people: [ME]}}); }
+    (S.notifBooks[nx.to] = S.notifBooks[nx.to] || []).unshift({id: "n" + Date.now() + nx.id, icon: "inbox", kind: "輪到你", text: `${pv || "上一棒"}完成了，${(P[ME] || {n: ""}).n}把球踢給你：「${nx.title}」${note ? "。他說：" + note : ""}`, time: "剛剛", unread: true, task: nx.id});
+    if (note) cmList(nx.id).push({p: ME, x: note, w: "剛剛"});
+    save(); W3() && W3().setData && W3().setData(); renderPanel(); toast(`球踢給下一棒了：${nx.lab || ""}・${(P[nx.to] || {n: ""}).n}`, {icon: "send"}); }); }
+function dKick({id}) { const nx = T(id), pv = nx.waitFor || "上一棒";
+  return `${dHead(`踢給下一棒：${esc(nx.lab || "")}・${esc((P[nx.to] || {n: ""}).n)}`, `${esc(pv)}通過了。下一棒是「${esc(nx.title)}」${nx.acc ? "，他已經先接球了，踢過去就開始" : "，他還沒回覆，踢過去他會收到通知"}`)}
+  <div class="pb">${nodeLine(nx)}<div><div class="lbl">留一句話給下一棒（可以不填）</div><label class="field"><textarea id="kick-note" maxlength="80" rows="2" placeholder="例：${esc(pv)}的檔案在留言裡，有問題直接問我" aria-label="給下一棒的話"></textarea></label></div></div>
+  <div class="pf"><button class="btn btn-s btn-wide" data-act="dlgclose">等一下再踢</button><button class="btn btn-p btn-wide" data-act="kickgo" data-id="${id}">踢過去${ic("send")}</button></div>`; }
+/* 留言：寫在這張單上，發起人和被找的人都看得到（跟 Cody 專案會議室的聊天是同一份） */
+const cmStore = () => { const st = (S.cody = S.cody || {chat: {}, given: [], escal: [], v: 0}); return st.chat || (st.chat = {}); };   // 跟 Cody 那側同一份資料（格式照他的預設）
+const cmList = id => { const ch = cmStore(); return ch[id] || (ch[id] = []); };
+const cmBlock = id => `<div class="cm" data-cm="${id}"><div class="lbl">留言</div><div class="cm-l">${cmList(id).filter(c => c.p !== "sys" && P[String(c.p).replace("*", "")]).map(c => { const k = String(c.p).replace("*", ""); return `<div class="cm-i ${k === ME ? "me" : ""}">${av(k, "av-sm")}<span><b>${esc(P[k].n)}</b><small>${esc(c.w || "")}</small><p>${esc(c.x)}</p></span></div>`; }).join("") || '<p class="muted">還沒有留言。有問題先在這裡問</p>'}</div>
+    <div class="nf-add"><input class="nf-in" data-cmin="${id}" placeholder="寫一句，按 Enter 送出" aria-label="留言" maxlength="120"><button type="button" class="btn btn-s btn-sm" data-cmsend="${id}">送出</button></div></div>`;
+const cmSend = id => { const box = document.querySelector(`.cm[data-cm="${id}"]`), inp = box && box.querySelector("[data-cmin]"), v = inp ? inp.value.trim() : ""; if (!v) return inp && inp.focus(); cmList(id).push({p: ME, x: v, w: "剛剛"}); save(); box.outerHTML = cmBlock(id); const again = document.querySelector(`.cm[data-cm="${id}"] [data-cmin]`); again && again.focus(); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-cmsend]"); if (b) cmSend(b.dataset.cmsend); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.cmin) { e.preventDefault(); cmSend(e.target.dataset.cmin); } });
+const waitNote = t => { if (!t.waitFor) return ""; const src = (S.books[t.from] || []).find(y => y.id === t.id), pv = src ? (S.books[t.from] || []).find(y => y.grp === src.grp && y.seq === src.seq - 1) : null;
+  return `<div class="waitnote">${ic("clock")}<span><b>還沒輪到你，在等${esc(t.waitFor)}完成</b>${esc(t.waitFor)}做完、${esc((P[t.from] || {n: "發起人"}).n)}檢查通過後，會把球踢給你。你可以先看內容、先接球、先留言。${pv && pv.duty ? `<em>上一棒會交給你：${esc(pv.duty)}</em>` : ""}</span></div>`; };
+const _save0 = save; save = () => { try { relayAdvance(); } catch (e) { console.warn("relay", e); } try { syncAcross(); } catch (e) { console.warn("sync", e); } _save0(); };
 // 不存檔的暫時狀態
 const U = { tab: "all", q: "", filter: {cat: [], st: [], due: ""}, cal: {mode: "day", ws: monday(TODAY), month: TODAY.slice(0, 7), sel: TODAY},
   draft: {text: "", att: []}, chips: {"姓名":1,"電話":1,"Email":1,"學校科系":0,"想參加的場次":0,"其他":0},
@@ -1688,6 +1763,8 @@ const metaOf = t => t.role === "sent" ? `#${t.id}・${t.cat}・我發給${t.to ?
 function statusTag(t) {
   if (t.role === "sent" && t.st === "等你驗收") return '<span class="tag acc">輪到你驗收</span>';
   if (t.st === "被退回") return `<span class="tag red">被回踢：${t.backReason}</span>`;
+  if (t.waitFor && !["已完成", "被退回"].includes(t.st)) return `<span class="tag">等${t.waitFor}完成</span>`;
+  if (t.st === "排隊中") return '<span class="tag">等上一棒</span>';
   if (t.role === "open") return '<span class="tag">公池</span>';
   if (t.role === "gone") return '<span class="tag">你已回踢</span>';
   return `<span class="tag">${t.st}</span>`;
@@ -1717,6 +1794,8 @@ function footOf(t) {
   if (t.role === "recv" && t.st === "進行中") return `<button class="btn btn-p btn-wide" data-cody="deliver" data-id="${t.id}">交件${ic("send")}</button>`;
   if (t.role === "sent" && t.st === "等你驗收") return `<button class="btn btn-p btn-wide" data-cody="review" data-id="${t.id}">去驗收</button>`;
   if (t.role === "sent" && t.st === "被退回") return `<button class="btn btn-s btn-wide" data-act="topool" data-id="${t.id}">${ic("inbox", "i-sm")}丟到公池</button><button class="btn btn-p btn-wide" data-cody="backresp" data-id="${t.id}">處理回踢</button>`;
+  if (t.role === "sent" && t.st === "排隊中") return t.ready ? `<button class="btn btn-p btn-wide" data-dlg="kick" data-id="${t.id}">踢給下一棒${ic("send")}</button>` : `<button class="btn btn-p btn-wide dis" data-why="還沒輪到這一棒，${t.waitFor || "上一棒"}通過後你才能把球踢給他">等${t.waitFor || "上一棒"}完成</button>`;
+  if (t.role === "recv" && t.st === "等上一棒" && t.waitFor) return `<button class="btn btn-p btn-wide dis" data-why="${t.waitFor}完成、發起人檢查通過後才輪到你">等${t.waitFor}完成</button>`;
   if (t.role === "sent" && t.st === "等人接") return `<button class="btn btn-p btn-wide dis" data-why="還沒有人接，有人接了才有專案會議室">進專案會議室</button>`;
   return `<button class="btn btn-p btn-wide" data-cody="room" data-id="${t.id}">進專案會議室${ic("message-square")}</button>`;
 }
@@ -1746,8 +1825,10 @@ const REASONS = [
   ["tool","設備不夠","送給工作室老闆", () => "工作室老闆會收到；跨工作室共用的設備才到董事長"],
   ["dollar-sign","預算不夠","送給工作室老闆", () => "工作室老闆會收到；超過工作室預算才到董事長"]];
 const F_CAT = ["設計","開發","內容文案","活動","資料","其他"], F_ST = ["輪到你","待開工","進行中","等上一棒","已交件","等人接","等你驗收","被退回"], F_DUE = [["","全部"],["today","今天"],["week","這週"],["later","下週以後"]];
-function accept(id) { const t = T(id); Object.assign(t, {role: "recv", st: "待開工", diff: 0, action: null}); save(); }
-function claim(id) { const t = T(id); Object.assign(t, {role: "recv", st: "待開工", action: null});
+const goTurn = t => ({d: t.due.d, k: "交件", note: `交件・${(P[t.from] || {n: ""}).n}`, when: mdw(t.due.d), people: [t.from]});
+function accept(id) { const t = T(id);   // 12-08 hank：接球就是開始（沒有開工會議）；還沒輪到的先接＝等上一棒
+  Object.assign(t, t.waitFor ? {role: "recv", st: "等上一棒", diff: 0, action: null} : {role: "recv", st: "進行中", diff: 0, action: "deliver", turn: goTurn(t)}); save(); }
+function claim(id) { const t = T(id); Object.assign(t, {role: "recv", st: "進行中", action: "deliver", turn: goTurn(t)});
   // 12-07：公池先搶先贏——出題的人那本改成「有人接了」，其他人那本的公池卡拿掉，出題的人收到通知
   Object.keys(S.books || {}).forEach(k => { if (k === ME) return; const b = S.books[k], x = b.find(y => y.id === id); if (!x) return;
     if (x.role === "sent") { Object.assign(x, {to: ME, toText: undefined, st: "進行中", people: [ME]}); (S.notifBooks[k] = S.notifBooks[k] || []).unshift({id: "n" + Date.now(), kind: "公池", icon: "inbox", text: `${accName(ME)}（${deptName(ME)}）接走了你發到公池的「${t.title}」`, time: "剛剛", unread: true, task: id}); }
@@ -1762,16 +1843,19 @@ function sendNeed() {   // 12-08 hank：指定部門＝每個部門一顆球，�
   const d = F.dueD || (dm ? `2026-${dm[1].padStart(2, "0")}-${dm[2].padStart(2, "0")}` : addD(TODAY, 14));
   const mk = extra => { while (T(String(S.nextId))) S.nextId++; const id = String(S.nextId++);
     const t = Object.assign({id, cat: /活動|博覽會/.test(F.what) ? "活動" : "設計", title: base, role: "sent", st: "等人接", from: ME, diff: 0, skills: ["活動頁","表單"].slice(0, 2),
-      due: {d, t: "", label: `${md(d)} 上線`}, sent: "11/30", reply: {d: addD(TODAY, 1), t: "18:00"}, what: F.what, crit: F.done.map(x => [0, x]), why: F.why}, F.need ? {need: F.need} : {}, extra);
+      due: {d, t: "", label: F.need ? `${md(d)} 前完成` : `${md(d)} 上線`}, sent: "11/30", reply: {d: addD(TODAY, 1), t: "18:00"}, what: F.what, crit: F.done.map(x => [0, x]), why: F.why}, F.need ? {need: F.need} : {}, extra);
     if (!extra.noLaunch) t.launch = [{d, title: base + (isEv() ? "回覆期限" : "上線"), sub: "我發的・" + (t.pool ? "公池" : S.depts.map(x => x.lab || labOf(x.n)).join("、"))}]; delete t.noLaunch; S.tasks.unshift(t); return t; };
   if (U.pool) { const t = mk({toText: "公池（所有部門）", pool: true, people: ["none"], points: F.pts || 40}); U.newIds = [t.id]; broadcastNew(t); }
   else { const sp = deptSplit();
     U.newIds = S.depts.map((x, i) => { const lab = x.lab || labOf(x.n), t = mk({title: S.depts.length > 1 ? `${base}・${lab}` : base, to: x.p, people: [x.p], points: x.pts != null ? x.pts : sp[i], dept: x.n, lab, ...(x.crit && x.crit.length ? {crit: x.crit.map(c => [0, c])} : {}), grpBase: base, grpN: S.depts.length, noLaunch: i > 0, duty: dutyTxt(x), what: (S.depts.length > 1 || x.duty != null) ? `要你做：${dutyTxt(x)}。整張單：${F.what}` : F.what});
-      broadcastNew(t); (S.notifBooks[x.p] = S.notifBooks[x.p] || []).unshift({id: "n" + Date.now() + i, icon: "inbox", kind: "新任務", text: `${full(ME)}發了「${t.title}」給你`, time: "剛剛", unread: true, task: t.id});
+      const N = (S.notifBooks[x.p] = S.notifBooks[x.p] || []);
+      if (U.seq) { t.seq = i + 1; t.grpMode = "seq"; }   // 12-08 hank：照順序接力——球只先給第 1 棒，後面的先通知、等上一棒通過才拿到球
+      if (U.seq && i > 0) { const pv = S.depts[i - 1].lab || labOf(S.depts[i - 1].n); t.st = "排隊中"; t.waitFor = pv; giveCopy(t, ME); N.unshift({id: "n" + Date.now() + i, icon: "inbox", kind: "新任務", text: `${full(ME)}發了「${t.title}」給你（第 ${i + 1} 棒，等${pv}完成才輪到你，可以先看、先接）`, time: "剛剛", unread: true, task: t.id}); }
+      else { broadcastNew(t); N.unshift({id: "n" + Date.now() + i, icon: "inbox", kind: "新任務", text: `${full(ME)}發了「${t.title}」給你${U.seq ? "（第 1 棒）" : ""}`, time: "剛剛", unread: true, task: t.id}); }
       return t.id; });
     U.newIds.forEach(id => { const t = S.tasks.find(y => y.id === id); if (t) t.grp = U.newIds[0]; }); }   // 12-08 hank：同一次發的是「一張需求單」，發的人那邊收成一張
   if (isBoss()) S.coUsed = (S.coUsed || 0) + (F.pts || 40);
-  U.newId = U.newIds[0]; U.keepDepts = false; save();
+  U.newId = U.newIds[0]; U.keepDepts = false; U.seq = false; save();
 }
 /* 12-08 hank：公池只收兩種球——沒指定的、被回踢後發的人決定丟到公池的。這裡是發的人那顆「丟到公池」（之後請 Cody 收進處理回踢頁，收了就拿掉這顆） */
 function toPool(id) { const t = T(id); if (!t) return;
@@ -1828,41 +1912,30 @@ function renderPanel() { if (!V) return; const p = $("#panel"); const sc = $(".p
 const refresh = () => { renderPanel(); if (DLG) renderDlg(); if ($("#modal").classList.contains("on")) renderCal(); };
 function markRail() { const on = DLG && DLG.kind === "me" ? "me" : $("#modal").classList.contains("on") ? "cal" : V ? (V.key === "cody" && V.o.kind === "map" ? "map" : V.key === "dept" ? (meA().lv === "mgr" && V.o.n === meA().room ? "team" : null) : RAIL_OF[V.key]) : null;   // 12-08：部門總覽不是側選單的一頁，icon 都不亮（主管看自己組＝「組」）
   $$(".rail [data-rail], .maptog").forEach(b => b.classList.toggle("on", b.dataset.rail === on)); $("#ndot").hidden = !S.notifs.some(x => x.unread);
-  $("#panel").style.top = ""; }   // 12-08：側選單改直的，面板改接在選單右邊（位置寫在 CSS）   // 12-06：面板永遠接在選單正下方（選單高度會隨角色變）
+  const rl = $(".rail"); if (rl) $("#panel").style.top = Math.round(rl.getBoundingClientRect().bottom) + "px"; }   // 12-08 晚：選單改回上面，面板接在選單正下方   // 12-06：面板永遠接在選單正下方（選單高度會隨角色變）
 const head = (title, sub, right = "", crumb = "") => `<div class="ph"><div class="tt">${crumb}<h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div>${right}<button class="ibtn" data-act="hide" aria-label="收起面板">${ic("x")}</button></div>`;
 const crumbs = (...xs) => `<div class="crumb">${xs.map(([n, go]) => go ? `<button data-go="${go}">${n}</button>` : `<span>${n}</span>`).join(ic("chevron-right"))}</div>`;
 
 /* ---------- 首頁：只放辦公室看不出來的（待接受、輪到你、這週期限） ---------- */
-function pHome() {
-  const p = pend(), n = p.length, c = counts(), tu = turns();
-  if (!(U.heroIdx < n)) U.heroIdx = 0; const t = p[U.heroIdx];
-  const week = [0,1,2,3,4].map(i => addD(monday(TODAY), i));
-  const evWeek = week.map(d => eventsOn(d).length), evToday = eventsOn(TODAY).length, evTotal = evWeek.reduce((a, b) => a + b, 0);
-  const firstReview = S.tasks.find(x => x.role === "sent" && x.st === "等你驗收"), firstDone = S.tasks.find(x => x.role === "recv" && x.st === "已交件");
-  const Wd = {   // 12-06：改用元件庫 .ui-widget（標題左邊不放圖示）
-    turn: () => `<div class="ui-widget"><button class="ui-widget-h" data-go="list" data-o='{"tab":"all","st":["輪到你"]}'><span class="m"><span class="ui-widget-t">輪到你 ${tu.length}</span><span class="ui-widget-s">今天 ${tu.filter(x => x.turn.hot).length} 件要交・照期限排</span></span>${ic("chevron-right")}</button>
-      <div class="ui-list">${tu.length ? tu.map(x => `<button class="ui-task ${/回踢/.test(x.turn.k || "") ? "bad" : "turn"}" data-detail="${x.id}"><span class="ui-task-main"><span class="ui-task-due ${x.turn.hot ? "soon" : ""}">${x.turn.when}</span><span class="ui-task-t">${x.title}</span><span class="ui-task-s">${x.turn.note}</span></span>${avs(x.turn.people)}</button>`).join("") : '<p class="empty">目前沒有輪到你的事</p>'}</div></div>`,
-    sent: () => `<div class="ui-widget"><button class="ui-widget-h" data-go="list" data-o='{"tab":"sent"}'><span class="m"><span class="ui-widget-t">我發出的需求 ${c.sent.total}</span><span class="ui-widget-s">${firstReview ? firstReview.title + " 交件了，等你驗收" : "沒有要你驗收的"}</span></span>${ic("chevron-right")}</button>
-      <div class="ui-stats">${["等人接","進行中","等你驗收","被退回"].map(s => `<button data-go="list" data-o='{"tab":"${s === "被退回" ? "back" : "sent"}","st":["${s}"]}' data-ids="${S.tasks.filter(x => x.role === "sent" && x.st === s).map(x => x.id).join(",")}"><span class="ui-stat-n ${s === "等你驗收" && c.sent[s] ? "alert" : ""}">${c.sent[s]}</span><span class="ui-stat-l">${stLb(s)}</span></button>`).join("")}</div></div>`,
-    recv: () => `<div class="ui-widget"><button class="ui-widget-h" data-go="list" data-o='{"tab":"mine"}'><span class="m"><span class="ui-widget-t">我接的需求 ${c.recv.total}</span><span class="ui-widget-s">${firstDone ? `${firstDone.title} 等${P[firstDone.from].n}（${P[firstDone.from].dept}）驗收` : "沒有等驗收的"}</span></span>${ic("chevron-right")}</button>
-      <div class="ui-stats">${["待開工","進行中","等上一棒","已交件"].map(s => `<button data-go="list" data-o='{"tab":"mine","st":["${s}"]}' data-ids="${S.tasks.filter(x => x.role === "recv" && x.st === s).map(x => x.id).join(",")}"><span class="ui-stat-n">${c.recv[s]}</span><span class="ui-stat-l">${s}</span></button>`).join("")}</div></div>`,
-    due: () => `<div class="ui-widget"><button class="ui-widget-h" data-cal="${TODAY}"><span class="m"><span class="ui-widget-t">這週期限 ${evTotal}</span><span class="ui-widget-s">今天 ${evToday} 件，這週還有 ${evTotal - evToday} 件</span></span>${ic("chevron-right")}</button>
-      <div class="ui-week">${week.map((d, i) => `<button class="${d === TODAY ? "today" : ""}" data-cal="${d}" data-ids="${[...new Set(eventsOn(d).map(e => e.id))].join(",")}"><span class="wd">週${"一二三四五"[i]}</span><span class="dd">${md(d)}</span><span class="dots">${"<i></i>".repeat(Math.min(evWeek[i], 3))}</span></button>`).join("")}</div></div>`
-  };
-  return `${head(`早安，${accName(ME)}`, n ? `今天有<b>${n}</b>件新任務等你回覆` : "新任務都回覆完了")}
-  <div class="pb">
-    <button class="search-bar" data-go="list" data-o='{"tab":"all","focus":true}'>${ic("search")}搜尋任務、編號、部門或人</button>
-    ${t ? `<div class="uhero" data-ids="${t.id}"><div class="uhero-top"><span class="deadline">${mdw(t.reply.d)} ${t.reply.t} 前回覆</span>
+/* 12-08 hank：首頁＝最新的案子（等你回覆的新球，卡片疊著）＋任務清單（分頁，每張卡片有節點）。個人化助手、首頁搜尋列拿掉 */
+const HTABS = [["turn", "輪到我"], ["mine", "我接的"], ["sent", "我發出的"], ["open", "公池"], ["all", "全部"]];
+const hRows = k => S.tasks.filter(t => k === "turn" ? !!t.turn : k === "mine" ? t.role === "recv" && t.st !== "已完成" : k === "sent" ? t.role === "sent" && t.st !== "已完成" : k === "open" ? t.role === "open" : ["recv", "sent", "open"].includes(t.role))
+  .sort((a, b) => (a.turn ? 0 : 1) - (b.turn ? 0 : 1) || (a.st === "已完成" ? 1 : 0) - (b.st === "已完成" ? 1 : 0) || a.due.d.localeCompare(b.due.d));
+function homeCore() { const p = pend(), n = p.length; if (!(U.heroIdx < n)) U.heroIdx = 0; const t = p[U.heroIdx];
+  const tab = HTABS.some(x => x[0] === U.htab) ? U.htab : (hRows("turn").length ? "turn" : hRows("mine").length ? "mine" : "sent"), rows = grpRows(hRows(tab));
+  return `${t ? `<div class="hstack n${Math.min(n, 3)}"><div class="uhero" data-ids="${t.id}"><div class="uhero-top"><span class="deadline">${mdw(t.reply.d)} ${t.reply.t} 前回覆</span>
       ${n > 1 ? `<div class="pager"><button data-hero="-1" aria-label="上一件">${ic("chevron-left")}</button>${U.heroIdx + 1}/${n}<button data-hero="1" aria-label="下一件">${ic("chevron-right")}</button></div>` : ""}</div>
-      <div class="meta">#${t.id}・${t.cat}・待接受</div><h3>${t.title}</h3>
-      <div class="who">${avs(t.people)}${t.whoLine}</div>
-      <div class="tags"><span class="ui-tag pts">懸賞 +${bounty(t)}</span><span class="ui-tag plain">${deptName(t.from)}出題</span></div>
-      <div class="acts"><button class="ui-btn ghost" data-dlg="reject" data-id="${t.id}">回踢</button><button class="ui-btn primary" data-dlg="new" data-id="${t.id}">看內容、接球</button></div></div>`
-      : `<div class="uhero empty"><div class="meta">待接受的任務 0</div><h3>沒有新任務</h3><p class="muted" style="margin-top:var(--d-sp-2)">新任務來了，球會從電梯口滾進來</p></div>`}
-    <div class="sec-h"><h3>個人化助手</h3><button data-go="cards">編輯</button></div>
-    ${S.widgets.filter(w => w.on).map(w => Wd[w.k]()).join("")}
-    <p class="fine">我發出的、我接的數字，辦公室裡看球就知道，所以預設收起；要放回來按「編輯」。</p>
-  </div>`;
+      <div class="meta">#${t.id}・${t.cat}・待接受</div><h3>${esc(t.title)}</h3>
+      <div class="who">${av(t.from)}<span><b>${esc(P[t.from].n)}</b>（${esc(P[t.from].dept)}・${esc(P[t.from].role)}）發給你的</span></div>
+      <div class="tags"><span class="ui-tag pts">懸賞 +${bounty(t)}</span><span class="ui-tag plain">${t.waitFor ? `等${esc(t.waitFor)}完成才輪到你` : outOf(t.from) + "出題"}</span></div>
+      <div class="acts"><button class="ui-btn ghost" data-dlg="reject" data-id="${t.id}">踢回</button><button class="ui-btn primary" data-dlg="new" data-id="${t.id}">看內容、${t.waitFor ? "先接球" : "接球"}</button></div></div></div>`
+    : `<p class="hero-none">${ic("check-circle", "i-sm")}新任務都回覆完了</p>`}
+    <div class="sec-h"><h3>任務清單</h3><button data-go="list" data-o='{"tab":"all","focus":true}'>搜尋</button></div>
+    <div class="tabs htabs" role="tablist">${HTABS.map(([k, nm]) => `<button class="${tab === k ? "on" : ""}" data-htab="${k}" role="tab" aria-selected="${tab === k}">${nm}<span class="n">${grpRows(hRows(k)).length}</span></button>`).join("")}</div>
+    <div class="hlist">${rows.length ? rows.map(taskCard).join("") : `<p class="empty">${tab === "turn" ? "目前沒有輪到你的事" : tab === "open" ? "公池現在是空的" : "這裡目前沒有任務"}</p>`}</div>`; }
+function pHome() { const n = pend().length;
+  return `${head(`早安，${accName(ME)}`, n ? `今天有<b>${n}</b>件新任務等你回覆` : "新任務都回覆完了")}
+  <div class="pb">${homeCore()}</div>`;
 }
 
 /* ---------- 通知 ---------- */
@@ -1888,10 +1961,32 @@ function pCards() {
 /* ---------- 任務清單 ---------- */
 /* 12-08 hank：一張需求單分給好幾個部門——發的人看到的是一張，裡面列每個部門接了沒 */
 const grpRows = list => { const out = [], seen = {}; list.forEach(t => { if (t.role === "sent" && t.grp && t.grpN > 1) { if (seen[t.grp]) return seen[t.grp].kids.push(t); out.push(seen[t.grp] = {grp: t.grp, head: t, kids: [t]}); } else out.push({head: t}); }); return out; };
-const kidSt = t => t.st === "等人接" ? (t.pool ? "在公池等人認領" : "等他接球") : t.st === "被退回" ? "被回踢" : t.st === "等你驗收" ? "交件了，等你驗收" : t.st;
-const grpSum = kids => { const c = {w: 0, a: 0, b: 0, r: 0, d: 0}; kids.forEach(t => c[t.st === "已完成" ? "d" : t.st === "被退回" ? "b" : t.st === "等人接" ? "w" : t.st === "等你驗收" ? "r" : "a"]++); return [c.w && `等接球 ${c.w}`, c.a && `進行中 ${c.a}`, c.r && `等你驗收 ${c.r}`, c.b && `被回踢 ${c.b}`, c.d && `完成 ${c.d}`].filter(Boolean).join("・"); };
+const kidSt = t => t.st === "排隊中" ? "等上一棒" : t.st === "等人接" ? (t.pool ? "在公池等人認領" : "等他接球") : t.st === "被退回" ? "被回踢" : t.st === "等你驗收" ? "交件了，等你驗收" : t.st;
+const grpSum = kids => { const c = {w: 0, a: 0, b: 0, r: 0, d: 0}; kids.forEach(t => c[t.st === "已完成" ? "d" : t.st === "被退回" ? "b" : t.st === "排隊中" ? "q" : t.st === "等人接" ? "w" : t.st === "等你驗收" ? "r" : "a"] = (c[t.st === "已完成" ? "d" : t.st === "被退回" ? "b" : t.st === "排隊中" ? "q" : t.st === "等人接" ? "w" : t.st === "等你驗收" ? "r" : "a"] || 0) + 1); return [c.q && `等上一棒 ${c.q}`, c.w && `等接球 ${c.w}`, c.a && `進行中 ${c.a}`, c.r && `等你驗收 ${c.r}`, c.b && `被回踢 ${c.b}`, c.d && `完成 ${c.d}`].filter(Boolean).join("・"); };
 const grpKids = kids => `<div class="grp-kids">${kids.slice().reverse().map(t => `<button class="grp-kid ${t.st === "被退回" ? "bad" : t.st === "等你驗收" ? "turn" : ""}" data-detail="${t.id}"><b>${esc(t.lab || t.title.split("・").pop())}</b><span>${(P[t.to] || {n: t.pool ? "公池" : "還沒人"}).n}${t.duty ? `<small>${esc(t.duty)}</small>` : ""}</span><span class="st">${kidSt(t)}</span></button>`).join("")}</div>`;
 const grpRow = g => `<div class="trow grp"><div class="meta">#${g.grp}・一張需求單・${g.kids.length} 個部門</div><div class="tt">${esc(g.head.grpBase)}</div><div class="tags"><span class="tag">${grpSum(g.kids)}</span><span class="tag line">懸賞共 +${g.kids.reduce((a, t) => a + (t.points || 0), 0)}</span></div>${grpKids(g.kids)}</div>`;
+/* 12-08 hank：任務卡片的節點——節點是人頭，一條線＝發起人 → 每一棒（或每一組）→ 完成；球在誰那邊，誰亮 */
+const nlPct = id => { let m = 0; Object.values(S.books || {}).forEach(b => b.forEach(t => { if (t.id === id && t.crit && t.crit.length) m = Math.max(m, t.crit.filter(x => x[0]).length / t.crit.length); })); return Math.round(m * 100); };
+function nlChain(t) { const from = t.role === "sent" ? ME : t.from, book = S.books[from] || [], src = book.find(y => y.id === t.id && y.role === "sent");
+  if (!src) { const st = t.role === "pending" || t.role === "open" ? "等人接" : t.role === "gone" ? "被退回" : t.st === "已交件" ? "等你驗收" : t.st === "已完成" ? "已完成" : "進行中"; return {from, seq: false, kids: [{id: t.id, to: t.role === "open" ? null : (t.to || ME), st, lab: "", pool: t.role === "open"}]}; }
+  const kids = src.grp && src.grpN > 1 ? book.filter(y => y.grp === src.grp && y.role === "sent").sort((a, b) => (a.seq || 0) - (b.seq || 0) || (+a.id) - (+b.id)) : [src];
+  return {from, seq: src.grpMode === "seq", kids}; }
+function nodeLine(t) { const C = nlChain(t), who = k => k === ME ? "你" : (P[k] || {n: ""}).n, wait = C.kids.find(y => y.st === "等你驗收"), all = C.kids.every(y => y.st === "已完成"), now = [];
+  const kid = y => { const pc = nlPct(y.id), k = y.st === "已完成" ? "done" : ["被退回", "已往上送"].includes(y.st) ? "bad" : y.st === "排隊中" ? "idle" : y.st === "等你驗收" ? "sent" : "cur";
+    const txt = y.st === "已完成" ? "通過了" : y.st === "被退回" ? "被回踢" : y.st === "已往上送" ? "往上送" : y.st === "排隊中" ? (y.ready ? (C.from === ME ? "等你踢過去" : "等發起人踢球") : `等${y.waitFor || "上一棒"}完成`) : y.st === "等你驗收" ? "交件了" : y.st === "等人接" ? (y.pool || !y.to ? "等人認領" : "還沒接球") : pc ? `做到 ${pc}%` : "製作中";
+    const nm = y.pool || !y.to ? "公池" : who(y.to), lb = y.lab || nm, noack = y.st === "排隊中" && !y.acc;
+    if (k === "cur" || k === "bad") now.push(`${y.lab ? y.lab + "・" : ""}${nm}${k === "bad" ? `（${txt}）` : ""}`);
+    return `<button type="button" class="nl-n ${k} ${y.st === "排隊中" && !y.acc ? "noack" : ""} ${y.ready ? "rdy" : ""}" data-detail="${y.id}" title="${esc((y.duty ? y.duty + "・" : "") + txt)}">${y.pool || !y.to ? `<span class="av av-sm nl-pool">${ic("inbox", "i-sm")}</span>` : av(y.to, "av-sm")}<b>${esc(lb)}</b>${y.lab ? `<span class="nl-p">${esc(nm)}</span>` : ""}<em>${txt}</em>${noack ? '<u class="nl-x">未回覆</u>' : ""}</button>`; };
+  const kidsH = C.kids.map(kid).join(""); const rdy = C.kids.find(y => y.ready); if (wait) now.unshift(`${who(C.from)}（等確認${wait.lab ? " " + wait.lab : ""}）`); else if (rdy) now.unshift(`${who(C.from)}（要踢給${rdy.lab || "下一棒"}）`);
+  return `<div class="nl ${C.seq ? "seq" : "par"}"><span class="nl-n ${wait || rdy ? "cur" : "done"}">${av(C.from, "av-sm")}<b>${C.from === ME ? "你" : esc((P[C.from] || {n: ""}).n)}</b><em>${wait ? "確認中" : rdy ? "要踢給下一棒" : "發起"}</em></span>${kidsH}<span class="nl-n end ${all ? "done" : "idle"}"><span class="av av-sm nl-flag">${ic("check", "i-sm")}</span><b>完成</b><em>${all ? "已入帳" : ""}</em></span></div>
+    <p class="nl-now ${C.kids.some(y => ["被退回", "已往上送"].includes(y.st)) ? "bad" : ""}">${all ? "全部完成" : now.length ? "現在在：" + esc(now.join("、")) : "等上一棒"}</p>`; }
+function taskCard(g) { const t = g.head, grp = !!g.kids, kids = grp ? g.kids : [t], rdyK = kids.find(x => x.ready), hot = kids.find(x => x.action === "review") || kids.find(x => x.action === "backresp") || kids.find(x => x.action), cur = kids.find(x => ["等你驗收", "被退回"].includes(x.st)) || kids.find(x => !["已完成", "排隊中"].includes(x.st)) || t;
+  return `<div class="trow tcard ${kids.some(x => U.newId === x.id) ? "new" : ""}" data-detail="${cur.id}" data-ids="${kids.map(x => x.id).join(",")}" role="button" tabindex="0">
+      <div class="tc-h"><div class="tc-m"><div class="meta">${grp ? `#${g.grp}・一張需求單・${kids.length} 個部門・${t.grpMode === "seq" ? "照順序接力" : "同時進行"}` : metaOf(t)}</div><div class="tt">${esc(grp ? t.grpBase : t.title)}</div></div>
+        <div class="tc-r">${grp ? `<span class="tag">${grpSum(kids)}</span>` : statusTag(t)}<span class="due">${ic("clock", "i-sm")}<span class="${t.due.d === TODAY && t.role === "recv" ? "hot" : ""}">${t.due.label || mdw(t.due.d) + " 交件"}</span></span></div>
+        ${grp ? "" : `<button class="fav ${t.fav ? "on" : ""}" data-fav="${t.id}" aria-label="收藏" aria-pressed="${!!t.fav}">${ic("bookmark")}</button>`}</div>
+      ${nodeLine(t)}
+      <div class="tc-f"><span class="c-num" style="font-size:var(--d-fs-caption)">懸賞 +${grp ? kids.reduce((a, x) => a + (x.points || 0), 0) : bounty(t)}</span><span class="sp"></span>${hot ? `<button class="btn btn-p btn-sm" data-taskact="${hot.id}">${ACT[hot.action]}${grp && hot.lab ? "・" + hot.lab : ""}</button>` : rdyK ? `<button class="btn btn-p btn-sm" data-dlg="kick" data-id="${rdyK.id}">踢給下一棒・${esc(rdyK.lab || "")}</button>` : t.role === "pending" ? `<button class="btn btn-p btn-sm" data-dlg="new" data-id="${t.id}">看內容、接球</button>` : ""}</div></div>`; }
 function pList(o) {
   if (o.tab) U.tab = o.tab; if (o.st || o.tab) U.filter = {cat: [], st: o.st || [], due: ""}; delete o.st; delete o.tab;
   const f = U.filter, has = f.cat.length || f.st.length || f.due, rows = listRows(U.tab, U.q, f), dueLb = {today: "今天", week: "這週", later: "下週以後"};
@@ -1900,11 +1995,7 @@ function pList(o) {
       <button class="ibtn ${has ? "on" : ""}" data-dlg="filter" aria-label="篩選" style="width:48px;height:48px">${ic("sliders")}</button></div>
     <div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button class="${U.tab === k ? "on" : ""}" data-tab="${k}" role="tab" aria-selected="${U.tab === k}">${n}<span class="n">${grpRows(S.tasks.filter(t => inTab(t, k))).length}</span></button>`).join("")}</div>
     ${has ? `<div class="fchips">${[...f.cat.map(x => ["cat", x]), ...f.st.map(x => ["st", x]), ...(f.due ? [["due", f.due]] : [])].map(([g, v]) => `<button class="chip sel" data-unf="${g}|${v}">${g === "due" ? dueLb[v] : stLb(v)}${ic("x", "i-sm")}</button>`).join("")}</div>` : ""}</div>
-  <div class="pb" style="padding-top:0">${rows.length ? grpRows(rows).map(g => g.kids ? grpRow(g) : (t => `<div class="trow ${U.newId === t.id ? "new" : ""}" data-detail="${t.id}" data-ids="${t.id}" role="button" tabindex="0">
-      <div><div class="meta">${metaOf(t)}</div><div class="tt">${t.title}</div><div class="tags">${statusTag(t)}${t.skills.slice(0, 3).map(s => `<span class="tag line">${s}</span>`).join("")}</div></div>
-      <div class="side"><button class="fav ${t.fav ? "on" : ""}" data-fav="${t.id}" aria-label="收藏" aria-pressed="${!!t.fav}">${ic("bookmark")}</button>${t.action ? `<button class="btn btn-p btn-sm" data-taskact="${t.id}">${ACT[t.action]}</button>` : ""}</div>
-      <div class="foot"><span class="due">${ic("clock", "i-sm")}<span class="${t.due.d === TODAY && t.role === "recv" ? "hot" : ""}">${t.due.label || mdw(t.due.d) + " 交件"}</span></span>
-        <span class="c-num" style="font-size:var(--d-fs-caption)">懸賞 +${bounty(t)}</span>${t.handoffLine ? `<span class="ho">${t.handoffLine}</span>` : ""}<span class="sp"></span>${avs(t.people)}</div></div>`)(g.head)).join("")
+  <div class="pb" style="padding-top:0">${rows.length ? grpRows(rows).map(taskCard).join("")
     : `<div class="empty">${U.q ? `找不到「${esc(U.q)}」` : has ? "沒有符合篩選的任務" : U.tab === "fav" ? "還沒有收藏的任務<br>在任務右上按書籤就會收進來" : "這裡目前沒有任務"}</div>`}</div>`;
 }
 
@@ -1929,7 +2020,7 @@ function pDetail(o) {
   return `${head(t.title, t.role === "sent" ? `#${t.id}・${t.cat}・我發給${t.to ? full(t.to) : t.toText}` : `#${t.id}・${t.cat}・${P[t.from].dept} ${short(t.from)}發的`,
       `<button class="fav ${t.fav ? "on" : ""}" data-fav="${t.id}" aria-label="收藏" style="width:38px;height:38px">${ic("bookmark")}</button><button class="ibtn" data-act="export" data-id="${t.id}" aria-label="匯出 .md">${ic("download")}</button>`,
       crumbs(from, [`#${t.id}`]))}
-  <div class="pb"><div class="cols">
+  <div class="pb">${t.role === "watch" ? "" : `<div class="dk dnode">${nodeLine(t)}${waitNote(t)}${t.role === "sent" && t.st === "被退回" && (t.backNote || t.backAsk) ? `<p class="nl-now bad">他說：${esc(t.backNote || "")}${t.backAsk ? `　加到 +${t.backAsk} 可以接` : ""}</p>` : ""}${cmBlock(t.id)}</div>`}<div class="cols">
     <div>
       <div class="dk"><div class="tags">${statusTag(t)}${mineTag}</div>
         <div class="info"><span>${ic("clock", "i-sm")}${t.due.label || mdw(t.due.d) + " 交件"}</span><span>${ic("check", "i-sm")}做到哪 ${done}/${t.crit.length}</span><span>${ic("user", "i-sm")}${people.length} 人參與</span></div>
@@ -2170,7 +2261,7 @@ function renderCal() {
 function openDlg(kind, data = {}) { DLG = {kind, ...data}; $("#dialog").classList.add("on"); $("#scrimD").classList.add("on"); renderDlg(); markRail();
   if (data.id && ["new","reject"].includes(kind)) { W3() && W3().highlight([data.id]); W3() && W3().focus(data.id); } }
 function closeDlg(silent) { DLG = null; $("#dialog").classList.remove("on"); $("#scrimD").classList.remove("on"); if (!silent) markRail(); }
-const DLG_FN = {hand: (o) => dHand(o), new: (o) => dNew(o), reject: (o) => dReject(o), ask: (o) => dAsk(o), filter: (o) => dFilter(o), mail: (o) => dMail(o), swap: (o) => dSwap(o), adddept: (o) => dAdd(o), me: (o) => dMe(o), forgot: (o) => dForgot(o), accts: () => dAccts(), book: (o) => dBook(o), order: () => dOrder(), bossadd: () => dBossAdd()};
+const DLG_FN = {kick: (o) => dKick(o), hand: (o) => dHand(o), new: (o) => dNew(o), reject: (o) => dReject(o), ask: (o) => dAsk(o), filter: (o) => dFilter(o), mail: (o) => dMail(o), swap: (o) => dSwap(o), adddept: (o) => dAdd(o), me: (o) => dMe(o), forgot: (o) => dForgot(o), accts: () => dAccts(), book: (o) => dBook(o), order: () => dOrder(), bossadd: () => dBossAdd()};
 function renderDlg() {
   const d = $("#dialog"); d.innerHTML = DLG_FN[DLG.kind](DLG); hydrate(d);
   if (DLG.kind === "reject") { const ta = $("#rej-txt"); ta.addEventListener("input", () => $("#rej-cnt").textContent = `${ta.value.length} / 60`); }
@@ -2179,13 +2270,13 @@ function renderDlg() {
 }
 const dHead = (title, sub, left = "") => `<div class="ph"><div class="tt">${left}<h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div><button class="ibtn" data-act="dlgclose" aria-label="關閉">${ic("x")}</button></div>`;
 /* 12-08 hank：組長收到球，可以交給組員——球換到組員手上（待接受），組員和發的人都收到通知；懸賞跟著球走，不另外扣組的預算 */
-function dHand({id}) { const t = T(id), room = meA().room, live = worldTasks().filter(c => ["待開工", "進行中"].includes(c.st)), mem = Object.keys(ACCT).filter(k => ACCT[k].room === room && ACCT[k].lv === "emp");
-  return `${dHead("交給組員", `「${esc(t.title)}」・懸賞 +${t.points || ""}。選一個人，他會收到通知，可以接球或回踢。`)}<div class="pb"><div class="optlist">${mem.map(k => { const n = live.filter(c => c.hold === k).length;
+function dHand({id}) { const t = T(id), room = meA().room, live = worldTasks().filter(c => ["待開工", "進行中"].includes(c.st)), mem = Object.keys(ACCT).filter(k => ACCT[k].room === room && k !== ME);
+  return `${dHead("踢給隊友", `「${esc(t.title)}」・懸賞 +${t.points || ""}。選同組的一個人，他會收到通知，一樣可以接球或再踢。`)}<div class="pb"><div class="optlist">${mem.map(k => { const n = live.filter(c => c.hold === k).length;
     return `<button class="opt" data-act="handto" data-id="${t.id}" data-p="${k}">${av(k, "av-lg")}<span class="m"><b>${short(k)}</b><small>手上 ${n} 顆${n >= 3 ? "・偏忙" : n ? "" : "・有空"}</small></span>${ic("arrow-right")}</button>`; }).join("")}</div></div>
   <div class="pf"><button class="btn btn-s btn-wide" data-dlg="new" data-id="${t.id}">回上一步</button></div>`; }
 function handTo(id, k) { const t = T(id); if (!t) return false; const from = t.from, x = (S.books[from] || []).find(y => y.id === id); if (!x) return false;
   [ME, k].forEach(o => { const b = S.books[o] = S.books[o] || [], i = b.findIndex(y => y.id === id); if (i >= 0) b.splice(i, 1); });
-  Object.assign(x, {to: k, people: [k], st: "等人接", via: ME}); delete x.toText; broadcastNew(x, from);
+  Object.assign(x, {to: k, people: [k], via: ME, acc: false}); if (x.st !== "排隊中") x.st = "等人接"; delete x.toText; giveCopy(x, from);
   const N = o => (S.notifBooks[o] = S.notifBooks[o] || []), stamp = "n" + Date.now() + id;
   N(k).unshift({id: stamp + "a", icon: "inbox", kind: "新任務", text: `${short(ME)}把${(P[from] || {n: ""}).n}發的「${x.title}」交給你`, time: "剛剛", unread: true, task: id});
   N(from).unshift({id: stamp + "b", icon: "users", kind: "交給組員", text: `${short(ME)}把「${x.title}」交給${short(k)}`, time: "剛剛", unread: true, task: id});
@@ -2193,15 +2284,15 @@ function handTo(id, k) { const t = T(id); if (!t) return false; const from = t.f
 function dNew({id}) {
   const t = T(id), open = t.role === "open"; if (!open && !t.reply) t.reply = {d: addD(TODAY, 1), t: "18:00"}; const d = t.reply ? dP(t.reply.d) : null;
   return `${dHead(t.title, `${open ? "公池" : "新任務"}・${P[t.from].dept} ${short(t.from)}發的`, `<span class="deadline">${open ? "公池・" + md(t.due.d) + " 交件" : `請於 ${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} ${t.reply.t} 前回覆`}</span><div style="height:10px"></div>`)}
-  <div class="pb"><div class="info" style="margin:0"><span>${ic("clock", "i-sm")}${mdw(t.due.d)}交件</span><span>${ic("user", "i-sm")}${t.joinCount || t.people.length + (open ? 0 : 1)} 人參與</span><span>${ic("star", "i-sm")}<b>懸賞 +${bounty(t)}・${deptName(t.from)}出題</b></span>
+  <div class="pb">${open ? "" : nodeLine(t) + waitNote(t)}<div class="info" style="margin:0"><span>${ic("clock", "i-sm")}${mdw(t.due.d)}交件</span><span>${ic("user", "i-sm")}${t.joinCount || t.people.length + (open ? 0 : 1)} 人參與</span><span>${ic("star", "i-sm")}<b>懸賞 +${bounty(t)}・${outOf(t.from)}出題</b></span>
       <button class="fav ${t.fav ? "on" : ""}" data-fav="${t.id}" aria-label="收藏" style="margin-left:auto">${ic("bookmark")}</button></div>
     <div class="whohears">${avs(open ? [t.from] : [t.from, ME])}<span>${open ? `${full(t.from)}發起，開放給大家認領` : t.peep}</span></div>
     <!-- 12-07 hank：「需要的技能」拿掉 -->
     <div class="dk"><div class="dk-h"><h3>懸賞卡</h3><span class="s">AI 整理，${P[t.from].n}確認過</span></div>
-      <div class="lbl">要什麼</div><p class="ptext">${t.what}</p><div class="lbl">做到哪（驗收標準）</div>${t.crit.map(c => `<div class="chk">${CHK_ON}${c[1]}</div>`).join("")}<div class="lbl">期限</div><p class="ptext">${mdw(t.due.d)}交件</p><div class="lbl">為什麼</div><p class="ptext">${t.why}</p><div class="lbl">點數</div><p class="ptext">懸賞 +${bounty(t)}，從${deptName(t.from)}季預算付</p></div>
+      <div class="lbl">要什麼</div><p class="ptext">${t.what}</p><div class="lbl">做到哪（驗收標準）</div>${t.crit.map(c => `<div class="chk">${CHK_ON}${c[1]}</div>`).join("")}<div class="lbl">期限</div><p class="ptext">${mdw(t.due.d)}交件</p><div class="lbl">為什麼</div><p class="ptext">${t.why}</p><div class="lbl">點數</div><p class="ptext">懸賞 +${bounty(t)}，從${outOf(t.from)}預算付</p></div>
     <p class="fine">照驗收標準通過才入帳；怎麼分給各棒，開工會議上由主管確認。有不清楚的，接球前可以先問。</p></div>
   <div class="pf">${open ? `<button class="btn btn-s btn-wide" data-act="dlgclose">先不用</button><button class="btn btn-p btn-wide" data-act="claim" data-id="${t.id}">我來接</button>`
-    : `<button class="btn btn-s btn-wide" data-dlg="reject" data-id="${t.id}">回踢</button>${meA().lv === "mgr" ? `<button class="btn btn-s btn-wide" data-dlg="hand" data-id="${t.id}">${ic("users", "i-sm")}交給組員</button>` : `<button class="btn btn-s btn-wide" data-dlg="ask" data-id="${t.id}">${ic("message-square", "i-sm")}先問一下</button>`}<button class="btn btn-p btn-wide" data-act="accept" data-id="${t.id}">接球</button>`}</div>`;
+    : `<button class="btn btn-s btn-wide" data-dlg="reject" data-id="${t.id}">踢回發起人</button><button class="btn btn-s btn-wide" data-dlg="hand" data-id="${t.id}">${ic("users", "i-sm")}踢給隊友</button><button class="btn btn-p btn-wide" data-act="accept" data-id="${t.id}">${t.waitFor ? "先接球" : "接球"}</button>`}</div>`;
 }
 // 接球前可以先問（網站規則 01）：問題送給出題的人，回覆會出現在通知
 function dAsk({id}) {
@@ -2214,12 +2305,14 @@ function dAsk({id}) {
 }
 function dReject({id, r = 0}) {
   const t = T(id);
-  return `${dHead("回踢這個任務", `${t.title}・回踢不扣分，是重新議價；選一個原因，附上限制和建議`)}
+  U.rejAsk = (t.points || 20) + 10;
+  return `${dHead("踢回發起人", `${t.title}・踢回不扣分，是重新議價：說清楚理由，和加到幾點你才接`)}
   <div class="pb"><div class="optlist">${REASONS.map(([i, a, b], k) => `<button class="opt ${k === r ? "sel" : ""}" data-reason="${k}" aria-pressed="${k === r}"><span class="ico">${ic(i)}</span><span class="m"><b>${a}</b><small>${b}</small></span><span class="radio">${ic("check")}</span></button>`).join("")}</div>
-    <div><div class="lbl">限制（一句說明）</div><label class="field"><textarea id="rej-txt" maxlength="60" rows="2" aria-label="限制">這週已經排滿，12/8 之後可以開始</textarea></label><p class="fine" id="rej-cnt" style="text-align:right;margin-top:var(--d-sp-1)">16 / 60</p></div>
+    <div><div class="lbl">理由（一句說明）</div><label class="field"><textarea id="rej-txt" maxlength="60" rows="2" aria-label="限制">這週已經排滿，12/8 之後可以開始</textarea></label><p class="fine" id="rej-cnt" style="text-align:right;margin-top:var(--d-sp-1)">16 / 60</p></div>
+    <div><div class="lbl">加到幾點才接（現在 +${t.points || 0}）</div><div class="nf-pts big" style="margin:0"><button type="button" data-act="rejask" data-v="-5" aria-label="少 5 點">−</button><b id="rej-ask">+${U.rejAsk}</b><button type="button" data-act="rejask" data-v="5" aria-label="多 5 點">＋</button></div></div>
     <div><div class="lbl">你的建議</div><label class="field"><textarea id="rej-sug" maxlength="60" rows="2" aria-label="你的建議">期限延到 12/12，或先拆成手機版一頁</textarea></label></div>
     <div class="whohears">${ic("user")}<span id="rej-who">${REASONS[r][3](t)}</span></div></div>
-  <div class="pf"><button class="btn btn-s btn-wide" data-dlg="new" data-id="${t.id}">取消</button><button class="btn btn-p btn-wide" data-act="reject" data-id="${t.id}">送出回踢</button></div>`;
+  <div class="pf"><button class="btn btn-s btn-wide" data-dlg="new" data-id="${t.id}">取消</button><button class="btn btn-p btn-wide" data-act="reject" data-id="${t.id}">踢回去</button></div>`;
 }
 const fBody = f => `<div><div class="lbl">分類</div><div class="tags">${F_CAT.map(x => `<button class="chip ${f.cat.includes(x) ? "sel" : ""}" data-fpick="cat|${x}"><span class="ck">${ic("check", "i-sm")}</span>${x}</button>`).join("")}</div></div>
   <div><div class="lbl">狀態</div><div class="tags">${F_ST.map(x => `<button class="chip ${f.st.includes(x) ? "sel" : ""}" data-fpick="st|${x}"><span class="ck">${ic("check", "i-sm")}</span>${stLb(x)}</button>`).join("")}</div></div>
@@ -2239,7 +2332,7 @@ function dAdd() { const left = Object.keys(CANDIDATES).filter(n => !S.depts.some
 const dMe = () => `${dHead("我的帳號", "")}<div class="pb"><div class="whohears" style="color:var(--t1)">${accAv(ME, "av-xl")}<span><b style="font-size:var(--d-fs-title-s)">${accName(ME)}</b><div class="muted">${accLine(ME)}・${meA().title}</div></span></div>
     <p class="fine">用公司帳號登入，系統自動判斷職種和職級，帶到對應的首頁。</p>
     <div class="lbl">切換示範身分（不用登出）</div>${["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${Object.keys(ACCT).filter(k => ACCT[k].lv === lv).map(k => `<button type="button" class="qa ${k === ME ? "cur" : ""}" data-as="${k}">${accAv(k, "av-lg")}<b>${accName(k)}</b><small>${accLine(k)}</small></button>`).join("")}</div></div>`).join("")}</div>
-  <div class="pf"><button class="btn btn-s" data-act="reset">重設示範資料</button><button class="btn btn-s" data-act="tour">再看一次教學</button><span style="flex:1"></span><button class="btn btn-p" data-act="logout">登出</button></div>`;
+  <div class="pf"><button class="btn btn-s" data-act="reset">全部重來</button><button class="btn btn-s" data-act="seedtog">${DEMO_SEED ? "清空案子" : "載入示範案子"}</button><button class="btn btn-s" data-act="tour">再看一次教學</button><span style="flex:1"></span><button class="btn btn-p" data-act="logout">登出</button></div>`;
 const dAccts = () => `${dHead("示範帳號", "點一個人直接用他的身分登入")}<div class="pb">${["boss", "mgr", "emp"].map(lv => `<div class="qa-lv"><span>${LV_N[lv]}</span><div class="qa-row">${Object.keys(ACCT).filter(k => ACCT[k].lv === lv).map(k => `<button type="button" class="qa" data-as="${k}" aria-label="用${accName(k)}登入">${accAv(k, "av-lg")}<b>${accName(k)}</b><small>${accLine(k)}</small></button>`).join("")}</div></div>`).join("")}</div>`;   // 12-06 登入頁「看全部帳號」
 /* ---------- 12-06 hank：會議室預約 ---------- */
 const NOW_T = "12:00";   // 示範的「現在」（跟行事曆一樣）
@@ -2328,7 +2421,7 @@ Object.assign(P, {
   nana: {n: "Nana", dept: "行政財務組", role: "會計", letter: "N"}
 });
 const ACCT = {   // k：帳號；lv：emp 員工／mgr 主管／boss 老闆；room：辦公室裡哪一間
-  chen: {p: "boss", lv: "boss", room: null, title: "工作室負責人"},
+  chen: {p: "boss", lv: "boss", room: null, title: "總經理"},
   vivian: {p: "vivian", lv: "mgr", room: "UI/UX 組", title: "設計組長"}, grace: {p: "grace", lv: "mgr", room: "專案管理組", title: "專案組長"},
   leo: {p: "leo", lv: "mgr", room: "業務組", title: "業務組長"}, akai: {p: "akai", lv: "mgr", room: "前端開發組", title: "開發組長"},
   amy: {p: "amy", lv: "mgr", room: "文案企劃組", title: "企劃組長"}, ray: {p: "ray", lv: "mgr", room: "動態影像組", title: "動態組長"},
@@ -2339,7 +2432,7 @@ const ACCT = {   // k：帳號；lv：emp 員工／mgr 主管／boss 老闆；ro
   mia: {p: "mia", lv: "emp", room: "文案企劃組", title: "社群企劃"}, an: {p: "an", lv: "emp", room: "動態影像組", title: "動態設計師"},
   yu: {p: "yu", lv: "emp", room: "品牌設計組", title: "品牌設計師"}, nana: {p: "nana", lv: "emp", room: "行政財務組", title: "會計"}
 };
-const LV_N = {emp: "員工", mgr: "主管", boss: "老闆"};
+const LV_N = {emp: "員工", mgr: "組長", boss: "總經理"};
 /* 12-08 hank：組長、總經理也能發需求、收通知、接球。每一組的人選名單補齊（含組長）；總經理發的球預設送組長 */
 Object.defineProperty(P, "chen", {get: () => P.boss, enumerable: false});   // 陳總的帳號是 chen、人物資料是 boss，兩個名字都找得到
 const leadOf = n => Object.keys(ACCT).find(k => ACCT[k].room === n && ACCT[k].lv === "mgr");
@@ -2359,7 +2452,7 @@ let ME = "hank";
 installBooks();
 const meA = () => ACCT[ME] || ACCT.hank;
 const accName = k => (P[ACCT[k].p] || {n: k}).n;
-const accLine = k => { const a = ACCT[k]; return a.lv === "boss" ? "老闆・負責人" : `${LV_N[a.lv]}・${a.room}`; };
+const accLine = k => { const a = ACCT[k]; return a.lv === "boss" ? "總經理" : `${LV_N[a.lv]}・${a.room}`; };
 const accAv = (k, cls = "") => av(ACCT[k].p, cls);
 const holderOf = t => ((handoffOf(t).find(r => r.st === "now") || {}).p || "").replace("*", "");
 const isDone = t => ["已完成", "已交件", "gone"].includes(t.st) || t.role === "gone";
@@ -2480,7 +2573,7 @@ function pMgr() {   // 12-04：資料改看全工作室（worldTasks），只取
   const bud = window.BUDGET_OF ? BUDGET_OF(room) : {total: 0, used: 0, left: 0};
   const card = c => `<button class="row" data-detail="${c.id}"><span class="bar"></span><span class="m"><span class="m1">${c.t.title}</span><span class="m2">#${c.id}・${c.st === "被退回" ? "被回踢" : c.st}・${P[c.hold] ? "現在在 " + P[c.hold].n : "等出題的人處理"}</span></span><span class="r">${c.t.due ? mdw(c.t.due.d) : ""}</span></button>`;
   return `${head(`早安，${accName(ME)}`, `${room}・${a.title}・今天有<b>${toSplit.length + ups.length + pend().length}</b>件要你處理`)}
-  <div class="pb">${roleCards()}
+  <div class="pb">${homeCore()}
     <div class="dk"><div class="dk-h"><h3>要你分配懸賞 ${toSplit.length}</h3><span class="r muted">開工會議後確認怎麼分</span></div>
       <div class="rows">${toSplit.map(c => `<div class="mg-row"><span class="m"><b>${c.t.title}</b><small>#${c.id}・懸賞 +${window.PTS_OF ? PTS_OF(c.t) : ""}・${P[c.to].n} 接的</small></span><button class="btn btn-p btn-sm" data-cody="room" data-id="${c.id}">去分配</button></div>`).join("") || '<p class="muted">沒有等你分配的</p>'}</div></div>
     <div class="dk"><div class="dk-h"><h3>往上送給你的 ${ups.length}</h3><span class="r muted">組員排不出來，送到你這層</span></div>
@@ -2504,8 +2597,8 @@ function pBoss() {   // 12-04：資料改看全工作室；只看各組，不看
   const keys = W.filter(c => c.t.key && c.st !== "已完成");
   const busy = D.map(d => ({d, n: live.filter(c => roomOfK(c.hold) === d).length, b: window.BUDGET_OF ? BUDGET_OF(d) : {total: 0, left: 0}}));
   const maxN = Math.max(3, ...busy.map(x => x.n)), low = [...busy].sort((a, b) => a.b.left - b.b.left)[0];
-  return `${head("早安，陳總", `工作室負責人・今天有<b>${ups.length}</b>件等你決定`)}
-  <div class="pb">${roleCards()}
+  return `${head("早安，陳總", `總經理・今天有<b>${ups.length}</b>件等你決定`)}
+  <div class="pb">${homeCore()}
     <div class="dk"><div class="dk-h"><h3>等你決定 ${ups.length}</h3><span class="r muted">組長也排不出來的</span></div>
       <div class="rows">${ups.map(e => { const t = T(e.id); return `<div class="mg-up"><span class="m"><b>${t.title}</b><small>#${t.id}・${roomOfK(t.from)}出題・原因：${e.reason || "—"}</small></span>
         <div class="acts"><button class="btn btn-s btn-sm" data-boss="delay" data-id="${t.id}">延一週</button><button class="btn btn-s btn-sm" data-boss="out" data-id="${t.id}">外包</button><button class="btn btn-p btn-sm" data-boss="add" data-id="${t.id}">加預算 +20</button></div></div>`; }).join("") || '<p class="muted">沒有等你決定的。組長選「送老闆」就會到這裡</p>'}</div></div>
@@ -2645,11 +2738,14 @@ document.addEventListener("click", e => {
     return openDlg("new", {id: t.id}), toast(`問題送給${P[t.from].n}了，回覆會出現在通知`, {icon: "message-square"}); }
   if (d.ptsd) { const F = U.sheetFields, n = F.pts + +d.ptsd; if (n < 10) return toast("懸賞至少 10 點", {icon: "info"}); F.pts = n; return renderPanel(); }
   if (d.act === "dlgclose") return closeDlg();
-  if (d.act === "handto") { closeDlg(); if (handTo(d.id, d.p)) { toast(`已交給${short(d.p)}，他會收到通知`, {icon: "users"}); renderPanel(); W3() && W3().setData && W3().setData(); } return; }
+  if (d.act === "kickgo") { const note = (($("#kick-note") || {}).value || "").trim(); closeDlg(); return kickNext(d.id, note); }
+  if (d.act === "rejask") { U.rejAsk = Math.max(5, (U.rejAsk || 20) + +d.v); const n = $("#rej-ask"); if (n) n.textContent = "+" + U.rejAsk; return; }
+  if (d.act === "handto") { closeDlg(); if (handTo(d.id, d.p)) { toast(`踢給${short(d.p)}了，他會收到通知`, {icon: "users"}); renderPanel(); W3() && W3().setData && W3().setData(); } return; }
   if (d.act === "wizclose") { show("home"); return toast("先不發了，剛剛寫的還留著", {icon: "info"}); }
   if (d.act === "pwshow") { const A = U.auth; A.show = !A.show; renderLogin(); return $("#si-pw").focus(); }
   if (d.act === "logout") return logout();
   if (d.act === "tour") { closeDlg(); setTimeout(() => tour(true), 350); return; }
+  if (d.act === "seedtog") { try { DEMO_SEED ? localStorage.removeItem("xuqiu-seed") : localStorage.setItem("xuqiu-seed", "1"); } catch (x) {} return location.reload(); }
   if (d.act === "reset") { try { localStorage.removeItem(KEY); localStorage.removeItem(TOUR_KEY); } catch (x) {} S = seed(); installBooks(); U.newId = null; U.sheetFields = null; U.draft.att = []; save(); toast("示範資料重設好了"); return logout(); }
   if (d.act === "locate") { W3() && W3().focus(d.id, 22); return W3() && W3().highlight([d.id]); }
   if (d.fav) { e.stopPropagation(); const t = T(d.fav); t.fav = !t.fav; save(); refresh(); return toast(t.fav ? "已收藏，在任務清單「收藏」分頁" : "已取消收藏", t.fav ? {} : {icon: "bookmark", undo: () => { t.fav = true; save(); refresh(); }}); }
@@ -2676,10 +2772,10 @@ document.addEventListener("click", e => {
   if (d.act === "fapply") { U.filter = clone(DLG.f); closeDlg(); return renderPanel(); }
   if (d.reason !== undefined) { DLG.r = +d.reason; $$("#dialog .opt").forEach((o, k) => { o.classList.toggle("sel", k === DLG.r); o.setAttribute("aria-pressed", k === DLG.r); }); $("#rej-who").textContent = REASONS[DLG.r][3](T(DLG.id)); return; }
   // B：發起人把球踢給你，你接住後球帶到會議室
-  if (d.act === "accept") { const id = d.id, t = T(id); closeDlg(); return playPass([[roomOf(t.from), meA().room || "UI/UX 組"]], t).then(() => { accept(id); toast(`已接受「${t.title}」，球送到會議室，等開工會議`); show("cody", {kind: "room", id}); }); }
-  if (d.act === "claim") { const id = d.id, t = T(id); closeDlg(); return playPass([["desk", meA().room || "UI/UX 組"]], t).then(() => { claim(id); toast(`你接了「${t.title}」，移到指派給我`); show("cody", {kind: "room", id}); }); }
+  if (d.act === "accept") { const id = d.id, t = T(id), wf = t.waitFor; closeDlg(); accept(id); W3() && W3().setData && W3().setData(); toast(wf ? `先接下「${t.title}」了，等${wf}完成就輪到你` : `接球了，「${t.title}」開始做`, {icon: "check-circle"}); return show("detail", {id}); }
+  if (d.act === "claim") { const id = d.id, t = T(id); closeDlg(); return playPass([["desk", (meA().room || "負責人室")]], t).then(() => { claim(id); toast(`你接了「${t.title}」，開始做`); show("detail", {id}); }); }
   // C：你把球踢回發起人
-  if (d.act === "reject") { const id = d.id, r = DLG.r || 0, t = T(id); closeDlg(); return playPass([[meA().room || "UI/UX 組", roomOf(t.from)]], t).then(() => { t.role = "gone"; t.st = "你已回踢"; save(); renderPanel(); toast(REASONS[r][3](t).replace("會收到", "收到了")); }); }
+  if (d.act === "reject") { const id = d.id, r = DLG.r || 0, t = T(id), note = (($("#rej-txt") || {}).value || "").trim(), ask = U.rejAsk || 0; closeDlg(); return playPass([[(meA().room || "負責人室"), roomOf(t.from)]], t).then(() => { Object.assign(t, {role: "gone", st: "你已回踢", backReason: REASONS[r][1], backNote: note, backAsk: ask > (t.points || 0) ? ask : 0}); save(); renderPanel(); W3() && W3().setData && W3().setData(); toast(`踢回給${(P[t.from] || {n: "發起人"}).n}了，他會收到你的理由`, {icon: "corner-up-left"}); }); }
   if (d.act === "replay") return replayHandoff(d.id);
   if (d.act === "export") return exportMd(d.id);
   if (d.act === "follow") { U.follow = !U.follow; renderPanel(); return toast(U.follow ? "每一棒交件都會通知你" : "已取消追蹤", {icon: "bell"}); }
@@ -2704,7 +2800,7 @@ document.addEventListener("click", e => {
   if (d.act === "reana") { U.anaDone = false; return renderPanel(); }
   if (d.ptsset) { (U.sheetFields || (U.sheetFields = sheetDefaults())).pts = +d.ptsset; return renderPanel(); }
   if (d.act === "send") return sendOut().then(() => { show("s5"); W3() && W3().focus(U.newId, 40); });   // 舊的五步畫面（已經沒有入口，留著等 hank 說刪）
-  if (d.act === "topool") { const t = T(d.id); if (!t) return; return playPass([[meA().room || "UI/UX 組", "desk"]], t).then(() => { toPool(d.id); toast(`「${t.title}」丟到公池了，所有部門都能接`, {icon: "inbox"}); renderPanel(); W3() && W3().setData && W3().setData(); }); }
+  if (d.act === "topool") { const t = T(d.id); if (!t) return; return playPass([[(meA().room || "負責人室"), "desk"]], t).then(() => { toPool(d.id); toast(`「${t.title}」丟到公池了，所有部門都能接`, {icon: "inbox"}); renderPanel(); W3() && W3().setData && W3().setData(); }); }
 });
 /* ======================================================================
    12-08 hank：新的發需求——點畫面中央的「＋ 發需求」→ 一張需求單（有預設選項，找誰做也在單子裡，每一組寫清楚要做什麼、做到哪）
@@ -2725,9 +2821,12 @@ const NF_WHY = ["辦活動要用", "客戶或主管要求", "修正現有問題"
 const NF_SPEC = ["手機和桌機都能用", "要能匯出名單", "要寄通知信", "要追蹤數據", "符合品牌規範", "要有個資同意"];
 const NF_DUE = [["1w", "一週內", 7], ["2w", "兩週內", 14], ["1m", "一個月內", 30], ["date", "指定日期", 0]];
 const NF_PTS = [20, 40, 60, 100];
+const NF_TYPE = {"新增": "做新的", "更改": "改現有的", "刪除": "拿掉舊的"};   // 12-08 hank 看不懂「新增／更改／刪除」，畫面改白話；存的值不變
 let NF = null;
-const nfBlank = () => ({step: "form", f: {title: "", type: "新增", owner: ME, why: [], whyX: "", desc: "", spec: [], due: "2w", dueDate: addD(TODAY, 14), pts: 40, pool: false, depts: []}, ai: [], warn: []});
+const nfBlank = () => ({step: "form", f: {title: "", type: "新增", owner: ME, why: [], whyX: "", desc: "", spec: [], due: "2w", dueDate: addD(TODAY, 14), pts: 40, pool: false, mode: "seq", depts: []}, ai: [], warn: []});
 const nfDueD = f => f.due === "date" ? (f.dueDate || addD(TODAY, 14)) : addD(TODAY, (NF_DUE.find(x => x[0] === f.due) || NF_DUE[1])[2]);
+const outOf = k => (ACCT[k] && ACCT[k].lv === "boss") || k === "boss" ? "公司專案" : deptName(k);   // 總經理發的單，出題單位寫公司專案（他沒有部門預算）
+const nfP = d => d.p || leadOf(d.n);
 const nfJobTxt = d => [...d.jobs, d.jobX.trim()].filter(Boolean).join("、");
 const nfSplit = () => { const f = NF.f, n = f.depts.length; if (!n) return; const unit = Math.max(5, Math.floor(f.pts / n / 5) * 5); f.depts.forEach((d, i) => { d.pts = unit + (i === 0 ? Math.max(0, f.pts - unit * n) : 0); }); };
 function nfMissing() { const f = NF.f, m = [], b = myBudget();
@@ -2738,11 +2837,12 @@ function nfMissing() { const f = NF.f, m = [], b = myBudget();
   return m; }
 function nfFilled() { const f = NF.f; return [f.title.trim().length >= 2, true, true, f.why.length || f.whyX.trim().length >= 2, !!f.desc.trim(), f.spec.length > 0, f.pool || (f.depts.length && f.depts.every(d => nfJobTxt(d) && d.crit.length)), true].filter(Boolean).length; }
 function openNF(o = {}) { if (document.body.classList.contains("login")) return; closeDlg(true); NF = nfBlank(); NF.f.owner = ME; if (o.dept && NF_JOBS[o.dept]) nfAddDept(o.dept, true); document.body.classList.add("nf-on"); nfRender(); setTimeout(() => { const t = $("#nf [data-nfi='title']"); t && t.focus(); }, 80); }
-function nfClose() { document.body.classList.remove("nf-on", "nf-side"); const el = $("#nf"); if (el) el.innerHTML = ""; }
+function nfClose() { W3() && W3().meetEnd && W3().meetEnd(); document.body.classList.remove("nf-on", "nf-side"); const el = $("#nf"); if (el) el.innerHTML = ""; }
 function nfAddDept(n, quiet) { const f = NF.f; if (f.depts.some(d => d.n === n)) return; f.depts.push({n, jobs: [], jobX: "", crit: [], pts: 0}); nfSplit(); if (!quiet) nfRender(); }
 const nfChip = (on, attrs, txt) => `<button type="button" class="nf-chip ${on ? "on" : ""}" aria-pressed="${!!on}" ${attrs}>${txt}</button>`;
 function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people = Object.keys(ACCT).filter(k => ACCT[k].room === meA().room || k === ME);
-  const deptCard = (d, i) => `<div class="nf-dept"><div class="nf-dh">${av(leadOf(d.n), "av-lg")}<span class="m"><b>${NF_LAB[d.n]}</b><small>${d.n}・送給 ${esc(P[leadOf(d.n)].n)}（組長）</small></span>
+  const deptCard = (d, i) => `<div class="nf-dept"><div class="nf-dh">${av(nfP(d), "av-lg")}<span class="m"><b>${f.depts.length > 1 && f.mode === "seq" ? `<i class="nf-ord">第 ${i + 1} 棒</i>` : ""}${NF_LAB[d.n]}</b><small>${d.n}・送給 <select class="nf-who" data-nfi="dp" data-i="${i}" aria-label="${NF_LAB[d.n]}送給誰">${Object.keys(ACCT).filter(k => ACCT[k].room === d.n).sort((a, b2) => (ACCT[a].lv === "mgr" ? 0 : 1) - (ACCT[b2].lv === "mgr" ? 0 : 1)).map(k => `<option value="${k}" ${nfP(d) === k ? "selected" : ""}>${esc(P[k].n)}（${ACCT[k].lv === "mgr" ? "組長" : ACCT[k].title}）</option>`).join("")}</select></small></span>
+        ${f.depts.length > 1 && f.mode === "seq" ? `<span class="nf-mv"><button type="button" data-nf="mv" data-i="${i}" data-v="-1" ${i ? "" : "disabled"} aria-label="${NF_LAB[d.n]}往前一棒">${ic("chevron-left", "i-sm")}</button><button type="button" data-nf="mv" data-i="${i}" data-v="1" ${i < f.depts.length - 1 ? "" : "disabled"} aria-label="${NF_LAB[d.n]}往後一棒">${ic("chevron-right", "i-sm")}</button></span>` : ""}
         <span class="nf-pts"><button type="button" data-nf="dpts" data-i="${i}" data-v="-5" aria-label="少 5 點">−</button><b>${d.pts}</b><button type="button" data-nf="dpts" data-i="${i}" data-v="5" aria-label="多 5 點">＋</button><small>點</small></span>
         <button type="button" class="ibtn" data-nf="rmdept" data-i="${i}" aria-label="拿掉${NF_LAB[d.n]}">${ic("x", "i-sm")}</button></div>
       <div class="nf-lb">要他做什麼<em>點選，可複選</em></div><div class="nf-chips">${NF_JOBS[d.n].map(([j]) => nfChip(d.jobs.includes(j), `data-nf="job" data-i="${i}" data-v="${j}"`, j)).join("")}</div>
@@ -2750,20 +2850,20 @@ function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people =
       <div class="nf-lb">這組做到哪<em>驗收時照這幾條看</em></div>
       <div class="nf-crit">${d.crit.map((c, j) => `<span class="nf-ci">${ic("check", "i-sm")}<span>${esc(c)}</span><button type="button" data-nf="rmcrit" data-i="${i}" data-j="${j}" aria-label="拿掉這一條">${ic("x", "i-sm")}</button></span>`).join("") || '<span class="muted">點上面的選項會自動帶出，也可以自己加</span>'}</div>
       <div class="nf-add"><input class="nf-in" data-nfadd="crit" data-i="${i}" placeholder="自己加一條，按 Enter" aria-label="${NF_LAB[d.n]}加一條驗收條件" maxlength="60"><button type="button" class="btn btn-s btn-sm" data-nf="addcrit" data-i="${i}">加</button></div></div>`;
-  return `<div class="nf-win" role="dialog" aria-modal="true" aria-label="發需求"><div class="nf-h"><div><h2>發需求</h2><p>填好這張需求單，選項用點的就好</p></div><span class="nf-prog">已填 ${nfFilled()} / 8</span><button type="button" class="ibtn" data-nf="close" aria-label="關閉">${ic("x")}</button></div>
+  return `<div class="nf-win" role="dialog" aria-modal="true" aria-label="發需求"><div class="nf-h"><div><h2>發需求</h2><p>選項用點的就好；要打字的格子是空的時候，按 <kbd>→</kbd> 可以直接帶入灰色的字</p></div><span class="nf-prog">已填 ${nfFilled()} / 8</span><button type="button" class="ibtn" data-nf="close" aria-label="關閉">${ic("x")}</button></div>
   <div class="nf-b">
     <section><h3><i>1</i>這是什麼</h3>
-      <label class="nf-lb" for="nf-title">功能名稱<em>必填</em></label><input id="nf-title" class="nf-in nf-big" data-nfi="title" value="${esc(f.title)}" placeholder="例：職涯博覽會" maxlength="30">
-      <div class="nf-row"><div><div class="nf-lb">申請類別</div><div class="nf-seg" role="radiogroup" aria-label="申請類別">${["新增", "更改", "刪除"].map(t => `<button type="button" role="radio" aria-checked="${f.type === t}" class="${f.type === t ? "on" : ""}" data-nf="type" data-v="${t}">${t}</button>`).join("")}</div></div>
+      <label class="nf-lb" for="nf-title">功能名稱<em>必填</em></label><input id="nf-title" class="nf-in nf-big" data-nfi="title" value="${esc(f.title)}" placeholder="職涯博覽會" data-ph maxlength="30">
+      <div class="nf-row"><div><div class="nf-lb">這次是要<em>公司需求單的「申請類別」</em></div><div class="nf-seg" role="radiogroup" aria-label="這次是要做新的、改現有的，還是拿掉舊的">${["新增", "更改", "刪除"].map(t => `<button type="button" role="radio" aria-checked="${f.type === t}" class="${f.type === t ? "on" : ""}" data-nf="type" data-v="${t}">${NF_TYPE[t]}</button>`).join("")}</div></div>
         <div><label class="nf-lb" for="nf-owner">負責人</label><select id="nf-owner" class="nf-in" data-nfi="owner">${people.map(k => `<option value="${k}" ${f.owner === k ? "selected" : ""}>${accName(k)}（${ACCT[k].title}）</option>`).join("")}</select></div></div></section>
     <section><h3><i>2</i>為什麼、做什麼</h3>
       <div class="nf-lb">需求目的<em>必填，可複選</em></div><div class="nf-chips">${NF_WHY.map(w => nfChip(f.why.includes(w), `data-nf="why" data-v="${w}"`, w)).join("")}</div>
-      <input class="nf-in" data-nfi="whyX" value="${esc(f.whyX)}" placeholder="補一句（可以不填）：例：3 月在台北世貿，預估 300 人" aria-label="需求目的補充" maxlength="80">
-      <label class="nf-lb" for="nf-desc">功能說明<em>可以不填，AI 會幫你補</em></label><textarea id="nf-desc" class="nf-in" data-nfi="desc" rows="2" maxlength="200" placeholder="想到什麼先寫什麼">${esc(f.desc)}</textarea>
+      <input class="nf-in" data-nfi="whyX" value="${esc(f.whyX)}" placeholder="3 月在台北世貿，預估 300 人" data-ph aria-label="需求目的補充（可以不填）" maxlength="80">
+      <label class="nf-lb" for="nf-desc">功能說明<em>可以不填，AI 會幫你補</em></label><textarea id="nf-desc" class="nf-in" data-nfi="desc" rows="2" maxlength="200" data-ph placeholder="做活動報名頁，手機和桌機都能報名，送出後寄確認信">${esc(f.desc)}</textarea>
       <div class="nf-lb">產品規格<em>整張單共用</em></div><div class="nf-chips">${[...NF_SPEC, ...f.spec.filter(x => !NF_SPEC.includes(x))].map(x => nfChip(f.spec.includes(x), `data-nf="spec" data-v="${esc(x)}"`, esc(x))).join("")}</div>
       <div class="nf-add"><input class="nf-in" data-nfadd="spec" placeholder="自己加一條規格，按 Enter" aria-label="加一條產品規格" maxlength="60"><button type="button" class="btn btn-s btn-sm" data-nf="addspec">加</button></div></section>
     <section><h3><i>3</i>找誰做<span class="nf-sw"><button type="button" class="ui-switch" role="switch" aria-checked="${!!f.pool}" aria-label="不指定，發到公池" data-nf="pool"></button>不指定，發到公池</span></h3>
-      ${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}不指定部門，球會放在大廳的公池，誰先認領就是誰的。</p>` : `${f.depts.map(deptCard).join("")}
+      ${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}不指定部門，球會放在大廳的公池，誰先認領就是誰的。</p>` : `${f.depts.length > 1 ? `<div class="nf-mode"><div class="nf-seg" role="radiogroup" aria-label="怎麼進行">${[["seq", "照順序接力"], ["par", "同時進行"]].map(([k, n2]) => `<button type="button" role="radio" aria-checked="${f.mode === k}" class="${f.mode === k ? "on" : ""}" data-nf="mode" data-v="${k}">${n2}</button>`).join("")}</div><span>${f.mode === "seq" ? "每個人都先拿到球；第 1 棒先做，做完交回你，你檢查通過再踢給下一棒" : "每一組同時收到球，各做各的"}</span></div>` : ""}${f.depts.map(deptCard).join("")}
       <div class="nf-lb">${f.depts.length ? "再加一組" : "點一個部門"}<em>球會送給那一組的組長</em></div>
       <div class="nf-heads">${ALL_DEPTS.filter(n => n !== meA().room && !f.depts.some(d => d.n === n)).map(n => `<button type="button" class="nf-head" data-nf="adddept" data-v="${n}">${av(leadOf(n), "av-lg")}<b>${NF_LAB[n]}</b><small>${esc(P[leadOf(n)].n)}</small></button>`).join("") || '<span class="muted">所有部門都加了</span>'}</div>`}</section>
     <section><h3><i>4</i>什麼時候、多少</h3>
@@ -2773,13 +2873,9 @@ function nfForm() { const f = NF.f, b = myBudget(), miss = nfMissing(), people =
   </div>
   <div class="nf-f"><span class="nf-miss ${miss.length ? "bad" : ""}">${miss.length ? "還缺：" + miss.slice(0, 3).join("、") + (miss.length > 3 ? "…" : "") : "都填好了，送出後 AI 會再幫你檢查一次"}</span><button type="button" class="btn btn-s" data-nf="close">取消</button><button type="button" class="btn btn-p ${miss.length ? "dis" : ""}" data-nf="submit" ${miss.length ? 'aria-disabled="true"' : ""}>送出${ic("send")}</button></div></div>`; }
 /* 過場：會議室，被找的人一個個走進來坐下；下面 AI 一行一行檢查 */
-function nfLoading() { const f = NF.f, ppl = f.pool ? [] : f.depts.map(d => leadOf(d.n)), n = ppl.length, seat = i => { const a = Math.PI * (0.18 + 0.64 * (n === 1 ? .5 : i / (n - 1))); return [50 - Math.cos(a) * 34, 56 + Math.sin(a) * 26]; };
+function nfLoading() { const f = NF.f;
   const checks = [["目的寫清楚了嗎", "why"], ["規格能不能驗收", "spec"], ["期限合不合理", "due"], [f.pool ? "公池的人看得懂嗎" : "每一組知道要做什麼嗎", "crit"]];
-  return `<div class="nf-win nf-load" role="status" aria-live="polite"><div class="nf-h"><div><h2>${f.pool ? "準備放進公池" : "找大家進會議室"}</h2><p>AI 正在檢查這張需求單</p></div></div>
-    <div class="mr"><div class="mr-room"><span class="mr-door"></span><span class="mr-table"><i>${esc(f.title.trim().slice(0, 8))}</i></span>
-      <span class="mr-p me" style="left:50%;top:22%">${accAv(ME, "av-lg")}<small>${accName(ME)}</small></span>
-      ${ppl.map((k, i) => { const [x, y] = seat(i); return `<span class="mr-p in" style="--x:${x}%;--y:${y}%;--d:${(.5 + i * .9).toFixed(1)}s">${av(k, "av-lg")}<small>${NF_LAB[f.depts[i].n]}・${esc(P[k].n)}</small></span>`; }).join("")}
-      ${f.pool ? `<span class="mr-pool" style="--d:.6s">${ic("inbox")}公池</span>` : ""}</div></div>
+  return `<div class="nf-win nf-load" role="status" aria-live="polite"><div class="nf-h"><div><h2>${f.pool ? "準備放進公池" : "大家進會議室了"}</h2><p>AI 正在檢查這張需求單</p></div></div>
     <ul class="nf-checks">${checks.map(([t, k], i) => { const add = NF.ai.filter(a => a.k === k).length, w = NF.warn.some(x => x.k === k); return `<li style="--d:${(.9 + i * .85).toFixed(2)}s"><span class="ck">${ic("check", "i-sm")}</span>${t}<em>${add ? `補了 ${add} 條` : w ? "有一個提醒" : "沒問題"}</em></li>`; }).join("")}</ul></div>`; }
 function nfAI() { const f = NF.f, ai = [], warn = [];   // 假的 AI：照規則補，不是真的分析
   const whyT = [...f.why, f.whyX.trim()].filter(Boolean).join("；");
@@ -2795,32 +2891,39 @@ function nfResult() { const f = NF.f, A = k => NF.ai.map((a, j) => ({...a, j})).
   const row = (k, v) => `<div class="nf-r"><span>${k}</span><div>${v}</div></div>`;
   return `<div class="nf-win" role="dialog" aria-modal="true" aria-label="AI 檢查結果"><div class="nf-h"><div><h2>AI 檢查完了</h2><p>${nAdd ? `幫你補了 ${nAdd} 處（綠底），不要的取消打勾` : "都寫得很清楚，沒有要補的"}${NF.warn.length ? `；有 ${NF.warn.length} 個提醒` : ""}</p></div><button type="button" class="ibtn" data-nf="close" aria-label="關閉">${ic("x")}</button></div>
   <div class="nf-b nf-res">${NF.warn.map(w => `<p class="nf-warn">${ic("info", "i-sm")}${esc(w.text)}</p>`).join("")}
-    <section>${row("功能名稱", `<b>${esc(f.title.trim())}</b>`)}${row("申請類別", f.type)}${row("負責人", `${accName(f.owner)}（${ACCT[f.owner].title}）`)}
+    <section>${row("功能名稱", `<b>${esc(f.title.trim())}</b>`)}${row("這次是要", NF_TYPE[f.type])}${row("負責人", `${accName(f.owner)}（${ACCT[f.owner].title}）`)}
       ${row("需求目的", esc(whyT))}${row("功能說明", (f.desc.trim() ? esc(f.desc.trim()) : "") + A("desc").map(mark).join(""))}
       ${row("產品規格", `<ul>${f.spec.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${A("spec").map(mark).join("")}`)}
       ${row("希望完成時間", mdw(nfDueD(f)))}${row("懸賞點數", `+${f.pts}・從${esc(budName())}預算扣`)}</section>
-    <section><h3>找誰做</h3>${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}發到公池，誰先認領就是誰的。</p>` : f.depts.map((d, i) => `<div class="nf-dept res"><div class="nf-dh">${av(leadOf(d.n), "av-lg")}<span class="m"><b>${NF_LAB[d.n]}・${esc(P[leadOf(d.n)].n)}</b><small>要他做：${esc(nfJobTxt(d))}</small></span><span class="tag acc">+${d.pts}</span></div>
+    <section><h3>找誰做</h3>${f.pool ? `<p class="nf-note">${ic("inbox", "i-sm")}發到公池，誰先認領就是誰的。</p>` : f.depts.map((d, i) => `<div class="nf-dept res"><div class="nf-dh">${av(nfP(d), "av-lg")}<span class="m"><b>${f.depts.length > 1 && f.mode === "seq" ? `第 ${i + 1} 棒・` : ""}${NF_LAB[d.n]}・${esc(P[nfP(d)].n)}</b><small>要他做：${esc(nfJobTxt(d))}</small></span><span class="tag acc">+${d.pts}</span></div>
         <ul>${d.crit.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${NF.ai.map((a, j) => ({...a, j})).filter(a => a.at === "crit" && a.i === i).map(mark).join("")}</div>`).join("")}</section></div>
   <div class="nf-f"><button type="button" class="btn btn-s" data-nf="back">${ic("chevron-left", "i-sm")}回去改</button><span style="flex:1"></span><button type="button" class="btn btn-p" data-nf="confirm">確認送出${ic("send")}</button></div></div>`; }
-function nfRender() { const el = $("#nf"); if (!el || !NF) return; const sc = el.querySelector(".nf-b"), top = sc ? sc.scrollTop : 0; document.body.classList.toggle("nf-side", NF.step === "loading");
-  el.innerHTML = NF.step === "form" ? nfForm() : NF.step === "loading" ? nfLoading() : nfResult(); const s2 = el.querySelector(".nf-b"); if (s2) s2.scrollTop = NF.step === "form" ? top : 0; }
+function nfRender() { const el = $("#nf"); if (!el || !NF) return; const sc = el.querySelector(".nf-b"), top = sc ? sc.scrollTop : 0, same = NF.drawn === NF.step; document.body.classList.toggle("nf-side", NF.step === "loading");
+  const ae = document.activeElement, key = ae && el.contains(ae) ? ["nf", "v", "i", "j", "nfi", "nfadd"].filter(k => ae.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(ae.dataset[k])}"]`).join("") : "";   // 12-08 hank：點選項不要整個視窗重新跳一下——同一頁重畫時不播彈出動畫，焦點留在剛點的那一顆
+  el.innerHTML = NF.step === "form" ? nfForm() : NF.step === "loading" ? nfLoading() : nfResult(); NF.drawn = NF.step;
+  const w = el.querySelector(".nf-win"); if (w && same) w.classList.add("still");
+  const s2 = el.querySelector(".nf-b"); if (s2) s2.scrollTop = same ? top : 0;
+  if (same && key) { const again = el.querySelector(key); again && again.focus({preventScroll: true}); } }
 function nfSubmit() { const miss = nfMissing(); if (miss.length) return toast(`還缺：${miss[0]}`, {icon: "info"}); nfAI(); NF.step = "loading"; nfRender();
-  const n = NF.f.pool ? 0 : NF.f.depts.length, ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : Math.max(4600, 1400 + n * 900 + 1200);
-  clearTimeout(NF.tm); NF.tm = setTimeout(() => { if (NF && NF.step === "loading") { NF.step = "result"; nfRender(); const b = $("#nf [data-nf='confirm']"); b && b.focus(); } }, ms); }
+  const f = NF.f, still = matchMedia("(prefers-reduced-motion: reduce)").matches, n = f.pool ? 0 : f.depts.length, ms = still ? 1200 : 4600, wait = t => new Promise(r => setTimeout(r, t)), run = NF.run = Date.now();
+  const names = [accName(ME), ...(f.pool ? [] : f.depts.map(d => `${NF_LAB[d.n]}・${P[nfP(d)].n}`))];   // 12-09 hank：過場是 3D 會議室，真的小人走進來
+  const scene = W3() && W3().meet ? W3().meet(f.pool ? [] : f.depts.map(d => d.n), names, still) : Promise.resolve();
+  Promise.all([Promise.resolve(scene).catch(() => {}), wait(ms)]).then(() => { if (NF && NF.run === run && NF.step === "loading") { NF.step = "result"; nfRender(); const b = $("#nf [data-nf='confirm']"); b && b.focus(); } }); }
 function nfConfirm() { const f = NF.f, on = k => NF.ai.filter(a => a.on && a.at === k), desc = [f.desc.trim(), ...on("desc").map(a => a.text)].filter(Boolean).join(" "), spec = [...f.spec, ...on("spec").map(a => a.text)], whyT = [...f.why, f.whyX.trim()].filter(Boolean).join("；"), dd = nfDueD(f);
-  S.depts = f.pool ? [] : f.depts.map((d, i) => ({n: d.n, p: leadOf(d.n), duty: nfJobTxt(d), lab: NF_LAB[d.n], pts: d.pts, crit: [...d.crit, ...NF.ai.filter(a => a.on && a.at === "crit" && a.i === i).map(a => a.text)]}));
-  U.pool = !!f.pool; U.keepDepts = true;
+  S.depts = f.pool ? [] : f.depts.map((d, i) => ({n: d.n, p: nfP(d), duty: nfJobTxt(d), lab: NF_LAB[d.n], pts: d.pts, crit: [...d.crit, ...NF.ai.filter(a => a.on && a.at === "crit" && a.i === i).map(a => a.text)]}));
+  U.pool = !!f.pool; U.keepDepts = true; U.seq = !f.pool && f.depts.length > 1 && f.mode === "seq";
   U.sheetFields = {title: f.title.trim(), what: desc || f.title.trim(), done: spec.length ? spec : ["照需求單的內容完成"], why: whyT, due: mdw(dd), dueD: dd, pts: f.pts, ptsSet: true,
     need: {owner: f.owner, type: f.type, due: dd, why: whyT, spec: spec.join("\n"), title: f.title.trim(), desc}};
-  const n = S.depts.length, ttl = f.title.trim(), pool = !!f.pool; nfClose(); hidePanel && hidePanel();
-  return sendOut().then(() => { show("home"); W3() && W3().setData && W3().setData(); toast(pool ? `「${ttl}」放進公池了` : `「${ttl}」送出了：一張需求單，${n} 個部門都收到通知`, {icon: "send"}); }); }
+  const n = S.depts.length, ttl = f.title.trim(), pool = !!f.pool, seq = U.seq; nfClose(); hidePanel && hidePanel();
+  return sendOut().then(() => { show("home"); W3() && W3().setData && W3().setData(); toast(pool ? `「${ttl}」放進公池了` : seq ? `「${ttl}」送出了：${n} 顆球都踢出去了，第 1 棒先開始` : `「${ttl}」送出了：一張需求單，${n} 個部門都收到通知`, {icon: "send"}); }); }
 function nfInit() { if ($("#nf")) return;
   document.body.insertAdjacentHTML("beforeend", `<button type="button" id="needFab" aria-label="發需求">${ic("plus")}<span>發需求</span></button><div id="nf"></div>`);
   $("#needFab").addEventListener("click", () => openNF());
   const el = $("#nf");
   el.addEventListener("click", e => { if (!NF) return; if (e.target === el && NF.step !== "loading") return; const b = e.target.closest("[data-nf]"); if (!b) return; const d = b.dataset, f = NF.f, k = d.nf, tog = (arr, v) => { const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); };
-    if (k === "close") return nfClose(); if (k === "submit") return nfSubmit(); if (k === "back") { NF.step = "form"; return nfRender(); } if (k === "confirm") return nfConfirm();
+    if (k === "close") return nfClose(); if (k === "submit") return nfSubmit(); if (k === "back") { W3() && W3().meetEnd && W3().meetEnd(); NF.step = "form"; return nfRender(); } if (k === "confirm") return nfConfirm();
     if (k === "aitog") { NF.ai[+d.j].on = b.checked; return nfRender(); }
+    if (k === "mode") f.mode = d.v; if (k === "mv") { const i = +d.i, j = i + +d.v; if (j >= 0 && j < f.depts.length) { const x = f.depts.splice(i, 1)[0]; f.depts.splice(j, 0, x); } }
     if (k === "type") f.type = d.v; if (k === "why") tog(f.why, d.v); if (k === "spec") tog(f.spec, d.v); if (k === "due") f.due = d.v;
     if (k === "pts") { f.pts = +d.v; nfSplit(); } if (k === "ptsd") { f.pts = Math.max(10, f.pts + +d.v); nfSplit(); }
     if (k === "pool") f.pool = !f.pool; if (k === "adddept") return nfAddDept(d.v); if (k === "rmdept") { f.depts.splice(+d.i, 1); nfSplit(); }
@@ -2830,18 +2933,27 @@ function nfInit() { if ($("#nf")) return;
     if (k === "addcrit" || k === "addspec") { const inp = b.parentElement.querySelector("input"), v = inp.value.trim(); if (!v) return inp.focus(); k === "addspec" ? (f.spec.includes(v) || f.spec.push(v)) : f.depts[+d.i].crit.push(v); }
     nfRender(); });
   el.addEventListener("input", e => { if (!NF) return; const t = e.target, f = NF.f; if (!t.dataset.nfi) return; const k = t.dataset.nfi;
-    if (k === "jobX") f.depts[+t.dataset.i].jobX = t.value; else f[k] = t.value;
-    if (k === "owner" || k === "dueDate") return nfRender();
+    if (k === "jobX") f.depts[+t.dataset.i].jobX = t.value; else if (k === "dp") f.depts[+t.dataset.i].p = t.value; else f[k] = t.value;
+    if (k === "owner" || k === "dueDate" || k === "dp") return nfRender();
     const miss = nfMissing(), m = $("#nf .nf-miss"), s = $("#nf [data-nf='submit']"), pr = $("#nf .nf-prog");   // 打字時不整個重畫，只更新底下那一行
-    if (m) { m.classList.toggle("bad", !!miss.length); m.textContent = miss.length ? "還缺：" + miss.slice(0, 3).join("、") + (miss.length > 3 ? "…" : "") : "都填好了，送出後 AI 會再幫你檢查一次"; } if (s) s.classList.toggle("dis", !!miss.length); if (pr) pr.textContent = `已填 ${nfFilled()} / 8`; });
-  el.addEventListener("keydown", e => { if (!NF) return; if (e.key === "Escape" && NF.step !== "loading") return nfClose(); if (e.key === "Enter" && e.target.dataset.nfadd) { e.preventDefault(); const b = e.target.parentElement.querySelector("button"); b && b.click(); setTimeout(() => { const again = $(`#nf [data-nfadd="${e.target.dataset.nfadd}"]${e.target.dataset.i ? `[data-i="${e.target.dataset.i}"]` : ""}`); again && again.focus(); }, 0); } });
+    if (m) { m.classList.toggle("bad", !!miss.length); m.textContent = miss.length ? "還缺：" + miss.slice(0, 3).join("、") + (miss.length > 3 ? "…" : "") : "都填好了，送出後 AI 會再幫你檢查一次"; } if (s) { s.classList.toggle("dis", !!miss.length); miss.length ? s.setAttribute("aria-disabled", "true") : s.removeAttribute("aria-disabled"); } if (pr) pr.textContent = `已填 ${nfFilled()} / 8`; });
+  el.addEventListener("keydown", e => { if (!NF) return; if (e.key === "Escape" && NF.step !== "loading") return nfClose();
+    if ((e.key === "ArrowRight" || e.key === "Tab") && !e.shiftKey && e.target.hasAttribute && e.target.hasAttribute("data-ph") && !e.target.value && e.target.placeholder) { if (e.key === "ArrowRight") e.preventDefault(); e.target.value = e.target.placeholder; e.target.dispatchEvent(new Event("input", {bubbles: true})); }   /* 12-08 hank：空格按 → 帶入灰色的範例字 */
+    if (e.key === "Enter" && e.target.dataset.nfadd) { e.preventDefault(); const b = e.target.parentElement.querySelector("button"); b && b.click(); setTimeout(() => { const again = $(`#nf [data-nfadd="${e.target.dataset.nfadd}"]${e.target.dataset.i ? `[data-i="${e.target.dataset.i}"]` : ""}`); again && again.focus(); }, 0); } });
 }
 /* 送出：播踢球，再照規則建立需求。Cody 的踢球做好後設 window.NEED_KICK = ({from, pool, pts, depts:[{n,id,pts}]}) => Promise，就會改用他的 */
-function sendOut() { const from = meA().room || "UI/UX 組", pts = (U.sheetFields || {}).pts || 40, sp = U.pool ? [] : deptSplit(), ids = peekIds(U.pool ? 1 : S.depts.length), po = i => S.depts[i].pts != null ? S.depts[i].pts : sp[i];
-  const run = window.NEED_KICK ? Promise.resolve(window.NEED_KICK({from, pool: !!U.pool, pts, depts: S.depts.map((x, i) => ({n: x.n, id: ids[i], pts: po(i)}))}))
-    : (U.pool ? [() => playPass([[from, "desk"]], {id: ids[0], points: pts})] : S.depts.map((x, i) => () => playPass([[from, x.n]], {id: ids[i], points: po(i)}))).reduce((p, f) => p.then(f), Promise.resolve());
+function sendOut() { const from = (meA().room || "負責人室"), pts = (U.sheetFields || {}).pts || 40, sp = U.pool ? [] : deptSplit(), ids = peekIds(U.pool ? 1 : S.depts.length), po = i => S.depts[i].pts != null ? S.depts[i].pts : sp[i];
+  if (window.NEED_KICK && !U.pool && S.depts.length > 1) window.__kickBatch = {from, list: S.depts.map(x => x.n)};
+  const run = window.NEED_KICK ? Promise.resolve(window.NEED_KICK({from, pool: !!U.pool, pts, depts: S.depts.map((x, i) => ({n: x.n, id: ids[i], pts: po(i)}))})).then(r => { window.__kickBatch = null; return r; }, e => { window.__kickBatch = null; throw e; })
+    : (U.pool ? [() => playPass([[from, "desk"]], {id: ids[0], points: pts})] : (S.depts.length > 1 && W3() && W3().split ? [() => W3().split(from, S.depts.map(x => x.n), 1, i => ballLand([[from, S.depts[i].n]], {id: ids[i], points: po(i)}))] : S.depts.map((x, i) => () => playPass([[from, x.n]], {id: ids[i], points: po(i)})))).reduce((p, f) => p.then(f), Promise.resolve());
   return run.then(() => { sendNeed(); }); }
 nfInit();
+/* 12-08 晚 hank：右下角的圖例改成右上角的「說明」按鈕，點了才出現 */
+hydrate(document.getElementById("legendBtn")); hydrate(document.getElementById("overview"));
+(() => { const btn = $("#legendBtn"), set = on => { document.body.classList.toggle("lg-open", on); btn.setAttribute("aria-expanded", on); btn.classList.toggle("on", on); };
+  btn.addEventListener("click", e => { e.stopPropagation(); set(!document.body.classList.contains("lg-open")); });
+  document.addEventListener("click", e => { if (document.body.classList.contains("lg-open") && !e.target.closest("#legendBox, #legendBtn")) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("lg-open")) set(false); }); })();
 
 /* 12-08 給 Cody：他的發需求畫面用這一包，規則（指定不進公池、一張需求單、每組要做什麼）都沿用這裡的 */
 window.NEED = {
@@ -2853,13 +2965,13 @@ window.NEED = {
   budget: () => myBudget(),
   /* fields：title 功能名稱、desc 說明、owner 負責人、type 申請類別（新增／更改／刪除）、due 希望完成時間、why 需求目的、spec 產品規格、done 驗收標準（陣列，可不給）、pts 懸賞點數、pool 發到公池 */
   send(f = {}) { const lines = x => String(x || "").split(/\n+/).map(y => y.trim()).filter(Boolean);
-    U.pool = !!f.pool; if (!U.pool && !S.depts.length) return null;
+    U.pool = !!f.pool; if (!U.pool && !S.depts.length) return null; U.seq = !!f.seq && !U.pool && S.depts.length > 1;
     U.sheetFields = {title: f.title || undefined, what: f.desc || f.title || "新的需求", done: (f.done && f.done.length ? f.done : lines(f.spec)).slice(0, 8), why: f.why || "", due: f.due || "", pts: +f.pts || 40,
       need: {owner: f.owner || ME, type: f.type || "新增", due: f.due || "", why: f.why || "", spec: f.spec || "", title: f.title || "", desc: f.desc || ""}};
     if (!U.sheetFields.done.length) U.sheetFields.done = ["照需求單的內容完成"];
     sendNeed(); W3() && W3().setData && W3().setData(); return U.newId; },
   ids: () => (U.newIds || []).slice(),
-  kick(id) { const all = S.tasks.filter(t => t.role === "sent" && (t.id === id || t.grp === id)).reverse(), from = meA().room || "UI/UX 組";
+  kick(id) { const all = S.tasks.filter(t => t.role === "sent" && (t.id === id || t.grp === id)).reverse(), from = (meA().room || "負責人室");
     return all.reduce((p, t) => p.then(() => playPass([[from, t.pool ? "desk" : roomOf(t.to) || "desk"]], t)), Promise.resolve()); }
 };
 function addDept(n) {
@@ -2887,7 +2999,7 @@ window.UI = {
   onCafe() { openDlg("order"); },
   roomStatus(n) { return bookStatus(n); },
   onRoom(n) { if (window.NEED_ON) return window.NEED_ON(n); if (V && V.key === "s4") { if (CANDIDATES[n]) return addDept(n); return toast(`${n}不在這次能找的部門裡`, {icon: "info"}); } },
-  onDept(n, dot) { openDept(n, dot); }, openPool() { closeCal(); closeDept(); show("list", {tab: "open"}); }, closeDept() { closeDept(); }, deptOpen: () => !!(V && V.key === "dept"),
+  onDept(n, dot) { openDept(n, dot); }, openPool() { closeCal(); closeDept(); show("list", {tab: "open"}); }, closeDept() { closeDept(); }, deptOpen: () => !!DEPT_ON,
   data: () => S
 };
 /* 12-07 hank：點部門才出現那一組的資訊（部門卡）：有誰、每人手上幾顆、忙不忙、跟我有關的球、發需求給這組
@@ -2927,7 +3039,7 @@ function pDept(o) {
   const stats = (third) => `<div class="dp-st"><div><small>手上的球</small><b>${total}</b></div><div><small>2 天內到期</small><b>${soon}</b></div>${third}</div>`;
   /* 12-08 hank：點部門＝這組所有的球，有分頁、每顆看得到進度。範圍照身分：職員看跟自己有關的、組長看整組（別組看有往來的）、總經理看全部但不列人名 */
   const scope = W.filter(c => (c.st === "等人接" && !c.to ? inD(c.from) : whoInC(c).some(inD)) && (lv === "boss" ? true : lv === "mgr" ? (own ? true : whoInC(c).some(k => myTeam.includes(k))) : whoInC(c).includes(ME)));
-  const catOf = c => c.st === "已完成" ? "done" : (["被退回", "已往上送"].includes(c.st) || (c.t.due && c.t.due.d < TODAY)) ? "stuck" : ["待接受", "等人接"].includes(c.st) ? "wait" : c.st === "已交件" ? "rev" : "doing";
+  const catOf = c => c.st === "已完成" ? "done" : (["被退回", "已往上送"].includes(c.st) || (c.t.due && c.t.due.d < TODAY)) ? "stuck" : ["待接受", "等人接", "排隊中"].includes(c.st) ? "wait" : c.st === "已交件" ? "rev" : "doing";
   const pctOf = c => { if (c.st === "已完成" || c.st === "已交件") return 100; let m = 0; Object.values(S.books || {}).forEach(b => b.forEach(t => { if (t.id === c.id && t.crit && t.crit.length) m = Math.max(m, t.crit.filter(x => x[0]).length / t.crit.length); })); return Math.round(m * 100); };
   const DT = [["all", "全部"], ["wait", "等接球"], ["doing", "進行中"], ["rev", "等驗收"], ["stuck", "卡住"], ["done", "完成"]], ST_N = {wait: "等接球", doing: "進行中", rev: "等驗收", stuck: "卡住", done: "完成"};
   const dtab = DT.some(x => x[0] === U.dtab) ? U.dtab : "all", shown = scope.filter(c => dtab === "all" ? true : catOf(c) === dtab).sort((x, y) => ["stuck", "wait", "rev", "doing", "done"].indexOf(catOf(x)) - ["stuck", "wait", "rev", "doing", "done"].indexOf(catOf(y)));
@@ -2957,12 +3069,19 @@ function pDept(o) {
 }
 const whoInC = c => [c.from, c.to, c.hold, c.owner, ...((c.t && c.t.handoff) || []).map(h => h.p)].filter(Boolean).map(k => String(k).replace("*", ""));
 const ROOM_DOT = {};
+document.addEventListener("click", e => { const b = e.target.closest("[data-htab]"); if (!b) return; U.htab = b.dataset.htab; renderPanel(); });   // 12-08：首頁任務清單的分頁
 document.addEventListener("input", e => { const el = e.target.closest && e.target.closest("[data-duty]"); if (!el) return; const d = S.depts[+el.dataset.duty]; if (d) { d.duty = el.value; save(); } });   // 12-08 hank：第 4 步每個部門可以輸入要他做什麼
-document.addEventListener("click", e => { const b = e.target.closest("[data-dtab]"); if (!b) return; U.dtab = b.dataset.dtab; renderPanel(); });   // 12-08：部門總覽的分頁
+document.addEventListener("click", e => { const b = e.target.closest("[data-dtab]"); if (!b) return; U.dtab = b.dataset.dtab; deptPopRender(); });   // 12-08：部門總覽的分頁
 document.addEventListener("click", e => { const b = e.target.closest("[data-dsend]"); if (!b) return; const n = b.dataset.dsend, c = (CANDIDATES[n] || []).find(x => x.ai), lead = Object.keys(ACCT).find(x => ACCT[x].room === n && ACCT[x].lv === "mgr");
-  DEPT_ON = null; W3() && W3().selDept && W3().selDept(null); openNF({dept: n}); });
-function openDept(n, dot) { if (DEPT_ON !== n) U.dtab = "all"; DEPT_ON = n; DEPT_DOT = dot || DEPT_DOT; if (dot) ROOM_DOT[n] = dot; closeCal(); document.body.classList.add("dept-on"); show("dept", {n}); W3() && W3().selDept && W3().selDept(n); }   // 12-08 hank：部門資訊改放左邊面板（浮動卡片不用了）
-function closeDept() { if (!DEPT_ON) return; DEPT_ON = null; document.body.classList.remove("dept-on"); W3() && W3().selDept && W3().selDept(null); if (V && V.key === "dept") back(); }   // 點空白處：面板回到原本那一頁
+  closeDept(); openNF({dept: n}); });
+/* 12-08 晚 hank：點部門＝畫面中間跳出那一組的球（原本放左邊面板） */
+function deptPopRender() { const el = $("#deptPop"); if (!el || !DEPT_ON) return; const sc = el.querySelector(".pb"), top = sc ? sc.scrollTop : 0; el.innerHTML = `<div class="dp-win" role="dialog" aria-modal="true" aria-label="${DEPT_ON}的球">${pDept({n: DEPT_ON})}</div>`; const s2 = el.querySelector(".pb"); if (s2) s2.scrollTop = top; }
+function openDept(n, dot) { if (DEPT_ON !== n) U.dtab = "all"; DEPT_ON = n; DEPT_DOT = dot || DEPT_DOT; if (dot) ROOM_DOT[n] = dot; closeCal();
+  if (!$("#deptPop")) { document.body.insertAdjacentHTML("beforeend", '<div id="deptPop"></div>'); const el = $("#deptPop");
+    el.addEventListener("click", e => { if (e.target === el || e.target.closest('[data-act="hide"], .dp-back')) { e.stopPropagation(); e.preventDefault(); return closeDept(); } if (e.target.closest("[data-detail], [data-dsend], [data-taskact]")) setTimeout(closeDept, 0); }, true);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && DEPT_ON) closeDept(); }); }
+  document.body.classList.add("dept-pop"); deptPopRender(); W3() && W3().selDept && W3().selDept(n); const c = $("#deptPop .ibtn"); c && c.focus(); }
+function closeDept() { if (!DEPT_ON) return; DEPT_ON = null; document.body.classList.remove("dept-pop", "dept-on"); const el = $("#deptPop"); if (el) el.innerHTML = ""; W3() && W3().selDept && W3().selDept(null); }
 deptEl.addEventListener("click", e => { const b = e.target.closest("[data-dc]"); if (!b) return; const k = b.dataset.dc;
   if (k === "x") { closeDept(); W3() && W3().overview && W3().overview(); return; }
   if (k === "t") { const t = T(b.dataset.id); closeDept(); if (t && (t.role === "pending" || t.role === "open")) return openDlg("new", {id: t.id}); return show("detail", {id: b.dataset.id}); }
@@ -2978,6 +3097,7 @@ const _save = save; save = function () { _save(); W3() && W3().setData(S); markR
 
 /* ---------- 開始 ---------- */
 S.widgets = S.widgets || seed().widgets;
+if (P.boss) P.boss.role = "總經理";   // 12-08 hank：陳總是總經理（Cody 那邊的人物資料寫創意總監，這裡只改顯示的職稱，沒動他的檔案）
 renderLogin(); hydrate(document.querySelector(".rail")); $("#railMe").insertAdjacentHTML("afterbegin", av("hank", "av-lg"));
 /* 12-03 直接開某一頁（截圖、送 Figma 用）：網址加 ?as=vivian&view=home，或 ?view=cody&kind=room&id=1190。沒加參數時完全照常 */
 (() => { const q = new URLSearchParams(location.search), view = q.get("view"); if (!view) return;
@@ -3527,7 +3647,8 @@ const WX = (() => {
     place(); }
   function place() { const ov = document.getElementById("overview"), mt = document.querySelector(".maptog"), ro = ov && ov.getBoundingClientRect();
     if (mt && ro && ro.width) { mt.style.right = (innerWidth - ro.left + 8) + "px"; mt.style.top = ro.top + "px"; }   // 12-06 協作地圖開關接在看全景左邊
-    const f = mt && mt.offsetWidth ? mt : ov, r = f && f.getBoundingClientRect(); const right = r && r.width ? innerWidth - r.left + 12 : 160; chip.style.right = right + "px"; chip.style.top = (r && r.width ? r.top : 32) + "px"; menu.style.right = right + "px"; menu.style.top = ((r && r.width ? r.bottom : 76) + 8) + "px"; }
+    const lg = document.getElementById("legendBtn"); if (lg && ro && ro.width) { lg.style.right = (innerWidth - ro.left + 12) + "px"; lg.style.top = ro.top + "px"; }   // 12-08 晚：說明按鈕接在看全景左邊，天氣再往左
+    const f = lg && lg.offsetWidth ? lg : mt && mt.offsetWidth ? mt : ov, r = f && f.getBoundingClientRect(); const right = r && r.width ? innerWidth - r.left + 12 : 160; chip.style.right = right + "px"; chip.style.top = (r && r.width ? r.top : 32) + "px"; menu.style.right = right + "px"; menu.style.top = ((r && r.width ? r.bottom : 76) + 8) + "px"; }
   async function fetchWx() { try {   // 只送台北市的座標，不送任何個人資料
       const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=25.04&longitude=121.56&current=temperature_2m,weather_code&timezone=Asia%2FTaipei");
       const j = await res.json(); if (j && j.current) { real = {temp: j.current.temperature_2m, code: j.current.weather_code, ok: true}; } } catch (e) { real.ok = false; } apply(); }
@@ -3951,9 +4072,10 @@ function seeC(c) {
 }
 function ballOfC(c) {   // 12-04：世界的一件 → 球放哪、什麼顏色（輪到目前登入的人＝咖啡黃）
   const me = window.CUR ? CUR() : "hank", t = c.t, RO = k => { const d = (window.UI.P && UI.P(k)) || null; return d; };
+  if (t && t.waitFor && !["已完成", "被退回"].includes(c.st)) return {room: RO(c.to) || RO(c.owner) || "中央大廳", kind: "ink", label: `等${t.waitFor}完成`};   // 12-08 hank：還沒輪到的球是灰的，寫在等誰
   if (c.st === "待接受") return c.to === me ? {room: RO(me), kind: "lime", label: "待接受", attn: !!(t.reply && t.reply.d === TODAY), pend: true} : {room: RO(c.to) || "中央大廳", kind: "ink", label: "待接受"};
   if (c.st === "等人接") return {room: "中央大廳", kind: "ink", label: t.role === "open" ? "認領" : "等人接"};
-  if (c.st === "待開工") return {room: "會議室", kind: c.to === me ? "lime" : "ink", label: "等開工會議"};
+  if (c.st === "待開工") return {room: RO(c.to) || "會議室", kind: c.to === me ? "lime" : "ink", label: "等開工"};   // 12-08 hank：球不放會議室，留在接球的人那裡
   if (c.st === "進行中") { const p = doneRatio(t); return {room: RO(c.hold) || RO(c.to), kind: c.hold === me ? "lime" : "ink", pct: p, label: p ? Math.round(p * 100) + "%" : "剛開工", attn: c.hold === me && !!(t.turn && t.turn.hot)}; }
   if (c.st === "已交件") return {room: RO(c.from), kind: c.from === me ? "lime" : "ink", label: c.from === me ? "去驗收" : "驗收中", attn: c.from === me};
   if (c.st === "被退回") return {room: RO(c.from), kind: c.from === me ? "lime" : "ink", label: "回踢・" + (t.backReason || "")};
@@ -3965,9 +4087,9 @@ function ballOf(t) {
   if (t.role === "pending") return {room: "UI/UX 組", kind: "lime", label: "待接受", attn: t.reply && t.reply.d === TODAY, pend: true};
   if (t.role === "open") return {room: "中央大廳", kind: "ink", label: "認領"};
   if (t.role === "recv") {
-    if (t.st === "待開工") return {room: "會議室", kind: "ink", label: "等開工會議"};
+    if (t.st === "待開工") return {room: (window.MY_ROOM && MY_ROOM()) || "會議室", kind: "ink", label: "等開工"};
     if (t.st === "進行中") { const now = (t.handoff || []).find(h => h.st === "now"), p = doneRatio(t); return {room: now ? ROOM_OF(now.p) : "UI/UX 組", kind: "lime", pct: p, label: Math.round(p * 100) + "%", attn: !!(t.turn && t.turn.hot)}; }
-    if (t.st === "等上一棒") { const now = t.handoff.find(h => h.st === "now"); return {room: ROOM_OF(now.p), kind: "ink", label: "上一棒"}; }
+    if (t.st === "等上一棒") { const now = (t.handoff || []).find(h => h.st === "now"); if (!now) return {room: (window.MY_ROOM && MY_ROOM()) || "UI/UX 組", kind: "ink", label: t.waitFor ? `等${t.waitFor}完成` : "上一棒"}; return {room: ROOM_OF(now.p), kind: "ink", label: "上一棒"}; }   // 12-08：新的接力沒有舊的交接表，球就在自己座位
     if (t.st === "已交件") { const now = (t.handoff || []).find(h => h.st === "now"); const nx = now && now.p ? ROOM_OF(now.p) : ROOM_OF(t.from);
       return {room: nx, kind: "ink", label: now && !/驗收/.test(now.what) ? "下一棒" : "驗收中"}; }
   }
@@ -4081,7 +4203,7 @@ function markRelevance(list) {
   const night = document.body.classList.contains("night");
   ROOMS.filter(r => /^meet/.test(r.pub || "")).forEach(r => { let bz = r.pin.querySelector(".mst"); if (!bz) { bz = document.createElement("span"); bz.className = "mst"; r.pin.querySelector(".card").appendChild(bz); } const st = window.UI.roomStatus ? UI.roomStatus(r.n) : null; bz.textContent = st ? st.label : ""; bz.classList.toggle("busy", !!(st && st.busy));
     const gl = roomGlow[r.n]; if (gl) { gl.material.color.setHex(st && st.busy ? 0xA8A29A : 0xA6D83A); gl.material.opacity = st && st.busy ? .5 : .6; } });
-  ROOMS.forEach(r => { const rel = !emp || near.has(r.n), dim = emp && r.dept && !rel;
+  ROOMS.forEach(r => { const rel = !emp || near.has(r.n), dim = false;   // 12-08 hank：沒有球的部門不再蓋黑色遮罩
     r.mute = !rel; r.pin.classList.toggle("mute", !rel); r.pin.classList.toggle("dim", dim);
     if (veils[r.n]) { veils[r.n].visible = dim; veils[r.n].material.color.setHex(night ? 0x2A2E3E : 0xF1ECE4); }
     if (dim) { const n = all.filter(c => ["進行中", "待開工", "已交件"].includes(c.st) && whoIn(c).some(k => window.UI.P && UI.P(k) === r.n)).length;
@@ -4258,6 +4380,42 @@ async function pass(fromK, toK, tier = 1) {
   [A.char, B.char].forEach(c => { if (c) { c.busy = false; const el = actEl.get(c); if (el) el.classList.remove("bang"); if (c.home && Math.hypot(c.g.position.x - c.home.x, c.g.position.z - c.home.z) > .4) { c.away = true; c.stayUntil = 0; } } });   // 12-04：接完走回座位
   [A.char, B.char].forEach(c => { if (c && !c.away) { const r0 = c.g.rotation.y; tween(.8, k => c.g.rotation.y = lerpAng(r0, -.2, easeIO(k))); } });
 }
+/* 12-09 hank：送出前的過場——鏡頭到會議室，發的人站主位，被找的部門的小人從門口一個個走進來，頭上寫是誰 */
+let meetSaved = [];
+function meetEnd() { meetSaved.forEach(s => { const c = s.c, el = actEl.get(c); c.actUntil = 0; if (el) el.style.display = "none"; c.busy = false; c.walking = false; setExpr(c, "calm"); c.g.visible = s.vis; c.g.position.set(c.home ? c.home.x : s.x, 0, c.home ? c.home.z : s.z); c.g.rotation.y = s.ry; }); meetSaved = []; }
+async function meet(toList, names, still) {
+  const m = R("會議室"); if (!m) return; meetEnd();
+  const cx = m.cx, cz = m.cz - .2, door = m.in || {x: cx, z: m.z[1] - .6}, A = meChar() || CEO;
+  const cast = [[A, names[0] || ""], ...toList.map((n, i) => [R(n) && (R(n).char === A ? R(n).boss : R(n).char), names[i + 1] || ""])].filter(x => x[0]);
+  cast.forEach(([c]) => { meetSaved.push({c, x: c.g.position.x, z: c.g.position.z, ry: c.g.rotation.y, vis: c.g.visible}); c.busy = true; c.path = null; c.walking = false; c.typing = false; c.g.visible = true; });
+  A.g.position.set(cx, 0, cz - 2.4); A.g.rotation.y = 0; setAct(A, names[0] || "", clock.getElapsedTime() + 60);
+  fly = null; flyTo({x: cx, z: cz + .2, dist: 30, elev: 1.08}, still ? .01 : 1.0); await sleep(still ? .05 : .9);
+  const n = cast.length - 1;
+  for (let i = 1; i < cast.length; i++) { const [c, nm] = cast[i], a = Math.PI * (0.14 + 0.72 * (n === 1 ? .5 : (i - 1) / (n - 1))), sx = cx - Math.cos(a) * 2.9, sz = cz + Math.sin(a) * 1.9 + .5, x0 = door.x, z0 = door.z;
+    c.g.position.set(x0, 0, z0); c.g.rotation.y = Math.atan2(sx - x0, sz - z0);
+    if (!still) { c.walking = true; await tween(.8, k => { const e = easeIO(k); c.g.position.set(x0 + (sx - x0) * e, 0, z0 + (sz - z0) * e); }); c.walking = false; }
+    c.g.position.set(sx, 0, sz); c.g.rotation.y = Math.atan2(cx - sx, cz - sz); setAct(c, nm, clock.getElapsedTime() + 60); setExpr(c, "happy"); }
+  await sleep(still ? .05 : .4);
+}
+/* 12-08 hank：一張單找好幾個人——發的人把球踢到空中，鏡頭拉到遠景，一顆分成幾顆，各自飛到每個人那裡 */
+async function split(fromK, toList, tier = 1, onLand) {
+  if (cine) return; cine = true; cineSkip = false; document.body.classList.add("cine"); fly = null;
+  const A = spotFor(fromK) || spotFor("desk"), Bs = toList.map(k => spotFor(k)).filter(Boolean), apex = new THREE.Vector3(-1, 9, 2);
+  const c0 = {...CV}, near = {x: A.pos.x, z: A.pos.z, dist: 16, elev: .6};
+  if (A.char) { A.char.busy = true; A.char.path = null; A.char.walking = false; }
+  await tween(.8, k => { const e = easeIO(k); for (const key in near) CV[key] = c0[key] + (near[key] - c0[key]) * e; });
+  if (A.char) { A.char.kick = 1; setExpr(A.char, "serious"); } flyBall.scale.setScalar(1); flyBall.position.set(A.pos.x, .26, A.pos.z); flyBall.visible = true; await sleep(.2);
+  const c1 = {...CV}, far = {x: -1, z: 2, dist: 150, elev: .92};
+  await tween(1.4, k => { const e = easeIO(k); flyBall.position.set(A.pos.x + (apex.x - A.pos.x) * e, .26 + (apex.y - .26) * Math.sin(Math.PI / 2 * k), A.pos.z + (apex.z - A.pos.z) * e); flyBall.rotation.x -= .2; fxTrail(flyBall.position.x, flyBall.position.y, flyBall.position.z, tier); for (const key in far) CV[key] = c1[key] + (far[key] - c1[key]) * e; });
+  fxFlash(apex, apex.y); await tween(.4, k => flyBall.scale.setScalar(1 + Math.sin(Math.PI * k) * .9));
+  flyBall.visible = false; flyBall.scale.setScalar(1);
+  const balls = Bs.map(() => { const m = new THREE.Mesh(flyBall.geometry, flyBall.material); m.castShadow = true; m.position.copy(apex); scene.add(m); return m; });
+  await Promise.all(Bs.map((B, i) => (async () => { await sleep(i * .14); const end = B.pos.clone();
+    await tween(1.25, k => { const x = apex.x + (end.x - apex.x) * k, z = apex.z + (end.z - apex.z) * k, y = apex.y + (B.y + .04 - apex.y) * k * k + Math.sin(Math.PI * k) * 1.2; balls[i].position.set(x, y, z); balls[i].rotation.x -= .25; fxTrail(x, y, z, tier); });
+    fxLand(end, tier); if (B.char) setExpr(B.char, "happy"); try { onLand && onLand(i); } catch (e) {} })()));
+  await sleep(.8); balls.forEach(m => scene.remove(m)); people.forEach(c => { c.kick = 0; setExpr(c, "calm"); }); if (A.char) A.char.busy = false;
+  cineSkip = false; cine = false; document.body.classList.remove("cine");
+}
 async function play(steps, back = true, tier = 1) {
   if (cine) return; cine = true; cineSkip = false; document.body.classList.add("cine"); const saved = {...CV}; fly = null;
   for (const [a, b] of steps) { if (a === b) continue; await pass(a, b, tier); if (cineSkip) break; }
@@ -4324,7 +4482,7 @@ function loop() {
   if (fly && !cine) { const k = Math.min(1, (t - fly.t0) / fly.dur), e2 = easeIO(k); for (const key of ["x", "z", "y", "dist", "elev", "azim"]) CV[key] = fly.from[key] + (fly.to[key] - fly.from[key]) * e2;
     CV.dist += Math.sin(Math.PI * e2) * Math.abs(fly.to.dist - fly.from.dist) * .12;          // 飛的途中稍微拉高一點，像參考網站那樣有弧度
     if (k >= 1) fly = null; }
-  const px = loginMode ? (XINYI ? 0 : (() => { const c = document.querySelector(".login .lcard"); return c ? c.getBoundingClientRect().right + 8 : 0; })()) : panelPx ? panelPx + 140 : 112;   /* 12-08：左邊多了直的側選單（112px，hank 要字和 icon 大一點），辦公室再往右讓 */   // 12-06：登入卡在左邊，辦公室往右讓位   // 12-04：登入頁照左邊實際寬度讓位（寬螢幕不再空一大片）              // 左邊被蓋住多少，辦公室就往右讓多少
+  const px = loginMode ? (XINYI ? 0 : (() => { const c = document.querySelector(".login .lcard"); return c ? c.getBoundingClientRect().right + 8 : 0; })()) : panelPx ? panelPx + 56 : 0;   /* 12-08：左邊多了直的側選單（112px，hank 要字和 icon 大一點），辦公室再往右讓 */   // 12-06：登入卡在左邊，辦公室往右讓位   // 12-04：登入頁照左邊實際寬度讓位（寬螢幕不再空一大片）              // 左邊被蓋住多少，辦公室就往右讓多少
   const off = px / 2 * (2 * CV.dist * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) / innerHeight); offX += (off - offX) * 0.1;
   const ca = Math.cos(CV.azim), sa = Math.sin(CV.azim), lx = CV.x - offX * ca, lz = CV.z + offX * sa;
   const ly = CV.y || 0; cam.position.set(lx + Math.sin(CV.azim) * Math.cos(CV.elev) * CV.dist, ly + Math.sin(CV.elev) * CV.dist, lz + Math.cos(CV.azim) * Math.cos(CV.elev) * CV.dist); cam.lookAt(lx, ly, lz);
@@ -4406,11 +4564,14 @@ window.Scene = {
   route, recommend,
   panelWidth(px) { const ov = isOverview(); panelPx = px; if (ov && !loginMode) overview(.9); },
   overview: () => overview(),
-  play, look, popPoints, flows, flowFocus,
+  play: (steps, back, tier) => { const B = window.__kickBatch; if (B && steps && steps.length === 1 && B.list.includes(steps[0][1])) { if (!B.p) B.p = split(B.from, B.list, tier == null ? 1 : tier); return B.p; } return play(steps, back, tier); },   // 12-09：hank 要遠景分球；Cody 的 NEED_KICK 一顆顆踢時，整批合成一次分球
+  look, popPoints, flows, flowFocus,
   walkTo(n) { const r = R(n), c = r && r.char; if (!c) return; c.path = pathBetween(c.homeRoom, R("中央大廳"), {x: -3, z: 17}); c.onArrive = tt => { c.away = true; c.stayUntil = tt + 30; }; },   // 測試用：叫某組的人去大廳
   where(n) { const r = R(n), c = r && r.char; if (!c) return null; return {x: +c.g.position.x.toFixed(1), z: +c.g.position.z.toFixed(1), home: c.home, walking: !!c.walking, busy: !!c.busy}; },
   setMe(room) { ROOMS.forEach(r => r.pin && r.pin.classList.toggle("me", r.n === room)); placeMe(room); },   // 12-07：「你在這」改成地板邊框亮起來，跟著登入的人換
   dotOf: n => (R(n) || {}).dot || null,
+  split: (from, list, tier, cb) => split(from, list, tier, cb),
+  meet: (list, names, still) => meet(list, names, still), meetEnd: () => meetEnd(),
   roomPos(n) { const r = R(n); if (!r) return null; const [x, y] = toScreen(r.cx, 2.4, r.cz); return {x, y, cx: r.cx, cz: r.cz, w: r.w, d: r.d}; },   // 12-08 給 Cody：房間在螢幕上的位置（x、y 是畫面像素，泡泡浮在房間上方用；鏡頭動了要重新取）
   rooms: () => ROOMS.filter(r => r.dept).map(r => r.n),
   selDept(n) { ROOMS.forEach(r => r.pin && r.pin.classList.toggle("sel", r.n === n)); }, overview: () => overview(),   // 12-03 多角色：名牌標出登入的人在哪組
