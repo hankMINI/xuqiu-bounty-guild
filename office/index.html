@@ -1140,17 +1140,31 @@ body[data-lv="boss"] .pin:not(.pub) .bcnt { display: inline !important; }
 .grp-kid span small { display: block; font-size: 14px; color: var(--d-text-3); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 12-08 hank：新的發需求——中央按鈕、需求單、會議室過場、AI 結果 */
 .rail > button.ui-nav-add { display: none !important; }
-/* 12-09 hank：發需求是一顆球——整個螢幕最下面、正中間（不跟著左邊面板移），球上寫「發需求」；點下去圓形背景從球往外擴開，彈窗才出現，關掉時收回球裡 */
-#needFab { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 18; width: 104px; height: 104px; padding: 0; border-radius: 50%; color: #fff; font-size: 16px; line-height: 24px; font-weight: 700; display: grid; place-content: center; justify-items: center; gap: 0;
-  background: radial-gradient(circle at 34% 26%, #5A5148 0%, #2B2722 46%, #14110D 100%); box-shadow: 0 14px 30px rgba(20,16,10,.38), inset 0 -10px 18px rgba(0,0,0,.35), inset 0 6px 10px rgba(255,255,255,.12); transition: transform .25s cubic-bezier(.3,1.4,.5,1), opacity .25s, box-shadow .25s; }
-#needFab .i { width: 24px; height: 24px; } #needFab:hover { transform: translateX(-50%) translateY(-6px) scale(1.04); box-shadow: 0 22px 36px rgba(20,16,10,.4), inset 0 -10px 18px rgba(0,0,0,.35), inset 0 6px 10px rgba(255,255,255,.12); } #needFab:active { transform: translateX(-50%) scale(.94); } #needFab:focus-visible { outline: 3px solid #7B55E8; outline-offset: 4px; }
-body.nf-opening #nf { animation: nfWave .52s cubic-bezier(.3,.7,.2,1) both; } body.nf-opening #nf .nf-win { animation: rwPop .35s cubic-bezier(.3,1.3,.5,1) .3s both; }
-body.nf-closing #nf { animation: nfWaveOut .42s cubic-bezier(.6,0,.7,.3) .12s both; pointer-events: none; } body.nf-closing #nf .nf-win { animation: nfWinOut .2s ease-in both; }
-body.nf-closing #needFab { opacity: 1; transition-delay: .4s; }
-@keyframes nfWave { from { clip-path: circle(52px at 50% calc(100% - 76px)); } to { clip-path: circle(150vmax at 50% calc(100% - 76px)); } }
-@keyframes nfWaveOut { from { clip-path: circle(150vmax at 50% calc(100% - 76px)); } to { clip-path: circle(0px at 50% calc(100% - 76px)); } }
-@keyframes nfWinOut { to { transform: scale(.7) translateY(60px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { body.nf-opening #nf, body.nf-opening #nf .nf-win, body.nf-closing #nf, body.nf-closing #nf .nf-win { animation: none; } }
+/* 12-09 hank：發需求是貼在螢幕下緣正中間的半圓（146px 的圓，圓心壓在下緣，只露上半；不跟左邊面板移）。
+   點下去：半圓原地長大成大圓蓋滿畫面，變成毛玻璃的黑 → 彈窗由下往上長出來（高度 0 到完整高度，不是彈出來）。關掉倒著走。 */
+#needFab { position: fixed; left: 50%; bottom: -73px; transform: translateX(-50%); z-index: 18; width: 146px; height: 146px; padding: 16px 0 0; border-radius: 50%; color: #fff; font-size: 14px; line-height: 22px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0;
+  background: #24211D; box-shadow: 0 -6px 24px rgba(20,16,10,.28); transition: transform .25s cubic-bezier(.3,1.4,.5,1), opacity .2s, background .2s; }
+#needFab .i { width: 24px; height: 24px; } #needFab:hover { transform: translateX(-50%) translateY(-8px); background: #14110D; } #needFab:active { transform: translateX(-50%) translateY(-2px) scale(.97); } #needFab:focus-visible { outline: 3px solid #7B55E8; outline-offset: 4px; }
+/* 12-09 hank 回報：收回來時整個畫面在閃。原因：同一層又有毛玻璃、又在動圓形遮罩，瀏覽器每一格都要把後面的 3D 畫面重新模糊一次。
+   改成兩層分開：::after 是黑色那層，只有它跟著圓形放大縮小；::before 是毛玻璃那層，全螢幕不動、只做淡入淡出。 */
+html body.nf-on #nf { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; isolation: isolate; }
+#nf::before, #nf::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+#nf::before { -webkit-backdrop-filter: blur(22px) saturate(.9); backdrop-filter: blur(22px) saturate(.9); }
+#nf::after { background: rgba(20,16,10,.74); will-change: clip-path; }
+body.nf-side #nf::before, body.nf-side #nf::after { display: none; }
+html body.nf-opening #nf::after { animation: nfWave .85s cubic-bezier(.45,0,.2,1) both; } html body.nf-opening #nf::before { animation: nfBlur .7s ease-out .15s both; }
+html body.nf-opening #nf .nf-win { animation: nfGrow .5s cubic-bezier(.2,.7,.2,1) .6s both; }
+html body.nf-closing #nf { pointer-events: none; } html body.nf-closing #nf .nf-win { animation: nfShrink .3s ease-in both; }
+html body.nf-closing #nf::after { animation: nfWaveOut .7s cubic-bezier(.4,0,.6,1) .25s both; } html body.nf-closing #nf::before { animation: nfBlurOut .45s ease-in .25s both; }
+html body.nf-closing #needFab { opacity: 1; transition: opacity .01s linear .92s; }
+#nf .nf-win { animation: none; }
+@keyframes nfWave { from { clip-path: circle(73px at 50% 100%); } to { clip-path: circle(115vmax at 50% 100%); } }
+@keyframes nfBlur { from { opacity: 0; } } @keyframes nfBlurOut { to { opacity: 0; } }
+@keyframes nfWaveOut { from { clip-path: circle(115vmax at 50% 100%); } to { clip-path: circle(73px at 50% 100%); } }
+/* 12-09 hank：彈窗不用高度展開，改成淡入、微微由下往上飄上來；關掉時淡出、微微往下 */
+@keyframes nfGrow { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes nfShrink { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { html body.nf-opening #nf::before, html body.nf-opening #nf::after, html body.nf-opening #nf .nf-win, html body.nf-closing #nf::before, html body.nf-closing #nf::after, html body.nf-closing #nf .nf-win { animation: none; } }
 body.login #needFab, body.entering #needFab, body.cine #needFab, body.nf-on #needFab { opacity: 0; pointer-events: none; }
 #nf { display: none; } body.nf-on #nf { display: grid; position: fixed; inset: 0; z-index: 60; place-items: center; padding: 24px; background: rgba(20,16,10,.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: rwIn .2s ease-out; }
 body.nf-on.nf-side #nf { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; place-items: end center; pointer-events: none; padding-bottom: 32px; }
@@ -1251,6 +1265,9 @@ body.dept-pop #needFab { opacity: 0; pointer-events: none; }
 .htabs { flex-wrap: wrap; gap: 8px !important; margin: 8px 0 12px; overflow: visible !important; }
 .htabs button { height: 36px !important; padding: 0 16px !important; font-size: 14px !important; background: rgba(0,0,0,.05); color: var(--d-text-2) !important; border-radius: 999px; }
 .htabs button.on { background: var(--d-ink) !important; color: #fff !important; } .htabs button .n { opacity: .7; margin-left: 8px; }
+/* 12-09 hank：分頁上的數字不要色塊，只留數字；文字和數字距離 4px（這顆是 hank 指定的 4，不套最小 8 的規則） */
+.panel .htabs button { display: inline-flex; align-items: center; gap: 4px; }
+.panel .htabs button .n, .panel .htabs button.on .n { background: none !important; padding: 0 !important; margin: 0 !important; min-width: 0 !important; width: auto !important; height: auto !important; border-radius: 0 !important; color: inherit !important; opacity: .72; font-size: 14px; line-height: 22px; font-weight: 700; }
 .hlist { display: grid; gap: 12px; }
 .trow.tcard { display: block !important; padding: 16px 16px 16px; }
 .tc-h { display: flex; align-items: flex-start; gap: 12px; } .tc-m { flex: 1; min-width: 0; } .tc-m .tt { font-size: 16px; line-height: 24px; font-weight: 700; }
@@ -2883,10 +2900,10 @@ function nfMissing() { const f = NF.f, m = [], b = myBudget();
   if (f.pts > b.left) m.push(`懸賞超過${budName()}預算（剩 ${b.left}）`);
   return m; }
 function nfFilled() { const f = NF.f; return [f.title.trim().length >= 2, true, true, f.why.length || f.whyX.trim().length >= 2, !!f.desc.trim(), f.spec.length > 0, f.pool || (f.depts.length && f.depts.every(d => nfJobTxt(d) && d.crit.length)), true].filter(Boolean).length; }
-function openNF(o = {}) { if (document.body.classList.contains("login")) return; closeDlg(true); clearTimeout(nfClose.t); document.body.classList.remove("nf-closing"); document.body.classList.add("nf-opening"); clearTimeout(openNF.t); openNF.t = setTimeout(() => document.body.classList.remove("nf-opening"), 900); NF = nfBlank(); NF.f.owner = ME; if (o.dept && NF_JOBS[o.dept]) nfAddDept(o.dept, true); document.body.classList.add("nf-on"); nfRender(); setTimeout(() => { const t = $("#nf [data-nfi='title']"); t && t.focus(); }, 80); }
+function openNF(o = {}) { if (document.body.classList.contains("login")) return; closeDlg(true); clearTimeout(nfClose.t); document.body.classList.remove("nf-closing"); document.body.classList.add("nf-opening"); clearTimeout(openNF.t); openNF.t = setTimeout(() => document.body.classList.remove("nf-opening"), 1500); NF = nfBlank(); NF.f.owner = ME; if (o.dept && NF_JOBS[o.dept]) nfAddDept(o.dept, true); document.body.classList.add("nf-on"); nfRender(); setTimeout(() => { const t = $("#nf [data-nfi='title']"); t && t.focus(); }, 80); }
 function nfClose(soft) { const B = document.body; clearTimeout(nfClose.t);
   const done = () => { W3() && W3().meetEnd && W3().meetEnd(); W3() && W3().stageEnd && W3().stageEnd(); B.classList.remove("nf-on", "nf-side", "nf-opening", "nf-closing"); const el = $("#nf"); if (el) el.innerHTML = ""; };
-  if (soft && B.classList.contains("nf-on") && !matchMedia("(prefers-reduced-motion: reduce)").matches) { B.classList.remove("nf-opening"); B.classList.add("nf-closing"); nfClose.t = setTimeout(done, 560); return; }   /* 12-09 hank：自己關掉時，圓形背景收回球裡 */
+  if (soft && B.classList.contains("nf-on") && !matchMedia("(prefers-reduced-motion: reduce)").matches) { B.classList.remove("nf-opening"); B.classList.add("nf-closing"); nfClose.t = setTimeout(done, 980); return; }   /* 12-09 hank：自己關掉時，圓形背景收回球裡 */
   done(); }
 function nfAddDept(n, quiet) { const f = NF.f; if (f.depts.some(d => d.n === n)) return; f.depts.push({n, jobs: [], jobX: "", crit: [], pts: 0}); nfSplit(); if (!quiet) nfRender(); }
 const nfChip = (on, attrs, txt) => `<button type="button" class="nf-chip ${on ? "on" : ""}" aria-pressed="${!!on}" ${attrs}>${txt}</button>`;
@@ -4196,6 +4213,22 @@ const BDONE = new THREE.MeshStandardMaterial({color: 0xBDBDB8, roughness: .6, tr
 /* 12-08 hank：球的顏色＝狀態（一眼看出哪顆要我動、哪顆卡住），懸賞多寡改看大小 */
 const BS = {turn: new THREE.MeshStandardMaterial({color: 0xC6F45A, roughness: .42}), wait: new THREE.MeshStandardMaterial({color: 0x5E5A54, roughness: .45}),
   stuck: new THREE.MeshStandardMaterial({color: 0xE5484D, roughness: .42}), pool: new THREE.MeshStandardMaterial({color: 0xFFFFFF, roughness: .5})};
+/* 12-09 hank：球統一改成足球的樣式——五邊形深色、六邊形是原本的狀態色（顏色＝狀態的規則不變），中間有縫線 */
+const footTex = (() => { const P = (1 + Math.sqrt(5)) / 2, V = [];
+  [[0, 1, P], [0, -1, P], [0, 1, -P], [0, -1, -P]].forEach(([a, b, c]) => { V.push([a, b, c], [b, c, a], [c, a, b]); });
+  const nrm = v => { const l = Math.hypot(...v); return v.map(x => x / l); }, pent = V.map(nrm), hex = [];
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) { const d = (a, b) => pent[a][0] * pent[b][0] + pent[a][1] * pent[b][1] + pent[a][2] * pent[b][2]; if (d(i, j) > .4 && d(j, k) > .4 && d(i, k) > .4) hex.push(nrm([0, 1, 2].map(n => pent[i][n] + pent[j][n] + pent[k][n]))); }
+  const C = pent.map(v => [v, 1.062]).concat(hex.map(v => [v, 1])), W = 512, H = 256, kind = new Uint8Array(W * H);   /* 0 六邊形、1 五邊形、2 縫線 */
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const ph = x / W * Math.PI * 2, th = (y + .5) / H * Math.PI, dx = Math.cos(ph) * Math.sin(th), dy = Math.cos(th), dz = Math.sin(ph) * Math.sin(th);
+    let b1 = -9, b2 = -9, bi = 0; for (let i = 0; i < 32; i++) { const c = C[i], d = (dx * c[0][0] + dy * c[0][1] + dz * c[0][2]) * c[1]; if (d > b1) { b2 = b1; b1 = d; bi = i; } else if (d > b2) b2 = d; }
+    kind[y * W + x] = b1 - b2 < .012 ? 2 : bi < 12 ? 1 : 0; }
+  return (hexC, pentC, lineC = pentC) => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d"), im = g.createImageData(W, H), col = [hexC, pentC, lineC].map(c => [c >> 16 & 255, c >> 8 & 255, c & 255]);
+    for (let i = 0; i < W * H; i++) { const c = col[kind[i]]; im.data[i * 4] = c[0]; im.data[i * 4 + 1] = c[1]; im.data[i * 4 + 2] = c[2]; im.data[i * 4 + 3] = 255; }
+    g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }; })();
+const asFoot = (m, hexC, pentC, lineC) => { m.map = footTex(hexC, pentC, lineC); m.color.set(0xFFFFFF); m.needsUpdate = true; return m; };
+asFoot(BS.turn, 0xC6F45A, 0x24211D); asFoot(BS.wait, 0x8A857D, 0x24211D); asFoot(BS.stuck, 0xE5484D, 0x24211D); asFoot(BS.pool, 0xFFFFFF, 0x24211D); asFoot(BDONE, 0xD2D2CD, 0x8E8E89);
+asFoot(BT[3], 0x1B1207, 0xE0A050, 0xE0A050); BT[3].emissive.set(0); BT[3].metalness = 0;
+[0, 1, 2].forEach(i => asFoot(BT[i], TIER[i].c, 0x24211D));
 const stateOf = (info, t, urg) => info.kind === "done" ? "done" : info.kind === "lime" ? "turn" : t.key ? "key" : (/^回踢|^往上送/.test(info.label || "") || urg === "late") ? "stuck" : info.room === "中央大廳" ? "pool" : "wait";
 const GLOW = new THREE.SpriteMaterial({map: radialTex("rgba(255,196,90,0.85)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending});
 window.TIER_OF = tierOf;
@@ -4426,6 +4459,18 @@ function fxLand(p, tier) { if (tier === 0) fxRing(p, 0xBDBDB8, 1, .5, .5); if (t
   if (tier === 2) { fxRing(p, 0xE2582B, 2.2, .6, .9); fxRing(p, 0xE2582B, 1.4, .45, .6); }
   if (tier === 3) { fxRing(p, 0xFFD682, 3.2, .75, 1); fxRing(p, 0xFFB347, 2, .55, .8); fxFlash(p, .5); shakeUntil = clock.getElapsedTime() + .4; } }
 window.FX_LAND = fxLand; window.FX_TRAIL = fxTrail;
+/* 12-09 hank：踢球要看得到「真的有人把球踢出去」——球先放在腳前，人退兩步、助跑、抬腳踢中，球才飛出去；鏡頭從側後方看，不被身體擋住 */
+async function kickOff(A, face) {
+  const dir = new THREE.Vector3(Math.sin(face), 0, Math.cos(face)), foot = A.pos.clone().add(dir.clone().multiplyScalar(.62));
+  flyBall.position.set(foot.x, .26, foot.z); flyBall.rotation.set(0, 0, 0); flyBall.visible = true;
+  const c = A.char; if (!c) { await sleep(.35); return foot; }
+  const st = c.g.position.clone(), bk = 1.05; c.g.rotation.y = face; setExpr(c, "serious");
+  await sleep(.3);
+  c.walking = true; await tween(.42, k => { const e = easeIO(k); c.g.position.set(st.x - dir.x * bk * e, 0, st.z - dir.z * bk * e); });   /* 退兩步 */
+  c.walking = false; await sleep(.16);
+  c.walking = true; await tween(.3, k => { const e = k * k; c.g.position.set(st.x - dir.x * bk * (1 - e), 0, st.z - dir.z * bk * (1 - e)); });   /* 助跑 */
+  c.walking = false; c.kick = 1; fxFlash(foot, .3); await sleep(.2);   /* 抬腳，踢中 */
+  c.g.position.copy(st); return foot; }
 async function pass(fromK, toK, tier = 1) {
   const A = spotFor(fromK), B = spotFor(toK); if (!A || !B) return;
   [A.char, B.char].forEach(c => { if (c) { c.busy = true; c.path = null; c.walking = false; c.typing = false; } });   // 12-04：叫住（走到一半也停下）
@@ -4433,16 +4478,12 @@ async function pass(fromK, toK, tier = 1) {
   if (B.boss) { CEO.g.visible = true; CEO.g.rotation.y = 0; }
   const dx = B.pos.x - A.pos.x, dz = B.pos.z - A.pos.z, D = Math.hypot(dx, dz) || 1, face = Math.atan2(dx, dz), back = Math.atan2(-dx, -dz);
   // 1. 鏡頭到踢球的人身後，人轉身瞄準
-  fly = null; const c0 = {...CV}; const tgt = {x: A.pos.x + dx * .18, z: A.pos.z + dz * .18, dist: 15, elev: .58, azim: back};
+  fly = null; const c0 = {...CV}; const tgt = {x: A.pos.x + dx / D * .5, z: A.pos.z + dz / D * .5, dist: 10.5, elev: .66, azim: back + .7};   /* 12-09：鏡頭對準人和腳前的球（原本照距離的比例往前看，遠的時候人會跑出畫面） */
   const a0 = A.char ? A.char.g.rotation.y : 0;
   await tween(1.0, k => { const e = easeIO(k); for (const key in tgt) CV[key] = key === "azim" ? lerpAng(c0.azim, tgt.azim, e) : c0[key] + (tgt[key] - c0[key]) * e; if (A.char) A.char.g.rotation.y = lerpAng(a0, face, e); });
   // 2. 抬腳踢（組員人物的踢球動作）
   flyBall.material = FIRE_M; flyBall.scale.setScalar(1.15); if (flyBall.children[0]) flyBall.children[0].visible = false; if (!flyBall.userData.glow) { flyBall.userData.glow = glowOf(0, 1.5); flyBall.add(flyBall.userData.glow); }
-  if (A.char && tier >= 2) { const st = A.char.g.position.clone(), bk = tier === 3 ? .9 : .4;   // 大需求退一步、重點案助跑
-    await tween(tier === 3 ? .45 : .3, k => A.char.g.position.set(st.x - Math.sin(face) * bk * k, 0, st.z - Math.cos(face) * bk * k));
-    await tween(tier === 3 ? .28 : .2, k => A.char.g.position.set(st.x - Math.sin(face) * bk * (1 - k), 0, st.z - Math.cos(face) * bk * (1 - k))); }
-  const foot = A.pos.clone().add(new THREE.Vector3(Math.sin(face) * .38, 0, Math.cos(face) * .38)); flyBall.position.set(foot.x, .26, foot.z); flyBall.visible = true;
-  if (A.char) { A.char.kick = 1; setExpr(A.char, tier === 0 ? "calm" : "serious"); } if (tier === 3) fxFlash(foot); await sleep(tier === 0 ? .15 : .22);
+  const foot = await kickOff(A, face);
   // 3. 球飛出去，鏡頭跟著球
   const end = B.char ? B.pos.clone().add(new THREE.Vector3(-Math.sin(face) * .4, 0, -Math.cos(face) * .4)) : B.pos.clone();
   const T = (.95 + D * .045) * [1.15, 1, .95, .85][tier], peak = (2.4 + D * .08) * [.55, 1, 1.1, 1.3][tier], b0 = B.char ? B.char.g.rotation.y : 0, c1 = {...CV};
@@ -4520,7 +4561,7 @@ async function stage(host, toList, names, says, still) {
    顏色照球原本的點數級距（米白、琥珀、橘紅、深棕帶金光），不用綠色 */
 /* 12-09 hank（再改）：踢球的特效全部統一成紅色火焰——不管點數多少、是發需求、交件還是踢回，球都燒成紅的、後面拖火焰、落地一圈火光 */
 const FIRE_T = [radialTex("rgba(255,238,176,1)"), radialTex("rgba(255,132,38,1)"), radialTex("rgba(228,46,24,1)")];
-const FIRE_M = new THREE.MeshStandardMaterial({color: 0xE2381B, roughness: .4, emissive: 0xFF5A1E, emissiveIntensity: .95});
+const FIRE_M = new THREE.MeshStandardMaterial({color: 0xFFFFFF, roughness: .4, emissive: 0xFF5A1E, emissiveIntensity: .22}); FIRE_M.map = footTex(0xFFFFFF, 0x24211D);   /* 12-09：飛的球是白底足球，外面包紅色火焰 */
 const fireSp = (i, sc, op = .9) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: FIRE_T[i], transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: op})); sp.scale.setScalar(sc); return sp; };
 function glowOf(tier, sc) { const g = fireSp(1, sc, .9); g.add(fireSp(0, .45, .9)); return g; }
 function fxFire(x, y, z, sc = 1) { [[2, 1.15, .62, .8], [1, .8, .46, .9], [0, .42, .3, 1]].forEach(([ti, k0, life, op]) => { const sp = fireSp(ti, sc * k0, op), jx = (Math.random() - .5) * .35 * sc, jz = (Math.random() - .5) * .35 * sc, up = (.5 + Math.random() * .7) * sc; sp.position.set(x + jx, y, z + jz);
@@ -4530,13 +4571,13 @@ function fxFireLand(p, big = 1) { fxRing(p, 0xE2381B, 2.4 * big, .6, .95); fxRin
 async function split(fromK, toList, tier = 1, onLand) {
   if (cine) return; cine = true; cineSkip = false; document.body.classList.add("cine"); fly = null;
   const A = spotFor(fromK) || spotFor("desk"), Bs = toList.map(k => spotFor(k)).filter(Boolean), apex = new THREE.Vector3(-1, 11, 2);
-  const c0 = {...CV}, dx0 = apex.x - A.pos.x, dz0 = apex.z - A.pos.z, back = Math.atan2(-dx0, -dz0), near = {x: A.pos.x, z: A.pos.z, dist: 15, elev: .58};
+  const c0 = {...CV}, dx0 = apex.x - A.pos.x, dz0 = apex.z - A.pos.z, back = Math.atan2(-dx0, -dz0), near = {x: A.pos.x, z: A.pos.z, dist: 10.5, elev: .66};
   if (A.char) { A.char.busy = true; A.char.path = null; A.char.walking = false; }
   const a0 = A.char ? A.char.g.rotation.y : 0, face = Math.atan2(dx0, dz0);
-  await tween(.9, k => { const e = easeIO(k); for (const key in near) CV[key] = c0[key] + (near[key] - c0[key]) * e; CV.azim = lerpAng(c0.azim, back, e); if (A.char) A.char.g.rotation.y = lerpAng(a0, face, e); });
+  await tween(.9, k => { const e = easeIO(k); for (const key in near) CV[key] = c0[key] + (near[key] - c0[key]) * e; CV.azim = lerpAng(c0.azim, back + .7, e); if (A.char) A.char.g.rotation.y = lerpAng(a0, face, e); });
   flyBall.material = FIRE_M; if (flyBall.children[0]) flyBall.children[0].visible = false;
   if (flyBall.userData.glow) flyBall.userData.glow.visible = false; const glow = glowOf(tier, 1.6); glow.material.opacity = 0; flyBall.add(glow);
-  if (A.char) { A.char.kick = 1; setExpr(A.char, "serious"); } flyBall.scale.setScalar(1.1); flyBall.position.set(A.pos.x + Math.sin(face) * .38, .26, A.pos.z + Math.cos(face) * .38); flyBall.visible = true; await sleep(.22);
+  flyBall.scale.setScalar(1.1); await kickOff(A, face);
   /* 1. 球飛上去，鏡頭跟著球 */
   const p0 = flyBall.position.clone(), c1 = {...CV};
   await tween(1.5, k => { const e = easeIO(k), x = p0.x + (apex.x - p0.x) * e, z = p0.z + (apex.z - p0.z) * e, y = .26 + (apex.y - .26) * Math.sin(Math.PI / 2 * k);
