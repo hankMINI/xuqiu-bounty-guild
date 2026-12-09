@@ -2,7 +2,8 @@
    需球・辦公室版（桌機）設計規範 tokens
    2026-12-03 hank 定：
    - 桌機最小字 14px，不准再小（12-04 hank：小字 15、內文 17，行距加大）
-   - 字級只用下面 8 級；間距只用 4 的倍數 7 種；圓角 4 種
+   - 12-09 hank：文字改成六級（h1–h4、p、span），最小 14；間距最小 8（分頁數字 4 是指定的例外）
+   - 字級只用下面 8 級（12-09 起以「規範表」為準）；間距只用 4 的倍數 7 種；圓角 4 種
    - 12-04 hank：顏色照組員網站（足球網站）的 guideline——暖米底、暖深棕字、白卡（毛玻璃）、萊姆綠點綴、紅＝錯誤
    - 萊姆綠只當小地方的點綴：未讀小點、點數膠囊、輪到你和快到期的光圈、你的房間框、圖例；大面積標籤、按鈕、光暈不用
    - 按鈕一律深色（暖深棕），咖啡色拿掉
@@ -10,18 +11,57 @@
    手機版規範在 ../guideline/（不受影響）
    ====================================================================== */
 :root {
-  /* ---------- 字級（字級／行高） ---------- */
-  --d-fs-caption: 15px;   --d-lh-caption: 22px;   /* 小字：說明、標籤、日期、單位、圖例（全站最小） */
-  --d-fs-body: 17px;      --d-lh-body: 27px;      /* 內文、卡片說明；粗體當卡片標題和按鈕 */
-  --d-fs-title-s: 19px;   --d-lh-title-s: 28px;   /* 區塊標題（卡片內的小標） */
-  --d-fs-title-m: 22px;   --d-lh-title-m: 30px;   /* 頁面標題（面板標題） */
-  --d-fs-title-l: 28px;   --d-lh-title-l: 36px;   /* 大標題（首頁大卡任務名、視窗標題） */
-  --d-fs-num: 24px;       --d-lh-num: 30px;       /* 統計數字（點數、件數、還剩幾小時）；單位用 caption＋淡色 */
-  --d-fs-display: 44px;   --d-lh-display: 52px;   /* 展示標題（辦公室大標、登入大標） */
+  /* ======================================================================
+     規範表（2026-12-09 hank 定）——要調整就改這一段的數字，網站和樣式總表會一起變
+     ====================================================================== */
+  /* ---------- 文字六級：大小／行高／粗細 ---------- */
+  --t-h1: 24px;    --t-h1-lh: 32px;    --t-h1-w: 700;   /* h1 大標：面板標題、彈窗標題（一個畫面一個） */
+  --t-h2: 20px;    --t-h2-lh: 28px;    --t-h2-w: 400;   /* h2 副標：區塊標題、卡片上的任務名稱 */
+  --t-h3: 16px;    --t-h3-lh: 24px;    --t-h3-w: 700;   /* h3 小標：區塊裡的小標、卡片上的狀態重點 */
+  --t-h4: 14px;    --t-h4-lh: 22px;    --t-h4-w: 700;   /* h4 欄位標籤、表格欄名、按鈕文字 */
+  --t-p: 16px;     --t-p-lh: 24px;     --t-p-w: 400;    /* p 內文 */
+  --t-span: 14px;  --t-span-lh: 22px;  --t-span-w: 400; /* span 小字：編號、日期、標籤、說明（全站最小） */
+  --t-num-w: 700;                                        /* 數字一律粗體（點數、日期、件數） */
+  --t-num: 20px; --t-num-lh: 28px;                       /* 數字 20 粗：卡片上的懸賞（12-09 hank） */
+  --c-w-panel: 500px;                                    /* 左邊面板寬度，每一頁一樣（12-09 hank） */
+  --c-gap-list: 16px;                                    /* 任務卡片和任務卡片 */
+  --t-display: 34px; --t-display-lh: 44px;              /* 唯一例外：登入頁的大標語 */
+
+  /* ---------- 元件配方：每種元件的內距、圓角、高度、各層間隔 ---------- */
+  --c-pad-window: 24px;     /* 面板、彈窗的左右內距（標題列、內容、底部按鈕列都一樣） */
+  --c-pad-card: 16px;       /* 卡片內距（任務卡、單子裡的區塊卡、提示條） */
+  --c-r-window: 24px;       /* 面板、彈窗的圓角 */
+  --c-r-card: 16px;         /* 卡片圓角 */
+  --c-r-control: 12px;      /* 輸入框圓角 */
+  --c-gap-text: 8px;        /* 同一組文字裡，上一行到下一行（小字 → 標題、標題 → 說明） */
+  --c-gap-block: 16px;      /* 卡片裡，一塊到下一塊（標題組 → 時間軸 → 底部列） */
+  --c-gap-card: 12px;       /* 卡片和卡片 */
+  --c-gap-field: 8px;       /* 欄位名稱到輸入框 */
+  --c-gap-inline: 8px;      /* 並排的東西（圖示和文字、標籤和標籤、按鈕和按鈕） */
+  --c-gap-count: 4px;       /* 分頁文字和數字（hank 指定 4，唯一小於 8 的例外） */
+  --c-h-btn-lg: 52px;       /* 大按鈕（彈窗裡的主要動作） */
+  --c-h-btn: 44px;          /* 一般按鈕 */
+  --c-h-btn-sm: 36px;       /* 小按鈕（卡片上的） */
+  --c-h-chip: 36px;         /* 分頁、可點的選項標籤 */
+  --c-h-tab: 44px; --c-pad-tab: 20px; --c-gap-tab: 8px; --t-tab: 16px; --t-tab-lh: 22px; --t-tab-w: 500;   /* 面板裡的分頁標籤（全部／輪到我…）（12-09 hank 的 Figma） */
+  --t-sec-w: 700;           /* 區塊標題：字級同 h2（20/28），但加粗；卡片上的任務名稱維持不加粗 */
+  --c-h-navcell: 48px; --c-pad-navbar: 8px; --c-avatar-me: 60px;   /* 最上面選單：四格分頁每格高、分頁列內距、自己的頭像 */
+  --c-pad-btn: 20px;        /* 按鈕左右內距 */
+  --c-pad-chip: 16px;       /* 分頁、選項標籤、小按鈕的左右內距 */
+
+  /* ---------- 舊名字（網站裡還在用），全部指到上面那六級 ---------- */
+  --d-fs-aid: var(--t-span);      --d-lh-aid: var(--t-span-lh);
+  --d-fs-caption: var(--t-span);  --d-lh-caption: var(--t-span-lh);
+  --d-fs-body: var(--t-p);        --d-lh-body: var(--t-p-lh);
+  --d-fs-title-s: var(--t-h2);    --d-lh-title-s: var(--t-h2-lh);
+  --d-fs-title-m: var(--t-h1);    --d-lh-title-m: var(--t-h1-lh);
+  --d-fs-title-l: var(--t-h1);    --d-lh-title-l: var(--t-h1-lh);
+  --d-fs-num: 24px;       --d-lh-num: 32px;       /* 統計數字（點數、件數、還剩幾小時）；單位用小字＋淡色 */
+  --d-fs-display: 44px;   --d-lh-display: 52px;   /* 展示標題（辦公室大標） */
   --d-fs-hero: 72px;      --d-lh-hero: 72px;      /* 超大數字（行事曆日期、本季點數、入帳數字） */
   --d-fw-regular: 400; --d-fw-medium: 500; --d-fw-semibold: 600; --d-fw-bold: 700;
-  --d-font-sans: "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
-  --d-font-display: "Archivo", "Noto Sans TC", system-ui, sans-serif;   /* 數字、英文標題 */
+  --d-font-sans: "Roboto", "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;   /* 12-09 hank：英文和數字一律 Roboto，中文 Noto Sans TC */
+  --d-font-display: "Roboto", "Noto Sans TC", system-ui, sans-serif;   /* 數字、英文標題（12-09 起也是 Roboto，不再用 Archivo） */
 
   /* ---------- 間距（4 的倍數） ---------- */
   --d-sp-1: 4px;    /* 字組內：標題和副標 */

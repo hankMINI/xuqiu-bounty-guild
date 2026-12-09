@@ -13,14 +13,13 @@
   --ui-pad: 24px;          /* 卡片、段落內距（12-06 Figma：28 → 24） */
   --ui-gap: 20px;          /* 段落裡一組和一組之間 */
   /* 字級三層（12-06 Figma）：14＝灰色副標、狀態行、標籤；16＝內文、日期、署名、分段按鈕；18＝標題、列標題、按鈕 */
-  --ui-fs-caption: 14px;   /* 小字（12-06：16 → 14；比 12-04 定的最小 15 再小一號，hank 在 Figma 定的） */
-  --ui-fs-body: 16px;      /* 內文（12-06：18 → 16） */
-  --ui-fs-title: 18px;     --ui-lh-title: 32px;     /* 區塊標題、列標題、按鈕（12-06 新增這一層） */
-  --ui-fs-title-s: 20px;   /* 區塊標題（原 19） */
-  --ui-fs-title-m: 24px;   /* 頁面標題（原 22） */
-  --ui-fs-title-l: 30px;   --ui-lh-title-l: 40px;   /* 大標題（原 28） */
-  --ui-lh-body: 32px;      /* 內文行高（照 Figma 數值） */
-  --ui-lh-caption: 26px;   /* 小字行高（照 Figma 數值） */
+  /* 12-09：文字改由 tokens.css 的「規範表」決定，這裡只留名字 */
+  --ui-fs-caption: var(--t-span);  --ui-lh-caption: var(--t-span-lh);
+  --ui-fs-body: var(--t-p);        --ui-lh-body: var(--t-p-lh);
+  --ui-fs-title: var(--t-h2);      --ui-lh-title: var(--t-h2-lh);
+  --ui-fs-title-s: var(--t-h2);
+  --ui-fs-title-m: var(--t-h1);
+  --ui-fs-title-l: 30px;           --ui-lh-title-l: 40px;   /* 目前沒有畫面在用 */
   --ui-row-h: 64px;        /* 清單一列的高度（原 52） */
 }
 
